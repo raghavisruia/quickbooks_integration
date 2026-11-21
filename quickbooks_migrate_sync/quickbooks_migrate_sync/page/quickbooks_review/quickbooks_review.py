@@ -23,6 +23,8 @@ CATEGORIES = (
 FIELDS = [
 	"name",
 	"category",
+	"direction",
+	"record_map",
 	"summary",
 	"qbo_entity",
 	"qbo_id",

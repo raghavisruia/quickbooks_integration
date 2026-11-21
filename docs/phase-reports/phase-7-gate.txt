@@ -1,0 +1,18 @@
+Phase gate for phase 7
+[PASS] 1 migrate
+[PASS] 2 tests: 363 tests, 0 failures, 0 errors
+[PASS] 2b TaxJar site tests: 3 tests, 0 failures, 0 errors
+[PASS] 3 scenario IDs: 124 IDs
+[PASS] 4 ruff
+[PASS] 5 semgrep: 47 files, 0 findings
+[PASS] 6 audit conventions: 
+    audit_conventions: 0 finding(s)
+[PASS] 7 reconciliation: 
+    US: PASS
+    RECONCILIATION PASS
+    {"result": "PASS", "regions": {"US": "PASS"}}
+[PASS] 8 live check US
+[PASS] 8 live check GB
+[PASS] 8 live check CA
+[PASS] 8 live check AU
+PHASE 7 GATE: PASS

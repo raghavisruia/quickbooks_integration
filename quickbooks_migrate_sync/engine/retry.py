@@ -41,12 +41,43 @@ def retry_connection(connection) -> int:
 			"retryable": 1,
 			"retry_count": ("<", MAX_RETRIES),
 		},
-		fields=["name", "qbo_entity", "qbo_id", "retry_count"],
+		fields=["name", "qbo_entity", "qbo_id", "retry_count", "origin", "pending_operation"],
 	)
 	for row in rows:
 		frappe.db.set_value("QuickBooks Record Map", row.name, "retry_count", cint(row.retry_count) + 1)
 		retry_row(connection, row)
 	return len(rows)
+
+
+def retry_push(row_name: str) -> str:
+	"""An outbound failure: send the document again (P7-S24). A cancelled document sends its void.
+	An error of this row stays on the row, so the rows after it still run (round 3 of phase 7)."""
+	from quickbooks_migrate_sync.engine.outbound import CANCEL, CREATE, UPDATE, handle
+	from quickbooks_migrate_sync.engine.push import push
+
+	row = frappe.get_doc("QuickBooks Record Map", row_name)
+	frappe.db.savepoint("qbo_retry_push")
+	try:
+		if not frappe.db.exists(row.document_type, row.document_name):
+			row.db_set({"retryable": 0, "reason": _("The document no longer exists in ERPNext.")})
+			return inbound.FAILED
+		if row.pending_operation:
+			return push(row.name, row.pending_operation, locked=True)
+		# The hook failed before it queued anything: run its checks again (D23, SPEC 6.3), which
+		# queue the push (round 2 of phase 7).
+		doc = frappe.get_doc(row.document_type, row.document_name)
+		handle(doc, CANCEL if doc.docstatus == 2 else UPDATE if row.qbo_id else CREATE)
+		return frappe.db.get_value("QuickBooks Record Map", row.name, "status")
+	except Exception as e:
+		frappe.db.rollback(save_point="qbo_retry_push")
+		reason = f"{type(e).__name__}: {frappe.utils.strip_html(str(e))}"[:500]
+		frappe.db.set_value("QuickBooks Record Map", row.name, "reason", reason)
+		frappe.log_error(
+			title=_("QuickBooks retry failed"),
+			reference_doctype="QuickBooks Record Map",
+			reference_name=row.name,
+		)
+		return inbound.FAILED
 
 
 def retry_row(connection, row) -> str:
@@ -56,6 +87,8 @@ def retry_row(connection, row) -> str:
 	from quickbooks_migrate_sync.api.errors import QuickBooksAPIError
 	from quickbooks_migrate_sync.api.query import BODY_KEYS
 
+	if row.get("pending_operation") or (row.get("origin") == "ERPNext" and not row.get("qbo_id")):
+		return retry_push(row.name)
 	entry = registry.get(row.qbo_entity)
 	if not entry or entry.kind != "transaction":
 		return _("Only a transaction can be tried again.")

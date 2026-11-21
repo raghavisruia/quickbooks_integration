@@ -14,16 +14,23 @@ PHASE_SCENARIOS = {
 	4: ["company", "masters", "opening"],
 	5: ["company", "masters", "opening", "history"],
 	6: ["company", "masters", "opening", "history", "cdc_recent"],
-	7: ["company", "masters", "opening", "history", "cdc_recent"],
-	8: ["company", "masters", "opening", "history", "cdc_recent"],
-	9: ["company", "masters", "opening", "history", "cdc_recent"],
-	10: ["company", "masters", "opening", "history", "cdc_recent"],
+	7: ["company", "masters", "opening", "history", "cdc_recent", "outbound", "two_way"],
+	8: ["company", "masters", "opening", "history", "cdc_recent", "outbound", "two_way"],
+	9: ["company", "masters", "opening", "history", "cdc_recent", "outbound", "two_way"],
+	10: ["company", "masters", "opening", "history", "cdc_recent", "outbound", "two_way"],
 }
+
+
+# The live write checks use the records of the US sandbox (SPEC 13: the US comes first in phases 2
+# to 7). Phase 8 adds the other regions.
+US_ONLY = ("outbound", "two_way")
 
 
 def run(region: str, phase: int) -> dict:
 	"""Record each scenario of the phase for the region. Raise on the first failure."""
 	results = {}
 	for scenario in PHASE_SCENARIOS.get(int(phase), []):
+		if scenario in US_ONLY and region != "US":
+			continue
 		results[scenario] = record(region, scenario)
 	return {"region": region, "phase": int(phase), "results": results}

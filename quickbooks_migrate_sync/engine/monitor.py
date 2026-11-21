@@ -152,14 +152,15 @@ def export(connection: str, **filters) -> bytes:
 	return make_xlsx(table, _("QuickBooks Sync")).getvalue()
 
 
-def retry(connection: str, names: list[str]) -> dict:
+def retry(connection: str, names: list[str], wait: bool = True) -> dict:
 	"""Bulk retry of failed transactions: each row is read from QBO and mapped again, under the sync
 	lock of the connection, so a poll cannot post the same record at the same time."""
 	from quickbooks_migrate_sync.engine.poll import release_after_commit, take_sync_lock
 	from quickbooks_migrate_sync.engine.retry import retry_row
 
 	frappe.has_permission("QuickBooks Connection", "write", connection, throw=True)
-	token = wait_for_lock(connection)
+	# A web request (the form badge) waits a few seconds at most; the bulk job waits for a poll.
+	token = wait_for_lock(connection) if wait else wait_for_lock(connection, tries=3, pause=2)
 	if not token:
 		# A poll holds the lock for long: record that the retry did not run, so the user sees it.
 		frappe.get_doc("QuickBooks Connection", connection).add_comment(
@@ -174,7 +175,7 @@ def retry(connection: str, names: list[str]) -> dict:
 		rows = frappe.get_all(
 			"QuickBooks Record Map",
 			filters={"name": ("in", names), "connection": connection, "status": "Failed"},
-			fields=["name", "qbo_entity", "qbo_id"],
+			fields=["name", "qbo_entity", "qbo_id", "origin", "pending_operation"],
 		)
 		return {row.name: retry_row(doc, row) for row in rows}
 	finally:

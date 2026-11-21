@@ -278,7 +278,10 @@ def submit(
 	doc = frappe.get_doc(doc_dict)
 	check_closed_period(doc)
 	mark_inbound(doc)
-	doc.insert(set_name=insert_name(doc, record.get("DocNumber")))
+	from quickbooks_migrate_sync.integrations.taxjar import inbound
+
+	with inbound(doc):
+		doc.insert(set_name=insert_name(doc, record.get("DocNumber")))
 	if qbo_total is not None:
 		erpnext_total = money(sign * flt(doc.get(total_field)))
 		if abs(erpnext_total - money(qbo_total)) > 0.005:
@@ -289,5 +292,6 @@ def submit(
 				),
 				erpnext_total=erpnext_total,
 			)
-	doc.submit()
+	with inbound(doc):
+		doc.submit()
 	return doc

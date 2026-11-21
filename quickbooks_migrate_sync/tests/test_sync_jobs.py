@@ -254,7 +254,7 @@ class TestSyncJobs(ReplayTestCase):
 		"""Round 2 B3 (D6): after the migration, the first poll also queries each transaction dated
 		after the history import, then clears the mark."""
 		from quickbooks_migrate_sync.engine.poll import future_key
-		from quickbooks_migrate_sync.migrate.history_data import CDC_ENTITIES, HISTORY_ENTITIES
+		from quickbooks_migrate_sync.migrate.history_data import CDC_DAYS, CDC_ENTITIES, HISTORY_ENTITIES
 
 		since = "2026-11-21 06:00:00"
 		self.connection.db_set("cdc_cursor", since)
@@ -271,7 +271,7 @@ class TestSyncJobs(ReplayTestCase):
 				"minorversion": "75",
 			},
 		)
-		cdc_since = add_days(today(), -29)
+		cdc_since = add_days(today(), -CDC_DAYS)
 		self.transport.add(
 			"GET",
 			f"{base}/cdc",

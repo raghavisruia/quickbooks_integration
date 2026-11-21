@@ -78,7 +78,9 @@ def process(ctx, entity: str, record: dict, sync: bool = False, apply_held: bool
 	cancels and amends the document (D18), unless the edit rule holds all edits; a void cancels it
 	(D24). `apply_held` is the "Try again" of a held edit: it applies the edit in spite of the rule."""
 	row = record_map.find(ctx.connection.name, entity, record["Id"])
-	if held(row, record):
+	if held(row, record) or (row and row.pending_operation):
+		# An ERPNext change of the record waits to go to QBO (a cancel, for example): the push sends
+		# it, and the poll does not post the QBO version over it (round 2 of phase 7).
 		return SKIPPED
 	# Any mode: a history record is always after the opening date, and "Try again" must not post an
 	# opening record as a full document.
@@ -161,9 +163,9 @@ def process(ctx, entity: str, record: dict, sync: bool = False, apply_held: bool
 			frappe.db.set_value("QuickBooks Review Item", item, "erpnext_total", e.erpnext_total)
 		if not editing:
 			record_map.store(ctx.connection.name, entity, record, IN_REVIEW, reason=e.summary[:500])
-		elif row.status == FAILED:
+		else:
 			# The edit is in review now: the retry job must not run it again.
-			row.db_set("retryable", 0)
+			stop_retries(row)
 		return SKIPPED if known else IN_REVIEW
 	except Exception as e:
 		frappe.db.rollback(save_point="qbo_txn")
@@ -217,10 +219,11 @@ def delete(ctx, entity: str, qbo_id: str) -> str:
 	row = record_map.find(ctx.connection.name, entity, qbo_id)
 	if not row or row.status == EXCLUDED:
 		return SKIPPED
-	if opening_document(row):
+	if opening_document(row) and frappe.db.get_value(row.document_type, row.document_name, "docstatus") == 1:
 		# An opening invoice holds an opening balance: its delete changes that balance (D6). The item
 		# always takes the delete, also when an edit of the record is in review; it counts once.
 		known = open_review(ctx.connection.name, entity, qbo_id)
+		stop_retries(row)
 		summary = _(
 			"QuickBooks deleted a record that an opening balance holds, so change the opening balance by hand."
 		)

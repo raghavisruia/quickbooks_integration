@@ -2,7 +2,7 @@
  "scenario": "cdc_recent",
  "region": "GB",
  "synthetic": false,
- "recorded_on": "2026-11-21 08:01:29",
+ "recorded_on": "2026-11-21 11:07:18",
  "interactions": [
   {
    "request": {
@@ -10,7 +10,7 @@
     "path": "v3/company/9341458749259448/cdc",
     "query": {
      "entities": "Account,Term,Class,Department,CustomerType,Employee,PaymentMethod,Customer,Vendor,Item,Estimate,PurchaseOrder,Bill,VendorCredit,Purchase,Invoice,SalesReceipt,CreditMemo,RefundReceipt,JournalEntry,InventoryAdjustment,Payment,BillPayment,Transfer,CreditCardPayment,Deposit",
-     "changedSince": "2026-11-20T08:01:27-10:00",
+     "changedSince": "2026-11-20T11:07:16-10:00",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -20,7 +20,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc78-60d01d5a5af9c6d1082f74cf"
+     "intuit_tid": "1-6b020805-050345080976382344353f4b"
     },
     "body": {
      "CDCResponse": [
@@ -47,7 +47,35 @@
         {},
         {},
         {},
-        {},
+        {
+         "Account": [
+          {
+           "Name": "Undeposited Funds",
+           "SubAccount": false,
+           "FullyQualifiedName": "Undeposited Funds",
+           "Active": true,
+           "Classification": "Asset",
+           "AccountType": "Other Current Asset",
+           "AccountSubType": "UndepositedFunds",
+           "CurrentBalance": 0,
+           "CurrentBalanceWithSubAccounts": 0,
+           "CurrencyRef": {
+            "value": "GBP",
+            "name": "British Pound Sterling"
+           },
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "83",
+           "SyncToken": "0",
+           "MetaData": {
+            "CreateTime": "2026-11-21T11:27:34-08:00",
+            "LastUpdatedTime": "2026-11-21T11:27:34-08:00"
+           }
+          }
+         ],
+         "startPosition": 1,
+         "maxResults": 1
+        },
         {},
         {},
         {},
@@ -55,7 +83,7 @@
        ]
       }
      ],
-     "time": "2026-11-21T10:01:29.738-08:00"
+     "time": "2026-11-21T13:07:18.084-08:00"
     }
    }
   }

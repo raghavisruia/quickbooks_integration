@@ -146,7 +146,7 @@
    "fieldname": "action_taken",
    "fieldtype": "Select",
    "label": "Action Taken",
-   "options": "\nPost as Journal Entry\nLink to an existing document\nIgnore with a reason\nTry again\nMapped"
+   "options": "\nPost as Journal Entry\nLink to an existing document\nIgnore with a reason\nTry again\nMapped\nKeep QuickBooks\nKeep ERPNext"
   },
   {
    "fieldname": "reason",

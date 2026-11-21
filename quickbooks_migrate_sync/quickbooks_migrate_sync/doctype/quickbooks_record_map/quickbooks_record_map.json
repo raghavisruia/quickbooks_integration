@@ -26,6 +26,8 @@
   "rm_col_2",
   "last_synced",
   "last_written_version",
+  "pending_operation",
+  "pending_fields",
   "payload_hash"
  ],
  "fields": [
@@ -144,6 +146,21 @@
    "fieldname": "last_written_version",
    "fieldtype": "Data",
    "label": "Last Written Version"
+  },
+  {
+   "fieldname": "pending_operation",
+   "fieldtype": "Select",
+   "label": "Pending Operation",
+   "options": "\ncreate\nupdate\ncancel",
+   "read_only": 1,
+   "description": "The outbound operation that waits to go to QuickBooks."
+  },
+  {
+   "fieldname": "pending_fields",
+   "fieldtype": "Small Text",
+   "label": "Pending Fields",
+   "read_only": 1,
+   "description": "The QuickBooks fields of a master that changed in ERPNext and wait to go."
   },
   {
    "fieldname": "payload_hash",

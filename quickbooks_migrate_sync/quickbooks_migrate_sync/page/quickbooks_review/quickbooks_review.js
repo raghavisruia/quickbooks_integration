@@ -10,6 +10,8 @@ const QBS_ACTIONS = {
 	link: "Link to an existing document",
 	ignore: "Ignore with a reason",
 	retry: "Try again",
+	keep_qbo: "Keep QuickBooks",
+	keep_erpnext: "Keep ERPNext",
 };
 
 frappe.pages["quickbooks-review"].on_page_load = function (wrapper) {
@@ -99,13 +101,27 @@ class QuickBooksReview {
 		}
 		if (!data.can_act) this.$list.append(frappe.ui.alert({ title: __("You can read the review items. A QuickBooks Manager runs the actions."), theme: "blue" }));
 		const esc = frappe.utils.escape_html;
-		const actions = (name) =>
-			[
-				[QBS_ACTIONS.journal, __("Post as Journal Entry")],
-				[QBS_ACTIONS.link, __("Link")],
-				[QBS_ACTIONS.ignore, __("Ignore")],
-				[QBS_ACTIONS.retry, __("Try again")],
-			]
+		// A held conflict (D17) has its own two actions: the user keeps one of the two versions.
+		// An ERPNext document in review (outbound) takes Try again or Ignore with a reason.
+		const choices = (category, direction, record_map) =>
+			direction === "Outbound" && category !== "Conflict" && record_map
+				? [
+						[QBS_ACTIONS.ignore, __("Ignore")],
+						[QBS_ACTIONS.retry, __("Try again")],
+				  ]
+				: category === "Conflict"
+				? [
+						[QBS_ACTIONS.keep_qbo, __("Keep QuickBooks")],
+						[QBS_ACTIONS.keep_erpnext, __("Keep ERPNext")],
+				  ]
+				: [
+						[QBS_ACTIONS.journal, __("Post as Journal Entry")],
+						[QBS_ACTIONS.link, __("Link")],
+						[QBS_ACTIONS.ignore, __("Ignore")],
+						[QBS_ACTIONS.retry, __("Try again")],
+				  ];
+		const actions = (name, category, direction, record_map) =>
+			choices(category, direction, record_map)
 				.map(([action, label]) => {
 					const off = data.can_act ? "" : ` disabled title="${esc(__("A QuickBooks Manager runs the actions."))}"`;
 					return `<button class="btn btn-xs btn-default qbs-review-act" data-name="${esc(name)}" data-action="${esc(action)}"${off}>${esc(label)}</button>`;
@@ -113,11 +129,11 @@ class QuickBooksReview {
 				.join(" ");
 		const columns = [
 			{ id: "category", name: __("Category"), width: 170, format: (value) => frappe.ui.badge.html({ label: __(value), theme: "orange" }) },
-			{ id: "qbo_id", name: __("QuickBooks"), width: 150, format: (value, row, column, d) => esc(`${d.qbo_entity} ${value}`) },
+			{ id: "qbo_id", name: __("QuickBooks"), width: 150, format: (value, row, column, d) => esc(value ? `${d.qbo_entity} ${value}` : `${__(d.document_type)} ${d.document_name}`) },
 			{ id: "summary", name: __("Summary"), width: 380, format: (value) => `<span title="${esc(value)}">${esc(value)}</span>` },
 			{ id: "qbo_total", name: __("QuickBooks Total"), width: 130, format: (value) => format_currency(value) },
 			{ id: "erpnext_total", name: __("ERPNext Total"), width: 120, format: (value) => (value ? format_currency(value) : "") },
-			{ id: "name", name: __("Actions"), width: 340, format: (value) => actions(value) },
+			{ id: "name", name: __("Actions"), width: 340, format: (value, row, column, d) => actions(value, d.category, d.direction, d.record_map) },
 		].map((c) => ({ editable: false, dropdown: false, sortable: false, ...c }));
 		const $host = $('<div class="qbs-review-table"></div>').appendTo(this.$list);
 		this.datatable = new frappe.DataTable($host[0], {

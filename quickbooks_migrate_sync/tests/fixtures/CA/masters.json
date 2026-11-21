@@ -2,7 +2,7 @@
  "scenario": "masters",
  "region": "CA",
  "synthetic": false,
- "recorded_on": "2026-11-21 08:01:41",
+ "recorded_on": "2026-11-21 11:07:30",
  "interactions": [
   {
    "request": {
@@ -19,7 +19,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc7d-388306563d7a007a229b8fca"
+     "intuit_tid": "1-6b02080a-5ee201923a9be0920043542e"
     },
     "body": {
      "QueryResponse": {
@@ -2213,7 +2213,7 @@
       "startPosition": 1,
       "maxResults": 95
      },
-     "time": "2026-11-21T10:01:33.707-08:00"
+     "time": "2026-11-21T13:07:22.427-08:00"
     }
    }
   },
@@ -2232,7 +2232,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc7e-0fc880df758b50592d42efca"
+     "intuit_tid": "1-6b02080a-7331a35f4573d2c50381d9e2"
     },
     "body": {
      "QueryResponse": {
@@ -2272,7 +2272,7 @@
       "maxResults": 2,
       "totalCount": 2
      },
-     "time": "2026-11-21T10:01:34.221-08:00"
+     "time": "2026-11-21T13:07:22.872-08:00"
     }
    }
   },
@@ -2291,7 +2291,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc7e-186adee03f6e470273d1b20f"
+     "intuit_tid": "1-6b02080b-55d87d690348945d14b6297b"
     },
     "body": {
      "QueryResponse": {
@@ -2665,7 +2665,7 @@
       "maxResults": 14,
       "totalCount": 14
      },
-     "time": "2026-11-21T10:01:34.715-08:00"
+     "time": "2026-11-21T13:07:23.310-08:00"
     }
    }
   },
@@ -2684,7 +2684,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc7f-3a4654572e16aa6142f4f9d1"
+     "intuit_tid": "1-6b02080b-48e23ee7583aafd26aad2ebd"
     },
     "body": {
      "QueryResponse": {
@@ -2876,7 +2876,7 @@
       "maxResults": 5,
       "totalCount": 5
      },
-     "time": "2026-11-21T10:01:35.177-08:00"
+     "time": "2026-11-21T13:07:23.781-08:00"
     }
    }
   },
@@ -2895,7 +2895,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc7f-58886ab02119a3be64074818"
+     "intuit_tid": "1-6b02080c-7a8d8ec65f14069540a35e98"
     },
     "body": {
      "QueryResponse": {
@@ -2976,7 +2976,7 @@
       "startPosition": 1,
       "maxResults": 4
      },
-     "time": "2026-11-21T10:01:35.667-08:00"
+     "time": "2026-11-21T13:07:24.555-08:00"
     }
    }
   },
@@ -2995,7 +2995,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc80-454a743e535c09ee1f611a3d"
+     "intuit_tid": "1-6b02080d-209394b956b27a2c2a93e5a2"
     },
     "body": {
      "QueryResponse": {
@@ -3068,7 +3068,7 @@
       "startPosition": 1,
       "maxResults": 4
      },
-     "time": "2026-11-21T10:01:36.267-08:00"
+     "time": "2026-11-21T13:07:25.123-08:00"
     }
    }
   },
@@ -3087,7 +3087,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc80-0c3f680e05aee90f3eaef6fc"
+     "intuit_tid": "1-6b02080d-6d0bb35b6f8bf22a1a7c0fb6"
     },
     "body": {
      "QueryResponse": {
@@ -3167,7 +3167,7 @@
       "maxResults": 5,
       "totalCount": 5
      },
-     "time": "2026-11-21T10:01:36.649-08:00"
+     "time": "2026-11-21T13:07:25.491-08:00"
     }
    }
   },
@@ -3186,11 +3186,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc81-524e23dd5f8b14b127891c0b"
+     "intuit_tid": "1-6b02080d-00711de5189a6d672d313f7c"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T10:01:37.302-08:00"
+     "time": "2026-11-21T13:07:26.162-08:00"
     }
    }
   },
@@ -3209,11 +3209,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc81-23d5c436121c294b1944abd8"
+     "intuit_tid": "1-6b02080e-133af8971265aa5221c8cf6a"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T10:01:37.788-08:00"
+     "time": "2026-11-21T13:07:26.667-08:00"
     }
    }
   },
@@ -3232,7 +3232,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc82-104f10b637505e8b4b432a42"
+     "intuit_tid": "1-6b02080f-4d47aebe655bd14422b3aa62"
     },
     "body": {
      "QueryResponse": {
@@ -4458,7 +4458,7 @@
       "startPosition": 1,
       "maxResults": 29
      },
-     "time": "2026-11-21T10:01:38.514-08:00"
+     "time": "2026-11-21T13:07:27.432-08:00"
     }
    }
   },
@@ -4477,7 +4477,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc82-27aec22f6267b0bb3bc02057"
+     "intuit_tid": "1-6b02080f-6671fa89024cc6fb2d489377"
     },
     "body": {
      "QueryResponse": {
@@ -5819,7 +5819,7 @@
       "startPosition": 1,
       "maxResults": 37
      },
-     "time": "2026-11-21T10:01:38.945-08:00"
+     "time": "2026-11-21T13:07:27.797-08:00"
     }
    }
   },
@@ -5838,11 +5838,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json;charset=UTF-8",
-     "intuit_tid": "1-6b01dc83-38b2c9d2659ca59900c27d03"
+     "intuit_tid": "1-6b020810-1c97828e43aed8c86be57eb1"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T10:01:39.781-08:00"
+     "time": "2026-11-21T13:07:28.579-08:00"
     }
    }
   },
@@ -5861,7 +5861,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc84-516cb089771436b9262c848e"
+     "intuit_tid": "1-6b020811-2b37877d0812236b73e0b3a4"
     },
     "body": {
      "QueryResponse": {
@@ -6739,7 +6739,7 @@
       "startPosition": 1,
       "maxResults": 27
      },
-     "time": "2026-11-21T10:01:40.264-08:00"
+     "time": "2026-11-21T13:07:29.281-08:00"
     }
    }
   },
@@ -6758,7 +6758,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc84-2ea5dd29650e325a5ea3c9c0"
+     "intuit_tid": "1-6b020811-5bc465a017a90d4b7f8f5628"
     },
     "body": {
      "QueryResponse": {
@@ -6816,7 +6816,7 @@
       "maxResults": 3,
       "totalCount": 3
      },
-     "time": "2026-11-21T10:01:40.907-08:00"
+     "time": "2026-11-21T13:07:29.931-08:00"
     }
    }
   }

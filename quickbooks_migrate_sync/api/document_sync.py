@@ -40,4 +40,4 @@ def retry_document(doctype: str, name: str) -> dict:
 	row = row_of(doctype, name)
 	if not row:
 		frappe.throw(frappe._("The document has no QuickBooks record."), title=frappe._("No Record"))
-	return monitor.retry(row.connection, [row.name])
+	return monitor.retry(row.connection, [row.name], wait=False)

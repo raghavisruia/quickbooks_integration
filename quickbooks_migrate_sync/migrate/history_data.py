@@ -6,6 +6,7 @@ adjustment is a readiness item. For the checks as of today the data also has the
 the aged reports, and the inventory valuation as of that day.
 """
 
+import frappe
 from frappe import _
 from frappe.utils import add_days, getdate
 
@@ -98,13 +99,25 @@ def add_future(client, changes: dict, after: str) -> tuple[dict, list[str]]:
 			merged.setdefault(entity, []).extend(adjustments_after(client, entity, after, today()))
 		else:
 			merged.setdefault(entity, []).extend(query_where(client, entity, f"TxnDate > '{after}'"))
-	warnings = [
-		*cdc_warnings(after, today()),
-		_(
-			"An inventory adjustment dated after {0} that QuickBooks last changed more than {1} days ago is not read. Check those adjustments by hand."
-		).format(after, CDC_DAYS),
-	]
+	# CDC selects by change date, so the warning names the change date (phase 6 follow-up 2). A
+	# company with no inventory tracking has no adjustments.
+	warnings = []
+	if tracks_inventory(client):
+		warnings.append(
+			_(
+				"An inventory adjustment dated after {0} that QuickBooks last changed more than {1} days ago is not read. Check those adjustments by hand."
+			).format(after, CDC_DAYS)
+		)
 	return dedupe(merged), warnings
+
+
+def tracks_inventory(client) -> bool:
+	"""The QBO company tracks the quantity on hand, from the profile that the setup stored."""
+	connection = getattr(client, "connection", None)
+	if not connection:
+		return True
+	features = frappe.db.get_value("QuickBooks Connection", connection.name, "enabled_features")
+	return bool(frappe.parse_json(features or "{}").get("inventory"))
 
 
 def adjustments_after(client, entity: str, after: str, today: str) -> list[dict]:

@@ -9,7 +9,7 @@ review: the app never cancels the other document by itself.
 
 import frappe
 from frappe import _
-from frappe.utils import now_datetime
+from frappe.utils import flt, now_datetime
 
 from quickbooks_migrate_sync.engine import record_map
 from quickbooks_migrate_sync.engine.review import send_to_review
@@ -63,7 +63,10 @@ def cancel_documents(row, reason: str) -> dict:
 		doc.flags.ignore_permissions = True
 		doc.add_comment("Comment", reason)
 		try:
-			doc.cancel()
+			from quickbooks_migrate_sync.integrations.taxjar import inbound
+
+			with inbound(doc):
+				doc.cancel()
 		except frappe.LinkExistsError:
 			frappe.clear_last_message()
 			raise ReviewNeeded(
@@ -162,11 +165,20 @@ def flag_edit(
 	if name:
 		item = frappe.get_doc("QuickBooks Review Item", name)
 		if opening:
-			# The record is in the opening period now: a new detail with this version's amounts only.
+			# The record is in the opening period now: a new detail with this version's amounts only,
+			# and the text that tells the user to change the opening balance (phase 6 follow-up 1).
 			detail = {"scope": "history", "opening": 1, **(amounts or {}), **version}
+			item.db_set(
+				{
+					"detail": frappe.as_json(detail),
+					"summary": summary[:140],
+					"category": EDIT_HELD,
+					"qbo_total": flt(record.get("TotalAmt")),
+				}
+			)
 		else:
 			detail = {**frappe.parse_json(item.detail or "{}"), **version, "opening": 0}
-		item.db_set("detail", frappe.as_json(detail))
+			item.db_set("detail", frappe.as_json(detail))
 		return True
 	send_to_review(
 		ctx.connection.name,

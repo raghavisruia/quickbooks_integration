@@ -106,6 +106,9 @@ class QuickBooksConnection(Document):
 				).format(_(self.mode)),
 				title=_("Sync Not Available"),
 			)
+		# D23: only documents made after this time go to QBO. A change away and back starts again.
+		if self.mode == "Two-way Sync" and (self.is_new() or self.has_value_changed("mode")):
+			self.two_way_enabled_on = now_datetime()
 
 	# ------------------------------------------------------------ secrets and state
 

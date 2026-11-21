@@ -2,7 +2,7 @@
  "scenario": "masters",
  "region": "US",
  "synthetic": false,
- "recorded_on": "2026-11-21 08:00:40",
+ "recorded_on": "2026-11-21 11:05:09",
  "interactions": [
   {
    "request": {
@@ -19,7 +19,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc40-32f39095725c8abf5f9760ec"
+     "intuit_tid": "1-6b02077d-1757136779c9e9ff6ac680c8"
     },
     "body": {
      "QueryResponse": {
@@ -70,7 +70,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-18T10:12:02-07:00",
-         "LastUpdatedTime": "2026-11-21T06:56:22-08:00"
+         "LastUpdatedTime": "2026-11-21T12:45:08-08:00"
         }
        },
        {
@@ -93,7 +93,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-22T14:49:29-07:00",
-         "LastUpdatedTime": "2026-11-21T06:56:30-08:00"
+         "LastUpdatedTime": "2026-11-21T13:00:00-08:00"
         }
        },
        {
@@ -231,7 +231,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-24T12:17:04-07:00",
-         "LastUpdatedTime": "2026-11-21T06:56:30-08:00"
+         "LastUpdatedTime": "2026-11-21T12:45:03-08:00"
         }
        },
        {
@@ -306,7 +306,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-21T12:08:20-07:00",
-         "LastUpdatedTime": "2026-11-21T06:56:29-08:00"
+         "LastUpdatedTime": "2026-11-21T12:45:07-08:00"
         }
        },
        {
@@ -920,7 +920,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-22T10:36:05-07:00",
-         "LastUpdatedTime": "2026-11-21T05:11:11-08:00"
+         "LastUpdatedTime": "2026-11-21T12:44:36-08:00"
         }
        },
        {
@@ -1598,6 +1598,29 @@
         }
        },
        {
+        "Name": "QMS-TEST-Account (deleted)",
+        "SubAccount": false,
+        "FullyQualifiedName": "QMS-TEST-Account (deleted)",
+        "Active": false,
+        "Classification": "Expense",
+        "AccountType": "Expense",
+        "AccountSubType": "Travel",
+        "CurrentBalance": 0,
+        "CurrentBalanceWithSubAccounts": 0,
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "1150040000",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-11-21T10:36:24-08:00",
+         "LastUpdatedTime": "2026-11-21T10:36:52-08:00"
+        }
+       },
+       {
         "Name": "Refunds-Allowances",
         "SubAccount": false,
         "FullyQualifiedName": "Refunds-Allowances",
@@ -1732,7 +1755,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-21T12:09:00-07:00",
-         "LastUpdatedTime": "2026-11-21T06:56:28-08:00"
+         "LastUpdatedTime": "2026-11-21T12:45:07-08:00"
         }
        },
        {
@@ -2109,7 +2132,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-17T14:42:07-07:00",
-         "LastUpdatedTime": "2026-11-21T06:56:13-08:00"
+         "LastUpdatedTime": "2026-11-21T12:44:22-08:00"
         }
        },
        {
@@ -2186,9 +2209,9 @@
        }
       ],
       "startPosition": 1,
-      "maxResults": 90
+      "maxResults": 91
      },
-     "time": "2026-11-21T10:00:32.985-08:00"
+     "time": "2026-11-21T13:05:01.979-08:00"
     }
    }
   },
@@ -2207,7 +2230,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc42-3f147b2d5b056bcb239da340"
+     "intuit_tid": "1-6b02077e-4c3723ee11eb384b756fc0b7"
     },
     "body": {
      "QueryResponse": {
@@ -2245,7 +2268,7 @@
       "maxResults": 2,
       "totalCount": 2
      },
-     "time": "2026-11-21T10:00:34.187-08:00"
+     "time": "2026-11-21T13:05:02.564-08:00"
     }
    }
   },
@@ -2264,7 +2287,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc42-22feabc513b723d866f1620c"
+     "intuit_tid": "1-6b02077e-13b2d14a4ae2379d01a2dad9"
     },
     "body": {
      "QueryResponse": {
@@ -2331,7 +2354,7 @@
       "maxResults": 3,
       "totalCount": 3
      },
-     "time": "2026-11-21T10:00:34.624-08:00"
+     "time": "2026-11-21T13:05:02.984-08:00"
     }
    }
   },
@@ -2350,7 +2373,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc43-2291f03d37fe3f0b48ad2a83"
+     "intuit_tid": "1-6b02077f-1aeda53e620612de4cdebfd8"
     },
     "body": {
      "QueryResponse": {
@@ -2432,7 +2455,7 @@
       "maxResults": 2,
       "totalCount": 2
      },
-     "time": "2026-11-21T10:00:35.152-08:00"
+     "time": "2026-11-21T13:05:03.492-08:00"
     }
    }
   },
@@ -2451,7 +2474,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc43-617646ff77d385bc723b6ddb"
+     "intuit_tid": "1-6b02077f-04ec30fb49702f7f1b4ee95e"
     },
     "body": {
      "QueryResponse": {
@@ -2549,7 +2572,7 @@
       "startPosition": 1,
       "maxResults": 5
      },
-     "time": "2026-11-21T10:00:35.649-08:00"
+     "time": "2026-11-21T13:05:03.956-08:00"
     }
    }
   },
@@ -2568,7 +2591,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc43-2100d99c6c893c30427c990d"
+     "intuit_tid": "1-6b020780-0972ec926e2c632c3f17e07f"
     },
     "body": {
      "QueryResponse": {
@@ -2689,7 +2712,7 @@
       "startPosition": 1,
       "maxResults": 7
      },
-     "time": "2026-11-21T10:00:36.032-08:00"
+     "time": "2026-11-21T13:05:04.338-08:00"
     }
    }
   },
@@ -2708,11 +2731,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc44-139840d4382aaae374fdd7d7"
+     "intuit_tid": "1-6b020780-6bfad28a10322703305fb478"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T10:00:36.545-08:00"
+     "time": "2026-11-21T13:05:04.695-08:00"
     }
    }
   },
@@ -2731,11 +2754,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc44-455e0c172eb9f4d371490222"
+     "intuit_tid": "1-6b020781-056c32eb3330f39c3652cd1a"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T10:00:37.209-08:00"
+     "time": "2026-11-21T13:05:05.337-08:00"
     }
    }
   },
@@ -2754,11 +2777,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc45-2d81632f4fb42a176a692c5a"
+     "intuit_tid": "1-6b020781-51d5125e1a8d9953356f6349"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T10:00:37.841-08:00"
+     "time": "2026-11-21T13:05:05.813-08:00"
     }
    }
   },
@@ -2777,7 +2800,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc46-6b26fd230bc87d2904b2daaf"
+     "intuit_tid": "1-6b020782-52da29f3359f2cc503d32b5f"
     },
     "body": {
      "QueryResponse": {
@@ -3109,7 +3132,7 @@
         "SyncToken": "1",
         "MetaData": {
          "CreateTime": "2026-10-17T16:51:22-07:00",
-         "LastUpdatedTime": "2026-11-21T06:56:30-08:00"
+         "LastUpdatedTime": "2026-11-21T13:00:00-08:00"
         },
         "GivenName": "Grace",
         "FamilyName": "Pariente",
@@ -3830,6 +3853,35 @@
         }
        },
        {
+        "Taxable": true,
+        "Job": false,
+        "BillWithParent": false,
+        "Balance": 0.0,
+        "BalanceWithJobs": 0.0,
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PreferredDeliveryMethod": "Print",
+        "IsProject": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "58",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-11-21T10:19:00-08:00",
+         "LastUpdatedTime": "2026-11-21T10:19:27-08:00"
+        },
+        "FullyQualifiedName": "QMS-TEST-Customer (deleted)",
+        "DisplayName": "QMS-TEST-Customer (deleted)",
+        "PrintOnCheckName": "QMS-TEST-Customer",
+        "Active": false,
+        "V4IDPseudonym": "00209863ae28ccbca24a088a2d481edf1c59e7",
+        "DefaultTaxCodeRef": {
+         "value": "2"
+        }
+       },
+       {
         "Taxable": false,
         "BillAddr": {
          "Id": "1",
@@ -4392,9 +4444,9 @@
        }
       ],
       "startPosition": 1,
-      "maxResults": 29
+      "maxResults": 30
      },
-     "time": "2026-11-21T10:00:38.521-08:00"
+     "time": "2026-11-21T13:05:06.691-08:00"
     }
    }
   },
@@ -4413,7 +4465,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc46-5afd2d4e09c9f3d37512431b"
+     "intuit_tid": "1-6b020782-7acdb40835628f58471aafc7"
     },
     "body": {
      "QueryResponse": {
@@ -4830,7 +4882,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-18T10:26:56-07:00",
-         "LastUpdatedTime": "2026-11-21T05:10:19-08:00"
+         "LastUpdatedTime": "2026-11-21T12:45:08-08:00"
         },
         "GivenName": "Geoff",
         "FamilyName": "Hicks",
@@ -5105,6 +5157,26 @@
         }
        },
        {
+        "Balance": 0,
+        "Vendor1099": false,
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "59",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-11-21T10:19:01-08:00",
+         "LastUpdatedTime": "2026-11-21T10:19:28-08:00"
+        },
+        "DisplayName": "QMS-TEST-Vendor (deleted)",
+        "PrintOnCheckName": "QMS-TEST-Vendor",
+        "Active": false,
+        "V4IDPseudonym": "0020985bcaf6801b324e86bc4f6d2f692e7643"
+       },
+       {
         "BillAddr": {
          "Id": "43",
          "Line1": "P.O. Box 147",
@@ -5314,9 +5386,9 @@
        }
       ],
       "startPosition": 1,
-      "maxResults": 26
+      "maxResults": 27
      },
-     "time": "2026-11-21T10:00:38.900-08:00"
+     "time": "2026-11-21T13:05:07.072-08:00"
     }
    }
   },
@@ -5335,7 +5407,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json;charset=UTF-8",
-     "intuit_tid": "1-6b01dc47-535ba9ed628078c42454b6ee"
+     "intuit_tid": "1-6b020783-511acb4c63490d4a13863610"
     },
     "body": {
      "QueryResponse": {
@@ -5382,7 +5454,7 @@
       "startPosition": 1,
       "maxResults": 2
      },
-     "time": "2026-11-21T10:00:39.668-08:00"
+     "time": "2026-11-21T13:05:07.771-08:00"
     }
    }
   },
@@ -5401,7 +5473,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc48-24e5cd040f95acc204deb564"
+     "intuit_tid": "1-6b020784-2b31c5f44510f30d2ce362d4"
     },
     "body": {
      "QueryResponse": {
@@ -5617,10 +5689,32 @@
         "domain": "QBO",
         "sparse": false,
         "Id": "11",
-        "SyncToken": "4",
+        "SyncToken": "16",
         "MetaData": {
          "CreateTime": "2026-10-22T10:46:45-07:00",
-         "LastUpdatedTime": "2026-11-21T05:11:11-08:00"
+         "LastUpdatedTime": "2026-11-21T12:44:36-08:00"
+        }
+       },
+       {
+        "Name": "QMS-TEST-Item (deleted)",
+        "Active": false,
+        "FullyQualifiedName": "QMS-TEST-Item (deleted)",
+        "Taxable": false,
+        "UnitPrice": 0,
+        "Type": "Service",
+        "IncomeAccountRef": {
+         "value": "1",
+         "name": "Services"
+        },
+        "PurchaseCost": 0,
+        "TrackQtyOnHand": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "19",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-11-21T10:19:02-08:00",
+         "LastUpdatedTime": "2026-11-21T10:19:29-08:00"
         }
        },
        {
@@ -5869,9 +5963,9 @@
        }
       ],
       "startPosition": 1,
-      "maxResults": 18
+      "maxResults": 19
      },
-     "time": "2026-11-21T10:00:40.244-08:00"
+     "time": "2026-11-21T13:05:08.224-08:00"
     }
    }
   },
@@ -5890,11 +5984,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc48-04caccf07109986f666877bd"
+     "intuit_tid": "1-6b020784-091a58b304a6905b2cd1ccfd"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T10:00:40.795-08:00"
+     "time": "2026-11-21T13:05:08.729-08:00"
     }
    }
   }

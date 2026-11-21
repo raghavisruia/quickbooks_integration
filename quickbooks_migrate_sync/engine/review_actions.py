@@ -17,7 +17,9 @@ POST_JOURNAL = "Post as Journal Entry"
 LINK = "Link to an existing document"
 IGNORE = "Ignore with a reason"
 TRY_AGAIN = "Try again"
-ACTIONS = (POST_JOURNAL, LINK, IGNORE, TRY_AGAIN)
+# A held conflict (D17): engine/conflict_actions.py.
+KEEP_QBO, KEEP_ERPNEXT = "Keep QuickBooks", "Keep ERPNext"
+ACTIONS = (POST_JOURNAL, LINK, IGNORE, TRY_AGAIN, KEEP_QBO, KEEP_ERPNEXT)
 
 
 def check(item) -> None:
@@ -40,11 +42,22 @@ def act(
 	check(item)
 	if action not in ACTIONS:
 		frappe.throw(_("{0} is not a review action.").format(action), title=_("Unknown Action"))
+	from quickbooks_migrate_sync.engine import outbound_actions
 	from quickbooks_migrate_sync.engine.review_retry import try_again
 
-	result = {POST_JOURNAL: post_journal, LINK: link, IGNORE: ignore, TRY_AGAIN: try_again}[action](
-		item, reason=reason, doctype=doctype, docname=docname, token=token
-	)
+	outbound_actions.check_action(item, action)
+	if action in (KEEP_QBO, KEEP_ERPNEXT):
+		result = keep_side(item, action)
+	elif outbound_actions.is_outbound(item):
+		# An ERPNext document in review (round 2 of phase 7).
+		if action == TRY_AGAIN:
+			result = outbound_actions.try_again(item, token=token)
+		else:
+			result = outbound_actions.ignore(item, reason=reason)
+	else:
+		result = {POST_JOURNAL: post_journal, LINK: link, IGNORE: ignore, TRY_AGAIN: try_again}[action](
+			item, reason=reason, doctype=doctype, docname=docname, token=token
+		)
 	return {
 		"item": item.name,
 		"status": frappe.db.get_value("QuickBooks Review Item", item.name, "status"),
@@ -55,9 +68,12 @@ def act(
 def act_many(names: list[str], action: str, reason: str | None = None) -> dict:
 	"""A bulk action checks the permission of every row before it changes one. The work runs as a
 	job, because each row can call QBO and a web request must stay short."""
+	from quickbooks_migrate_sync.engine.outbound_actions import check_action
+
 	items = [frappe.get_doc("QuickBooks Review Item", name) for name in names]
 	for item in items:
 		check(item)
+		check_action(item, action, bulk=True)
 	if action not in ACTIONS:
 		frappe.throw(_("{0} is not a review action.").format(action), title=_("Unknown Action"))
 	if action == IGNORE and not (reason or "").strip():
@@ -73,6 +89,14 @@ def act_many(names: list[str], action: str, reason: str | None = None) -> dict:
 		reason=reason,
 	)
 	return {"queued": len(items)}
+
+
+def keep_side(item, action: str) -> dict:
+	from quickbooks_migrate_sync.engine.conflict_actions import keep
+
+	result = keep(item, action)
+	close(item, action, reason=_("{0} by {1}.").format(_(action), frappe.session.user))
+	return result
 
 
 def close(item, action: str, status: str = "Resolved", reason: str | None = None) -> None:

@@ -40,6 +40,7 @@
   "mode_tab",
   "mode",
   "paused",
+  "two_way_enabled_on",
   "mode_col_1",
   "cutover_date",
   "history_start_date",
@@ -303,6 +304,14 @@
    "fieldname": "paused",
    "fieldtype": "Check",
    "label": "Paused"
+  },
+  {
+   "fieldname": "two_way_enabled_on",
+   "fieldtype": "Datetime",
+   "label": "Two-way Sync Enabled On",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Only documents made after this time go to QuickBooks."
   },
   {
    "fieldname": "mode_col_1",

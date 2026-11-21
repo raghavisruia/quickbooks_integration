@@ -180,13 +180,48 @@ after_uninstall = "quickbooks_migrate_sync.setup.install.after_uninstall"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+# The outbound hooks (SPEC 7.4, phase 7). A hook never fails the user's action.
+_OUT = "quickbooks_migrate_sync.engine.outbound."
+doc_events = {
+	**{
+		doctype: {"on_submit": _OUT + "on_submit", "on_cancel": _OUT + "on_cancel"}
+		for doctype in (
+			"Sales Invoice",
+			"Purchase Invoice",
+			"Payment Entry",
+			"Journal Entry",
+			"Quotation",
+			"Purchase Order",
+			"Stock Reconciliation",
+			"Stock Entry",
+			"Delivery Note",
+			"Purchase Receipt",
+			"Sales Order",
+			"Material Request",
+			"Supplier Quotation",
+			"Work Order",
+			"Asset",
+			"Asset Capitalization",
+			"Asset Value Adjustment",
+			"Landed Cost Voucher",
+			"Subcontracting Receipt",
+		)
+	},
+	**{
+		doctype: {"on_update": _OUT + "on_update_master"}
+		for doctype in (
+			"Customer",
+			"Supplier",
+			"Item",
+			"Account",
+			"Payment Terms Template",
+			"Mode of Payment",
+			"Cost Center",
+			"Employee",
+		)
+	},
+}
+del _OUT
 
 # Scheduled Tasks
 # ---------------

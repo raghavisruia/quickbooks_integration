@@ -101,7 +101,10 @@ def post(ctx, record: dict, row: dict, kind: tuple) -> str:
 	mark_inbound(doc)
 	doc.flags.dont_auto_add_taxes = True
 	name = record.get("DocNumber")
-	doc.insert(set_name=name if name and not frappe.db.exists(doctype, name) else None)
+	from quickbooks_migrate_sync.integrations.taxjar import inbound
+
+	with inbound(doc):
+		doc.insert(set_name=name if name and not frappe.db.exists(doctype, name) else None)
 	# The balance is in the invoice currency, so it compares with the grand total in that currency.
 	difference = money(balance - flt(doc.grand_total))
 	if difference > 0:
@@ -109,9 +112,10 @@ def post(ctx, record: dict, row: dict, kind: tuple) -> str:
 	elif difference < 0:
 		doc.apply_discount_on = "Grand Total"
 		doc.discount_amount = -difference
-	if difference:
-		doc.save()
-	doc.submit()
+	with inbound(doc):
+		if difference:
+			doc.save()
+		doc.submit()
 	return doc.name
 
 

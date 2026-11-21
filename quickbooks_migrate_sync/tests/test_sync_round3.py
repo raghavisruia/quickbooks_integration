@@ -254,7 +254,8 @@ class TestSyncRound5(SyncTestCase):
 
 		_changes, warnings = add_future(Client(), {}, "2025-12-31")
 		self.assertEqual([c[0] for c in calls], [("InventoryAdjustment",)])
-		self.assertTrue(warnings and "2026-01-01" in warnings[0])
+		# Phase 6 follow-up 2: the warning names the change date of CDC, not a range of dates.
+		self.assertTrue(warnings and "2025-12-31" in warnings[0])
 
 
 class TestSyncRound6(SyncTestCase):
@@ -297,6 +298,10 @@ class TestSyncRound6(SyncTestCase):
 			{"connection": self.connection.name, "qbo_id": record["Id"], "status": "Open"},
 		)
 		self.assertIn("deleted", item.summary)
+		# Phase 6 follow-up 5: the invoice stays, and the item keeps the version of the edit.
+		document = self.row("Invoice", record["Id"]).document_name
+		self.assertEqual(frappe.db.get_value("Sales Invoice", document, "docstatus"), 1)
+		self.assertEqual(frappe.parse_json(item.detail).get("sync_token"), "78")
 
 	def test_an_edit_of_an_opening_invoice_goes_to_review_in_the_sync(self):
 		"""Round 6, outside the scope: an edit that moves an opening invoice after the opening date

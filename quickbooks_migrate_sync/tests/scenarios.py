@@ -109,6 +109,20 @@ def read_recent_changes(client, context):
 	context["recent"] = read_changes(client, poll_entities(), qbo_time(add_days(now_datetime(), -1)))
 
 
+def run_outbound(client, context):
+	"""The live write check of phase 7 (tests/outbound_scenario.py)."""
+	from quickbooks_migrate_sync.tests.outbound_scenario import run_all
+
+	run_all(client, context)
+
+
+def run_two_way(client, context):
+	"""The 10 ERPNext-side changes of P7-S30 and the reports after them (tests/two_way_scenario.py)."""
+	from quickbooks_migrate_sync.tests.two_way_scenario import run_all
+
+	run_all(client, context)
+
+
 SCENARIOS = {
 	"company_info": [read_company_info],
 	"company": [read_company_info, read_preferences],
@@ -118,4 +132,6 @@ SCENARIOS = {
 	"history": [read_history_data],
 	"changes": [read_changes_data],
 	"cdc_recent": [read_recent_changes],
+	"outbound": [run_outbound],
+	"two_way": [run_two_way],
 }

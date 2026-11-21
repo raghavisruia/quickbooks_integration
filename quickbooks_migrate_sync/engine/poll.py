@@ -201,6 +201,7 @@ def failed_run(connection_name: str, full: bool, error: Exception) -> None:
 
 def apply_changes(connection, changes: dict, run) -> None:
 	"""Masters first, in dependency order, then the transactions in date order."""
+	from quickbooks_migrate_sync.engine.echo import skip_inbound
 	from quickbooks_migrate_sync.migrate.history import ordered
 	from quickbooks_migrate_sync.migrate.masters import map_one
 
@@ -210,11 +211,17 @@ def apply_changes(connection, changes: dict, run) -> None:
 		rows = [r for r in changes.get(entry.entity) or [] if r.get("status") != "Deleted"]
 		handler = frappe.get_attr(entry.module)
 		for record in rows:
+			if skip_inbound(connection, entry.entity, record, master=True):
+				count(run, inbound.SKIPPED)
+				continue
 			map_one(ctx, entry.entity, handler, record, rows, run)
 	transactions = {e.entity: changes.get(e.entity) or [] for e in registry.ordered("transaction")}
 	for entity, record in ordered(
 		{e: [r for r in rows if r.get("status") != "Deleted"] for e, rows in transactions.items()}
 	):
+		if skip_inbound(connection, entity, record, master=False):
+			count(run, inbound.SKIPPED)
+			continue
 		count(run, inbound.process(ctx, entity, record, sync=True))
 	for entity, rows in transactions.items():
 		for record in rows:

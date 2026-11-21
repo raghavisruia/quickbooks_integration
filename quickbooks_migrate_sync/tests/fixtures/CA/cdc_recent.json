@@ -2,7 +2,7 @@
  "scenario": "cdc_recent",
  "region": "CA",
  "synthetic": false,
- "recorded_on": "2026-11-21 08:01:59",
+ "recorded_on": "2026-11-21 11:07:48",
  "interactions": [
   {
    "request": {
@@ -10,7 +10,7 @@
     "path": "v3/company/9341458750020757/cdc",
     "query": {
      "entities": "Account,Term,Class,Department,CustomerType,Employee,PaymentMethod,Customer,Vendor,Item,Estimate,PurchaseOrder,Bill,VendorCredit,Purchase,Invoice,SalesReceipt,CreditMemo,RefundReceipt,JournalEntry,InventoryAdjustment,Payment,BillPayment,Transfer,CreditCardPayment,Deposit",
-     "changedSince": "2026-11-20T08:01:57-10:00",
+     "changedSince": "2026-11-20T11:07:46-10:00",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -20,7 +20,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01dc96-1a150d4c3dc1c2b732bbf58f"
+     "intuit_tid": "1-6b020823-4c40f92308013ec3044facc6"
     },
     "body": {
      "CDCResponse": [
@@ -55,7 +55,7 @@
        ]
       }
      ],
-     "time": "2026-11-21T10:01:59.622-08:00"
+     "time": "2026-11-21T13:07:48.539-08:00"
     }
    }
   }
