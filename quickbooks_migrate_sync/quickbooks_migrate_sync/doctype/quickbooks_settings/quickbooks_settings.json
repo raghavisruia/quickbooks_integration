@@ -1,0 +1,71 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-21 06:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "enable_api_log",
+  "log_retention_days",
+  "col_1",
+  "default_call_budget"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "description": "Write one QuickBooks API Log row for each call. Error rows are always written.",
+   "fieldname": "enable_api_log",
+   "fieldtype": "Check",
+   "label": "Enable API Log"
+  },
+  {
+   "default": "30",
+   "description": "A daily job deletes API Log rows older than this number of days.",
+   "fieldname": "log_retention_days",
+   "fieldtype": "Int",
+   "label": "Log Retention Days"
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "400000",
+   "description": "The default monthly budget of metered QuickBooks read calls for a new connection.",
+   "fieldname": "default_call_budget",
+   "fieldtype": "Int",
+   "label": "Default Monthly Call Budget"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-21 06:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Quickbooks Migrate Sync",
+ "name": "QuickBooks Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "QuickBooks Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,14 +1,14 @@
 app_name = "quickbooks_migrate_sync"
-app_title = "Quickbooks Migrate Sync"
+app_title = "QuickBooks Migrate Sync"
 app_publisher = "Frappe Technologies"
-app_description = "Bring over all your data from quickbooks & even perform 2-way sync till you\'re ready to adopt ERPNext fully. "
+app_description = "Bring over all your data from quickbooks & even perform 2-way sync till you're ready to adopt ERPNext fully. "
 app_email = "developers@frappe.io"
 app_license = "mit"
 
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["frappe/erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -96,13 +96,14 @@ app_license = "mit"
 # ------------
 
 # before_install = "quickbooks_migrate_sync.install.before_install"
-# after_install = "quickbooks_migrate_sync.install.after_install"
+after_install = "quickbooks_migrate_sync.setup.install.after_install"
+after_migrate = ["quickbooks_migrate_sync.setup.install.after_migrate"]
 
 # Uninstallation
 # ------------
 
-# before_uninstall = "quickbooks_migrate_sync.uninstall.before_uninstall"
-# after_uninstall = "quickbooks_migrate_sync.uninstall.after_uninstall"
+before_uninstall = "quickbooks_migrate_sync.setup.install.before_uninstall"
+after_uninstall = "quickbooks_migrate_sync.setup.install.after_uninstall"
 
 # Integration Setup
 # ------------------
@@ -170,23 +171,11 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"quickbooks_migrate_sync.tasks.all"
-# 	],
-# 	"daily": [
-# 		"quickbooks_migrate_sync.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"quickbooks_migrate_sync.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"quickbooks_migrate_sync.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"quickbooks_migrate_sync.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"daily_long": [
+		"quickbooks_migrate_sync.tasks.daily_log_cleanup",
+	],
+}
 
 # Testing
 # -------
@@ -222,7 +211,9 @@ app_license = "mit"
 # Ignore links to specified DocTypes when deleting documents
 # -----------------------------------------------------------
 
-# ignore_links_on_delete = ["Communication", "ToDo"]
+# The state row and the API log rows belong to the connection. after_delete removes the
+# state row. Record map rows still block a delete.
+ignore_links_on_delete = ["QuickBooks Connection State", "QuickBooks API Log"]
 
 # Request Events
 # ----------------
@@ -268,7 +259,7 @@ app_license = "mit"
 # on_social_login = "quickbooks_migrate_sync.auth.on_social_login"
 
 # Automatically update python controller files with type annotations for this app.
-# export_python_type_annotations = True
+export_python_type_annotations = True
 
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
@@ -278,4 +269,3 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-

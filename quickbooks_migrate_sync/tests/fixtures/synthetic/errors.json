@@ -1,0 +1,53 @@
+{
+ "scenario": "errors",
+ "region": "synthetic",
+ "synthetic": true,
+ "source": "Intuit error code documentation. Hand-written for phase 1 (SPEC 11.4). Replace with recorded bodies where the sandbox can produce them.",
+ "responses": {
+  "401": {
+   "status": 401,
+   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-401"},
+   "body": {"Fault": {"Error": [{"Message": "message=AuthenticationFailed; errorCode=003200; statusCode=401", "Detail": "SignatureVerification Failure", "code": "3200"}], "type": "AUTHENTICATION"}, "time": "2026-11-21T06:00:00.000-08:00"}
+  },
+  "429": {
+   "status": 429,
+   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-429"},
+   "body": {"Fault": {"Error": [{"Message": "ThrottleExceeded", "Detail": "Throttle Exceeded", "code": "3001"}], "type": "SERVICE_FAULT"}, "time": "2026-11-21T06:00:00.000-08:00"}
+  },
+  "5010": {
+   "status": 400,
+   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-5010"},
+   "body": {"Fault": {"Error": [{"Message": "Stale Object Error", "Detail": "Stale Object Error : You and another user were working on this at the same time. Object Id: 145", "code": "5010", "element": ""}], "type": "ValidationFault"}, "time": "2026-11-21T06:00:00.000-08:00"}
+  },
+  "6210": {
+   "status": 400,
+   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-6210"},
+   "body": {"Fault": {"Error": [{"Message": "Transaction date is prior to start date for inventory item", "Detail": "The transaction date is in a closed period. Books are closed through 2025-12-31.", "code": "6210", "element": "TxnDate"}], "type": "ValidationFault"}, "time": "2026-11-21T06:00:00.000-08:00"}
+  },
+  "6240": {
+   "status": 400,
+   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-6240"},
+   "body": {"Fault": {"Error": [{"Message": "Duplicate Name Exists Error", "Detail": "The name supplied already exists. : Another customer, vendor or employee is already using this name. Please use a different name.", "code": "6240", "element": ""}], "type": "ValidationFault"}, "time": "2026-11-21T06:00:00.000-08:00"}
+  },
+  "610": {
+   "status": 400,
+   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-610"},
+   "body": {"Fault": {"Error": [{"Message": "Object Not Found", "Detail": "Object Not Found : Something you're trying to use has been made inactive. Check the fields with accounts, customers, items, vendors or employees.", "code": "610", "element": ""}], "type": "ValidationFault"}, "time": "2026-11-21T06:00:00.000-08:00"}
+  },
+  "unreadable": {
+   "status": 502,
+   "headers": {"content-type": "text/html", "intuit_tid": "synthetic-tid-502"},
+   "body": "<html><body>Bad Gateway</body></html>"
+  },
+  "company_info_ok": {
+   "status": 200,
+   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-companyinfo"},
+   "body": {"CompanyInfo": {"CompanyName": "Synthetic Co", "Country": "US", "Id": "1", "SyncToken": "0"}, "time": "2026-11-21T06:00:00.000-08:00"}
+  },
+  "customer_write_ok": {
+   "status": 200,
+   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-customer"},
+   "body": {"Customer": {"Id": "77", "SyncToken": "0", "DisplayName": "QMS-TEST-Customer"}, "time": "2026-11-21T06:00:00.000-08:00"}
+  }
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "scenario": "company_info",
+ "region": "US",
+ "synthetic": false,
+ "recorded_on": "2026-11-20 17:31:13",
+ "interactions": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/companyinfo/9341458749322711",
+    "query": {
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b011081-16fe46c530b0ea6030adb95b"
+    },
+    "body": {
+     "CompanyInfo": {
+      "CompanyName": "Sandbox Company US 5ea4",
+      "LegalName": "Sandbox Company US 5ea4",
+      "CompanyAddr": {
+       "Id": "1",
+       "Line1": "123 Sierra Way",
+       "City": "San Pablo",
+       "CountrySubDivisionCode": "CA",
+       "PostalCode": "87999"
+      },
+      "CustomerCommunicationAddr": {
+       "Id": "1",
+       "Line1": "123 Sierra Way",
+       "City": "San Pablo",
+       "CountrySubDivisionCode": "CA",
+       "PostalCode": "87999"
+      },
+      "LegalAddr": {
+       "Id": "1",
+       "Line1": "123 Sierra Way",
+       "City": "San Pablo",
+       "CountrySubDivisionCode": "CA",
+       "PostalCode": "87999"
+      },
+      "CustomerCommunicationEmailAddr": {
+       "Address": "user@example.com"
+      },
+      "PrimaryPhone": {},
+      "CompanyStartDate": "2026-11-20",
+      "FiscalYearStartMonth": "January",
+      "Country": "US",
+      "Email": {
+       "Address": "user@example.com"
+      },
+      "WebAddr": {},
+      "SupportedLanguages": "en",
+      "DefaultTimeZone": "America/Los_Angeles",
+      "NameValue": [
+       {
+        "Name": "NonTracking",
+        "Value": "false"
+       },
+       {
+        "Name": "IsQbdtMigrated",
+        "Value": "false"
+       },
+       {
+        "Name": "CompanyType",
+        "Value": "Other"
+       },
+       {
+        "Name": "SubscriptionStatus",
+        "Value": "SUBSCRIBED"
+       },
+       {
+        "Name": "OfferingSku",
+        "Value": "QuickBooks Online Plus"
+       },
+       {
+        "Name": "PayrollFeature",
+        "Value": "false"
+       },
+       {
+        "Name": "AccountantFeature",
+        "Value": "false"
+       },
+       {
+        "Name": "ItemCategoriesFeature",
+        "Value": "true"
+       },
+       {
+        "Name": "AssignedTime",
+        "Value": "2026-11-20T14:00:15-08:00"
+       }
+      ],
+      "domain": "QBO",
+      "sparse": false,
+      "Id": "1",
+      "SyncToken": "9",
+      "MetaData": {
+       "CreateTime": "2026-11-20T14:00:15-08:00",
+       "LastUpdatedTime": "2026-11-20T16:13:27-08:00"
+      }
+     },
+     "time": "2026-11-20T19:31:13.589-08:00"
+    }
+   }
+  }
+ ]
+}

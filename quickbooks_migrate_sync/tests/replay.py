@@ -1,0 +1,130 @@
+"""Replay transport: returns recorded responses and never reaches the network."""
+
+import hashlib
+import json
+import os
+import re
+from collections import defaultdict
+from pathlib import Path
+from urllib.parse import parse_qsl, urlsplit
+
+from quickbooks_migrate_sync.api.transport import Request, Response
+
+FIXTURES_DIR = os.path.join(os.path.dirname(__file__), "fixtures")
+
+# Query keys that change between a recording and a replay without changing the meaning.
+IGNORED_QUERY_KEYS = ("requestid",)
+FIXTURE_NAME = re.compile(r"^[A-Za-z0-9_-]+$")
+
+
+class ReplayMiss(AssertionError):
+	"""A request has no recorded response. The test fails."""
+
+
+def fixture_path(region: str, scenario: str) -> str:
+	"""The fixture file for a region and a scenario. Both names are plain identifiers."""
+	for value in (region, scenario):
+		if not FIXTURE_NAME.match(value or ""):
+			raise ValueError(f"{value!r} is not a valid fixture name.")
+	return os.path.join(FIXTURES_DIR, region, f"{scenario}.json")
+
+
+def load_fixture(region: str, scenario: str) -> dict:
+	return json.loads(Path(fixture_path(region, scenario)).read_text())
+
+
+def request_key(
+	method: str, url: str, params: dict | None, body: str | None, with_body: bool = True
+) -> tuple:
+	parts = urlsplit(url)
+	query = dict(parse_qsl(parts.query))
+	query.update({k: str(v) for k, v in (params or {}).items()})
+	canonical = tuple(sorted((k, v) for k, v in query.items() if k not in IGNORED_QUERY_KEYS))
+	body_hash = body_digest(body) if (with_body and body) else None
+	return (method.upper(), parts.path.lstrip("/"), canonical, body_hash)
+
+
+def body_digest(body: str | None) -> str | None:
+	if not body:
+		return None
+	return hashlib.sha256(body.encode()).hexdigest()
+
+
+class ReplayTransport:
+	"""Answers each request from a queue of recorded responses for its key.
+
+	A key with more than one response gives them in sequence. The last one repeats.
+	"""
+
+	def __init__(self, interactions: list[dict] | None = None):
+		self._queues: dict[tuple, list[dict]] = defaultdict(list)
+		self.requests: list[Request] = []
+		for interaction in interactions or []:
+			self.add_interaction(interaction)
+
+	@classmethod
+	def from_fixtures(cls, *region_scenarios: tuple[str, str]) -> "ReplayTransport":
+		transport = cls()
+		for region, scenario in region_scenarios:
+			for interaction in load_fixture(region, scenario)["interactions"]:
+				transport.add_interaction(interaction)
+		return transport
+
+	def add_interaction(self, interaction: dict) -> None:
+		request = interaction["request"]
+		query = tuple(
+			sorted(
+				(k, str(v)) for k, v in (request.get("query") or {}).items() if k not in IGNORED_QUERY_KEYS
+			)
+		)
+		key = (request["method"].upper(), request["path"].lstrip("/"), query, request.get("body_hash"))
+		self._queues[key].append(interaction["response"])
+
+	def add(
+		self,
+		method: str,
+		path: str,
+		status: int,
+		body=None,
+		headers: dict | None = None,
+		query: dict | None = None,
+		body_hash: str | None = None,
+	) -> None:
+		"""Add one hand-made response."""
+		self.add_interaction(
+			{
+				"request": {"method": method, "path": path, "query": query or {}, "body_hash": body_hash},
+				"response": {"status": status, "headers": headers or {}, "body": body},
+			}
+		)
+
+	def send(self, request: Request) -> Response:
+		self.requests.append(request)
+		recorded = self._pop(request_key(request.method, request.url, request.params, request.body))
+		if recorded is None:
+			recorded = self._pop(
+				request_key(request.method, request.url, request.params, request.body, with_body=False)
+			)
+		if recorded is None:
+			raise ReplayMiss(
+				f"No recorded response for {request.method} {request.path} with params {request.params}."
+			)
+		body = recorded.get("body")
+		text = body if isinstance(body, str) or body is None else json.dumps(body)
+		return Response(
+			status=int(recorded["status"]), headers=dict(recorded.get("headers") or {}), text=text or ""
+		)
+
+	def _pop(self, key: tuple) -> dict | None:
+		queue = self._queues.get(key)
+		if not queue:
+			return None
+		return queue.pop(0) if len(queue) > 1 else queue[0]
+
+	def count(self, method: str | None = None, path_contains: str | None = None) -> int:
+		return sum(
+			1
+			for r in self.requests
+			if (method is None or r.method.upper() == method.upper())
+			and (path_contains is None or path_contains in r.url)
+		)

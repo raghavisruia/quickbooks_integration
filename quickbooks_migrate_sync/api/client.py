@@ -1,0 +1,184 @@
+"""The QuickBooks Online client. One instance serves one connection."""
+
+import hashlib
+import json
+import time
+
+import frappe
+from frappe import _
+from frappe.utils.synchronization import filelock
+
+from quickbooks_migrate_sync.api import budget, log
+from quickbooks_migrate_sync.api.constants import BASE_URLS, MAX_REQUEST_ID_LENGTH, MINOR_VERSION
+from quickbooks_migrate_sync.api.errors import KIND_AUTH, QuickBooksAPIError, parse_json_body
+from quickbooks_migrate_sync.api.throttle import Throttle
+from quickbooks_migrate_sync.api.transport import Request, TransportError, get_transport
+from quickbooks_migrate_sync.auth.base import get_provider
+
+
+class QuickBooksAuthError(Exception):
+	"""The refresh token is no longer valid. The connection needs a new consent."""
+
+
+class QuickBooksClient:
+	def __init__(self, connection, throttle: Throttle | None = None):
+		if isinstance(connection, str):
+			connection = frappe.get_doc("QuickBooks Connection", connection)
+		self.connection = connection
+		self.provider = get_provider(connection)
+		self.throttle = throttle or Throttle(connection.realm_id)
+		self.base_url = BASE_URLS[connection.environment or "Sandbox"]
+		# The token in use. It never comes from the job's own transaction snapshot after a refresh.
+		self._access_token: str | None = None
+
+	# ------------------------------------------------------------ public calls
+
+	def get(self, entity: str, qbo_id: str, reference=None) -> dict:
+		return self.request(
+			"GET", f"{entity.lower()}/{qbo_id}", metered=True, entity=entity, reference=reference
+		)
+
+	def query(self, statement: str) -> dict:
+		return self.request("GET", "query", params={"query": statement}, metered=True, entity="query")
+
+	def report(self, report_name: str, params: dict | None = None) -> dict:
+		return self.request("GET", f"reports/{report_name}", params=params, metered=True, entity=report_name)
+
+	def write(
+		self, entity: str, payload: dict, request_id: str | None = None, reference=None, params=None
+	) -> dict:
+		"""Create or update. QBO uses POST for both. The request id makes a replay safe.
+
+		Pass a request id from the record map row. The default id is a hash of the payload,
+		so two equal payloads with no id would get one QBO record.
+		"""
+		return self.request(
+			"POST",
+			entity.lower(),
+			params=params,
+			payload=payload,
+			entity=entity,
+			request_id=request_id,
+			reference=reference,
+		)
+
+	# ------------------------------------------------------------ core
+
+	def request(
+		self,
+		method: str,
+		path: str,
+		params: dict | None = None,
+		payload: dict | None = None,
+		metered: bool = False,
+		entity: str | None = None,
+		request_id: str | None = None,
+		reference=None,
+	) -> dict:
+		url = f"{self.base_url}/v3/company/{self.connection.realm_id}/{path}"
+		params = {**(params or {}), "minorversion": MINOR_VERSION}
+		body = json.dumps(payload) if payload is not None else None
+		is_write = method.upper() != "GET"
+		if is_write:
+			params["requestid"] = request_id or make_request_id(self.connection.name, method, path, body)
+		refreshed = waited = False
+		token = self.ensure_access_token()
+		while True:
+			response = self._send_once(
+				method, url, params, body, token, metered, entity, params.get("requestid"), reference
+			)
+			if response.status == 401 and not refreshed:
+				refreshed = True
+				token = self.ensure_access_token(used_token=token)
+				continue
+			if response.status == 429 and not waited:
+				waited = True
+				self.throttle.wait_after_throttled(response.header("Retry-After"))
+				continue
+			if metered and response.status != 429:
+				budget.record_metered_call(self.connection.name)
+			if not response.ok:
+				raise QuickBooksAPIError(response, f"{method} {path}")
+			return parse_json_body(response, f"{method} {path}")
+
+	def _send_once(self, method, url, params, body, token, metered, entity, request_id, reference):
+		headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
+		if body is not None:
+			headers["Content-Type"] = "application/json"
+		entry = log.LogEntry(
+			self.connection.name,
+			method,
+			url,
+			entity=entity,
+			metered=metered,
+			request_id=request_id,
+			secrets=[token],
+			reference_doctype=getattr(reference, "doctype", None),
+			reference_name=getattr(reference, "name", None),
+		)
+		entry.request = log.describe_request(method, url, params, headers, body)
+		self.throttle.wait_for_slot()
+		started = time.monotonic()
+		try:
+			response = get_transport().send(Request(method, url, headers=headers, params=params, body=body))
+		except TransportError as e:
+			entry.duration_ms = int((time.monotonic() - started) * 1000)
+			entry.error = str(e)
+			log.log_call(entry)
+			raise
+		entry.duration_ms = int((time.monotonic() - started) * 1000)
+		entry.http_status = response.status
+		entry.intuit_tid = response.header("intuit_tid")
+		entry.response = response.text
+		if not response.ok:
+			entry.error = _("HTTP {0} from QuickBooks.").format(response.status)
+		log.log_call(entry)
+		return response
+
+	# ------------------------------------------------------------ tokens
+
+	def ensure_access_token(self, used_token: str | None = None) -> str:
+		"""Return a valid access token. Refresh under a lock for the realm when needed.
+
+		Two workers that both see an expired token make one refresh call: the second
+		one reads the committed token state after it gets the lock and finds a fresh token.
+		"""
+		connection = self.connection
+		if used_token is None and self._access_token and connection.access_token_is_valid():
+			return self._access_token
+		with filelock(f"qbo_refresh_{connection.name}", timeout=120):
+			committed = connection.reload_token_state()
+			current = committed.get("access_token")
+			if (
+				current
+				and connection.access_token_is_valid()
+				and (used_token is None or current != used_token)
+			):
+				self._access_token = current
+				return current
+			self._refresh(committed.get("refresh_token"))
+		return self._access_token
+
+	def _refresh(self, refresh_token: str | None) -> None:
+		connection = self.connection
+		if not refresh_token:
+			message = _("No refresh token is stored, so connect the company again.")
+			connection.mark_reconnect_needed(message)
+			raise QuickBooksAuthError(message)
+		try:
+			tokens = self.provider.refresh(connection, refresh_token)
+		except QuickBooksAPIError as e:
+			if e.info.kind == KIND_AUTH:
+				connection.mark_reconnect_needed(e.info.message)
+				raise QuickBooksAuthError(e.info.message) from e
+			raise
+		connection.store_tokens(
+			tokens.access_token, tokens.refresh_token, tokens.expires_in, tokens.refresh_expires_in
+		)
+		self._access_token = tokens.access_token
+
+
+def make_request_id(connection_name: str, method: str, path: str, body: str | None) -> str:
+	"""A deterministic id, so the same write sent two times creates one QBO record."""
+	digest = hashlib.sha256(f"{connection_name}|{method}|{path}|{body or ''}".encode()).hexdigest()
+	return digest[:MAX_REQUEST_ID_LENGTH]

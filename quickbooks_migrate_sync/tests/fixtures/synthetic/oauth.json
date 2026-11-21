@@ -1,0 +1,40 @@
+{
+ "scenario": "oauth",
+ "region": "synthetic",
+ "synthetic": true,
+ "source": "Intuit OAuth 2.0 documentation, token endpoint response shape. Hand-written for phase 1 (SPEC 11.4).",
+ "responses": {
+  "code_exchange": {
+   "status": 200,
+   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-exchange"},
+   "body": {
+    "token_type": "bearer",
+    "access_token": "synthetic-access-token-FIRST",
+    "expires_in": 3600,
+    "refresh_token": "synthetic-refresh-token-FIRST",
+    "x_refresh_token_expires_in": 8726400
+   }
+  },
+  "refresh": {
+   "status": 200,
+   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-refresh"},
+   "body": {
+    "token_type": "bearer",
+    "access_token": "synthetic-access-token-SECOND",
+    "expires_in": 3600,
+    "refresh_token": "synthetic-refresh-token-SECOND",
+    "x_refresh_token_expires_in": 8726400
+   }
+  },
+  "invalid_grant": {
+   "status": 400,
+   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-invalid-grant"},
+   "body": {"error": "invalid_grant", "error_description": "Token invalid"}
+  },
+  "revoke": {
+   "status": 200,
+   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-revoke"},
+   "body": {"response": "Revoke successful"}
+  }
+ }
+}
