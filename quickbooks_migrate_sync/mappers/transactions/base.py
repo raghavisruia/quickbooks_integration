@@ -11,6 +11,14 @@ from frappe.utils import flt, getdate
 
 from quickbooks_migrate_sync.engine.mapper import mark_inbound, ref_value
 
+# The account helpers live in accounts.py; the mappers import them from here as well.
+from quickbooks_migrate_sync.mappers.transactions.accounts import (
+	ACCOUNT_LINE_ITEM,
+	account_line_item,
+	ledger_account,
+	ledger_lookup,
+)
+
 UNSUPPORTED = "Unsupported Structure"
 TAX_NOT_MAPPED = "Tax Not Mapped"
 TOTAL_MISMATCH = "Total Mismatch"
@@ -19,6 +27,10 @@ ITEM_EXPENSE = "ItemBasedExpenseLineDetail"
 ACCOUNT_EXPENSE = "AccountBasedExpenseLineDetail"
 # Lines that carry no amount of their own.
 SKIPPED_DETAILS = ("SubTotalLineDetail", "DescriptionOnly")
+
+
+class DocumentMissing(frappe.ValidationError):
+	"""A document that the record needs is not posted yet. A later try can post the record."""
 
 
 class ExcludedRecord(Exception):
@@ -34,50 +46,6 @@ class ReviewNeeded(Exception):
 		self.summary = summary
 		self.erpnext_total = erpnext_total
 		self.detail = detail or {}
-
-
-def ledger_account(ctx, ref) -> str:
-	"""The ERPNext ledger account of a QBO account reference that must exist. A QBO parent account
-	with a balance of its own is an ERPNext group, so its postings go to its ledger child."""
-	from quickbooks_migrate_sync.mappers.masters.account import ledger_for
-
-	name = ctx.require("Account", ref)
-	if not name:
-		frappe.throw(_("A QuickBooks line has no account."), title=_("Account Missing"))
-	return ledger_for(name)
-
-
-def ledger_lookup(ctx, ref) -> str | None:
-	from quickbooks_migrate_sync.mappers.masters.account import ledger_for
-
-	name = ctx.lookup("Account", ref)
-	return ledger_for(name) if name else None
-
-
-ACCOUNT_LINE_ITEM = "QuickBooks Account Line"
-
-
-def account_line_item() -> str:
-	"""ERPNext needs an item code on a purchase invoice line. A QBO account line has none, so it
-	uses this one non-stock item, with the line's own expense account."""
-	if not frappe.db.exists("Item", ACCOUNT_LINE_ITEM):
-		doc = frappe.get_doc(
-			{
-				"doctype": "Item",
-				"item_code": ACCOUNT_LINE_ITEM,
-				"item_name": ACCOUNT_LINE_ITEM,
-				"item_group": frappe.db.get_single_value("Stock Settings", "item_group")
-				or frappe.db.get_value("Item Group", {"is_group": 0}),
-				"stock_uom": "Nos",
-				"is_stock_item": 0,
-				"is_sales_item": 0,
-				"is_purchase_item": 1,
-				"include_item_in_manufacturing": 0,
-			}
-		)
-		mark_inbound(doc)
-		doc.insert()
-	return ACCOUNT_LINE_ITEM
 
 
 def money(value) -> float:
@@ -267,6 +235,16 @@ def check_closed_period(doc) -> None:
 		)
 
 
+def insert_name(doc, number: str | None) -> str | None:
+	"""The name to insert with. An edit amends the cancelled document (D18), so Frappe gives the
+	amended name; otherwise the QBO number, when it is free (D25)."""
+	amend = frappe.flags.qbo_amend or {}
+	if doc.doctype in amend:
+		doc.amended_from = amend.pop(doc.doctype)
+		return None
+	return free_document_name(doc.doctype, number)
+
+
 def free_document_name(doctype: str, number: str | None) -> str | None:
 	"""D25: the QBO number when it is free, else the number with "-QB2", "-QB3", and so on. Frappe
 	names an amendment "<name>-1", so a plain number suffix could clash with a later amendment."""
@@ -300,7 +278,7 @@ def submit(
 	doc = frappe.get_doc(doc_dict)
 	check_closed_period(doc)
 	mark_inbound(doc)
-	doc.insert(set_name=free_document_name(doc.doctype, record.get("DocNumber")))
+	doc.insert(set_name=insert_name(doc, record.get("DocNumber")))
 	if qbo_total is not None:
 		erpnext_total = money(sign * flt(doc.get(total_field)))
 		if abs(erpnext_total - money(qbo_total)) > 0.005:

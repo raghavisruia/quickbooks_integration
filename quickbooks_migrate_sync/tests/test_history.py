@@ -48,7 +48,8 @@ class HistoryTestCase(ReplayTestCase):
 
 	def setUp(self):
 		super().setUp()
-		set_transport(ReplayTransport.from_fixtures(*FIXTURES))
+		self.transport = ReplayTransport.from_fixtures(*FIXTURES)
+		set_transport(self.transport)
 
 	def row(self, entity: str, qbo_id: str):
 		return record_map.find(self.connection.name, entity, qbo_id)

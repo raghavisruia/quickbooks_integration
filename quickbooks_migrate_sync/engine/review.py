@@ -19,7 +19,8 @@ def send_to_review(
 	detail: dict | None = None,
 	category: str = "Unsupported Structure",
 ) -> str:
-	"""Open one review item for a QBO record. A second call for the same record updates it."""
+	"""Open one review item for a QBO record. A second call for the same record updates it, and keeps
+	the QBO version of the old detail when the new one does not set it."""
 	name = frappe.db.get_value(
 		"QuickBooks Review Item",
 		{"connection": connection, "qbo_entity": entity, "qbo_id": str(qbo_id), "status": "Open"},
@@ -40,6 +41,11 @@ def send_to_review(
 		if name
 		else frappe.get_doc({"doctype": "QuickBooks Review Item"})
 	)
+	if name:
+		# Only the QBO version carries over; other old keys (amounts, marks) would be stale.
+		old = json.loads(doc.detail or "{}")
+		kept = {k: old[k] for k in ("sync_token", "material_hash") if k in old}
+		values["detail"] = json.dumps({**kept, **(detail or {})}, default=str)
 	doc.update(values)
 	doc.save(ignore_permissions=True)
 	return doc.name

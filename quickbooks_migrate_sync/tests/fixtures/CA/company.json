@@ -2,7 +2,7 @@
  "scenario": "company",
  "region": "CA",
  "synthetic": false,
- "recorded_on": "2026-11-21 04:43:51",
+ "recorded_on": "2026-11-21 08:01:32",
  "interactions": [
   {
    "request": {
@@ -18,7 +18,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae26-6a32de1368a5116d4d4fa48d"
+     "intuit_tid": "1-6b01dc7b-4178307b400932353f1c1e78"
     },
     "body": {
      "CompanyInfo": {
@@ -118,7 +118,7 @@
        "LastUpdatedTime": "2026-11-20T16:12:47-08:00"
       }
      },
-     "time": "2026-11-21T06:43:50.577-08:00"
+     "time": "2026-11-21T10:01:31.623-08:00"
     }
    }
   },
@@ -137,7 +137,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae26-7ae9806238b393a01e29b031"
+     "intuit_tid": "1-6b01dc7c-03f265915d64d78a4b06d7aa"
     },
     "body": {
      "QueryResponse": {
@@ -400,7 +400,7 @@
       ],
       "maxResults": 1
      },
-     "time": "2026-11-21T06:43:51.295-08:00"
+     "time": "2026-11-21T10:01:32.315-08:00"
     }
    }
   }

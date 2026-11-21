@@ -32,7 +32,7 @@ class TestHistoryReview(HistoryTestCase):
 	def test_a_record_that_qbo_changed_after_the_import_is_not_posted_again(self):
 		"""Round 1 B1: a posted record with a new SyncToken goes to review as "Edit Held". No second
 		document posts, and the record map row keeps the first document."""
-		record = self.copy_of("Invoice", "QMS-TEST-H02", SyncToken="9")
+		record = self.copy_of("Invoice", "QMS-TEST-H02", SyncToken="9", PrivateNote="QMS-TEST-H02 edited")
 		before = self.row("Invoice", record["Id"]).document_name
 		self.assertEqual(inbound.process(self.ctx, "Invoice", record), "In Review")
 		posted = {"qbo_connection": self.connection.name, "qbo_id": record["Id"], "docstatus": 1}
@@ -221,7 +221,7 @@ class TestHistoryReview(HistoryTestCase):
 
 	def test_an_edit_held_counts_once(self):
 		"""Round 2 N3: a second run of an edited record does not count a new review item."""
-		record = self.copy_of("Invoice", "QMS-TEST-H02", SyncToken="9")
+		record = self.copy_of("Invoice", "QMS-TEST-H02", SyncToken="9", PrivateNote="QMS-TEST-H02 edited")
 		self.assertEqual(inbound.process(self.ctx, "Invoice", record), "In Review")
 		self.assertEqual(inbound.process(self.ctx, "Invoice", record), "Skipped")
 

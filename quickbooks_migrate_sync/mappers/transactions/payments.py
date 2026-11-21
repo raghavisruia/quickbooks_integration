@@ -21,7 +21,7 @@ from quickbooks_migrate_sync.mappers.transactions.base import (
 	customer_of,
 	default_cost_center,
 	dimensions,
-	free_document_name,
+	insert_name,
 	ledger_account,
 	money,
 	qbo_fields,
@@ -94,9 +94,7 @@ def payment_entry(
 	doc.setup_party_account_field()
 	doc.set_missing_values()
 	doc.set_amounts()
-	doc.insert(
-		set_name=free_document_name("Payment Entry", record.get("DocNumber")) if name_from_record else None
-	)
+	doc.insert(set_name=insert_name(doc, record.get("DocNumber") if name_from_record else None))
 	doc.submit()
 	return doc
 

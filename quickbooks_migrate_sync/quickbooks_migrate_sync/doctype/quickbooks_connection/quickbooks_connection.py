@@ -194,6 +194,18 @@ class QuickBooksConnection(Document):
 		return run_connection_test(self.stored(), client_id, client_secret)
 
 	@frappe.whitelist(methods=["POST"])
+	def sync_now(self) -> dict:
+		"""Queue a poll now (SPEC 8). A connection that does not poll gives the reason."""
+		from quickbooks_migrate_sync.engine.poll import not_polling, queue_poll
+
+		self.check_permission("write")
+		reason = not_polling(self)
+		if reason:
+			return {"reason": reason}
+		queue_poll(self.name)
+		return {"queued": True}
+
+	@frappe.whitelist(methods=["POST"])
 	def set_paused(self, paused: int) -> dict:
 		"""Pause or resume the jobs of this connection."""
 		self.check_permission("write")

@@ -2,7 +2,7 @@
  "scenario": "opening",
  "region": "CA",
  "synthetic": false,
- "recorded_on": "2026-11-21 04:44:05",
+ "recorded_on": "2026-11-21 08:01:46",
  "interactions": [
   {
    "request": {
@@ -20,11 +20,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae31-32265d9d31aee5220556ef88"
+     "intuit_tid": "1-6b01dc86-7f62225e378e69876d71f0a2"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T06:44:02-08:00",
+      "Time": "2026-11-21T10:01:42-08:00",
       "ReportName": "AgedReceivableDetail",
       "EndPeriod": "2026-10-31",
       "Currency": "CAD",
@@ -980,11 +980,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae32-48a5b31918d9c28a33c083d9"
+     "intuit_tid": "1-6b01dc87-109053271a96ca0251e224f6"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T06:44:02-08:00",
+      "Time": "2026-11-21T10:01:43-08:00",
       "ReportName": "AgedPayableDetail",
       "EndPeriod": "2026-10-31",
       "Currency": "CAD",
@@ -1264,11 +1264,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae32-424f1de43b5f9f324ef87e9c"
+     "intuit_tid": "1-6b01dc87-6fceb85c134eb57e74201950"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T06:44:03-08:00",
+      "Time": "2026-11-21T10:01:43-08:00",
       "ReportName": "TrialBalance",
       "ReportBasis": "Accrual",
       "StartPeriod": "2026-01-01",
@@ -1787,11 +1787,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae33-51df722102c5db817f7bbc1c"
+     "intuit_tid": "1-6b01dc88-59a95faf18f8854a5d9ec238"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T06:44:03-08:00",
+      "Time": "2026-11-21T10:01:44-08:00",
       "ReportName": "InventoryValuationSummary",
       "StartPeriod": "2026-10-31",
       "EndPeriod": "2026-10-31",
@@ -2049,7 +2049,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae34-6df1d4ed1a83c87050aa6c26"
+     "intuit_tid": "1-6b01dc88-4cd678c40294bf04011d4563"
     },
     "body": {
      "QueryResponse": {
@@ -3257,7 +3257,7 @@
       "maxResults": 9,
       "totalCount": 9
      },
-     "time": "2026-11-21T06:44:04.151-08:00"
+     "time": "2026-11-21T10:01:44.857-08:00"
     }
    }
   },
@@ -3276,7 +3276,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae34-226b66414b9922ab793785cc"
+     "intuit_tid": "1-6b01dc89-74cf342400dcc5e854061949"
     },
     "body": {
      "QueryResponse": {
@@ -3476,7 +3476,7 @@
       "maxResults": 2,
       "totalCount": 2
      },
-     "time": "2026-11-21T06:44:04.953-08:00"
+     "time": "2026-11-21T10:01:45.550-08:00"
     }
    }
   },
@@ -3495,7 +3495,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae35-48952ba3780f764000aa5ab1"
+     "intuit_tid": "1-6b01dc8a-29b68d445291bf1b140cd3cf"
     },
     "body": {
      "QueryResponse": {
@@ -4425,7 +4425,7 @@
       "maxResults": 15,
       "totalCount": 15
      },
-     "time": "2026-11-21T06:44:05.550-08:00"
+     "time": "2026-11-21T10:01:46.210-08:00"
     }
    }
   }

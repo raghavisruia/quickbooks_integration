@@ -91,7 +91,8 @@ class TestHistoryPayments(HistoryTestCase):
 
 	def test_a_zero_payment_applies_an_opening_credit_to_an_invoice(self):
 		"""Round 4 B1: a zero payment that applies an opening credit to an invoice is a Journal Entry that
-		settles the invoice against the opening entry. The customer's balance does not change."""
+		settles the invoice. The opening credit and the new debit line stay open for Payment
+		Reconciliation, and the customer's balance does not change."""
 		self.opening("Credit Memo", "QMS-Z-OC", -100)
 		self.invoice("QMS-Z-INV2")
 		before = self.balance()
@@ -103,6 +104,9 @@ class TestHistoryPayments(HistoryTestCase):
 		invoice = self.row("Invoice", "QMS-Z-INV2").document_name
 		self.assertEqual(flt(frappe.db.get_value("Sales Invoice", invoice, "outstanding_amount")), 0)
 		self.assertAlmostEqual(self.balance(), before, places=2)
+		entry = frappe.get_doc("Journal Entry", self.row("Payment", "QMS-Z-PAY2").document_name)
+		debit = next(r for r in entry.accounts if flt(r.debit_in_account_currency))
+		self.assertFalse(debit.reference_type, "the line of the opening credit has no reference")
 
 	def test_a_zero_payment_that_applies_nothing_is_excluded(self):
 		"""Round 4 N1: a zero payment with no applied line is Excluded with the reason."""
@@ -226,3 +230,35 @@ class TestHistoryPayments(HistoryTestCase):
 		entry = doc.references[0].reference_name
 		parties = {r.party for r in frappe.get_doc("Journal Entry", entry).accounts if r.party}
 		self.assertEqual(parties, {self.party})
+
+	def test_two_payments_of_two_opening_rows_use_what_is_still_open(self):
+		"""Phase 5 follow-up 2: one QBO transaction gave two opening rows for one customer (30 and 15).
+		A payment of 20 takes 20 from the first. A payment of 25 takes the 10 left on the first and 15
+		from the second, so ERPNext never gets more than the open amount of an entry."""
+		rows = [
+			{
+				"type": "Journal Entry",
+				"type_id": "QMS-TWO",
+				"party_id": CUSTOMER,
+				"open_balance": 30,
+				"date": "2026-10-20",
+			},
+			{
+				"type": "Journal Entry",
+				"type_id": "QMS-TWO",
+				"party_id": CUSTOMER,
+				"open_balance": 15,
+				"date": "2026-10-21",
+			},
+		]
+		ctx = OpeningContext(self.connection, {**self.data, "receivable": rows, "payable": []})
+		self.assertEqual(len(opening_parties.run(ctx)), 2)
+		first = self.payment("QMS-TWO-P1", 20, [("JournalEntry", "QMS-TWO", 20)])
+		self.assertEqual(
+			inbound.process(self.ctx, "Payment", first), "Synced", self.row("Payment", "QMS-TWO-P1").reason
+		)
+		second = self.payment("QMS-TWO-P2", 25, [("JournalEntry", "QMS-TWO", 25)])
+		status = inbound.process(self.ctx, "Payment", second)
+		self.assertEqual(status, "Synced", self.row("Payment", "QMS-TWO-P2").reason)
+		doc = frappe.get_doc("Payment Entry", self.row("Payment", "QMS-TWO-P2").document_name)
+		self.assertEqual(sorted(flt(r.allocated_amount) for r in doc.references), [10, 15])

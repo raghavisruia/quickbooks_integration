@@ -30,6 +30,43 @@ def is_current(row, record: dict) -> bool:
 	return bool(frappe.db.exists(row.document_type, row.document_name))
 
 
+# Fields that change when another document links to the record (a payment of an invoice, a deposit
+# of a payment), or that QBO keeps for itself. A change in only these is no edit (D18).
+NOT_MATERIAL = frozenset(
+	{
+		"Balance",
+		"HomeBalance",
+		"LinkedTxn",
+		"MetaData",
+		"SyncToken",
+		"EmailStatus",
+		"PrintStatus",
+		"DeliveryInfo",
+		"TxnStatus",
+		# QBO closes a purchase order when a bill is made from it.
+		"POStatus",
+		"UnappliedAmt",
+		"RemainingCredit",
+		"sparse",
+		"domain",
+	}
+)
+
+
+def material(record: dict) -> dict:
+	"""The record without the top-level fields that are not material. A line keeps its LinkedTxn:
+	the line links of a payment or a deposit say what it pays, so a change of them is an edit."""
+	return {k: v for k, v in sorted(record.items()) if k not in NOT_MATERIAL}
+
+
+def material_hash(record: dict) -> str:
+	"""The hash of the fields of a QBO record that an edit can change (round 2 of phase 6)."""
+	import hashlib
+	import json
+
+	return hashlib.sha256(json.dumps(material(record), sort_keys=True, default=str).encode()).hexdigest()
+
+
 def store(connection: str, entity: str, record: dict, status: str, doctype=None, name=None, reason=None):
 	"""Insert or update the row of a QBO record. The unique index on the QBO record makes it safe."""
 	values = {
@@ -41,6 +78,7 @@ def store(connection: str, entity: str, record: dict, status: str, doctype=None,
 		"status": status,
 		"reason": reason,
 		"last_synced": now_datetime(),
+		"payload_hash": material_hash(record) if len(record) > 1 else None,
 	}
 	row = find(connection, entity, record["Id"])
 	if row:

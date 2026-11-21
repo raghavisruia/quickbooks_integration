@@ -60,7 +60,19 @@ page_js = {
 }
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+# The QuickBooks status badge on each synced document form (SPEC 8).
+doctype_js = {
+	doctype: "public/js/qbo_form_badge.js"
+	for doctype in (
+		"Sales Invoice",
+		"Payment Entry",
+		"Quotation",
+		"Purchase Invoice",
+		"Purchase Order",
+		"Journal Entry",
+		"Stock Reconciliation",
+	)
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -180,8 +192,14 @@ after_uninstall = "quickbooks_migrate_sync.setup.install.after_uninstall"
 # ---------------
 
 scheduler_events = {
+	"cron": {
+		# The poll of each connection runs at its own interval; this job queues the due ones.
+		"*/5 * * * *": ["quickbooks_migrate_sync.engine.poll.schedule_polls"],
+		"*/15 * * * *": ["quickbooks_migrate_sync.engine.retry.retry_failures"],
+	},
 	"daily_long": [
 		"quickbooks_migrate_sync.tasks.daily_log_cleanup",
+		"quickbooks_migrate_sync.engine.poll.daily_full_pass",
 	],
 }
 

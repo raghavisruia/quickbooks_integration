@@ -1,0 +1,63 @@
+{
+ "scenario": "cdc_recent",
+ "region": "AU",
+ "synthetic": false,
+ "recorded_on": "2026-11-21 08:02:28",
+ "interactions": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458750020793/cdc",
+    "query": {
+     "entities": "Account,Term,Class,Department,CustomerType,Employee,PaymentMethod,Customer,Vendor,Item,Estimate,PurchaseOrder,Bill,VendorCredit,Purchase,Invoice,SalesReceipt,CreditMemo,RefundReceipt,JournalEntry,InventoryAdjustment,Payment,BillPayment,Transfer,CreditCardPayment,Deposit",
+     "changedSince": "2026-11-20T08:02:26-10:00",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01dcb3-2cf0796018bc23237b81603e"
+    },
+    "body": {
+     "CDCResponse": [
+      {
+       "QueryResponse": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+       ]
+      }
+     ],
+     "time": "2026-11-21T10:02:28.309-08:00"
+    }
+   }
+  }
+ ]
+}

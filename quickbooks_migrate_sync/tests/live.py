@@ -13,11 +13,11 @@ PHASE_SCENARIOS = {
 	3: ["company", "masters"],
 	4: ["company", "masters", "opening"],
 	5: ["company", "masters", "opening", "history"],
-	6: ["company", "masters", "opening", "history"],
-	7: ["company", "masters", "opening", "history"],
-	8: ["company", "masters", "opening", "history"],
-	9: ["company", "masters", "opening", "history"],
-	10: ["company", "masters", "opening", "history"],
+	6: ["company", "masters", "opening", "history", "cdc_recent"],
+	7: ["company", "masters", "opening", "history", "cdc_recent"],
+	8: ["company", "masters", "opening", "history", "cdc_recent"],
+	9: ["company", "masters", "opening", "history", "cdc_recent"],
+	10: ["company", "masters", "opening", "history", "cdc_recent"],
 }
 
 

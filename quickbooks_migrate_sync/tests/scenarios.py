@@ -77,6 +77,38 @@ def read_history_data(client, context):
 	context["history"] = read_history(client, RECORDED_OPENING_DATE, RECORDED_TODAY, RECORDED_YEAR_START)
 
 
+# Phase 6: the CDC read of the 20 changes of tests/seed_changes.py. CDC looks back 30 days, so the
+# fixture is recorded once and is not in the live list (tests/live.py).
+RECORDED_CHANGES_SINCE = "2026-11-21T06:56:01.761-08:00"
+CHANGES_AS_OF = "2026-11-30"
+
+
+def read_changes_data(client, context):
+	from quickbooks_migrate_sync.api.cdc import read_changes
+	from quickbooks_migrate_sync.api.reports import aging_detail, inventory_valuation, trial_balance
+	from quickbooks_migrate_sync.engine.poll import poll_entities
+
+	changes, server_time = read_changes(client, poll_entities(), RECORDED_CHANGES_SINCE)
+	context["changes"] = {
+		"changes": changes,
+		"server_time": server_time,
+		"trial_balance": trial_balance(client, RECORDED_YEAR_START, CHANGES_AS_OF),
+		"inventory": inventory_valuation(client, CHANGES_AS_OF),
+		"receivable": aging_detail(client, "AgedReceivableDetail", CHANGES_AS_OF),
+		"payable": aging_detail(client, "AgedPayableDetail", CHANGES_AS_OF),
+	}
+
+
+def read_recent_changes(client, context):
+	"""The live check of phase 6: one CDC read of the last day. No test replays it."""
+	from frappe.utils import add_days, now_datetime
+
+	from quickbooks_migrate_sync.api.cdc import read_changes
+	from quickbooks_migrate_sync.engine.poll import poll_entities, qbo_time
+
+	context["recent"] = read_changes(client, poll_entities(), qbo_time(add_days(now_datetime(), -1)))
+
+
 SCENARIOS = {
 	"company_info": [read_company_info],
 	"company": [read_company_info, read_preferences],
@@ -84,4 +116,6 @@ SCENARIOS = {
 	"opening": [read_opening_data],
 	"report_cash_basis": [read_cash_basis_trial_balance],
 	"history": [read_history_data],
+	"changes": [read_changes_data],
+	"cdc_recent": [read_recent_changes],
 }

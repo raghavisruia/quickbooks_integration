@@ -1,0 +1,6 @@
+.qbs-review-row { padding: var(--padding-md); margin-bottom: var(--margin-sm); }
+.qbs-review-head { display: flex; gap: var(--margin-sm); align-items: center; margin-bottom: var(--margin-xs); }
+.qbs-review-summary { margin-bottom: var(--margin-xs); }
+.qbs-review-actions { display: flex; flex-wrap: wrap; gap: var(--margin-xs); margin-top: var(--margin-sm); }
+.qbs-review-tabs { margin: var(--margin-md) 0; }
+.qbs-review-pager { display: flex; gap: var(--margin-sm); align-items: center; justify-content: flex-end; }

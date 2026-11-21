@@ -1,0 +1,5 @@
+.qbs-monitor-alerts > * { margin-bottom: var(--margin-sm); }
+.qbs-monitor-cards { margin-bottom: var(--margin-md); }
+.qbs-monitor-tabs { margin-bottom: var(--margin-sm); }
+
+.qbs-monitor-pager { display: flex; gap: var(--margin-sm); align-items: center; justify-content: flex-end; }

@@ -1,0 +1,63 @@
+{
+ "scenario": "cdc_recent",
+ "region": "GB",
+ "synthetic": false,
+ "recorded_on": "2026-11-21 08:01:29",
+ "interactions": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/cdc",
+    "query": {
+     "entities": "Account,Term,Class,Department,CustomerType,Employee,PaymentMethod,Customer,Vendor,Item,Estimate,PurchaseOrder,Bill,VendorCredit,Purchase,Invoice,SalesReceipt,CreditMemo,RefundReceipt,JournalEntry,InventoryAdjustment,Payment,BillPayment,Transfer,CreditCardPayment,Deposit",
+     "changedSince": "2026-11-20T08:01:27-10:00",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01dc78-60d01d5a5af9c6d1082f74cf"
+    },
+    "body": {
+     "CDCResponse": [
+      {
+       "QueryResponse": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+       ]
+      }
+     ],
+     "time": "2026-11-21T10:01:29.738-08:00"
+    }
+   }
+  }
+ ]
+}

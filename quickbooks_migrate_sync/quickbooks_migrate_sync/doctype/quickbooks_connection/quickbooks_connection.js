@@ -60,7 +60,13 @@ frappe.ui.form.on("QuickBooks Connection", {
 		add(connected ? __("Reconnect to QuickBooks") : __("Connect to QuickBooks"), () => start_connect(frm));
 		add(__("Test Connection"), () => test_connection(frm));
 		add(frm.doc.paused ? __("Resume") : __("Pause"), () => set_paused(frm, frm.doc.paused ? 0 : 1));
-		add(__("Sync Now"), () => frappe.msgprint({ title: __("Not Available Yet"), message: __("Sync Now comes with the one-way sync mode."), indicator: "blue" }));
+		add(__("Sync Now"), () =>
+			frm.call("sync_now").then((r) => {
+				const result = r.message || {};
+				if (result.reason) frappe.msgprint({ title: __("No Poll"), message: result.reason, indicator: "orange" });
+				else frappe.ui.toast({ message: __("The poll is queued. The Sync Monitor shows the result.") });
+			})
+		);
 		if (["Connected", "Reconnect Needed"].includes(frm.doc.status)) add(__("Disconnect"), () => disconnect(frm));
 	},
 });

@@ -2,14 +2,14 @@
  "scenario": "history",
  "region": "US",
  "synthetic": false,
- "recorded_on": "2026-11-21 04:43:20",
+ "recorded_on": "2026-11-21 08:00:58",
  "interactions": [
   {
    "request": {
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from Estimate where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from Estimate where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -19,7 +19,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01adfe-47128a552227cb7d665fb946"
+     "intuit_tid": "1-6b01dc4f-72bbd8395858870f66d1431a"
     },
     "body": {
      "QueryResponse": {
@@ -93,7 +93,7 @@
       "startPosition": 1,
       "maxResults": 1
      },
-     "time": "2026-11-21T06:43:10.620-08:00"
+     "time": "2026-11-21T10:00:47.497-08:00"
     }
    }
   },
@@ -102,7 +102,7 @@
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from PurchaseOrder where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from PurchaseOrder where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -112,7 +112,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01adff-20f6c20a20a0440d6406f8f0"
+     "intuit_tid": "1-6b01dc50-20f343cd04236bff48a1433c"
     },
     "body": {
      "QueryResponse": {
@@ -176,7 +176,7 @@
       "maxResults": 1,
       "totalCount": 1
      },
-     "time": "2026-11-21T06:43:11.100-08:00"
+     "time": "2026-11-21T10:00:48.144-08:00"
     }
    }
   },
@@ -185,7 +185,7 @@
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from Bill where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from Bill where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -195,7 +195,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01adff-209ff83f13fcdbb46515c9c8"
+     "intuit_tid": "1-6b01dc50-071a1a187c4766a00a3f6e0f"
     },
     "body": {
      "QueryResponse": {
@@ -292,7 +292,7 @@
       "maxResults": 1,
       "totalCount": 1
      },
-     "time": "2026-11-21T06:43:11.539-08:00"
+     "time": "2026-11-21T10:00:48.624-08:00"
     }
    }
   },
@@ -301,7 +301,7 @@
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from VendorCredit where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from VendorCredit where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -311,7 +311,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae00-593cff563c6495d007391b73"
+     "intuit_tid": "1-6b01dc51-20da4694011707ba74994e90"
     },
     "body": {
      "QueryResponse": {
@@ -383,7 +383,7 @@
       "maxResults": 1,
       "totalCount": 1
      },
-     "time": "2026-11-21T06:43:12.114-08:00"
+     "time": "2026-11-21T10:00:49.186-08:00"
     }
    }
   },
@@ -392,7 +392,7 @@
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from Purchase where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from Purchase where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -402,7 +402,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae00-681bda3627fdb61a3fce4e64"
+     "intuit_tid": "1-6b01dc51-4278a898547a600e183e6599"
     },
     "body": {
      "QueryResponse": {
@@ -705,7 +705,7 @@
       "startPosition": 1,
       "maxResults": 5
      },
-     "time": "2026-11-21T06:43:12.637-08:00"
+     "time": "2026-11-21T10:00:49.722-08:00"
     }
    }
   },
@@ -714,7 +714,7 @@
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from Invoice where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from Invoice where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -724,7 +724,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae01-75b15d4606046dc25c17e7f3"
+     "intuit_tid": "1-6b01dc52-36552832086d64d461de0d20"
     },
     "body": {
      "QueryResponse": {
@@ -1126,7 +1126,7 @@
       "maxResults": 4,
       "totalCount": 4
      },
-     "time": "2026-11-21T06:43:13.190-08:00"
+     "time": "2026-11-21T10:00:50.316-08:00"
     }
    }
   },
@@ -1135,7 +1135,7 @@
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from SalesReceipt where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from SalesReceipt where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -1145,7 +1145,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae01-2b923ba702950d1c1e43af1c"
+     "intuit_tid": "1-6b01dc52-05b8d164153064110e6e72f0"
     },
     "body": {
      "QueryResponse": {
@@ -1223,7 +1223,7 @@
       "startPosition": 1,
       "maxResults": 1
      },
-     "time": "2026-11-21T06:43:13.706-08:00"
+     "time": "2026-11-21T10:00:50.979-08:00"
     }
    }
   },
@@ -1232,7 +1232,7 @@
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from CreditMemo where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from CreditMemo where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -1242,7 +1242,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae02-245cf821363ea1d25831d497"
+     "intuit_tid": "1-6b01dc53-074c206b2faa4b9a3eae1b2e"
     },
     "body": {
      "QueryResponse": {
@@ -1326,7 +1326,7 @@
       "startPosition": 1,
       "maxResults": 1
      },
-     "time": "2026-11-21T06:43:14.266-08:00"
+     "time": "2026-11-21T10:00:51.487-08:00"
     }
    }
   },
@@ -1335,7 +1335,7 @@
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from RefundReceipt where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from RefundReceipt where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -1345,7 +1345,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae02-51a4b19030a4ae9133299268"
+     "intuit_tid": "1-6b01dc54-52fd69d5673e1ede3d3dd614"
     },
     "body": {
      "QueryResponse": {
@@ -1424,7 +1424,7 @@
       "maxResults": 1,
       "totalCount": 1
      },
-     "time": "2026-11-21T06:43:14.739-08:00"
+     "time": "2026-11-21T10:00:52.089-08:00"
     }
    }
   },
@@ -1433,7 +1433,7 @@
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from JournalEntry where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from JournalEntry where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -1443,7 +1443,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae03-0381d6281628e4867d0c28b0"
+     "intuit_tid": "1-6b01dc54-36f166fe03f50cc539d27fdc"
     },
     "body": {
      "QueryResponse": {
@@ -1503,7 +1503,7 @@
       "maxResults": 1,
       "totalCount": 1
      },
-     "time": "2026-11-21T06:43:15.310-08:00"
+     "time": "2026-11-21T10:00:52.660-08:00"
     }
    }
   },
@@ -1523,7 +1523,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae03-246ce00317234ac1200a92f2"
+     "intuit_tid": "1-6b01dc55-4ff07d2a0ff8ad5243b50e6b"
     },
     "body": {
      "CDCResponse": [
@@ -1573,7 +1573,7 @@
        ]
       }
      ],
-     "time": "2026-11-21T06:43:15.922-08:00"
+     "time": "2026-11-21T10:00:53.224-08:00"
     }
    }
   },
@@ -1582,7 +1582,7 @@
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from Payment where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from Payment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -1592,7 +1592,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae04-6c22abec64ebac4337adf8ea"
+     "intuit_tid": "1-6b01dc55-0f04df4e32b2bdce0d20e600"
     },
     "body": {
      "QueryResponse": {
@@ -1783,7 +1783,7 @@
       "startPosition": 1,
       "maxResults": 1
      },
-     "time": "2026-11-21T06:43:16.404-08:00"
+     "time": "2026-11-21T10:00:53.695-08:00"
     }
    }
   },
@@ -1792,7 +1792,7 @@
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from BillPayment where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from BillPayment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -1802,7 +1802,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae04-29e3895562dd6eb965e61d49"
+     "intuit_tid": "1-6b01dc56-7b997a472bad9f614f960a2d"
     },
     "body": {
      "QueryResponse": {
@@ -1862,7 +1862,7 @@
       "maxResults": 1,
       "totalCount": 1
      },
-     "time": "2026-11-21T06:43:17.020-08:00"
+     "time": "2026-11-21T10:00:54.160-08:00"
     }
    }
   },
@@ -1871,7 +1871,7 @@
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from Transfer where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from Transfer where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -1881,7 +1881,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json;charset=UTF-8",
-     "intuit_tid": "1-6b01ae05-67a070134784bacf5e4596a6"
+     "intuit_tid": "1-6b01dc56-5defa9c65e43a3f602069e68"
     },
     "body": {
      "QueryResponse": {
@@ -1916,7 +1916,7 @@
       "maxResults": 1,
       "totalCount": 1
      },
-     "time": "2026-11-21T06:43:17.654-08:00"
+     "time": "2026-11-21T10:00:54.857-08:00"
     }
    }
   },
@@ -1925,7 +1925,7 @@
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from CreditCardPayment where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from CreditCardPayment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -1935,7 +1935,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae06-39b46fd26372cb3a42f7c2ae"
+     "intuit_tid": "1-6b01dc57-3195cd3d266dc2cd5abf90c6"
     },
     "body": {
      "QueryResponse": {
@@ -1970,7 +1970,7 @@
       "maxResults": 1,
       "totalCount": 1
      },
-     "time": "2026-11-21T06:43:18.082-08:00"
+     "time": "2026-11-21T10:00:55.279-08:00"
     }
    }
   },
@@ -1979,7 +1979,7 @@
     "method": "GET",
     "path": "v3/company/9341458749322711/query",
     "query": {
-     "query": "select * from Deposit where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "query": "select * from Deposit where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -1989,7 +1989,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae06-2ca6737c3729be714e85f3fd"
+     "intuit_tid": "1-6b01dc58-6fb3235d79bb68612145ade0"
     },
     "body": {
      "QueryResponse": {
@@ -2037,7 +2037,7 @@
       "maxResults": 1,
       "totalCount": 1
      },
-     "time": "2026-11-21T06:43:18.510-08:00"
+     "time": "2026-11-21T10:00:56.114-08:00"
     }
    }
   },
@@ -2058,11 +2058,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae06-1c1bdbfb3f3c88ec11863d04"
+     "intuit_tid": "1-6b01dc58-1fd2aeea1611d1c65cef82d5"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T06:43:19-08:00",
+      "Time": "2026-11-21T10:00:56-08:00",
       "ReportName": "TrialBalance",
       "ReportBasis": "Accrual",
       "StartPeriod": "2026-01-01",
@@ -2777,11 +2777,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae07-2407125b64d6a810221b6939"
+     "intuit_tid": "1-6b01dc59-2ca43380007bc3ca70753a51"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T06:43:19-08:00",
+      "Time": "2026-11-21T10:00:57-08:00",
       "ReportName": "InventoryValuationSummary",
       "StartPeriod": "2026-11-21",
       "EndPeriod": "2026-11-21",
@@ -2971,11 +2971,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae07-106b94dd335a266e5a60884d"
+     "intuit_tid": "1-6b01dc59-7c6b7b986c3e3ec10b655096"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T06:43:20-08:00",
+      "Time": "2026-11-21T10:00:57-08:00",
       "ReportName": "AgedReceivableDetail",
       "EndPeriod": "2026-11-21",
       "Currency": "USD",
@@ -3931,11 +3931,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b01ae08-5e26c5af366b44e244b839c2"
+     "intuit_tid": "1-6b01dc5a-65f0598b641d46c87c0cfbd6"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T06:43:20-08:00",
+      "Time": "2026-11-21T10:00:58-08:00",
       "ReportName": "AgedPayableDetail",
       "EndPeriod": "2026-11-21",
       "Currency": "USD",

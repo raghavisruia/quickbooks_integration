@@ -5,7 +5,7 @@ return invoice with a negative amount. A Journal Entry (a history entry, or an o
 transaction that was open on the opening date, record map entity "Opening") gets its direction
 from its party line: when the party owes on it, it is a positive reference; when it is a credit,
 it is a negative reference. A Payment Entry cannot take a negative Journal Entry reference, so in
-a Payment Entry that part stays unallocated and the other allocations go down by the same
+a Payment Entry the Journal Entry credit stays open and the other allocations go down by the same
 amount: the party balance is right, and the user matches the advance in Payment Reconciliation.
 A QBO payment with a zero total only applies credits, so it becomes a Journal Entry that settles
 the documents against each other. The line of a credit Journal Entry has no reference there
@@ -21,6 +21,7 @@ from quickbooks_migrate_sync.engine import record_map
 from quickbooks_migrate_sync.engine.mapper import ref_value
 from quickbooks_migrate_sync.mappers.transactions.base import (
 	UNSUPPORTED,
+	DocumentMissing,
 	ExcludedRecord,
 	ReviewNeeded,
 	check_party_currency,
@@ -79,6 +80,7 @@ def references(
 						link["TxnType"], link["TxnId"]
 					),
 					title=_("Document Missing"),
+					exc=DocumentMissing,
 				)
 	return rows
 
@@ -87,7 +89,11 @@ def journal_references(
 	entries: list[str], amount: float, party_type: str, party: str, payment_type: str
 ) -> list:
 	"""Spread the line amount over the Journal Entries of one QBO transaction and party, with the
-	sign of what the party owes on each. An entry with nothing for the party is an error."""
+	sign of what the party owes on each. A debit entry takes at most what is still outstanding on
+	it (the payment ledger); a settled entry is skipped. An entry with nothing for the party is an
+	error."""
+	from erpnext.accounts.doctype.payment_entry.payment_entry import get_outstanding_on_journal_entry
+
 	result, remaining = [], amount
 	for n, entry in enumerate(entries):
 		owed = owed_on(entry, party_type, party, payment_type)
@@ -96,8 +102,12 @@ def journal_references(
 				_("The Journal Entry {0} has no amount for {1}.").format(entry, party),
 				title=_("Party Missing"),
 			)
-		last = n == len(entries) - 1
-		part = remaining if last else min(remaining, abs(owed))
+		available = (
+			abs(owed) if owed < 0 else abs(get_outstanding_on_journal_entry(entry, party_type, party)[0] or 0)
+		)
+		if not money(available) and n < len(entries) - 1:
+			continue
+		part = remaining if n == len(entries) - 1 else min(remaining, available)
 		result.append(("Journal Entry", entry, part if owed > 0 else -part))
 		remaining = money(remaining - part)
 		if not remaining:
@@ -118,27 +128,45 @@ def opening_rows(ctx, side: str, qbo_id: str, qbo_party: str | None) -> list:
 			"status": ("in", ("Synced", "In Review")),
 		},
 		fields=["qbo_id", "status", "document_name"],
-		order_by="qbo_id asc",
 	)
-	return [row for row in rows if pattern.match(row.qbo_id)]
+	rows = [row for row in rows if pattern.match(row.qbo_id)]
+	# "-10" must come after "-2", as in party_rows: sort on the number of the row.
+	return sorted(rows, key=lambda row: int((pattern.match(row.qbo_id).group(1) or "-1")[1:]))
 
 
 def owed_on(entry: str, party_type: str, party: str, payment_type: str) -> float:
 	"""What the party owes on a submitted Journal Entry: a receivable debit for a customer payment,
-	a payable credit for a bill payment. A negative value is a credit of the party."""
-	net = 0.0
-	for line in frappe.get_all(
+	a payable credit for a bill payment. A negative value is a credit of the party. Only the lines
+	on the party account with no reference count, as ERPNext takes only those as a reference
+	(`validate_journal_entry`). An entry whose party lines all have a reference goes to review."""
+	from erpnext.accounts.party import get_party_account
+
+	company = frappe.db.get_value("Journal Entry", entry, "company")
+	lines = frappe.get_all(
 		"Journal Entry Account",
 		filters={"parent": entry, "party_type": party_type, "party": party, "docstatus": 1},
-		fields=["debit_in_account_currency", "credit_in_account_currency"],
-	):
-		net += line.debit_in_account_currency - line.credit_in_account_currency
+		fields=["account", "reference_type", "debit_in_account_currency", "credit_in_account_currency"],
+	)
+	account = get_party_account(party_type, party, company)
+	free = [
+		r
+		for r in lines
+		if r.account == account and r.reference_type in (None, "", "Sales Order", "Purchase Order")
+	]
+	if lines and not free:
+		raise ReviewNeeded(
+			UNSUPPORTED,
+			_("The Journal Entry {0} has no open line on the account {1} for {2}.").format(
+				entry, account, party
+			),
+		)
+	net = sum(r.debit_in_account_currency - r.credit_in_account_currency for r in free)
 	return net if payment_type == "Receive" else -net
 
 
 def for_payment_entry(rows: list) -> list:
-	"""A Payment Entry cannot take a negative Journal Entry reference, so that part stays
-	unallocated and the other allocations go down by the same amount."""
+	"""A Payment Entry cannot take a negative Journal Entry reference, so the Journal Entry credit
+	stays open and the other allocations go down by the same amount."""
 	unallocated = sum(
 		-allocated for doctype, _name, allocated in rows if doctype == "Journal Entry" and allocated < 0
 	)

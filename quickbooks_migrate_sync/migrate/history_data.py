@@ -42,7 +42,10 @@ def read_history(client, opening_date: str, today: str, year_start: str) -> dict
 		if entity in CDC_ENTITIES:
 			records[entity] = read_by_cdc(client, entity, opening_date, today)
 		else:
-			records[entity] = query_where(client, entity, f"TxnDate > '{opening_date}'")
+			# Up to today: a record dated later comes in through the sync (phase 6).
+			records[entity] = query_where(
+				client, entity, f"TxnDate > '{opening_date}' and TxnDate <= '{today}'"
+			)
 	return {
 		"opening_date": opening_date,
 		"today": today,
@@ -62,7 +65,9 @@ def read_by_cdc(client, entity: str, opening_date: str, today: str) -> list[dict
 	for block in response.get("CDCResponse") or []:
 		for query in block.get("QueryResponse") or []:
 			rows += query.get(BODY_KEYS.get(entity, entity)) or []
-	return [r for r in rows if r.get("status") != "Deleted" and (r.get("TxnDate") or "") > opening_date]
+	return [
+		r for r in rows if r.get("status") != "Deleted" and opening_date < (r.get("TxnDate") or "") <= today
+	]
 
 
 def cdc_warnings(opening_date: str, today: str) -> list[str]:
@@ -75,3 +80,39 @@ def cdc_warnings(opening_date: str, today: str) -> list[str]:
 			"QuickBooks returns inventory adjustments of the last {0} days only, so an adjustment from {1} to {2} is not imported. Enter it by hand."
 		).format(CDC_DAYS, add_days(opening_date, 1), add_days(first_read, -1))
 	]
+
+
+def add_future(client, changes: dict, after: str) -> tuple[dict, list[str]]:
+	"""Round 2 of phase 6 (D6): the migration read up to a day (or, with no history, up to the opening
+	date), and CDC returns a record only when it changes. So the first poll after the migration also
+	reads each transaction dated after that day, with no upper date. InventoryAdjustment has no
+	query, so CDC reads it from 29 days back (the look-back); the warnings name what CDC cannot
+	reach."""
+	from frappe.utils import today
+
+	from quickbooks_migrate_sync.api.cdc import dedupe
+
+	merged = {entity: list(rows) for entity, rows in changes.items()}
+	for entity in HISTORY_ENTITIES:
+		if entity in CDC_ENTITIES:
+			merged.setdefault(entity, []).extend(adjustments_after(client, entity, after, today()))
+		else:
+			merged.setdefault(entity, []).extend(query_where(client, entity, f"TxnDate > '{after}'"))
+	warnings = [
+		*cdc_warnings(after, today()),
+		_(
+			"An inventory adjustment dated after {0} that QuickBooks last changed more than {1} days ago is not read. Check those adjustments by hand."
+		).format(after, CDC_DAYS),
+	]
+	return dedupe(merged), warnings
+
+
+def adjustments_after(client, entity: str, after: str, today: str) -> list[dict]:
+	"""The records of a CDC-only entity changed in the look-back and dated after `after`, also dated
+	after today."""
+	response = client.cdc([entity], f"{add_days(today, -CDC_DAYS)}T00:00:00")
+	rows = []
+	for block in response.get("CDCResponse") or []:
+		for query in block.get("QueryResponse") or []:
+			rows += query.get(BODY_KEYS.get(entity, entity)) or []
+	return [r for r in rows if r.get("status") != "Deleted" and (r.get("TxnDate") or "") > after]

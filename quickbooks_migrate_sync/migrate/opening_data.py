@@ -43,7 +43,10 @@ def read_migration(client, connection) -> dict:
 	from quickbooks_migrate_sync.migrate.opening import opening_dates
 
 	opening_date, year_start = opening_dates(connection)
+	# D6: live sync continues from the last imported change, so the first CDC cursor is this time.
+	read_at = str(now_datetime())
 	data = read_opening(client, opening_date, year_start)
+	data["read_at"] = read_at
 	if connection.history_start_date:
 		data["history"] = read_history(client, opening_date, today(), today_year_start(connection))
 		data["history"]["started_at"] = str(now_datetime())

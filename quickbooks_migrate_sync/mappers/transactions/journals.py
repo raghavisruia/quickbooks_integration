@@ -16,6 +16,7 @@ from quickbooks_migrate_sync.mappers.transactions.base import (
 	customer_of,
 	default_cost_center,
 	dimensions,
+	insert_name,
 	ledger_account,
 	money,
 	qbo_fields,
@@ -217,7 +218,7 @@ def internal_transfer(ctx, record: dict, from_ref, to_ref):
 	check_closed_period(doc)
 	mark_inbound(doc)
 	doc.set_missing_values()
-	doc.insert()
+	doc.insert(set_name=insert_name(doc, None))
 	doc.submit()
 	return doc
 

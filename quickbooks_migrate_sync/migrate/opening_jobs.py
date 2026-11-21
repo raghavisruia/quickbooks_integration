@@ -124,18 +124,28 @@ def opening_job(
 			queue(connection, "opening_job", "opening", step + 1, 0, chain)
 			return
 		frappe.cache.delete_value(key)
+		cursor = data.get("read_at")
+		future_after = future_mark(data)
+		if future_after:
+			from quickbooks_migrate_sync.engine.poll import future_key
+
+			# Written in this job's transaction: an after-commit write would never commit.
+			frappe.db.set_default(future_key(connection_name), future_after)
 		# The flag and the reconciliation come after this job's documents are committed.
-		frappe.db.after_commit.add(lambda: finish_opening(connection_name, chain, user))
+		frappe.db.after_commit.add(lambda: finish_opening(connection_name, chain, user, cursor))
 	except Exception as e:
 		frappe.db.rollback()
 		fail_runs(connection_name, "opening", e)
 		release_after_commit(connection_name, user)
 
 
-def finish_opening(connection_name: str, chain: str | None, user: str | None) -> None:
-	from quickbooks_migrate_sync.reconcile.run import set_connection_values
-
-	set_connection_values(connection_name, {"migration_complete": 1})
+def finish_opening(
+	connection_name: str,
+	chain: str | None,
+	user: str | None,
+	cursor: str | None = None,
+) -> None:
+	mark_complete(connection_name, cursor)
 	frappe.enqueue(
 		"quickbooks_migrate_sync.migrate.opening_jobs.reconcile_job",
 		queue="long",
@@ -148,6 +158,24 @@ def finish_opening(connection_name: str, chain: str | None, user: str | None) ->
 		chain=chain,
 		user=user,
 	)
+
+
+def future_mark(data: dict) -> str | None:
+	"""The date after which the first poll reads each transaction. A history import read up to its
+	day. Without one, nothing after the opening date was read, so the poll reads from there (D5, D6)."""
+	return (data.get("history") or {}).get("today") or data.get("opening_date")
+
+
+def mark_complete(connection_name: str, cursor: str | None = None) -> None:
+	"""Mark the migration complete. The first CDC cursor is the time the migration read its data,
+	so the first poll reads only what changed since (D6), not everything since the cutover. Both
+	go through the side connection, which commits at once (this runs after the job's commit)."""
+	from quickbooks_migrate_sync.reconcile.run import set_connection_values
+
+	values = {"migration_complete": 1}
+	if cursor:
+		values["cdc_cursor"] = cursor
+	set_connection_values(connection_name, values)
 
 
 def reconcile_job(
