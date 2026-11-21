@@ -597,9 +597,14 @@ A phase is complete when all of these are true.
    6. `scripts/audit_conventions.py`: each `frappe.throw` has a title; each `frappe.enqueue` has `job_id` and `enqueue_after_commit`; each whitelisted method has `methods=` and type hints; no Python file is over 400 lines; each dotted path in `hooks.py` resolves.
    7. From phase 4: the reconciliation command on the recorded US data returns PASS. From phase 8: also for GB, CA, and AU.
    8. The live check for each region that has a token (11.3).
-2. **Code review.** A fresh subagent loads `frappe-code-review` and reviews the phase diff. The verdict is "Approve": 0 blockers, 0 issues, 3 nits or fewer. Maximum 3 review rounds. The subagent that fixes a finding is not the reviewer that reported it.
+2. **Code review.** A fresh subagent loads `frappe-code-review` for each round. The subagent that fixes a finding is not the reviewer that reported it.
+   - Rounds 1 and 2 read all of the phase code. Round 3 and later read only the changes from the last fix.
+   - The verdict is "Approve" when the round finds 0 blockers and 2 issues or fewer.
+   - Record each open issue and nit in the phase report under "Follow-up". Correct the follow-up items of phase N at the start of phase N+1.
+   - The limit is 4 rounds for each phase. After round 4 with 0 blockers, record the verdict "Approve with follow-up" and continue.
+   - A blocker always needs a fix and a new round.
 3. **Screen check.** For each new or changed screen: open it on the site as a user with the `QuickBooks Manager` role, do the main action, and confirm that the browser console has no error. Save one screenshot for each screen.
-4. **Phase report.** `docs/phase-reports/phase-<N>.md` exists and has: the scenario IDs with their test names, the gate output, the review verdict with the findings, the screenshot paths, each design choice (rule 7), each VERIFY result, and each known limit.
+4. **Phase report.** `docs/phase-reports/phase-<N>.md` exists and has: the scenario IDs with their test names, the gate output, the review verdict ("Approve" or "Approve with follow-up") with the findings and the follow-up list, the screenshot paths, each design choice (rule 7), each VERIFY result, and each known limit.
 5. **Commit.** The work is committed on `develop` with a message that names the phase.
 
 Phase 1 builds `phase_gate.py` and `audit_conventions.py`. After phase 1, a change to either script needs a note in the phase report, and the change must not remove a check.

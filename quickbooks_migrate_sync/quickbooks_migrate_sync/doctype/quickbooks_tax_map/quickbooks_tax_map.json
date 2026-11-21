@@ -1,0 +1,159 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-11-21 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "connection",
+  "qbo_tax_code_id",
+  "qbo_tax_code_name",
+  "tax_type",
+  "rate_percent",
+  "qbo_rates",
+  "col_1",
+  "status",
+  "sales_template",
+  "purchase_template",
+  "item_tax_template",
+  "tax_account",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Connection",
+   "options": "QuickBooks Connection",
+   "read_only": 1,
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "qbo_tax_code_id",
+   "fieldtype": "Data",
+   "label": "QuickBooks Tax Code ID",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "qbo_tax_code_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "QuickBooks Tax Code",
+   "read_only": 1
+  },
+  {
+   "default": "Sales",
+   "fieldname": "tax_type",
+   "fieldtype": "Select",
+   "label": "Tax Type",
+   "options": "Sales\nPurchase\nBoth",
+   "read_only": 1
+  },
+  {
+   "description": "The sum of the rates of the code, as QuickBooks reports it.",
+   "fieldname": "rate_percent",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Rate (%)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qbo_rates",
+   "fieldtype": "JSON",
+   "label": "QuickBooks Rates",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Needs Mapping",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Needs Mapping\nMapped\nIgnored"
+  },
+  {
+   "fieldname": "sales_template",
+   "fieldtype": "Link",
+   "label": "Sales Taxes And Charges Template",
+   "options": "Sales Taxes and Charges Template"
+  },
+  {
+   "fieldname": "purchase_template",
+   "fieldtype": "Link",
+   "label": "Purchase Taxes And Charges Template",
+   "options": "Purchase Taxes and Charges Template"
+  },
+  {
+   "fieldname": "item_tax_template",
+   "fieldtype": "Link",
+   "label": "Item Tax Template",
+   "options": "Item Tax Template"
+  },
+  {
+   "fieldname": "tax_account",
+   "fieldtype": "Link",
+   "label": "Tax Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-21 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Quickbooks Migrate Sync",
+ "name": "QuickBooks Tax Map",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "QuickBooks Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "qbo_tax_code_name"
+}

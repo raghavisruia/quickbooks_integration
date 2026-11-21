@@ -26,7 +26,8 @@ class AuthProvider:
 	def refresh(self, connection, refresh_token: str | None = None) -> TokenSet:
 		raise NotImplementedError
 
-	def revoke(self, connection) -> None:
+	def revoke(self, connection, token: str | None = None) -> None:
+		"""Revoke the grant at Intuit. `token` is the committed refresh token, when the caller has it."""
 		raise NotImplementedError
 
 

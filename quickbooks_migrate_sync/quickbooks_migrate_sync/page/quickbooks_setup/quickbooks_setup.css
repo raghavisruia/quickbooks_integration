@@ -1,0 +1,86 @@
+/* QuickBooks Setup: the layout of the TaxJar Integration setup page.
+   One step at a time in plain page flow. The progress bar is the Espresso Progress
+   component (intervals form). The step captions under it are this page's own
+   navigation. Buttons, badges, alerts, empty states, and skeletons are Espresso
+   components. Only the card layout lives here. Desk variables follow the theme. */
+
+.qbs-wizard {
+	max-width: 880px;
+	margin: 8px auto 40px;
+	display: flex;
+	flex-direction: column;
+	min-height: 420px;
+}
+.qbs-wizard .hide { display: none !important; }
+
+.qbs-head { padding: 24px 0 8px; }
+.qbs-rail { margin-bottom: 14px; }
+.qbs-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.qbs-steps li { flex: 1 1 0; min-width: 0; }
+/* The full label shows. A long label wraps to a second line. */
+.qbs-step-btn {
+	display: block; width: 100%; border: 0; background: none; padding: 2px 0; cursor: pointer;
+	text-align: center; font-size: 12.5px; line-height: 1.3; color: var(--ink-gray-5, var(--text-muted));
+	white-space: normal; overflow-wrap: normal;
+}
+.qbs-step-btn:disabled { cursor: default; opacity: 0.6; }
+.qbs-step-btn.filled { color: var(--ink-gray-8, var(--text-color)); }
+.qbs-step-btn.active { font-weight: 700; }
+.qbs-step-btn:not(:disabled):hover { color: var(--ink-gray-8, var(--text-color)); }
+
+.qbs-title { margin: 24px 0 0; font-size: 24px; font-weight: 700; }
+.qbs-body { padding: 16px 0 28px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.qbs-foot { display: flex; align-items: center; gap: 10px; padding: 18px 0; border-top: 1px solid var(--border-color); }
+.qbs-grow { flex: 1; }
+/* Looks disabled but stays a real button, so a click can say what is missing. */
+.qbs-wizard .es-button.qbs-next-gated,
+.qbs-wizard .es-button.qbs-next-gated:hover { opacity: 0.45; }
+
+.qbs-card { border: 1px solid var(--border-color); border-radius: var(--radius-lg, 12px); }
+.qbs-card-h {
+	display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+	padding: 11px 14px; border-bottom: 1px solid var(--border-color);
+	background: var(--subtle-fg, var(--fg-color));
+	border-radius: var(--radius-lg, 12px) var(--radius-lg, 12px) 0 0;
+}
+.qbs-card-h b { font-size: var(--text-md); }
+.qbs-card-h-right { display: flex; align-items: center; gap: 8px; }
+.qbs-card-b { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.qbs-card-b .form-group,
+.qbs-card-b .frappe-control { margin-bottom: 0; }
+.qbs-card-b.qbs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 16px; }
+.qbs-card-b.qbs-grid > .qbs-span { grid-column: 1 / -1; }
+
+/* A label on the left, a control on the right. */
+.qbs-row { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; }
+.qbs-row label.control-label { font-weight: 600; font-size: var(--text-base); color: var(--ink-gray-7); margin: 0; }
+.qbs-row .qbs-fieldnote { margin: 2px 0 0; font-size: var(--text-sm); }
+.qbs-row-input { width: 180px; flex: none; }
+
+.qbs-fieldnote { margin: 0; font-size: var(--text-base); color: var(--text-muted); }
+.qbs-actions { display: flex; gap: var(--padding-sm); align-items: center; flex-wrap: wrap; }
+.qbs-result:empty { display: none; }
+
+.qbs-kv {
+	display: flex; justify-content: space-between; gap: 12px;
+	padding: 8px 0; font-size: var(--text-sm); border-bottom: 1px solid var(--border-color);
+}
+.qbs-kv:last-child { border-bottom: 0; }
+.qbs-kv > span:first-child { color: var(--text-muted); font-weight: 600; }
+.qbs-kv > span:last-child { font-weight: 600; }
+
+.qbs-tax-row {
+	display: grid; grid-template-columns: 2fr 2fr 2fr 1fr; gap: 12px; align-items: end;
+	padding-top: 12px;
+}
+.qbs-tax-row + .qbs-tax-row { border-top: 1px solid var(--border-color); }
+.qbs-tax-name { display: flex; flex-direction: column; gap: 4px; align-self: center; }
+.qbs-tax-name .es-badge { align-self: flex-start; }
+
+.qbs-skeleton { display: flex; flex-direction: column; gap: 12px; padding: 32px 0; }
+
+@media (max-width: 768px) {
+	.qbs-tax-row { grid-template-columns: 1fr; }
+	.qbs-row { flex-direction: column; align-items: flex-start; }
+	.qbs-step-btn { font-size: 11px; }
+}

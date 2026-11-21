@@ -46,6 +46,9 @@
   "opening_date",
   "setup_section",
   "setup_step",
+  "company_path",
+  "readiness_accepted",
+  "readiness_report",
   "setup_complete",
   "mode_col_2",
   "migration_complete",
@@ -69,6 +72,7 @@
   "default_item_group",
   "default_customer_group",
   "default_supplier_group",
+  "tax_codes_loaded_on",
   "tax_tab",
   "taxjar_keep_qbo_tax",
   "taxjar_file_inbound",
@@ -88,14 +92,16 @@
    "label": "Connection"
   },
   {
-   "description": "The ERPNext company of this connection. Path 1 of the wizard creates it.",
+   "description": "The ERPNext company of this connection. The Company step of QuickBooks Setup sets it.",
    "fieldname": "company",
    "fieldtype": "Link",
    "ignore_user_permissions": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Company",
+   "no_copy": 1,
    "options": "Company",
+   "read_only": 1,
    "unique": 1
   },
   {
@@ -179,6 +185,7 @@
    "fieldname": "realm_id",
    "fieldtype": "Data",
    "label": "Realm ID",
+   "no_copy": 1,
    "read_only": 1
   },
   {
@@ -215,6 +222,7 @@
    "fieldname": "connected_on",
    "fieldtype": "Datetime",
    "label": "Connected On",
+   "no_copy": 1,
    "read_only": 1
   },
   {
@@ -226,12 +234,14 @@
    "fieldname": "qbo_company_name",
    "fieldtype": "Data",
    "label": "QuickBooks Company Name",
+   "no_copy": 1,
    "read_only": 1
   },
   {
    "fieldname": "country",
    "fieldtype": "Data",
    "label": "Country",
+   "no_copy": 1,
    "read_only": 1
   },
   {
@@ -239,12 +249,14 @@
    "fieldname": "region_module",
    "fieldtype": "Select",
    "label": "Region Module",
+   "no_copy": 1,
    "options": "\nUS\nGB\nCA\nAU\nGeneric"
   },
   {
    "fieldname": "product_level",
    "fieldtype": "Data",
    "label": "Product Level",
+   "no_copy": 1,
    "read_only": 1
   },
   {
@@ -255,6 +267,7 @@
    "fieldname": "home_currency",
    "fieldtype": "Link",
    "label": "Home Currency",
+   "no_copy": 1,
    "options": "Currency",
    "read_only": 1
   },
@@ -262,12 +275,14 @@
    "fieldname": "multi_currency_enabled",
    "fieldtype": "Check",
    "label": "Multi-Currency Enabled",
+   "no_copy": 1,
    "read_only": 1
   },
   {
    "fieldname": "enabled_features",
    "fieldtype": "Small Text",
    "label": "Enabled QuickBooks Features",
+   "no_copy": 1,
    "read_only": 1
   },
   {
@@ -307,6 +322,7 @@
    "fieldname": "opening_date",
    "fieldtype": "Date",
    "label": "Opening Date",
+   "no_copy": 1,
    "read_only": 1
   },
   {
@@ -318,6 +334,29 @@
    "fieldname": "setup_step",
    "fieldtype": "Data",
    "label": "Setup Step",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company_path",
+   "fieldtype": "Select",
+   "label": "Company Path",
+   "no_copy": 1,
+   "options": "\nNew Company\nExisting Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "readiness_accepted",
+   "fieldtype": "Check",
+   "label": "Readiness Accepted",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "readiness_report",
+   "fieldtype": "JSON",
+   "hidden": 1,
+   "label": "Readiness Report",
+   "no_copy": 1,
    "read_only": 1
   },
   {
@@ -334,12 +373,14 @@
    "fieldname": "migration_complete",
    "fieldtype": "Check",
    "label": "Migration Complete",
+   "no_copy": 1,
    "read_only": 1
   },
   {
    "fieldname": "reconciled",
    "fieldtype": "Check",
    "label": "Reconciled",
+   "no_copy": 1,
    "read_only": 1
   },
   {
@@ -456,6 +497,14 @@
    "options": "Supplier Group"
   },
   {
+   "description": "The time the Mapping step last loaded the QuickBooks tax codes.",
+   "fieldname": "tax_codes_loaded_on",
+   "fieldtype": "Datetime",
+   "label": "Tax Codes Loaded On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
    "fieldname": "tax_tab",
    "fieldtype": "Tab Break",
    "label": "Tax"
@@ -522,7 +571,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-21 06:30:00.000000",
+ "modified": "2026-11-21 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "Quickbooks Migrate Sync",
  "name": "QuickBooks Connection",

@@ -6,7 +6,10 @@
  "responses": {
   "code_exchange": {
    "status": 200,
-   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-exchange"},
+   "headers": {
+    "content-type": "application/json",
+    "intuit_tid": "synthetic-tid-exchange"
+   },
    "body": {
     "token_type": "bearer",
     "access_token": "synthetic-access-token-FIRST",
@@ -17,7 +20,10 @@
   },
   "refresh": {
    "status": 200,
-   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-refresh"},
+   "headers": {
+    "content-type": "application/json",
+    "intuit_tid": "synthetic-tid-refresh"
+   },
    "body": {
     "token_type": "bearer",
     "access_token": "synthetic-access-token-SECOND",
@@ -28,13 +34,34 @@
   },
   "invalid_grant": {
    "status": 400,
-   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-invalid-grant"},
-   "body": {"error": "invalid_grant", "error_description": "Token invalid"}
+   "headers": {
+    "content-type": "application/json",
+    "intuit_tid": "synthetic-tid-invalid-grant"
+   },
+   "body": {
+    "error": "invalid_grant",
+    "error_description": "Token invalid"
+   }
   },
   "revoke": {
    "status": 200,
-   "headers": {"content-type": "application/json", "intuit_tid": "synthetic-tid-revoke"},
-   "body": {"response": "Revoke successful"}
+   "headers": {
+    "content-type": "application/json",
+    "intuit_tid": "synthetic-tid-revoke"
+   },
+   "body": {
+    "response": "Revoke successful"
+   }
+  },
+  "invalid_client": {
+   "status": 401,
+   "headers": {
+    "content-type": "application/json",
+    "intuit_tid": "synthetic-tid-invalid-client"
+   },
+   "body": {
+    "error": "invalid_client"
+   }
   }
  }
 }

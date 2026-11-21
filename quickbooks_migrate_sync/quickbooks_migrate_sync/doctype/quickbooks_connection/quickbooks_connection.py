@@ -3,7 +3,7 @@ from datetime import timedelta
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import cint, get_datetime, now_datetime
+from frappe.utils import add_days, cint, get_datetime, getdate, now_datetime
 from frappe.utils.password import get_decrypted_password
 
 from quickbooks_migrate_sync.api.constants import OAUTH_CALLBACK_PATH, TOKEN_REFRESH_MARGIN_SECONDS
@@ -16,8 +16,15 @@ from quickbooks_migrate_sync.api.token_store import (
 	TOKEN_FIELDS,
 	TokenStore,
 )
+from quickbooks_migrate_sync.setup.connection_rules import (
+	check_dates_fixed,
+	check_mapping_links,
+	check_region_module,
+	check_step_fields,
+)
 
 SECRET_FIELDS = ("client_secret", "access_token", "refresh_token", "webhook_verifier_token")
+SYNC_MODES = ("One-way Sync", "Two-way Sync")
 # The state values that the connection row mirrors for the list view and the form.
 MIRRORED_FIELDS = (
 	"status",
@@ -39,13 +46,32 @@ class QuickBooksConnection(Document):
 		self.realm_id = self.realm_id or None
 		self.company = self.company or None
 		self.redirect_uri = get_redirect_uri()
+		self.keep_mirrored_state()
 		self.set_budget_default()
-		self.keep_stored_tokens()
+		# Only api/side_db.py writes the token rows. A document save never touches them.
+		self.flags.ignore_save_passwords = list(TOKEN_FIELDS)
+		self.set_opening_date()
+		self.validate_mode_change()
+		check_step_fields(self)
+		check_dates_fixed(self)
+		check_region_module(self)
+		check_mapping_links(self)
 
 	def on_trash(self):
 		# A delete is a short request, so the state row goes in the same transaction as the
 		# connection row. hooks.py ignores the links from the state row and the API log.
 		frappe.db.delete("QuickBooks Connection State", {"connection": self.name})
+
+	def keep_mirrored_state(self):
+		"""The state copies on the row come from the committed token state, never from the browser.
+
+		A new row starts Not Connected, so the form title never shows an empty status.
+		"""
+		if self.is_new():
+			self.update(dict.fromkeys(MIRRORED_FIELDS))
+		else:
+			self.update(self.mirror_values())
+		self.status = self.status or STATUS_NOT_CONNECTED
 
 	def set_budget_default(self):
 		if cint(self.monthly_call_budget) > 0:
@@ -56,13 +82,30 @@ class QuickBooksConnection(Document):
 
 		self.monthly_call_budget = cint(get_settings().default_call_budget) or 400000
 
-	def keep_stored_tokens(self):
-		"""A save with an empty Password field deletes the stored value. Keep a dummy instead."""
-		if self.is_new():
-			return
-		for fieldname in TOKEN_FIELDS:
-			if not self.get(fieldname) and self.get_secret(fieldname):
-				self.set(fieldname, DUMMY)
+	def set_opening_date(self):
+		"""D5: the opening date is the day before the history start date, or the cutover date."""
+		if self.history_start_date and self.cutover_date:
+			if getdate(self.history_start_date) > getdate(self.cutover_date):
+				frappe.throw(
+					_(
+						"The history start date is after the cutover date, so move it to the cutover date or before."
+					),
+					title=_("Invalid History Start Date"),
+				)
+		if self.history_start_date:
+			self.opening_date = add_days(getdate(self.history_start_date), -1)
+		else:
+			self.opening_date = self.cutover_date
+
+	def validate_mode_change(self):
+		"""D2: sync cannot start before the migration is complete and reconciled."""
+		if self.mode in SYNC_MODES and not (cint(self.migration_complete) and cint(self.reconciled)):
+			frappe.throw(
+				_(
+					"The migration is not complete and reconciled, so the mode cannot change to {0} yet."
+				).format(_(self.mode)),
+				title=_("Sync Not Available"),
+			)
 
 	# ------------------------------------------------------------ secrets and state
 
@@ -124,6 +167,10 @@ class QuickBooksConnection(Document):
 
 	# ------------------------------------------------------------ whitelisted
 
+	def stored(self):
+		"""The saved row. A doc method gets the browser's copy, which can hold unsaved edits."""
+		return frappe.get_doc(self.doctype, self.name)
+
 	@frappe.whitelist(methods=["GET", "POST"])
 	def get_secret_hints(self) -> dict:
 		"""Return the last four characters of each stored secret for the form.
@@ -139,12 +186,36 @@ class QuickBooksConnection(Document):
 		return hints
 
 	@frappe.whitelist(methods=["POST"])
+	def test_connection(self, client_id: str | None = None, client_secret: str | None = None) -> dict:
+		"""Check the keys and the token against QuickBooks. Nothing on the form is saved."""
+		self.check_permission("write")
+		from quickbooks_migrate_sync.setup.connection_test import run_connection_test
+
+		return run_connection_test(self.stored(), client_id, client_secret)
+
+	@frappe.whitelist(methods=["POST"])
+	def set_paused(self, paused: int) -> dict:
+		"""Pause or resume the jobs of this connection."""
+		self.check_permission("write")
+		stored = self.stored()
+		stored.db_set("paused", 1 if cint(paused) else 0)
+		return {"paused": cint(stored.paused)}
+
+	@frappe.whitelist(methods=["POST"])
+	def disconnect(self) -> dict:
+		"""Revoke the token at Intuit and remove the stored tokens."""
+		self.check_permission("write")
+		from quickbooks_migrate_sync.setup.connection_test import revoke_connection
+
+		return revoke_connection(self.stored())
+
+	@frappe.whitelist(methods=["POST"])
 	def get_connect_url(self) -> str:
 		"""Start the OAuth flow. Return the Intuit authorize URL for this connection."""
 		self.check_permission("write")
 		from quickbooks_migrate_sync.api.oauth import start_connect
 
-		return start_connect(self)
+		return start_connect(self.stored())
 
 
 def get_redirect_uri() -> str:

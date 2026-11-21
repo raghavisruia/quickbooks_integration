@@ -21,11 +21,15 @@ class QuickBooksAuthError(Exception):
 
 
 class QuickBooksClient:
-	def __init__(self, connection, throttle: Throttle | None = None):
+	def __init__(
+		self, connection, throttle: Throttle | None = None, provider=None, mark_auth_failure: bool = True
+	):
 		if isinstance(connection, str):
 			connection = frappe.get_doc("QuickBooks Connection", connection)
 		self.connection = connection
-		self.provider = get_provider(connection)
+		self.provider = provider or get_provider(connection)
+		# A connection test with keys from the form must not mark a healthy connection.
+		self.mark_auth_failure = mark_auth_failure
 		self.throttle = throttle or Throttle(connection.realm_id)
 		self.base_url = BASE_URLS[connection.environment or "Sandbox"]
 		# The token in use. It never comes from the job's own transaction snapshot after a refresh.
@@ -159,17 +163,27 @@ class QuickBooksClient:
 			self._refresh(committed.get("refresh_token"))
 		return self._access_token
 
+	def refresh_now(self) -> str:
+		"""Refresh under the lock whatever the expiry says. The connection test uses it."""
+		connection = self.connection
+		with filelock(f"qbo_refresh_{connection.name}", timeout=120):
+			committed = connection.reload_token_state()
+			self._refresh(committed.get("refresh_token"))
+		return self._access_token
+
 	def _refresh(self, refresh_token: str | None) -> None:
 		connection = self.connection
 		if not refresh_token:
 			message = _("No refresh token is stored, so connect the company again.")
-			connection.mark_reconnect_needed(message)
+			if self.mark_auth_failure:
+				connection.mark_reconnect_needed(message)
 			raise QuickBooksAuthError(message)
 		try:
 			tokens = self.provider.refresh(connection, refresh_token)
 		except QuickBooksAPIError as e:
 			if e.info.kind == KIND_AUTH:
-				connection.mark_reconnect_needed(e.info.message)
+				if self.mark_auth_failure:
+					connection.mark_reconnect_needed(e.info.message)
 				raise QuickBooksAuthError(e.info.message) from e
 			raise
 		connection.store_tokens(

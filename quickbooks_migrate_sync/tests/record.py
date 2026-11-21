@@ -109,10 +109,13 @@ def get_sandbox_connection(region: str):
 				"client_id": frappe.conf.get("qbo_sandbox_client_id"),
 				"client_secret": frappe.conf.get("qbo_sandbox_client_secret"),
 				"qbo_company_name": f"Sandbox {region}",
+				"country": region,
 				"region_module": region if region in ("US", "GB", "CA", "AU") else "Generic",
-				"status": "Connected",
 			}
-		).insert(ignore_permissions=True)
+		)
+		# The recorder stands in for the connect flow, which sets the realm and the profile.
+		doc.flags.qbo_step = True
+		doc.insert(ignore_permissions=True)
 		# The insert holds gap locks on the token rows until it commits. The side path writes
 		# them next, so this command-line tool commits here. It never runs inside a request.
 		frappe.db.commit()  # nosemgrep: frappe-manual-commit

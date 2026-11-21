@@ -50,6 +50,12 @@ required_apps = ["frappe/erpnext"]
 
 # include js in page
 # page_js = {"page" : "public/js/file.js"}
+page_js = {
+	"quickbooks-setup": [
+		"public/js/quickbooks_setup/steps_setup.js",
+		"public/js/quickbooks_setup/steps_mapping.js",
+	]
+}
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}

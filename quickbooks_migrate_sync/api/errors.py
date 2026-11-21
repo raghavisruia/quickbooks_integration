@@ -92,7 +92,7 @@ def _classify_response(response: Response) -> ErrorInfo:
 			False,
 			_("QuickBooks refused the credentials, so reconnect the company."),
 			detail,
-			code,
+			code or oauth_error,
 		)
 	if response.status == 429:
 		return ErrorInfo(

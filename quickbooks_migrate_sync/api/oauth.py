@@ -1,5 +1,7 @@
 """OAuth 2.0 connect flow. The state value binds the callback to one connection and one user."""
 
+from urllib.parse import quote
+
 import frappe
 from frappe import _
 from frappe.utils import now_datetime
@@ -12,8 +14,11 @@ from quickbooks_migrate_sync.auth.base import get_provider
 STATE_CACHE_PREFIX = "qbo_oauth_state"
 
 
-def start_connect(connection) -> str:
-	"""Store a state value for ten minutes and return the Intuit authorize URL."""
+def start_connect(connection, return_to: str | None = None) -> str:
+	"""Store a state value for ten minutes and return the Intuit authorize URL.
+
+	`return_to` is "setup" when the wizard starts the flow, so the callback opens the wizard again.
+	"""
 	if not connection.client_id or not connection.get_secret("client_secret"):
 		frappe.throw(
 			_("The connection has no client ID or client secret, so enter the Intuit app keys first."),
@@ -22,14 +27,14 @@ def start_connect(connection) -> str:
 	state = frappe.generate_hash(length=32)
 	frappe.cache.set_value(
 		f"{STATE_CACHE_PREFIX}:{state}",
-		{"connection": connection.name, "user": frappe.session.user},
+		{"connection": connection.name, "user": frappe.session.user, "return_to": return_to},
 		expires_in_sec=OAUTH_STATE_TTL_SECONDS,
 	)
 	return get_provider(connection).authorize_url(connection, state)
 
 
-def pop_state(state: str | None) -> str:
-	"""Return the connection name for a state value, once. Refuse a wrong or used state."""
+def pop_state(state: str | None) -> dict:
+	"""Return the cache entry for a state value, once. Refuse a wrong or used state."""
 	entry = frappe.cache.get_value(f"{STATE_CACHE_PREFIX}:{state}", expires=True) if state else None
 	if not entry or entry.get("user") != frappe.session.user:
 		frappe.throw(
@@ -38,7 +43,7 @@ def pop_state(state: str | None) -> str:
 			title=_("Invalid OAuth State"),
 		)
 	frappe.cache.delete_value(f"{STATE_CACHE_PREFIX}:{state}")
-	return entry["connection"]
+	return entry
 
 
 @frappe.whitelist(methods=["GET"])
@@ -46,44 +51,72 @@ def callback(
 	code: str | None = None, state: str | None = None, realmId: str | None = None, error: str | None = None
 ):
 	"""Intuit redirects here. Exchange the code, store the tokens, and open the connection form."""
-	connection_name = pop_state(state)
-	connection = frappe.get_doc("QuickBooks Connection", connection_name)
+	entry = pop_state(state)
+	connection = frappe.get_doc("QuickBooks Connection", entry["connection"])
 	connection.check_permission("write")
+	connected = False
 	if error or not code:
 		connection.set_last_error(_("Intuit returned {0} instead of a code.").format(error or "no code"))
 	else:
-		_finish_connect(connection, code, realmId)
+		connected = _finish_connect(connection, code, realmId)
 	# A GET does not commit on its own. The tokens must survive this request.
 	frappe.local.flags.commit = True
 	frappe.local.response["type"] = "redirect"
-	frappe.local.response["location"] = f"/desk/quickbooks-connection/{connection.name}"
+	frappe.local.response["location"] = (
+		# A failed attempt opens the Connect step, where the wizard shows the reason.
+		f"/desk/quickbooks-setup?connection={quote(connection.name)}" + ("" if connected else "&step=connect")
+		if entry.get("return_to") == "setup"
+		else f"/desk/quickbooks-connection/{quote(connection.name)}"
+	)
 
 
-def _finish_connect(connection, code: str, realm_id: str | None) -> None:
+def _finish_connect(connection, code: str, realm_id: str | None) -> bool:
+	"""Store the tokens of the code. Return False when the attempt failed and was recorded."""
+	# Check the realm before the code exchange, so a refused realm gets no grant at all.
+	refusal = realm_refusal(connection, realm_id)
+	if refusal:
+		connection.set_last_error(refusal)
+		return False
 	try:
 		tokens = get_provider(connection).exchange_code(connection, code)
 	except (QuickBooksAPIError, TransportError) as e:
 		message = e.info.message if isinstance(e, QuickBooksAPIError) else str(e)
 		connection.set_last_error(message)
-		return
-	mirror = {}
-	if realm_id:
-		other = frappe.db.get_value(
-			"QuickBooks Connection",
-			{"environment": connection.environment, "realm_id": realm_id, "name": ("!=", connection.name)},
-		)
-		if other:
-			connection.set_last_error(
-				_("Realm {0} is already linked to connection {1}, so disconnect it there first.").format(
-					realm_id, other
-				)
-			)
-			return
-		mirror = {"realm_id": realm_id, "connected_on": now_datetime()}
+		return False
 	connection.store_tokens(
 		tokens.access_token, tokens.refresh_token, tokens.expires_in, tokens.refresh_expires_in
 	)
+	if realm_id:
+		# A step field: update modified, so a form open in another tab gets the normal stale refusal.
+		connection.db_set({"realm_id": realm_id, "connected_on": now_datetime()})
+	mirror = {}
 	# This is a short request, so the row copy of the state is written here (see token_store.py).
 	mirror.update(connection.mirror_values())
 	mirror.update(dict.fromkeys(("access_token", "refresh_token"), connection.access_token))
 	connection.db_set(mirror, update_modified=False)
+	return True
+
+
+def realm_refusal(connection, realm_id: str | None) -> str | None:
+	"""The reason to refuse the realm of a callback, or None."""
+	if not realm_id:
+		return None
+	if connection.realm_id and realm_id != connection.realm_id and has_realm_setup(connection):
+		# The profile, readiness, company, and tax maps describe the old realm.
+		return _("This connection is set up for realm {0}, so create a new connection for realm {1}.").format(
+			connection.realm_id, realm_id
+		)
+	other = frappe.db.get_value(
+		"QuickBooks Connection",
+		{"environment": connection.environment, "realm_id": realm_id, "name": ("!=", connection.name)},
+	)
+	if other:
+		return _("Realm {0} is already linked to connection {1}, so disconnect it there first.").format(
+			realm_id, other
+		)
+	return None
+
+
+def has_realm_setup(connection) -> bool:
+	"""True when the wizard stored data of the current realm: the profile or a linked company."""
+	return bool(connection.qbo_company_name or connection.home_currency or connection.company)

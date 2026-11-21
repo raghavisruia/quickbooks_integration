@@ -21,9 +21,20 @@ from quickbooks_migrate_sync.auth.base import AuthProvider, TokenSet
 
 
 class OwnAppProvider(AuthProvider):
+	def __init__(self, client_id: str | None = None, client_secret: str | None = None):
+		# Overrides let the connection test use keys from the form before they are saved.
+		self.client_id = client_id
+		self.client_secret = client_secret
+
+	def keys(self, connection) -> tuple[str, str]:
+		return (
+			self.client_id or connection.client_id or "",
+			self.client_secret or connection.get_secret("client_secret") or "",
+		)
+
 	def authorize_url(self, connection, state: str) -> str:
 		query = {
-			"client_id": connection.client_id,
+			"client_id": self.keys(connection)[0],
 			"response_type": "code",
 			"scope": SCOPE,
 			"redirect_uri": connection.redirect_uri,
@@ -40,8 +51,8 @@ class OwnAppProvider(AuthProvider):
 		body = {"grant_type": "refresh_token", "refresh_token": refresh_token}
 		return self._token_call(connection, TOKEN_URL, body, "oauth.refresh", extra_secrets=[refresh_token])
 
-	def revoke(self, connection) -> None:
-		token = connection.get_secret("refresh_token") or connection.get_secret("access_token")
+	def revoke(self, connection, token: str | None = None) -> None:
+		token = token or connection.get_secret("refresh_token") or connection.get_secret("access_token")
 		if not token:
 			return
 		self._send(
@@ -62,8 +73,8 @@ class OwnAppProvider(AuthProvider):
 
 	def _send(self, connection, url: str, body: dict, entity: str, extra_secrets=None, as_json: bool = False):
 		# The token endpoint takes a form body. The revoke endpoint takes a JSON body.
-		client_secret = connection.get_secret("client_secret") or ""
-		credentials = base64.b64encode(f"{connection.client_id}:{client_secret}".encode()).decode()
+		client_id, client_secret = self.keys(connection)
+		credentials = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()
 		headers = {
 			"Authorization": f"Basic {credentials}",
 			"Accept": "application/json",

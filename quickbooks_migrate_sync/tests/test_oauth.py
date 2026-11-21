@@ -36,7 +36,7 @@ class TestOAuth(ReplayTestCase):
 		"""P1-S01: a state value works one time only."""
 		connection = make_connection("9000000000000003")
 		state = parse_qs(urlsplit(connection.get_connect_url()).query)["state"][0]
-		self.assertEqual(oauth.pop_state(state), connection.name)
+		self.assertEqual(oauth.pop_state(state)["connection"], connection.name)
 		with self.assertRaises(frappe.PermissionError):
 			oauth.pop_state(state)
 
@@ -76,11 +76,12 @@ class TestOAuth(ReplayTestCase):
 				"doctype": "QuickBooks Connection",
 				"environment": "Sandbox",
 				"company": "",
-				"realm_id": "9000000000000005",
 				"client_id": "test-client-id",
 				"client_secret": "secret-5678",
 			}
 		).insert()
+		# The realm is a step field, so only the connect flow sets it.
+		connection.db_set("realm_id", "9000000000000005")
 		state = parse_qs(urlsplit(connection.get_connect_url()).query)["state"][0]
 		oauth.callback(code=None, state=state, realmId=None, error="access_denied")
 		self.assertEqual(

@@ -49,7 +49,10 @@ def make_connection(realm_id: str, expired: bool = False, **values):
 			"qbo_company_name": f"Test Realm {realm_id}",
 			**values,
 		}
-	).insert()
+	)
+	# The helper stands in for the wizard steps that set the profile and step fields.
+	doc.flags.qbo_step = True
+	doc.insert()
 	expires_in = -600 if expired else 3600
 	doc.store_tokens(ACCESS_TOKEN, REFRESH_TOKEN, expires_in, 8726400)
 	return doc

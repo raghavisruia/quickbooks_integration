@@ -97,3 +97,19 @@ class TestConnection(ReplayTestCase):
 		with set_user("qms-manager@example.com"):
 			url = frappe.get_doc("QuickBooks Connection", connection.name).get_connect_url()
 		self.assertIn("state=", url)
+
+	def test_p1_s09_new_connection_returns_a_status_for_the_form_title(self):
+		"""Screen defect (d): the first save returns "Not Connected", so the form title has no "null" badge."""
+		doc = frappe.client.insert(
+			{
+				"doctype": "QuickBooks Connection",
+				"environment": "Sandbox",
+				"company": "",
+				"client_id": "test-client-id",
+				"client_secret": CLIENT_SECRET,
+				"status": None,
+			}
+		)
+		self.assertEqual(doc["status"], "Not Connected")
+		meta_default = frappe.get_meta("QuickBooks Connection").get_field("status").default
+		self.assertEqual(meta_default, "Not Connected")
