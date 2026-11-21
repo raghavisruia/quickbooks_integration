@@ -1,0 +1,4421 @@
+{
+ "scenario": "history",
+ "region": "US",
+ "synthetic": false,
+ "recorded_on": "2026-11-21 04:43:20",
+ "interactions": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from Estimate where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01adfe-47128a552227cb7d665fb946"
+    },
+    "body": {
+     "QueryResponse": {
+      "Estimate": [
+       {
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "152",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:15-08:00",
+         "LastUpdatedTime": "2026-11-21T05:10:15-08:00"
+        },
+        "CustomField": [],
+        "DocNumber": "QMS-H08",
+        "TxnDate": "2026-11-09",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H08",
+        "TxnStatus": "Pending",
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 60.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "2",
+            "name": "Hours"
+           },
+           "UnitPrice": 30,
+           "Qty": 2,
+           "ItemAccountRef": {
+            "value": "1",
+            "name": "Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 60.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "6",
+         "name": "Dylan Sollfrank"
+        },
+        "FreeFormAddress": false,
+        "ShipFromAddr": {
+         "Id": "101",
+         "Line1": "123 Sierra Way",
+         "Line2": "San Pablo, CA  87999"
+        },
+        "TotalAmt": 60.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet"
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1
+     },
+     "time": "2026-11-21T06:43:10.620-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from PurchaseOrder where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01adff-20f6c20a20a0440d6406f8f0"
+    },
+    "body": {
+     "QueryResponse": {
+      "PurchaseOrder": [
+       {
+        "EmailStatus": "NotSet",
+        "POStatus": "Open",
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "158",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:23-08:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-11-21T05:10:23-08:00"
+        },
+        "CustomField": [],
+        "DocNumber": "QMS-H14",
+        "TxnDate": "2026-11-13",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H14",
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 50.0,
+          "DetailType": "ItemBasedExpenseLineDetail",
+          "ItemBasedExpenseLineDetail": {
+           "BillableStatus": "NotBillable",
+           "ItemRef": {
+            "value": "11",
+            "name": "Pump"
+           },
+           "UnitPrice": 10,
+           "Qty": 5,
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "VendorRef": {
+         "value": "41",
+         "name": "Hicks Hardware"
+        },
+        "APAccountRef": {
+         "value": "33",
+         "name": "Accounts Payable (A/P)"
+        },
+        "TotalAmt": 50.0
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1,
+      "totalCount": 1
+     },
+     "time": "2026-11-21T06:43:11.100-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from Bill where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01adff-209ff83f13fcdbb46515c9c8"
+    },
+    "body": {
+     "QueryResponse": {
+      "Bill": [
+       {
+        "DueDate": "2026-12-10",
+        "VendorAddr": {
+         "Id": "37",
+         "Line1": "42 Main St.",
+         "City": "Middlefield",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94303",
+         "Lat": "37.445013",
+         "Long": "-122.1391443"
+        },
+        "Balance": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "153",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:17-08:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-11-21T05:10:19-08:00"
+        },
+        "DocNumber": "QMS-H09",
+        "TxnDate": "2026-11-10",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H09",
+        "LinkedTxn": [
+         {
+          "TxnId": "155",
+          "TxnType": "BillPaymentCheck"
+         }
+        ],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 100.0,
+          "LinkedTxn": [],
+          "DetailType": "ItemBasedExpenseLineDetail",
+          "ItemBasedExpenseLineDetail": {
+           "BillableStatus": "NotBillable",
+           "ItemRef": {
+            "value": "11",
+            "name": "Pump"
+           },
+           "UnitPrice": 10,
+           "Qty": 10,
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "QMS-TEST office supplies",
+          "Amount": 20.0,
+          "LinkedTxn": [],
+          "DetailType": "AccountBasedExpenseLineDetail",
+          "AccountBasedExpenseLineDetail": {
+           "AccountRef": {
+            "value": "15",
+            "name": "Office Expenses"
+           },
+           "BillableStatus": "NotBillable",
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "VendorRef": {
+         "value": "41",
+         "name": "Hicks Hardware"
+        },
+        "APAccountRef": {
+         "value": "33",
+         "name": "Accounts Payable (A/P)"
+        },
+        "TotalAmt": 120.0
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1,
+      "totalCount": 1
+     },
+     "time": "2026-11-21T06:43:11.539-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from VendorCredit where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae00-593cff563c6495d007391b73"
+    },
+    "body": {
+     "QueryResponse": {
+      "VendorCredit": [
+       {
+        "VendorAddr": {
+         "Id": "37",
+         "Line1": "42 Main St.",
+         "City": "Middlefield",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94303",
+         "Lat": "37.445013",
+         "Long": "-122.1391443"
+        },
+        "Balance": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "154",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:18-08:00",
+         "LastUpdatedTime": "2026-11-21T05:10:19-08:00"
+        },
+        "DocNumber": "QMS-H10",
+        "TxnDate": "2026-11-11",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H10",
+        "LinkedTxn": [
+         {
+          "TxnId": "155",
+          "TxnType": "BillPayment"
+         }
+        ],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "QMS-TEST returned supplies",
+          "Amount": 5.0,
+          "DetailType": "AccountBasedExpenseLineDetail",
+          "AccountBasedExpenseLineDetail": {
+           "AccountRef": {
+            "value": "15",
+            "name": "Office Expenses"
+           },
+           "BillableStatus": "NotBillable",
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "VendorRef": {
+         "value": "41",
+         "name": "Hicks Hardware"
+        },
+        "APAccountRef": {
+         "value": "33",
+         "name": "Accounts Payable (A/P)"
+        },
+        "TotalAmt": 5.0
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1,
+      "totalCount": 1
+     },
+     "time": "2026-11-21T06:43:12.114-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from Purchase where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae00-681bda3627fdb61a3fce4e64"
+    },
+    "body": {
+     "QueryResponse": {
+      "Purchase": [
+       {
+        "AccountRef": {
+         "value": "35",
+         "name": "Checking"
+        },
+        "PaymentType": "Cash",
+        "TotalAmt": 15.0,
+        "PurchaseEx": {
+         "any": [
+          {
+           "name": "{http://schema.intuit.com/finance/v3}NameValue",
+           "declaredType": "com.intuit.schema.finance.v3.NameValue",
+           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+           "value": {
+            "Name": "TxnType",
+            "Value": "54"
+           },
+           "nil": false,
+           "globalScope": true,
+           "typeSubstituted": false
+          }
+         ]
+        },
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "157",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:22-08:00",
+         "LastUpdatedTime": "2026-11-21T05:10:22-08:00"
+        },
+        "TxnDate": "2026-11-12",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H13",
+        "Line": [
+         {
+          "Id": "1",
+          "Description": "QMS-TEST cash purchase",
+          "Amount": 15.0,
+          "DetailType": "AccountBasedExpenseLineDetail",
+          "AccountBasedExpenseLineDetail": {
+           "AccountRef": {
+            "value": "15",
+            "name": "Office Expenses"
+           },
+           "BillableStatus": "NotBillable",
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ]
+       },
+       {
+        "AccountRef": {
+         "value": "41",
+         "name": "Mastercard"
+        },
+        "PaymentType": "CreditCard",
+        "EntityRef": {
+         "value": "33",
+         "name": "Chin's Gas and Oil",
+         "type": "Vendor"
+        },
+        "Credit": false,
+        "TotalAmt": 10.0,
+        "PurchaseEx": {
+         "any": [
+          {
+           "name": "{http://schema.intuit.com/finance/v3}NameValue",
+           "declaredType": "com.intuit.schema.finance.v3.NameValue",
+           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+           "value": {
+            "Name": "TxnType",
+            "Value": "54"
+           },
+           "nil": false,
+           "globalScope": true,
+           "typeSubstituted": false
+          }
+         ]
+        },
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "156",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:20-08:00",
+         "LastUpdatedTime": "2026-11-21T05:10:20-08:00"
+        },
+        "DocNumber": "QMS-H12",
+        "TxnDate": "2026-11-12",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H12",
+        "Line": [
+         {
+          "Id": "1",
+          "Amount": 10.0,
+          "DetailType": "ItemBasedExpenseLineDetail",
+          "ItemBasedExpenseLineDetail": {
+           "BillableStatus": "NotBillable",
+           "ItemRef": {
+            "value": "11",
+            "name": "Pump"
+           },
+           "UnitPrice": 10,
+           "Qty": 1,
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ]
+       },
+       {
+        "AccountRef": {
+         "value": "41",
+         "name": "Mastercard"
+        },
+        "PaymentType": "CreditCard",
+        "Credit": false,
+        "TotalAmt": 34.0,
+        "PurchaseEx": {
+         "any": [
+          {
+           "name": "{http://schema.intuit.com/finance/v3}NameValue",
+           "declaredType": "com.intuit.schema.finance.v3.NameValue",
+           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+           "value": {
+            "Name": "TxnType",
+            "Value": "1"
+           },
+           "nil": false,
+           "globalScope": true,
+           "typeSubstituted": false
+          }
+         ]
+        },
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "144",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-19T14:04:25-08:00",
+         "LastUpdatedTime": "2026-11-19T14:04:25-08:00"
+        },
+        "TxnDate": "2026-11-19",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "Line": [
+         {
+          "Id": "1",
+          "Amount": 34.0,
+          "DetailType": "AccountBasedExpenseLineDetail",
+          "AccountBasedExpenseLineDetail": {
+           "AccountRef": {
+            "value": "55",
+            "name": "Automobile"
+           },
+           "BillableStatus": "NotBillable",
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "AccountRef": {
+         "value": "41",
+         "name": "Mastercard"
+        },
+        "PaymentType": "CreditCard",
+        "EntityRef": {
+         "value": "57",
+         "name": "Squeaky Kleen Car Wash",
+         "type": "Vendor"
+        },
+        "Credit": false,
+        "TotalAmt": 19.99,
+        "PurchaseEx": {
+         "any": [
+          {
+           "name": "{http://schema.intuit.com/finance/v3}NameValue",
+           "declaredType": "com.intuit.schema.finance.v3.NameValue",
+           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+           "value": {
+            "Name": "TxnType",
+            "Value": "1"
+           },
+           "nil": false,
+           "globalScope": true,
+           "typeSubstituted": false
+          }
+         ]
+        },
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "142",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-08T14:37:54-08:00",
+         "LastUpdatedTime": "2026-11-08T14:37:54-08:00"
+        },
+        "TxnDate": "2026-11-06",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "Line": [
+         {
+          "Id": "1",
+          "Amount": 19.99,
+          "DetailType": "AccountBasedExpenseLineDetail",
+          "AccountBasedExpenseLineDetail": {
+           "AccountRef": {
+            "value": "55",
+            "name": "Automobile"
+           },
+           "BillableStatus": "NotBillable",
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          }
+         }
+        ]
+       },
+       {
+        "AccountRef": {
+         "value": "41",
+         "name": "Mastercard"
+        },
+        "PaymentType": "CreditCard",
+        "Credit": true,
+        "TotalAmt": 900.0,
+        "PurchaseEx": {
+         "any": [
+          {
+           "name": "{http://schema.intuit.com/finance/v3}NameValue",
+           "declaredType": "com.intuit.schema.finance.v3.NameValue",
+           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+           "value": {
+            "Name": "TxnType",
+            "Value": "11"
+           },
+           "nil": false,
+           "globalScope": true,
+           "typeSubstituted": false
+          }
+         ]
+        },
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "139",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-08T14:35:37-08:00",
+         "LastUpdatedTime": "2026-11-08T14:35:37-08:00"
+        },
+        "TxnDate": "2026-11-08",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "Monthly Payment",
+        "Line": [
+         {
+          "Id": "1",
+          "Amount": 900.0,
+          "DetailType": "AccountBasedExpenseLineDetail",
+          "AccountBasedExpenseLineDetail": {
+           "AccountRef": {
+            "value": "35",
+            "name": "Checking"
+           },
+           "BillableStatus": "NotBillable",
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ]
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 5
+     },
+     "time": "2026-11-21T06:43:12.637-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from Invoice where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae01-75b15d4606046dc25c17e7f3"
+    },
+    "body": {
+     "QueryResponse": {
+      "Invoice": [
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": true,
+        "AllowOnlineCreditCardPayment": true,
+        "AllowOnlineACHPayment": true,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "164",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-11-21T06:09:54-08:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-11-21T06:09:55-08:00"
+        },
+        "CustomField": [],
+        "DocNumber": "QMS-H20",
+        "TxnDate": "2026-11-18",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "Voided - QMS-TEST-H20",
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "2",
+            "name": "Hours"
+           },
+           "Qty": 0,
+           "ItemAccountRef": {
+            "value": "1",
+            "name": "Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "6",
+         "name": "Dylan Sollfrank"
+        },
+        "FreeFormAddress": false,
+        "ShipFromAddr": {
+         "Id": "103",
+         "Line1": "123 Sierra Way",
+         "Line2": "San Pablo, CA  87999"
+        },
+        "DueDate": "2026-12-18",
+        "TotalAmt": 0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "Balance": 0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": true,
+        "AllowOnlineCreditCardPayment": true,
+        "AllowOnlineACHPayment": true,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "163",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:11:12-08:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-11-21T05:11:12-08:00"
+        },
+        "CustomField": [],
+        "DocNumber": "QMS-H19",
+        "TxnDate": "2026-11-18",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H19",
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 100.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "2",
+            "name": "Hours"
+           },
+           "UnitPrice": 25,
+           "Qty": 4,
+           "ItemAccountRef": {
+            "value": "1",
+            "name": "Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Amount": -20.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "2",
+            "name": "Hours"
+           },
+           "UnitPrice": 20,
+           "Qty": -1,
+           "ItemAccountRef": {
+            "value": "1",
+            "name": "Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 80.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "6",
+         "name": "Dylan Sollfrank"
+        },
+        "FreeFormAddress": false,
+        "ShipFromAddr": {
+         "Id": "102",
+         "Line1": "123 Sierra Way",
+         "Line2": "San Pablo, CA  87999"
+        },
+        "DueDate": "2026-12-18",
+        "TotalAmt": 80.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "Balance": 80.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": true,
+        "AllowOnlineCreditCardPayment": true,
+        "AllowOnlineACHPayment": true,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "146",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:06-08:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-11-21T05:10:09-08:00"
+        },
+        "CustomField": [],
+        "DocNumber": "QMS-H02",
+        "TxnDate": "2026-11-03",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H02",
+        "LinkedTxn": [
+         {
+          "TxnId": "148",
+          "TxnType": "Payment"
+         }
+        ],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 100.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "2",
+            "name": "Hours"
+           },
+           "UnitPrice": 25,
+           "Qty": 4,
+           "ItemAccountRef": {
+            "value": "1",
+            "name": "Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 100.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "3",
+         "name": "Cool Cars"
+        },
+        "BillAddr": {
+         "Id": "4",
+         "Line1": "65 Ocean Dr.",
+         "City": "Half Moon Bay",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94213",
+         "Lat": "37.4300318",
+         "Long": "-122.4336537"
+        },
+        "FreeFormAddress": false,
+        "ShipFromAddr": {
+         "Id": "97",
+         "Line1": "123 Sierra Way",
+         "Line2": "San Pablo, CA  87999"
+        },
+        "DueDate": "2026-12-03",
+        "TotalAmt": 100.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "Balance": 0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": true,
+        "AllowOnlineCreditCardPayment": true,
+        "AllowOnlineACHPayment": true,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "145",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:04-08:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-11-21T05:10:09-08:00"
+        },
+        "CustomField": [],
+        "DocNumber": "QMS-H01",
+        "TxnDate": "2026-11-02",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H01",
+        "LinkedTxn": [
+         {
+          "TxnId": "148",
+          "TxnType": "Payment"
+         }
+        ],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 25.5,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "11",
+            "name": "Pump"
+           },
+           "UnitPrice": 12.75,
+           "Qty": 2,
+           "ItemAccountRef": {
+            "value": "79",
+            "name": "Sales of Product Income"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Amount": 50.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "6",
+            "name": "Gardening"
+           },
+           "UnitPrice": 50,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "45",
+            "name": "Landscaping Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 75.5,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TxnTaxCodeRef": {
+          "value": "2"
+         },
+         "TotalTax": 2.04,
+         "TaxLine": [
+          {
+           "Amount": 2.04,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "3"
+            },
+            "PercentBased": true,
+            "TaxPercent": 8,
+            "NetAmountTaxable": 25.5
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "3",
+         "name": "Cool Cars"
+        },
+        "BillAddr": {
+         "Id": "4",
+         "Line1": "65 Ocean Dr.",
+         "City": "Half Moon Bay",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94213",
+         "Lat": "37.4300318",
+         "Long": "-122.4336537"
+        },
+        "FreeFormAddress": false,
+        "ShipFromAddr": {
+         "Id": "96",
+         "Line1": "123 Sierra Way",
+         "Line2": "San Pablo, CA  87999"
+        },
+        "DueDate": "2026-12-02",
+        "TotalAmt": 77.54,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "Balance": 0
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 4,
+      "totalCount": 4
+     },
+     "time": "2026-11-21T06:43:13.190-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from SalesReceipt where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae01-2b923ba702950d1c1e43af1c"
+    },
+    "body": {
+     "QueryResponse": {
+      "SalesReceipt": [
+       {
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "150",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:11-08:00",
+         "LastUpdatedTime": "2026-11-21T05:10:11-08:00"
+        },
+        "CustomField": [],
+        "DocNumber": "QMS-H06",
+        "TxnDate": "2026-11-07",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H06",
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 40.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "6",
+            "name": "Gardening"
+           },
+           "UnitPrice": 40,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "45",
+            "name": "Landscaping Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 40.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "6",
+         "name": "Dylan Sollfrank"
+        },
+        "FreeFormAddress": false,
+        "ShipFromAddr": {
+         "Id": "99",
+         "Line1": "123 Sierra Way",
+         "Line2": "San Pablo, CA  87999"
+        },
+        "TotalAmt": 40.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "Balance": 0,
+        "DepositToAccountRef": {
+         "value": "35",
+         "name": "Checking"
+        }
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1
+     },
+     "time": "2026-11-21T06:43:13.706-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from CreditMemo where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae02-245cf821363ea1d25831d497"
+    },
+    "body": {
+     "QueryResponse": {
+      "CreditMemo": [
+       {
+        "RemainingCredit": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "147",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:08-08:00",
+         "LastUpdatedTime": "2026-11-21T05:10:09-08:00"
+        },
+        "CustomField": [],
+        "DocNumber": "QMS-H01",
+        "TxnDate": "2026-11-04",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H03",
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 30.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "2",
+            "name": "Hours"
+           },
+           "UnitPrice": 30,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "1",
+            "name": "Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 30.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "3",
+         "name": "Cool Cars"
+        },
+        "BillAddr": {
+         "Id": "4",
+         "Line1": "65 Ocean Dr.",
+         "City": "Half Moon Bay",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94213",
+         "Lat": "37.4300318",
+         "Long": "-122.4336537"
+        },
+        "FreeFormAddress": false,
+        "ShipFromAddr": {
+         "Id": "98",
+         "Line1": "123 Sierra Way",
+         "Line2": "San Pablo, CA  87999"
+        },
+        "TotalAmt": 30.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "Balance": 0
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1
+     },
+     "time": "2026-11-21T06:43:14.266-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from RefundReceipt where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae02-51a4b19030a4ae9133299268"
+    },
+    "body": {
+     "QueryResponse": {
+      "RefundReceipt": [
+       {
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "151",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:13-08:00",
+         "LastUpdatedTime": "2026-11-21T05:10:13-08:00"
+        },
+        "CustomField": [],
+        "DocNumber": "QMS-H07",
+        "TxnDate": "2026-11-08",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H07",
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 10.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "6",
+            "name": "Gardening"
+           },
+           "UnitPrice": 10,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "45",
+            "name": "Landscaping Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 10.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "6",
+         "name": "Dylan Sollfrank"
+        },
+        "FreeFormAddress": false,
+        "ShipFromAddr": {
+         "Id": "100",
+         "Line1": "123 Sierra Way",
+         "Line2": "San Pablo, CA  87999"
+        },
+        "TotalAmt": 10.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "Balance": 0,
+        "PaymentRefNum": "To Print",
+        "DepositToAccountRef": {
+         "value": "35",
+         "name": "Checking"
+        }
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1,
+      "totalCount": 1
+     },
+     "time": "2026-11-21T06:43:14.739-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from JournalEntry where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae03-0381d6281628e4867d0c28b0"
+    },
+    "body": {
+     "QueryResponse": {
+      "JournalEntry": [
+       {
+        "Adjustment": false,
+        "TotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "159",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:24-08:00",
+         "LastUpdatedTime": "2026-11-21T05:10:24-08:00"
+        },
+        "DocNumber": "QMS-H15",
+        "TxnDate": "2026-11-14",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H15",
+        "Line": [
+         {
+          "Id": "0",
+          "Description": "QMS-TEST journal",
+          "Amount": 25.0,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "15",
+            "name": "Office Expenses"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Description": "QMS-TEST journal",
+          "Amount": 25.0,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "35",
+            "name": "Checking"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1,
+      "totalCount": 1
+     },
+     "time": "2026-11-21T06:43:15.310-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/cdc",
+    "query": {
+     "entities": "InventoryAdjustment",
+     "changedSince": "2026-10-31T00:00:00",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae03-246ce00317234ac1200a92f2"
+    },
+    "body": {
+     "CDCResponse": [
+      {
+       "QueryResponse": [
+        {
+         "InventoryAdjustment": [
+          {
+           "AdjustAccountRef": {
+            "value": "80",
+            "name": "Cost of Goods Sold"
+           },
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "162",
+           "SyncToken": "0",
+           "MetaData": {
+            "CreateTime": "2026-11-21T05:11:11-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458749186934"
+            },
+            "LastUpdatedTime": "2026-11-21T05:11:11-08:00"
+           },
+           "DocNumber": "1",
+           "TxnDate": "2026-11-17",
+           "PrivateNote": "QMS-TEST-H18",
+           "Line": [
+            {
+             "Id": "1",
+             "DetailType": "ItemAdjustmentLineDetail",
+             "ItemAdjustmentLineDetail": {
+              "ItemRef": {
+               "value": "11",
+               "name": "Pump"
+              },
+              "QtyDiff": -1
+             },
+             "CustomExtensions": []
+            }
+           ]
+          }
+         ],
+         "startPosition": 1,
+         "maxResults": 1,
+         "totalCount": 1
+        }
+       ]
+      }
+     ],
+     "time": "2026-11-21T06:43:15.922-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from Payment where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae04-6c22abec64ebac4337adf8ea"
+    },
+    "body": {
+     "QueryResponse": {
+      "Payment": [
+       {
+        "CustomerRef": {
+         "value": "3",
+         "name": "Cool Cars"
+        },
+        "DepositToAccountRef": {
+         "value": "4"
+        },
+        "PaymentRefNum": "QMS-H04",
+        "TotalAmt": 147.54,
+        "UnappliedAmt": 0,
+        "ProcessPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "148",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:09-08:00",
+         "LastUpdatedTime": "2026-11-21T05:10:09-08:00"
+        },
+        "TxnDate": "2026-11-05",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H04",
+        "LinkedTxn": [
+         {
+          "TxnId": "149",
+          "TxnType": "Deposit"
+         }
+        ],
+        "Line": [
+         {
+          "Amount": 77.54,
+          "LinkedTxn": [
+           {
+            "TxnId": "145",
+            "TxnType": "Invoice"
+           }
+          ],
+          "LineEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnId",
+              "Value": "145"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            },
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnOpenBalance",
+              "Value": "77.54"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            },
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnReferenceNumber",
+              "Value": "QMS-H01"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          }
+         },
+         {
+          "Amount": 100.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "146",
+            "TxnType": "Invoice"
+           }
+          ],
+          "LineEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnId",
+              "Value": "146"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            },
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnOpenBalance",
+              "Value": "100.00"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            },
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnReferenceNumber",
+              "Value": "QMS-H02"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          }
+         },
+         {
+          "Amount": 30.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "147",
+            "TxnType": "CreditMemo"
+           }
+          ],
+          "LineEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnId",
+              "Value": "147"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            },
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnOpenBalance",
+              "Value": "30.00"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            },
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnReferenceNumber",
+              "Value": "QMS-H01"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1
+     },
+     "time": "2026-11-21T06:43:16.404-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from BillPayment where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae04-29e3895562dd6eb965e61d49"
+    },
+    "body": {
+     "QueryResponse": {
+      "BillPayment": [
+       {
+        "VendorRef": {
+         "value": "41",
+         "name": "Hicks Hardware"
+        },
+        "PayType": "Check",
+        "CheckPayment": {
+         "BankAccountRef": {
+          "value": "35",
+          "name": "Checking"
+         },
+         "PrintStatus": "NeedToPrint"
+        },
+        "TotalAmt": 115.0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "155",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:19-08:00",
+         "LastUpdatedTime": "2026-11-21T05:10:19-08:00"
+        },
+        "DocNumber": "QMS-H11",
+        "TxnDate": "2026-11-12",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H11",
+        "Line": [
+         {
+          "Amount": 120.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "153",
+            "TxnType": "Bill"
+           }
+          ]
+         },
+         {
+          "Amount": 5.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "154",
+            "TxnType": "VendorCredit"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1,
+      "totalCount": 1
+     },
+     "time": "2026-11-21T06:43:17.020-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from Transfer where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json;charset=UTF-8",
+     "intuit_tid": "1-6b01ae05-67a070134784bacf5e4596a6"
+    },
+    "body": {
+     "QueryResponse": {
+      "Transfer": [
+       {
+        "FromAccountRef": {
+         "value": "35",
+         "name": "Checking"
+        },
+        "ToAccountRef": {
+         "value": "36",
+         "name": "Savings"
+        },
+        "Amount": 50.0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "160",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:25-08:00",
+         "LastUpdatedTime": "2026-11-21T05:10:25-08:00"
+        },
+        "TxnDate": "2026-11-15",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H16"
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1,
+      "totalCount": 1
+     },
+     "time": "2026-11-21T06:43:17.654-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from CreditCardPayment where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae06-39b46fd26372cb3a42f7c2ae"
+    },
+    "body": {
+     "QueryResponse": {
+      "CreditCardPaymentTxn": [
+       {
+        "CreditCardAccountRef": {
+         "value": "41",
+         "name": "Mastercard"
+        },
+        "BankAccountRef": {
+         "value": "35",
+         "name": "Checking"
+        },
+        "Amount": 20.0,
+        "PrintStatus": "NotSet",
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "161",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:26-08:00",
+         "LastUpdatedTime": "2026-11-21T05:10:26-08:00"
+        },
+        "TxnDate": "2026-11-16",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        }
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1,
+      "totalCount": 1
+     },
+     "time": "2026-11-21T06:43:18.082-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from Deposit where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae06-2ca6737c3729be714e85f3fd"
+    },
+    "body": {
+     "QueryResponse": {
+      "Deposit": [
+       {
+        "DepositToAccountRef": {
+         "value": "35",
+         "name": "Checking"
+        },
+        "TotalAmt": 147.54,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "149",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T05:10:10-08:00",
+         "LastUpdatedTime": "2026-11-21T05:10:10-08:00"
+        },
+        "TxnDate": "2026-11-06",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "QMS-TEST-H05",
+        "Line": [
+         {
+          "Description": "QMS-TEST-H04",
+          "Amount": 147.54,
+          "LinkedTxn": [
+           {
+            "TxnId": "148",
+            "TxnType": "Payment",
+            "TxnLineId": "0"
+           }
+          ],
+          "DepositLineDetail": {
+           "CheckNum": "QMS-H04"
+          }
+         }
+        ],
+        "TxnTaxDetail": {}
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1,
+      "totalCount": 1
+     },
+     "time": "2026-11-21T06:43:18.510-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/reports/TrialBalance",
+    "query": {
+     "start_date": "2026-01-01",
+     "end_date": "2026-11-21",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae06-1c1bdbfb3f3c88ec11863d04"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T06:43:19-08:00",
+      "ReportName": "TrialBalance",
+      "ReportBasis": "Accrual",
+      "StartPeriod": "2026-01-01",
+      "EndPeriod": "2026-11-21",
+      "SummarizeColumnsBy": "Total",
+      "Currency": "USD",
+      "Option": [
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "",
+        "ColType": "Account"
+       },
+       {
+        "ColTitle": "Debit",
+        "ColType": "Money"
+       },
+       {
+        "ColTitle": "Credit",
+        "ColType": "Money"
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "ColData": [
+         {
+          "value": "Checking",
+          "id": "35"
+         },
+         {
+          "value": "1153.54"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Savings",
+          "id": "36"
+         },
+         {
+          "value": "850.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Accounts Receivable (A/R)",
+          "id": "84"
+         },
+         {
+          "value": "5361.52"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Inventory Asset",
+          "id": "81"
+         },
+         {
+          "value": "676.25"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Undeposited Funds",
+          "id": "4"
+         },
+         {
+          "value": "2062.52"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Truck:Original Cost",
+          "id": "38"
+         },
+         {
+          "value": "13495.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Accounts Payable (A/P)",
+          "id": "33"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "1602.67"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Mastercard",
+          "id": "41"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "147.72"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Arizona Dept. of Revenue Payable",
+          "id": "89"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "0.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Board of Equalization Payable",
+          "id": "90"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "372.98"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Loan Payable",
+          "id": "43"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "4000.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Notes Payable",
+          "id": "44"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "25000.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Opening Balance Equity",
+          "id": "34"
+         },
+         {
+          "value": "9337.50"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Design income",
+          "id": "82"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "2250.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Discounts given",
+          "id": "86"
+         },
+         {
+          "value": "89.50"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services",
+          "id": "45"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "1557.50"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services:Job Materials:Fountains and Garden Lighting",
+          "id": "48"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "2246.50"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services:Job Materials:Plants and Soil",
+          "id": "49"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "2351.97"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services:Job Materials:Sprinklers and Drip Systems",
+          "id": "50"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "138.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services:Labor:Installation",
+          "id": "52"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "250.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services:Labor:Maintenance and Repair",
+          "id": "53"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "50.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Pest Control Services",
+          "id": "54"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "110.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Sales of Product Income",
+          "id": "79"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "938.25"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Services",
+          "id": "1"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "653.55"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Cost of Goods Sold",
+          "id": "80"
+         },
+         {
+          "value": "435.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Advertising",
+          "id": "7"
+         },
+         {
+          "value": "74.86"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Automobile",
+          "id": "55"
+         },
+         {
+          "value": "113.96"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Automobile:Fuel",
+          "id": "56"
+         },
+         {
+          "value": "349.41"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Equipment Rental",
+          "id": "29"
+         },
+         {
+          "value": "112.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Insurance",
+          "id": "11"
+         },
+         {
+          "value": "241.23"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Job Expenses",
+          "id": "58"
+         },
+         {
+          "value": "155.07"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Job Expenses:Job Materials:Decks and Patios",
+          "id": "64"
+         },
+         {
+          "value": "234.04"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Job Expenses:Job Materials:Plants and Soil",
+          "id": "66"
+         },
+         {
+          "value": "353.12"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Job Expenses:Job Materials:Sprinklers and Drip Systems",
+          "id": "67"
+         },
+         {
+          "value": "215.66"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Legal & Professional Fees",
+          "id": "12"
+         },
+         {
+          "value": "75.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Legal & Professional Fees:Accounting",
+          "id": "69"
+         },
+         {
+          "value": "640.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Legal & Professional Fees:Bookkeeper",
+          "id": "70"
+         },
+         {
+          "value": "55.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Legal & Professional Fees:Lawyer",
+          "id": "71"
+         },
+         {
+          "value": "400.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Maintenance and Repair",
+          "id": "72"
+         },
+         {
+          "value": "185.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Maintenance and Repair:Equipment Repairs",
+          "id": "75"
+         },
+         {
+          "value": "755.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Meals and Entertainment",
+          "id": "13"
+         },
+         {
+          "value": "28.49"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Office Expenses",
+          "id": "15"
+         },
+         {
+          "value": "73.08"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Rent or Lease",
+          "id": "17"
+         },
+         {
+          "value": "900.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Utilities:Gas and Electric",
+          "id": "76"
+         },
+         {
+          "value": "200.53"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Utilities:Telephone",
+          "id": "77"
+         },
+         {
+          "value": "130.86"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Miscellaneous",
+          "id": "14"
+         },
+         {
+          "value": "2916.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": "41669.14"
+          },
+          {
+           "value": "41669.14"
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/reports/InventoryValuationSummary",
+    "query": {
+     "start_date": "2026-11-21",
+     "end_date": "2026-11-21",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae07-2407125b64d6a810221b6939"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T06:43:19-08:00",
+      "ReportName": "InventoryValuationSummary",
+      "StartPeriod": "2026-11-21",
+      "EndPeriod": "2026-11-21",
+      "Currency": "USD",
+      "Option": [
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "",
+        "ColType": "ProductsAndService"
+       },
+       {
+        "ColTitle": "SKU",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "Item/ItemSKU"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Qty",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "Quantity"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Asset Value",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "HomeAmount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Calc. Avg",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "AvgCost"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "ColData": [
+         {
+          "value": "Pump",
+          "id": "11"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "33"
+         },
+         {
+          "value": "330.00"
+         },
+         {
+          "value": "10.00"
+         }
+        ],
+        "type": "Data"
+       },
+       {
+        "ColData": [
+         {
+          "value": "Rock Fountain",
+          "id": "5"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "2"
+         },
+         {
+          "value": "250.00"
+         },
+         {
+          "value": "125.00"
+         }
+        ],
+        "type": "Data"
+       },
+       {
+        "ColData": [
+         {
+          "value": "Sprinkler Heads",
+          "id": "16"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "25"
+         },
+         {
+          "value": "18.75"
+         },
+         {
+          "value": "0.75"
+         }
+        ],
+        "type": "Data"
+       },
+       {
+        "ColData": [
+         {
+          "value": "Sprinkler Pipes",
+          "id": "17"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "31"
+         },
+         {
+          "value": "77.50"
+         },
+         {
+          "value": "2.50"
+         }
+        ],
+        "type": "Data"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "91"
+          },
+          {
+           "value": "676.25"
+          },
+          {
+           "value": "7.43"
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/reports/AgedReceivableDetail",
+    "query": {
+     "report_date": "2026-11-21",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae07-106b94dd335a266e5a60884d"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T06:43:20-08:00",
+      "ReportName": "AgedReceivableDetail",
+      "EndPeriod": "2026-11-21",
+      "Currency": "USD",
+      "Option": [
+       {
+        "Name": "report_date",
+        "Value": "2026-11-21"
+       },
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "tx_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Transaction Type",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "txn_type"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Num",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "doc_num"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Customer",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "cust_name"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Due Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "due_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Amount",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_amount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Open Balance",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_open_bal"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "61 - 90 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-08-17"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1024"
+            },
+            {
+             "value": "Red Rock Diner",
+             "id": "20"
+            },
+            {
+             "value": "2026-09-16"
+            },
+            {
+             "value": "156.00"
+            },
+            {
+             "value": "156.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 61 - 90 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "156.00"
+          },
+          {
+           "value": "156.00"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "31 - 60 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-09-06"
+            },
+            {
+             "value": "Invoice",
+             "id": "60"
+            },
+            {
+             "value": "1016"
+            },
+            {
+             "value": "Kookies by Kathy",
+             "id": "16"
+            },
+            {
+             "value": "2026-10-06"
+            },
+            {
+             "value": "75.00"
+            },
+            {
+             "value": "75.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-09-07"
+            },
+            {
+             "value": "Invoice",
+             "id": "92"
+            },
+            {
+             "value": "1028"
+            },
+            {
+             "value": "Freeman Sporting Goods:55 Twin Lane",
+             "id": "9"
+            },
+            {
+             "value": "2026-10-07"
+            },
+            {
+             "value": "81.00"
+            },
+            {
+             "value": "81.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-09-07"
+            },
+            {
+             "value": "Invoice",
+             "id": "75"
+            },
+            {
+             "value": "1027"
+            },
+            {
+             "value": "Bill's Windsurf Shop",
+             "id": "2"
+            },
+            {
+             "value": "2026-10-07"
+            },
+            {
+             "value": "85.00"
+            },
+            {
+             "value": "85.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 31 - 60 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "241.00"
+          },
+          {
+           "value": "241.00"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "1 - 30 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-09-30"
+            },
+            {
+             "value": "Invoice",
+             "id": "16"
+            },
+            {
+             "value": "1007"
+            },
+            {
+             "value": "John Melton",
+             "id": "13"
+            },
+            {
+             "value": "2026-10-30"
+            },
+            {
+             "value": "750.00"
+            },
+            {
+             "value": "450.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-03"
+            },
+            {
+             "value": "Invoice",
+             "id": "68"
+            },
+            {
+             "value": "1022"
+            },
+            {
+             "value": "Jeff's Jalopies",
+             "id": "12"
+            },
+            {
+             "value": "2026-11-02"
+            },
+            {
+             "value": "81.00"
+            },
+            {
+             "value": "81.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-03"
+            },
+            {
+             "value": "Invoice",
+             "id": "67"
+            },
+            {
+             "value": "1021"
+            },
+            {
+             "value": "Amy's Bird Sanctuary",
+             "id": "1"
+            },
+            {
+             "value": "2026-11-02"
+            },
+            {
+             "value": "459.00"
+            },
+            {
+             "value": "239.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-11"
+            },
+            {
+             "value": "Invoice",
+             "id": "39"
+            },
+            {
+             "value": "1012"
+            },
+            {
+             "value": "Shara Barnett:Barnett Design",
+             "id": "23"
+            },
+            {
+             "value": "2026-11-10"
+            },
+            {
+             "value": "274.50"
+            },
+            {
+             "value": "274.50"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-16"
+            },
+            {
+             "value": "Invoice",
+             "id": "13"
+            },
+            {
+             "value": "1005"
+            },
+            {
+             "value": "Freeman Sporting Goods:55 Twin Lane",
+             "id": "9"
+            },
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "54.00"
+            },
+            {
+             "value": "4.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-16"
+            },
+            {
+             "value": "Invoice",
+             "id": "64"
+            },
+            {
+             "value": "1018"
+            },
+            {
+             "value": "Sushi by Katsuyuki",
+             "id": "25"
+            },
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "80.00"
+            },
+            {
+             "value": "80.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 1 - 30 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "1698.50"
+          },
+          {
+           "value": "1128.50"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-10-22"
+            },
+            {
+             "value": "Invoice",
+             "id": "99"
+            },
+            {
+             "value": "1032"
+            },
+            {
+             "value": "Travis Waldron",
+             "id": "26"
+            },
+            {
+             "value": "2026-11-21"
+            },
+            {
+             "value": "414.72"
+            },
+            {
+             "value": "414.72"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-23"
+            },
+            {
+             "value": "Invoice",
+             "id": "69"
+            },
+            {
+             "value": "1023"
+            },
+            {
+             "value": "Red Rock Diner",
+             "id": "20"
+            },
+            {
+             "value": "2026-11-22"
+            },
+            {
+             "value": "70.00"
+            },
+            {
+             "value": "70.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-23"
+            },
+            {
+             "value": "Invoice",
+             "id": "65"
+            },
+            {
+             "value": "1019"
+            },
+            {
+             "value": "Sushi by Katsuyuki",
+             "id": "25"
+            },
+            {
+             "value": "2026-11-22"
+            },
+            {
+             "value": "80.00"
+            },
+            {
+             "value": "80.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-23"
+            },
+            {
+             "value": "Invoice",
+             "id": "34"
+            },
+            {
+             "value": "1010"
+            },
+            {
+             "value": "Weiskopf Consulting",
+             "id": "29"
+            },
+            {
+             "value": "2026-11-22"
+            },
+            {
+             "value": "375.00"
+            },
+            {
+             "value": "375.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-23"
+            },
+            {
+             "value": "Invoice",
+             "id": "49"
+            },
+            {
+             "value": "1015"
+            },
+            {
+             "value": "Paulsen Medical Supplies",
+             "id": "18"
+            },
+            {
+             "value": "2026-11-22"
+            },
+            {
+             "value": "954.75"
+            },
+            {
+             "value": "954.75"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-24"
+            },
+            {
+             "value": "Invoice",
+             "id": "106"
+            },
+            {
+             "value": "1034"
+            },
+            {
+             "value": "Rondonuwu Fruit and Vegi",
+             "id": "21"
+            },
+            {
+             "value": "2026-11-23"
+            },
+            {
+             "value": "78.60"
+            },
+            {
+             "value": "78.60"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-24"
+            },
+            {
+             "value": "Invoice",
+             "id": "103"
+            },
+            {
+             "value": "1033"
+            },
+            {
+             "value": "Geeta Kalapatapu",
+             "id": "10"
+            },
+            {
+             "value": "2026-11-23"
+            },
+            {
+             "value": "629.10"
+            },
+            {
+             "value": "629.10"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-25"
+            },
+            {
+             "value": "Invoice",
+             "id": "119"
+            },
+            {
+             "value": "1035"
+            },
+            {
+             "value": "Mark Cho",
+             "id": "17"
+            },
+            {
+             "value": "2026-11-24"
+            },
+            {
+             "value": "314.28"
+            },
+            {
+             "value": "314.28"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-25"
+            },
+            {
+             "value": "Invoice",
+             "id": "130"
+            },
+            {
+             "value": "1037"
+            },
+            {
+             "value": "Sonnenschein Family Store",
+             "id": "24"
+            },
+            {
+             "value": "2026-11-24"
+            },
+            {
+             "value": "362.07"
+            },
+            {
+             "value": "362.07"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-25"
+            },
+            {
+             "value": "Invoice",
+             "id": "129"
+            },
+            {
+             "value": "1036"
+            },
+            {
+             "value": "Freeman Sporting Goods:0969 Ocean View Road",
+             "id": "8"
+            },
+            {
+             "value": "2026-11-24"
+            },
+            {
+             "value": "477.50"
+            },
+            {
+             "value": "477.50"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-18"
+            },
+            {
+             "value": "Invoice",
+             "id": "163"
+            },
+            {
+             "value": "QMS-H19"
+            },
+            {
+             "value": "Dylan Sollfrank",
+             "id": "6"
+            },
+            {
+             "value": "2026-12-18"
+            },
+            {
+             "value": "80.00"
+            },
+            {
+             "value": "80.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "3836.02"
+          },
+          {
+           "value": "3836.02"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "5931.52"
+          },
+          {
+           "value": "5361.52"
+          }
+         ]
+        },
+        "type": "Section"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/reports/AgedPayableDetail",
+    "query": {
+     "report_date": "2026-11-21",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae08-5e26c5af366b44e244b839c2"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T06:43:20-08:00",
+      "ReportName": "AgedPayableDetail",
+      "EndPeriod": "2026-11-21",
+      "Currency": "USD",
+      "Option": [
+       {
+        "Name": "report_date",
+        "Value": "2026-11-21"
+       },
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "tx_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Transaction Type",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "txn_type"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Num",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "doc_num"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Due Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "due_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Past Due",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "past_due"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Amount",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_neg_amount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Open Balance",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_neg_open_bal"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Vendor",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "vend_name"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "31 - 60 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-09-10"
+            },
+            {
+             "value": "Bill",
+             "id": "78"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2026-10-10"
+            },
+            {
+             "value": "42"
+            },
+            {
+             "value": "86.44"
+            },
+            {
+             "value": "86.44"
+            },
+            {
+             "value": "PG&E",
+             "id": "48"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 31 - 60 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "86.44"
+          },
+          {
+           "value": "86.44"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "1 - 30 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-10-25"
+            },
+            {
+             "value": "Bill",
+             "id": "108"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2026-10-25"
+            },
+            {
+             "value": "27"
+            },
+            {
+             "value": "315.00"
+            },
+            {
+             "value": "315.00"
+            },
+            {
+             "value": "Robertson & Associates",
+             "id": "49"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-25"
+            },
+            {
+             "value": "Bill",
+             "id": "126"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2026-10-25"
+            },
+            {
+             "value": "27"
+            },
+            {
+             "value": "205.00"
+            },
+            {
+             "value": "205.00"
+            },
+            {
+             "value": "Norton Lumber and Building Materials",
+             "id": "46"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-18"
+            },
+            {
+             "value": "Bill",
+             "id": "19"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2026-10-28"
+            },
+            {
+             "value": "24"
+            },
+            {
+             "value": "241.23"
+            },
+            {
+             "value": "241.23"
+            },
+            {
+             "value": "Brosnahan Insurance Agency",
+             "id": "31"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 1 - 30 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "761.23"
+          },
+          {
+           "value": "761.23"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-10-23"
+            },
+            {
+             "value": "Bill",
+             "id": "44"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2026-11-22"
+            },
+            {
+             "value": "-1"
+            },
+            {
+             "value": "755.00"
+            },
+            {
+             "value": "755.00"
+            },
+            {
+             "value": "Diego's Road Warrior Bodyshop",
+             "id": "36"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "755.00"
+          },
+          {
+           "value": "755.00"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "1602.67"
+          },
+          {
+           "value": "1602.67"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

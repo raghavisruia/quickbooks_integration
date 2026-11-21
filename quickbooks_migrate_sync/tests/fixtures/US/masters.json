@@ -2,7 +2,7 @@
  "scenario": "masters",
  "region": "US",
  "synthetic": false,
- "recorded_on": "2026-11-21 02:59:46",
+ "recorded_on": "2026-11-21 04:43:04",
  "interactions": [
   {
    "request": {
@@ -19,7 +19,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0195ba-3a94a6cb4953e49958db57f9"
+     "intuit_tid": "1-6b01adf1-1dd5504120fba88c6c10b8a7"
     },
     "body": {
      "QueryResponse": {
@@ -70,7 +70,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-18T10:12:02-07:00",
-         "LastUpdatedTime": "2026-10-25T13:10:36-07:00"
+         "LastUpdatedTime": "2026-11-21T05:10:19-08:00"
         }
        },
        {
@@ -81,8 +81,8 @@
         "Classification": "Asset",
         "AccountType": "Accounts Receivable",
         "AccountSubType": "AccountsReceivable",
-        "CurrentBalance": 5281.52,
-        "CurrentBalanceWithSubAccounts": 5281.52,
+        "CurrentBalance": 5361.52,
+        "CurrentBalanceWithSubAccounts": 5361.52,
         "CurrencyRef": {
          "value": "USD",
          "name": "United States Dollar"
@@ -93,7 +93,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-22T14:49:29-07:00",
-         "LastUpdatedTime": "2026-10-25T13:16:17-07:00"
+         "LastUpdatedTime": "2026-11-21T06:09:55-08:00"
         }
        },
        {
@@ -219,8 +219,8 @@
         "Classification": "Liability",
         "AccountType": "Other Current Liability",
         "AccountSubType": "GlobalTaxPayable",
-        "CurrentBalance": -370.94,
-        "CurrentBalanceWithSubAccounts": -370.94,
+        "CurrentBalance": -372.98,
+        "CurrentBalanceWithSubAccounts": -372.98,
         "CurrencyRef": {
          "value": "USD",
          "name": "United States Dollar"
@@ -231,7 +231,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-24T12:17:04-07:00",
-         "LastUpdatedTime": "2026-10-25T13:16:17-07:00"
+         "LastUpdatedTime": "2026-11-21T05:10:04-08:00"
         }
        },
        {
@@ -294,8 +294,8 @@
         "Classification": "Asset",
         "AccountType": "Bank",
         "AccountSubType": "Checking",
-        "CurrentBalance": 1201.0,
-        "CurrentBalanceWithSubAccounts": 1201.0,
+        "CurrentBalance": 1153.54,
+        "CurrentBalanceWithSubAccounts": 1153.54,
         "CurrencyRef": {
          "value": "USD",
          "name": "United States Dollar"
@@ -306,7 +306,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-21T12:08:20-07:00",
-         "LastUpdatedTime": "2026-11-08T14:35:37-08:00"
+         "LastUpdatedTime": "2026-11-21T05:10:26-08:00"
         }
        },
        {
@@ -908,8 +908,8 @@
         "Classification": "Asset",
         "AccountType": "Other Current Asset",
         "AccountSubType": "Inventory",
-        "CurrentBalance": 596.25,
-        "CurrentBalanceWithSubAccounts": 596.25,
+        "CurrentBalance": 676.25,
+        "CurrentBalanceWithSubAccounts": 676.25,
         "CurrencyRef": {
          "value": "USD",
          "name": "United States Dollar"
@@ -920,7 +920,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-22T10:36:05-07:00",
-         "LastUpdatedTime": "2026-10-25T13:16:17-07:00"
+         "LastUpdatedTime": "2026-11-21T05:11:11-08:00"
         }
        },
        {
@@ -1202,8 +1202,8 @@
         "Classification": "Liability",
         "AccountType": "Credit Card",
         "AccountSubType": "CreditCard",
-        "CurrentBalance": -157.72,
-        "CurrentBalanceWithSubAccounts": -157.72,
+        "CurrentBalance": -147.72,
+        "CurrentBalanceWithSubAccounts": -147.72,
         "CurrencyRef": {
          "value": "USD",
          "name": "United States Dollar"
@@ -1720,8 +1720,8 @@
         "Classification": "Asset",
         "AccountType": "Bank",
         "AccountSubType": "Savings",
-        "CurrentBalance": 800.0,
-        "CurrentBalanceWithSubAccounts": 800.0,
+        "CurrentBalance": 850.0,
+        "CurrentBalanceWithSubAccounts": 850.0,
         "CurrencyRef": {
          "value": "USD",
          "name": "United States Dollar"
@@ -1732,7 +1732,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-21T12:09:00-07:00",
-         "LastUpdatedTime": "2026-10-25T13:00:56-07:00"
+         "LastUpdatedTime": "2026-11-21T05:10:25-08:00"
         }
        },
        {
@@ -2109,7 +2109,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-17T14:42:07-07:00",
-         "LastUpdatedTime": "2026-10-25T13:13:33-07:00"
+         "LastUpdatedTime": "2026-11-21T05:10:10-08:00"
         }
        },
        {
@@ -2188,7 +2188,7 @@
       "startPosition": 1,
       "maxResults": 90
      },
-     "time": "2026-11-21T04:59:38.924-08:00"
+     "time": "2026-11-21T06:42:57.847-08:00"
     }
    }
   },
@@ -2207,7 +2207,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0195bb-19d23675643f61383a70790b"
+     "intuit_tid": "1-6b01adf2-3285fe312f4bb41605b27be6"
     },
     "body": {
      "QueryResponse": {
@@ -2245,7 +2245,7 @@
       "maxResults": 2,
       "totalCount": 2
      },
-     "time": "2026-11-21T04:59:39.395-08:00"
+     "time": "2026-11-21T06:42:58.314-08:00"
     }
    }
   },
@@ -2264,7 +2264,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0195bb-0340830413324f287916bed8"
+     "intuit_tid": "1-6b01adf2-16ac7a4641bce4a45a8a5187"
     },
     "body": {
      "QueryResponse": {
@@ -2331,7 +2331,7 @@
       "maxResults": 3,
       "totalCount": 3
      },
-     "time": "2026-11-21T04:59:39.865-08:00"
+     "time": "2026-11-21T06:42:58.711-08:00"
     }
    }
   },
@@ -2350,7 +2350,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0195bc-6119652a1b1693043492f549"
+     "intuit_tid": "1-6b01adf3-742ed14075f4a8a84b565d14"
     },
     "body": {
      "QueryResponse": {
@@ -2432,7 +2432,7 @@
       "maxResults": 2,
       "totalCount": 2
      },
-     "time": "2026-11-21T04:59:40.680-08:00"
+     "time": "2026-11-21T06:42:59.121-08:00"
     }
    }
   },
@@ -2451,7 +2451,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0195bd-297e580b30fab79a5b0f0d8a"
+     "intuit_tid": "1-6b01adf3-7d2cd45f6dbe1cf90743b832"
     },
     "body": {
      "QueryResponse": {
@@ -2549,7 +2549,7 @@
       "startPosition": 1,
       "maxResults": 5
      },
-     "time": "2026-11-21T04:59:41.392-08:00"
+     "time": "2026-11-21T06:42:59.885-08:00"
     }
    }
   },
@@ -2568,7 +2568,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0195bd-1284f8aa65eca11064624848"
+     "intuit_tid": "1-6b01adf4-442cde6d07613eb74078eb45"
     },
     "body": {
      "QueryResponse": {
@@ -2689,7 +2689,7 @@
       "startPosition": 1,
       "maxResults": 7
      },
-     "time": "2026-11-21T04:59:41.812-08:00"
+     "time": "2026-11-21T06:43:00.299-08:00"
     }
    }
   },
@@ -2708,11 +2708,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0195be-469cfcd200114b0a474ca460"
+     "intuit_tid": "1-6b01adf4-60acb2877d5ebfe57e2aa33c"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T04:59:42.150-08:00"
+     "time": "2026-11-21T06:43:00.772-08:00"
     }
    }
   },
@@ -2731,11 +2731,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0195be-2c3990c82efde0e21bcf6b86"
+     "intuit_tid": "1-6b01adf5-2db5c7c72e2b3e4d2a705d2d"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T04:59:42.691-08:00"
+     "time": "2026-11-21T06:43:01.283-08:00"
     }
    }
   },
@@ -2754,11 +2754,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0195bf-5709557528db26e96b32dc3a"
+     "intuit_tid": "1-6b01adf5-227c3d2f3c72498b5342c250"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T04:59:43.170-08:00"
+     "time": "2026-11-21T06:43:01.769-08:00"
     }
    }
   },
@@ -2777,7 +2777,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0195bf-387ac81e417ad3f428193d06"
+     "intuit_tid": "1-6b01adf6-057d1e651881e98704ee6512"
     },
     "body": {
      "QueryResponse": {
@@ -3085,7 +3085,7 @@
        {
         "Taxable": false,
         "BillAddr": {
-         "Id": "1",
+         "Id": "3",
          "Line1": "65 Ocean Dr.",
          "City": "Half Moon Bay",
          "CountrySubDivisionCode": "CA",
@@ -3106,10 +3106,10 @@
         "domain": "QBO",
         "sparse": false,
         "Id": "3",
-        "SyncToken": "0",
+        "SyncToken": "1",
         "MetaData": {
          "CreateTime": "2026-10-17T16:51:22-07:00",
-         "LastUpdatedTime": "2026-10-25T12:59:21-07:00"
+         "LastUpdatedTime": "2026-11-21T05:10:09-08:00"
         },
         "GivenName": "Grace",
         "FamilyName": "Pariente",
@@ -3235,8 +3235,8 @@
         "Taxable": false,
         "Job": false,
         "BillWithParent": false,
-        "Balance": 0.0,
-        "BalanceWithJobs": 0.0,
+        "Balance": 80.0,
+        "BalanceWithJobs": 80.0,
         "CurrencyRef": {
          "value": "USD",
          "name": "United States Dollar"
@@ -3249,7 +3249,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-17T16:55:21-07:00",
-         "LastUpdatedTime": "2026-10-17T16:55:21-07:00"
+         "LastUpdatedTime": "2026-11-21T06:09:55-08:00"
         },
         "GivenName": "Dylan",
         "FamilyName": "Sollfrank",
@@ -4394,7 +4394,7 @@
       "startPosition": 1,
       "maxResults": 29
      },
-     "time": "2026-11-21T04:59:43.849-08:00"
+     "time": "2026-11-21T06:43:02.349-08:00"
     }
    }
   },
@@ -4413,7 +4413,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0195c0-34c65446602a914e0dab721f"
+     "intuit_tid": "1-6b01adf6-03a7aa06371ce4667faa1be4"
     },
     "body": {
      "QueryResponse": {
@@ -4830,7 +4830,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-10-18T10:26:56-07:00",
-         "LastUpdatedTime": "2026-10-24T13:01:57-07:00"
+         "LastUpdatedTime": "2026-11-21T05:10:19-08:00"
         },
         "GivenName": "Geoff",
         "FamilyName": "Hicks",
@@ -5316,7 +5316,7 @@
       "startPosition": 1,
       "maxResults": 26
      },
-     "time": "2026-11-21T04:59:44.203-08:00"
+     "time": "2026-11-21T06:43:02.714-08:00"
     }
    }
   },
@@ -5335,7 +5335,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json;charset=UTF-8",
-     "intuit_tid": "1-6b0195c0-0fcd18bc09d5f9952b41b6b4"
+     "intuit_tid": "1-6b01adf7-196d8a210141f44047f90810"
     },
     "body": {
      "QueryResponse": {
@@ -5382,7 +5382,7 @@
       "startPosition": 1,
       "maxResults": 2
      },
-     "time": "2026-11-21T04:59:44.998-08:00"
+     "time": "2026-11-21T06:43:03.343-08:00"
     }
    }
   },
@@ -5401,7 +5401,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0195c1-3ef8154a6d4acf4653c77dec"
+     "intuit_tid": "1-6b01adf7-031b17683dc6191553e0f0ea"
     },
     "body": {
      "QueryResponse": {
@@ -5612,15 +5612,15 @@
          "name": "Inventory Asset"
         },
         "TrackQtyOnHand": true,
-        "QtyOnHand": 25,
+        "QtyOnHand": 33,
         "InvStartDate": "2026-10-25",
         "domain": "QBO",
         "sparse": false,
         "Id": "11",
-        "SyncToken": "3",
+        "SyncToken": "4",
         "MetaData": {
          "CreateTime": "2026-10-22T10:46:45-07:00",
-         "LastUpdatedTime": "2026-10-25T13:16:17-07:00"
+         "LastUpdatedTime": "2026-11-21T05:11:11-08:00"
         }
        },
        {
@@ -5871,7 +5871,7 @@
       "startPosition": 1,
       "maxResults": 18
      },
-     "time": "2026-11-21T04:59:45.402-08:00"
+     "time": "2026-11-21T06:43:03.799-08:00"
     }
    }
   },
@@ -5890,11 +5890,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0195c1-207c018b1245bafd0158d767"
+     "intuit_tid": "1-6b01adf8-049ab7a21aa4c6070c7e4cad"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T04:59:45.950-08:00"
+     "time": "2026-11-21T06:43:04.289-08:00"
     }
    }
   }

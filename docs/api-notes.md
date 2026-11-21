@@ -43,3 +43,10 @@ method, the evidence, and the result. "Not verified" means no recorded response 
 - `CompanyInfo.NameValue` has `OfferingSku` (`QuickBooks Online Plus` for the US sandbox), `PayrollFeature`, `ItemCategoriesFeature`, and `SubscriptionStatus`.
 - The token endpoint returns `expires_in: 3600` and `x_refresh_token_expires_in` for a refresh. The refresh token in the response was the same value as the one sent, so the token did not rotate on this call.
 - Every response has an `intuit_tid` header. The app stores it on each API Log row.
+
+## Phase 5 facts (US sandbox, 2026-11-21)
+
+- `CreditCardPayment`: the endpoint and the query use the name `CreditCardPayment`, but the response body and the query result use the key `CreditCardPaymentTxn`. QBO does not keep `PrivateNote` on it.
+- `InventoryAdjustment`: the sandbox (US) accepts a create with `ItemAdjustmentLineDetail.QtyDiff`. The entity has no query (SPEC 5.4), so a read uses its ID or CDC.
+- The sandbox has almost no transactions after 2026-10-31. `tests/seed_history.py` creates the phase 5 history records (marker `QMS-TEST-H<n>` in `PrivateNote`), dated 2026-11-02 to 2026-11-18. They stay in the sandbox.
+- Void (SPEC 5.3 VERIFY, Invoice): `POST /invoice?operation=void` keeps the record. The new version has `TotalAmt` 0, `Balance` 0, each line with `Amount` 0 and `Qty` 0, and "Voided - " in front of `PrivateNote`. The history import excludes such a record (recorded: `QMS-H20`, ID 164). The other entities with a void come in phase 6.

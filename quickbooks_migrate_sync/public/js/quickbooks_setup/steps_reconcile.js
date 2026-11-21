@@ -50,7 +50,9 @@ class QuickBooksSetupReconcileStep {
 			const bad = (check.rows || []).filter((r) => !r.ok);
 			const $row = $('<div class="qbs-migrate-row"></div>').appendTo($card);
 			$row.append(`<div class="qbs-migrate-name"><b>${frappe.utils.escape_html(check.check)}</b></div>`);
-			$row.append($('<div class="qbs-migrate-counts text-muted"></div>').text(__("{0} rows, {1} differ", [(check.rows || []).length, bad.length])));
+			const rows = (check.rows || []).length;
+			const counts = rows === 1 ? __("1 row, {0} differ", [bad.length]) : __("{0} rows, {1} differ", [rows, bad.length]);
+			$row.append($('<div class="qbs-migrate-counts text-muted"></div>').text(counts));
 			$row.append(frappe.ui.badge({ label: __(check.result), theme: check.result === "PASS" ? "green" : "red" }));
 			bad.slice(0, 5).forEach((r) => {
 				this.note($card, __("{0}: QuickBooks {1}, ERPNext {2}", [r.label || r.entity, r.qbo, r.erpnext]));

@@ -24,7 +24,7 @@ def build_templates(ctx, tax_map, code: dict) -> bool:
 	if ctx.connection.region_module not in TEMPLATE_REGIONS:
 		return False
 	rates = {r["Id"]: r for r in ctx.data.get("TaxRate", [])}
-	built = {}
+	built, accounts = {}, {}
 	for key, doctype, field in SIDES:
 		details = (code.get(key) or {}).get("TaxRateDetail") or []
 		if not details:
@@ -35,6 +35,7 @@ def build_templates(ctx, tax_map, code: dict) -> bool:
 			account = rate_account(ctx, rate_id)
 			if not account:
 				return False
+			accounts[rate_id] = account
 			rate = rates.get(rate_id, {})
 			rows.append(
 				{
@@ -48,6 +49,11 @@ def build_templates(ctx, tax_map, code: dict) -> bool:
 	if not built:
 		return False
 	tax_map.update(built)
+	# The account of each rate, so an imported tax line posts where QBO posts it (phase 5).
+	stored = frappe.parse_json(tax_map.qbo_rates or "[]")
+	for rate in stored:
+		rate["account"] = accounts.get(rate["id"], rate.get("account"))
+	tax_map.qbo_rates = frappe.as_json(stored)
 	tax_map.status = "Mapped"
 	tax_map.flags.qbo_tax_sync = True
 	tax_map.save(ignore_permissions=True)

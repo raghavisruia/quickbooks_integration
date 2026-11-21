@@ -26,24 +26,30 @@ def run(
 ) -> dict:
 	from quickbooks_migrate_sync.api.client import QuickBooksClient
 	from quickbooks_migrate_sync.migrate.masters import read_data
-	from quickbooks_migrate_sync.migrate.opening import opening_dates
 	from quickbooks_migrate_sync.migrate.opening_base import OpeningContext
-	from quickbooks_migrate_sync.migrate.opening_data import read_opening
+	from quickbooks_migrate_sync.migrate.opening_data import read_migration
 
 	doc = frappe.get_doc("QuickBooks Connection", connection)
 	if data is None or masters is None:
 		client = QuickBooksClient(doc)
 		masters = masters if masters is not None else read_data(client)
-		data = data if data is not None else read_opening(client, *opening_dates(doc))
+		data = data if data is not None else read_migration(client, doc)
 	ctx = OpeningContext(doc, data)
+	history = data.get("history")
 	results = [
-		check_counts(connection, masters),
+		check_counts(connection, {**masters, **(history or {}).get("records", {})}),
 		checks.ledger(ctx),
 		checks.parties(ctx),
 		checks.stock(ctx),
 		checks.opening_account(ctx),
 		checks.idempotency(ctx),
 	]
+	if history:
+		# SPEC 10: R2, R3, and R4 also as of today, after the history import.
+		today = OpeningContext(doc, {**history, "opening_date": history["today"]})
+		for check in (checks.ledger(today), checks.parties(today), checks.stock(today)):
+			check["check"] = f"{check['check']} today"
+			results.append(check)
 	outcome = {"result": "PASS" if all(r["result"] == "PASS" for r in results) else "FAIL", "checks": results}
 	store(doc, outcome)
 	if raise_on_fail and outcome["result"] != "PASS":

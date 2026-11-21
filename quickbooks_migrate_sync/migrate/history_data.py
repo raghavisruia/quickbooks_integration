@@ -1,0 +1,77 @@
+"""The QBO data of the history import (SPEC 7.5 step 10, D6). The recorder reads the same.
+
+Each transaction entity of D27 is read by `TxnDate` after the opening date. InventoryAdjustment
+has no query (SPEC 5.4), so CDC reads it; CDC looks back 30 days at most, so an older
+adjustment is a readiness item. For the checks as of today the data also has the trial balance,
+the aged reports, and the inventory valuation as of that day.
+"""
+
+from frappe import _
+from frappe.utils import add_days, getdate
+
+from quickbooks_migrate_sync.api.query import BODY_KEYS, query_where
+from quickbooks_migrate_sync.api.reports import aging_detail, inventory_valuation, trial_balance
+
+# The import order of SPEC 5.5: documents first, then payments by date, then deposits. Purchases
+# come before sales, so stock exists before an invoice takes it.
+HISTORY_ENTITIES = (
+	"Estimate",
+	"PurchaseOrder",
+	"Bill",
+	"VendorCredit",
+	"Purchase",
+	"Invoice",
+	"SalesReceipt",
+	"CreditMemo",
+	"RefundReceipt",
+	"JournalEntry",
+	"InventoryAdjustment",
+	"Payment",
+	"BillPayment",
+	"Transfer",
+	"CreditCardPayment",
+	"Deposit",
+)
+CDC_ENTITIES = ("InventoryAdjustment",)
+CDC_DAYS = 29
+
+
+def read_history(client, opening_date: str, today: str, year_start: str) -> dict:
+	records = {}
+	for entity in HISTORY_ENTITIES:
+		if entity in CDC_ENTITIES:
+			records[entity] = read_by_cdc(client, entity, opening_date, today)
+		else:
+			records[entity] = query_where(client, entity, f"TxnDate > '{opening_date}'")
+	return {
+		"opening_date": opening_date,
+		"today": today,
+		"warnings": cdc_warnings(opening_date, today),
+		"records": records,
+		"trial_balance": trial_balance(client, year_start, today),
+		"inventory": inventory_valuation(client, today),
+		"receivable": aging_detail(client, "AgedReceivableDetail", today),
+		"payable": aging_detail(client, "AgedPayableDetail", today),
+	}
+
+
+def read_by_cdc(client, entity: str, opening_date: str, today: str) -> list[dict]:
+	since = max(getdate(opening_date), getdate(add_days(today, -CDC_DAYS)))
+	response = client.cdc([entity], f"{since}T00:00:00")
+	rows = []
+	for block in response.get("CDCResponse") or []:
+		for query in block.get("QueryResponse") or []:
+			rows += query.get(BODY_KEYS.get(entity, entity)) or []
+	return [r for r in rows if r.get("status") != "Deleted" and (r.get("TxnDate") or "") > opening_date]
+
+
+def cdc_warnings(opening_date: str, today: str) -> list[str]:
+	"""CDC looks back 29 days, so the inventory adjustments before that are not imported."""
+	first_read = add_days(today, -CDC_DAYS)
+	if getdate(opening_date) >= getdate(first_read):
+		return []
+	return [
+		_(
+			"QuickBooks returns inventory adjustments of the last {0} days only, so an adjustment from {1} to {2} is not imported. Enter it by hand."
+		).format(CDC_DAYS, add_days(opening_date, 1), add_days(first_read, -1))
+	]

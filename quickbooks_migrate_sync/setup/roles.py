@@ -55,19 +55,6 @@ def make_read_permissions() -> None:
 	from frappe.permissions import add_permission, update_permission_property
 
 	copied = set(frappe.parse_json(frappe.db.get_default(COPIED_KEY) or "[]"))
-	# A right that an earlier version gave and this one does not need goes away on migrate. Only
-	# the doctypes in RETIRED_DOCTYPES: other rows of the role (the app's own doctypes, or rights
-	# that an admin gave) stay.
-	for doctype in frappe.get_all(
-		"Custom DocPerm",
-		filters={"role": QUICKBOOKS_MANAGER, "parent": ("in", RETIRED_DOCTYPES)},
-		pluck="parent",
-	):
-		frappe.db.delete("Custom DocPerm", {"role": QUICKBOOKS_MANAGER, "parent": doctype})
-		if doctype in copied and rows_of("Custom DocPerm", doctype) == rows_of("DocPerm", doctype):
-			frappe.db.delete("Custom DocPerm", {"parent": doctype})
-			copied.discard(doctype)
-		frappe.clear_cache(doctype=doctype)
 	for doctype, ptypes in READ_DOCTYPES.items():
 		if not frappe.db.exists("Custom DocPerm", {"parent": doctype}):
 			copied.add(doctype)
@@ -77,6 +64,24 @@ def make_read_permissions() -> None:
 			add_permission(doctype, QUICKBOOKS_MANAGER, 0, "read")
 		for ptype in ptypes:
 			update_permission_property(doctype, QUICKBOOKS_MANAGER, 0, ptype, 1)
+	frappe.db.set_default(COPIED_KEY, frappe.as_json(sorted(copied)))
+
+
+def remove_retired_rights() -> None:
+	"""Patch `v1.remove_retired_rights` runs this once: it removes the rights of RETIRED_DOCTYPES
+	that an earlier version gave. A right that an admin gives the role later stays."""
+	copied = set(frappe.parse_json(frappe.db.get_default(COPIED_KEY) or "[]"))
+	for doctype in frappe.get_all(
+		"Custom DocPerm",
+		filters={"role": QUICKBOOKS_MANAGER, "parent": ("in", RETIRED_DOCTYPES)},
+		pluck="parent",
+		distinct=True,
+	):
+		frappe.db.delete("Custom DocPerm", {"role": QUICKBOOKS_MANAGER, "parent": doctype})
+		if doctype in copied and rows_of("Custom DocPerm", doctype) == rows_of("DocPerm", doctype):
+			frappe.db.delete("Custom DocPerm", {"parent": doctype})
+			copied.discard(doctype)
+		frappe.clear_cache(doctype=doctype)
 	frappe.db.set_default(COPIED_KEY, frappe.as_json(sorted(copied)))
 
 

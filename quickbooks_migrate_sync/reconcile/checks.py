@@ -21,6 +21,11 @@ TOLERANCE_TYPES = ("Stock", "Cost of Goods Sold")
 PARTY_SIDES = (("receivable", "Customer", "Customer", 1), ("payable", "Vendor", "Supplier", -1))
 
 
+def history(ctx) -> bool:
+	"""True for the checks as of today, which also subtract the history items in review."""
+	return bool(ctx.data.get("today"))
+
+
 def result(check: str, rows: list[dict]) -> dict:
 	return {"check": check, "result": "PASS" if all(r["ok"] for r in rows) else "FAIL", "rows": rows}
 
@@ -85,12 +90,17 @@ def migrated_accounts(ctx) -> list[str]:
 def review_by_account(ctx) -> dict:
 	"""The amount in review on each account: the account of the item, or the party's account."""
 	totals = {}
-	for item in open_amounts(ctx.connection.name):
+	for item in open_amounts(ctx.connection.name, history(ctx)):
+		# A history item gives the amount on each account it posts to (engine/review_amounts.py).
+		if item.get("accounts"):
+			for account, amount in item["accounts"].items():
+				totals[account] = totals.get(account, 0) + flt(amount)
+			continue
 		account = item.get("account")
 		if not account and item.get("party") and item.get("party_type") in ("Customer", "Supplier"):
 			account = get_party_account(item["party_type"], item["party"], ctx.company)
 		if account:
-			totals[account] = totals.get(account, 0) + flt(item["amount"])
+			totals[account] = totals.get(account, 0) + flt(item.get("amount"))
 	return totals
 
 
@@ -109,11 +119,11 @@ def parties(ctx) -> dict:
 				sign * flt(aging_row["open_balance"]),
 			)
 	review = {}
-	for item in open_amounts(ctx.connection.name):
+	for item in open_amounts(ctx.connection.name, history(ctx)):
 		party = item.get("party") or item.get("party_label")
 		if party and item.get("party_type") in ("Customer", "Supplier"):
 			key = (item["party_type"], party)
-			review[key] = review.get(key, 0) + flt(item["amount"])
+			review[key] = review.get(key, 0) + flt(item.get("amount"))
 	rows = []
 	for (party_type, party), amount in expected.items():
 		# A party that is not migrated has a label, not an ERPNext name, and no balance.
@@ -147,13 +157,26 @@ def add(expected: dict, ctx, entity: str, party_type: str, qbo_id: str | None, a
 	expected[key] = expected.get(key, 0) + flt(amount)
 
 
+def stock_in_review(ctx) -> dict:
+	"""QBO item id to the quantity and value in review: an opening stock row (`qbo_item`), or the
+	stock lines of a history transaction in review (`items`)."""
+	review = {}
+	for item in open_amounts(ctx.connection.name, history(ctx)):
+		lines = item.get("items") or ([item] if item.get("qbo_item") else [])
+		for line in lines:
+			total = review.setdefault(line["qbo_item"], {"qty": 0, "amount": 0})
+			total["qty"] += flt(line.get("qty"))
+			total["amount"] += flt(line.get("amount"))
+	return review
+
+
 def stock(ctx) -> dict:
 	"""R4: each stock item's quantity is equal and its value is within the tolerance (D14). Two QBO
 	items that share one ERPNext item (path 2) compare as one row, as the stock step posts them."""
 	from quickbooks_migrate_sync.migrate.opening_stock import warehouse
 
 	tolerance = flt(ctx.connection.stock_value_tolerance)
-	review = {item["qbo_item"]: item for item in open_amounts(ctx.connection.name) if item.get("qbo_item")}
+	review = stock_in_review(ctx)
 	totals = {}
 	for qbo_id, (qty, value) in ctx.data["inventory"].items():
 		item = ctx.mapped("Item", qbo_id)
@@ -195,7 +218,7 @@ def opening_account(ctx) -> dict:
 	"""R5: the temporary opening account has a zero balance after all steps."""
 	balance = get_balance_on(ctx.temp_account, ctx.opening_date, company=ctx.company)
 	# A party amount in review never posted, so its other side is missing here.
-	in_review = -sum(flt(item["amount"]) for item in open_amounts(ctx.connection.name))
+	in_review = -sum(flt(item.get("amount")) for item in open_amounts(ctx.connection.name))
 	# The stock value may differ from the trial balance within the tolerance (D14). That
 	# difference stays in the temporary opening account.
 	tolerance = flt(ctx.connection.stock_value_tolerance)

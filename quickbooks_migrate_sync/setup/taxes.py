@@ -50,6 +50,13 @@ def upsert_tax_map(connection_name: str, code: dict, rates: dict) -> dict:
 	)
 	if name:
 		doc = frappe.get_doc("QuickBooks Tax Map", name)
+		# A reload keeps the account of each rate that the template builder stored (phase 5).
+		accounts = {(r["id"], r["side"]): r.get("account") for r in json.loads(doc.qbo_rates or "[]")}
+		new_rates = json.loads(values["qbo_rates"])
+		for rate in new_rates:
+			if accounts.get((rate["id"], rate["side"])):
+				rate["account"] = accounts[(rate["id"], rate["side"])]
+		values["qbo_rates"] = json.dumps(new_rates)
 		doc.update(values)
 		# A code that now applies to another side needs its mapping again, not a failed reload.
 		if doc.status == "Mapped" and not doc.templates_complete():

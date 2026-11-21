@@ -3,7 +3,13 @@
 import frappe
 from frappe.utils import now_datetime
 
-from quickbooks_migrate_sync.migrate import opening_invoices, opening_ledger, opening_parties, opening_stock
+from quickbooks_migrate_sync.migrate import (
+	history,
+	opening_invoices,
+	opening_ledger,
+	opening_parties,
+	opening_stock,
+)
 from quickbooks_migrate_sync.migrate.opening_base import OpeningContext
 
 # name, function(ctx, max_records). A step that can hold many records takes a slice size.
@@ -13,6 +19,8 @@ STEPS = (
 	("bills", lambda ctx, n=None: opening_invoices.run(ctx, "bills", n)),
 	("parties", lambda ctx, n=None: opening_parties.run(ctx, n)),
 	("stock", lambda ctx, n=None: opening_stock.run(ctx)),
+	# Step 10 of SPEC 7.5. It does nothing without a history start date.
+	("history", lambda ctx, n=None: history.run(ctx, n)),
 )
 STEP_NAMES = tuple(name for name, _function in STEPS)
 
@@ -42,6 +50,13 @@ def run_step(connection, data: dict, step: str, max_records: int | None = None):
 		)
 	)
 	run.records_created = (run.records_created or 0) + len(made)
+	# The history step also counts the records in review and the failed ones.
+	counts = getattr(ctx, "counts", None) or {}
+	run.records_in_review = (run.records_in_review or 0) + counts.get("In Review", 0)
+	run.records_failed = (run.records_failed or 0) + counts.get("Failed", 0)
+	warnings = (data.get("history") or {}).get("warnings") if step == "history" else None
+	if warnings:
+		run.detail = frappe.as_json({"warnings": warnings})
 	run.status = "Running" if ctx.more else "Completed"
 	run.ended_at = None if ctx.more else now_datetime()
 	run.save(ignore_permissions=True)

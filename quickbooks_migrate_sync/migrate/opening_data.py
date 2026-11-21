@@ -33,3 +33,25 @@ def by_ids(client, entity: str, ids: list[str]) -> list[dict]:
 		quoted = ", ".join(f"'{i}'" for i in ids[start : start + 100])
 		records += query_where(client, entity, f"Id in ({quoted})")
 	return records
+
+
+def read_migration(client, connection) -> dict:
+	"""The opening data, and the history data when the connection has a history start date (D5)."""
+	from frappe.utils import now_datetime, today
+
+	from quickbooks_migrate_sync.migrate.history_data import read_history
+	from quickbooks_migrate_sync.migrate.opening import opening_dates
+
+	opening_date, year_start = opening_dates(connection)
+	data = read_opening(client, opening_date, year_start)
+	if connection.history_start_date:
+		data["history"] = read_history(client, opening_date, today(), today_year_start(connection))
+		data["history"]["started_at"] = str(now_datetime())
+	return data
+
+
+def today_year_start(connection) -> str:
+	from erpnext.accounts.utils import get_fiscal_year
+	from frappe.utils import today
+
+	return str(get_fiscal_year(today(), company=connection.company)[1])

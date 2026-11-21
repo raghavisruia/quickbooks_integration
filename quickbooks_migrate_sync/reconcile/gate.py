@@ -10,8 +10,10 @@ fails, so the command exits with a non-zero code.
 """
 
 import json
+import os
 
 import frappe
+from frappe.utils import add_days
 
 from quickbooks_migrate_sync.tests.scenarios import RECORDED_OPENING_DATE, RECORDED_YEAR_START
 
@@ -47,19 +49,32 @@ def run(regions: list | str) -> dict:
 def region_result(region: str) -> dict:
 	from quickbooks_migrate_sync.api.client import QuickBooksClient
 	from quickbooks_migrate_sync.api.transport import set_transport
+	from quickbooks_migrate_sync.migrate.history_data import read_history
 	from quickbooks_migrate_sync.migrate.masters import read_data, run_masters
 	from quickbooks_migrate_sync.migrate.opening import run_opening
 	from quickbooks_migrate_sync.migrate.opening_data import read_opening
 	from quickbooks_migrate_sync.reconcile.run import run as reconcile
-	from quickbooks_migrate_sync.tests.replay import ReplayTransport
+	from quickbooks_migrate_sync.tests.replay import ReplayTransport, fixture_path
+	from quickbooks_migrate_sync.tests.scenarios import RECORDED_TODAY
 
-	set_transport(ReplayTransport.from_fixtures((region, "masters"), (region, "opening")))
+	fixtures = [(region, "masters"), (region, "opening")]
+	# From phase 5 the gate also imports the recorded history and checks R2 to R4 as of today.
+	with_history = os.path.exists(fixture_path(region, "history"))
+	if with_history:
+		fixtures.append((region, "history"))
+	set_transport(ReplayTransport.from_fixtures(*fixtures))
 	try:
 		connection = gate_connection(region)
+		if with_history:
+			connection.db_set(
+				{"cutover_date": RECORDED_TODAY, "history_start_date": add_days(RECORDED_OPENING_DATE, 1)}
+			)
 		client = QuickBooksClient(connection)
 		masters = read_data(client)
 		run_masters(connection, masters)
 		data = read_opening(client, RECORDED_OPENING_DATE, RECORDED_YEAR_START)
+		if with_history:
+			data["history"] = read_history(client, RECORDED_OPENING_DATE, RECORDED_TODAY, RECORDED_YEAR_START)
 		connection.reload()
 		run_opening(connection, data)
 		connection.reload()

@@ -66,10 +66,22 @@ def read_cash_basis_trial_balance(client, context):
 	)
 
 
+# The history records are in the US sandbox (tests/seed_history.py). The day of the recording is
+# "today" for the checks as of today, so a replay matches the recorded reports.
+RECORDED_TODAY = "2026-11-21"
+
+
+def read_history_data(client, context):
+	from quickbooks_migrate_sync.migrate.history_data import read_history
+
+	context["history"] = read_history(client, RECORDED_OPENING_DATE, RECORDED_TODAY, RECORDED_YEAR_START)
+
+
 SCENARIOS = {
 	"company_info": [read_company_info],
 	"company": [read_company_info, read_preferences],
 	"masters": [read_all(entity) for entity in MASTER_ENTITIES],
 	"opening": [read_opening_data],
 	"report_cash_basis": [read_cash_basis_trial_balance],
+	"history": [read_history_data],
 }

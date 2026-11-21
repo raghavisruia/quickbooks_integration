@@ -46,19 +46,8 @@ def run(ctx, max_records: int | None = None) -> list[str]:
 	"""Post the open party rows, then the employee balances. With `max_records`, stop after that
 	many rows were handled and set `ctx.more`."""
 	made, handled = [], 0
-	for side, (invoice_type, party_entity, party_type, sign) in SIDES.items():
-		seen = {}
-		for row in ctx.data[side]:
-			# Invoices and bills with a positive balance are the opening invoices of the step before.
-			if not money(row["open_balance"]) or (row["type"] == invoice_type and row["open_balance"] > 0):
-				continue
-			# One QBO transaction (a journal entry, a deposit) can give rows for many parties, and
-			# even two rows for one party. The key keeps each row apart, in the report sequence.
-			# The amount keeps the key apart from the report sequence. Only two rows with the same
-			# transaction, party, and amount need the sequence number.
-			base = f"aging-{side}-{row['type']}-{row['type_id']}-{row.get('party_id')}-{money(row['open_balance'])}"
-			seen[base] = seen.get(base, 0) + 1
-			key = base if seen[base] == 1 else f"{base}-{seen[base]}"
+	for side, (_invoice_type, party_entity, party_type, sign) in SIDES.items():
+		for key, row in party_rows(ctx, side):
 			if held(ctx.connection.name, key):
 				continue
 			if max_records is not None and handled >= max_records:
@@ -67,6 +56,29 @@ def run(ctx, max_records: int | None = None) -> list[str]:
 			handled += 1
 			made += post_row(ctx, row, key, party_entity, party_type, sign)
 	return made + employees(ctx)
+
+
+def party_rows(ctx, side: str) -> list[tuple[str, dict]]:
+	"""(key, row) for each open row of one aged report that is not an opening invoice.
+
+	The key is the transaction type and id and the party, because one QBO journal entry or deposit
+	can give rows for many parties. When one party has more rows in one transaction, they get a
+	sequence number in a fixed sort (date, then amount), so the key does not depend on the report
+	order. Limit: two rows of one party on one date sort by amount, so an edit that changes their
+	order between two runs can swap their keys."""
+	invoice_type = SIDES[side][0]
+	groups = {}
+	for row in ctx.data[side]:
+		# Invoices and bills with a positive balance are the opening invoices of the step before.
+		if not money(row["open_balance"]) or (row["type"] == invoice_type and row["open_balance"] > 0):
+			continue
+		base = f"aging-{side}-{row['type']}-{row['type_id']}-{row.get('party_id')}"
+		groups.setdefault(base, []).append(row)
+	keyed = []
+	for base, rows in groups.items():
+		rows.sort(key=lambda r: (r.get("date") or "", money(r["open_balance"])))
+		keyed += [(base if n == 0 else f"{base}-{n + 1}", row) for n, row in enumerate(rows)]
+	return keyed
 
 
 def post_row(ctx, row: dict, key: str, party_entity: str, party_type: str, sign: int) -> list[str]:

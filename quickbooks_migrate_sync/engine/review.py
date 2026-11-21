@@ -45,13 +45,16 @@ def send_to_review(
 	return doc.name
 
 
-def open_amounts(connection: str) -> list[dict]:
-	"""The detail of each open opening review item: party type, party, account, amount."""
+def open_amounts(connection: str, include_history: bool = False) -> list[dict]:
+	"""The detail of each open review item that has an amount. An item of the history import
+	(scope "history") is dated after the opening date, so only the checks as of today use it."""
 	rows = []
 	for detail in frappe.get_all(
 		"QuickBooks Review Item", filters={"connection": connection, "status": "Open"}, pluck="detail"
 	):
 		data = json.loads(detail or "{}")
-		if data.get("amount"):
+		if data.get("scope") == "history" and not include_history:
+			continue
+		if data.get("amount") or data.get("accounts"):
 			rows.append(data)
 	return rows

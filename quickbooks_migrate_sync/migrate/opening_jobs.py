@@ -16,6 +16,7 @@ from quickbooks_migrate_sync.migrate.jobs import (
 	release_after_commit,
 	take_lock,
 )
+from quickbooks_migrate_sync.migrate.masters import OPEN_STATUSES
 
 
 def queue(
@@ -50,6 +51,13 @@ def lost_lock(connection_name: str, step: str) -> None:
 	the reason, so the page shows it. When a newer chain holds the lock, the open runs are that
 	chain's, so they stay as they are."""
 	if frappe.cache.get_value(lock_key(connection_name)) is not None:
+		return
+	# With no open run, a newer chain has ended already: a new Failed run would be a false alert.
+	open_runs = frappe.db.exists(
+		"QuickBooks Sync Run",
+		{"connection": connection_name, "step": ("like", f"{step}%"), "status": ("in", OPEN_STATUSES)},
+	)
+	if not open_runs:
 		return
 	fail_runs(
 		connection_name,
@@ -95,8 +103,8 @@ def opening_job(
 	so a long opening never runs in one transaction, and a stopped chain continues where it was.
 	The last job marks the migration complete after its commit, then reconciles."""
 	from quickbooks_migrate_sync.api.client import QuickBooksClient
-	from quickbooks_migrate_sync.migrate.opening import STEP_NAMES, opening_dates, run_step
-	from quickbooks_migrate_sync.migrate.opening_data import read_opening
+	from quickbooks_migrate_sync.migrate.opening import STEP_NAMES, run_step
+	from quickbooks_migrate_sync.migrate.opening_data import read_migration
 
 	key = f"qbo_opening_data:{connection_name}"
 	if chain and not refresh_lock(connection_name, chain):
@@ -106,7 +114,7 @@ def opening_job(
 		connection = frappe.get_doc("QuickBooks Connection", connection_name)
 		data = frappe.cache.get_value(key) if step or part else None
 		if data is None:
-			data = read_opening(QuickBooksClient(connection), *opening_dates(connection))
+			data = read_migration(QuickBooksClient(connection), connection)
 			frappe.cache.set_value(key, data, expires_in_sec=6 * 3600)
 		_run, more = run_step(connection, data, STEP_NAMES[step], SLICE)
 		if more:
@@ -171,13 +179,7 @@ def reconcile_state(connection) -> dict:
 		order_by="creation desc",
 		as_dict=True,
 	)
-	opening = frappe.get_all(
-		"QuickBooks Sync Run",
-		filters={"connection": connection.name, "step": ("like", "opening:%"), "status": "Completed"},
-		fields=["step", "records_created", "creation"],
-		order_by="creation desc",
-		limit=10,
-	)
+	opening = opening_totals(connection)
 	return {
 		"reconciliation": json.loads(detail.detail) if detail else None,
 		"reconciled_on": detail.creation if detail else None,
@@ -186,3 +188,36 @@ def reconcile_state(connection) -> dict:
 		"job_running": masters_job_running(connection.name),
 		"failure": last_failure(connection.name),
 	}
+
+
+def opening_totals(connection) -> list[dict]:
+	"""One row for each opening step, in step order: the totals of all its completed runs. The
+	history step shows only with a history start date (D5)."""
+	from quickbooks_migrate_sync.migrate.opening import STEP_NAMES
+
+	rows = []
+	for step in STEP_NAMES:
+		if step == "history" and not connection.history_start_date:
+			continue
+		runs = frappe.get_all(
+			"QuickBooks Sync Run",
+			# A running step shows its progress so far.
+			filters={
+				"connection": connection.name,
+				"step": f"opening:{step}",
+				"status": ("in", ("Completed", "Running")),
+			},
+			fields=["records_created", "records_in_review", "detail"],
+			order_by="creation desc",
+		)
+		if runs:
+			rows.append(
+				{
+					"step": f"opening:{step}",
+					"records_created": sum(r.records_created or 0 for r in runs),
+					"records_in_review": sum(r.records_in_review or 0 for r in runs),
+					# The newest run's warnings (the history import notes what it cannot read).
+					"warnings": frappe.parse_json(runs[0].detail or "{}").get("warnings") or [],
+				}
+			)
+	return rows

@@ -80,3 +80,35 @@ register(
 	module=M + "item.inbound",
 	order_key=60,
 )
+
+# Transactions (phase 5, SPEC 6.2, D27). Inbound only until phase 7. The history import reads them
+# in the order of migrate/history_data.HISTORY_ENTITIES; the order keys keep the same sequence.
+T = "quickbooks_migrate_sync.mappers.transactions."
+PARTIES = ("Customer", "Vendor", "Item", "Account", "TaxCode", "Class", "Department", "PaymentMethod")
+TRANSACTIONS = (
+	("Estimate", "Quotation", "sales.estimate"),
+	("PurchaseOrder", "Purchase Order", "purchases.purchase_order"),
+	("Bill", "Purchase Invoice", "purchases.bill"),
+	("VendorCredit", "Purchase Invoice", "purchases.vendor_credit"),
+	("Purchase", "Purchase Invoice", "purchases.purchase"),
+	("Invoice", "Sales Invoice", "sales.invoice"),
+	("SalesReceipt", "Sales Invoice", "sales.sales_receipt"),
+	("CreditMemo", "Sales Invoice", "sales.credit_memo"),
+	("RefundReceipt", "Sales Invoice", "sales.refund_receipt"),
+	("JournalEntry", "Journal Entry", "journals.journal_entry"),
+	("InventoryAdjustment", "Stock Reconciliation", "journals.inventory_adjustment"),
+	("Payment", "Payment Entry", "payments.payment"),
+	("BillPayment", "Payment Entry", "payments.bill_payment"),
+	("Transfer", "Payment Entry", "journals.transfer"),
+	("CreditCardPayment", "Payment Entry", "journals.credit_card_payment"),
+	("Deposit", "Journal Entry", "journals.deposit"),
+)
+for n, (entity, doctype, function) in enumerate(TRANSACTIONS):
+	register(
+		entity=entity,
+		doctype=doctype,
+		depends_on=PARTIES,
+		module=T + function,
+		kind="transaction",
+		order_key=100 + n,
+	)

@@ -1,0 +1,109 @@
+"""The transaction tax of an imported QBO record (D21, D35).
+
+Each QBO tax line becomes an "Actual" row on the account that QBO posts the rate to, so ERPNext
+keeps the QBO tax amount. The account of a rate comes from its Tax Map row (the app keeps it when
+it builds the template), else from the template row with the rate's name, else from a template
+with one row. A code with no mapping, or a rate with no account, holds the document in review.
+"""
+
+import frappe
+from frappe import _
+
+from quickbooks_migrate_sync.engine.mapper import ref_value
+from quickbooks_migrate_sync.mappers.transactions.base import (
+	TAX_NOT_MAPPED,
+	ReviewNeeded,
+	default_cost_center,
+	money,
+)
+
+TEMPLATES = {
+	"Sales": ("sales_template", "Sales Taxes and Charges Template"),
+	"Purchase": ("purchase_template", "Purchase Taxes and Charges Template"),
+}
+
+
+def tax_map_of(ctx, code: str | None):
+	return frappe.db.get_value(
+		"QuickBooks Tax Map",
+		{"connection": ctx.connection.name, "qbo_tax_code_id": code},
+		["name", "status", "sales_template", "purchase_template", "qbo_rates", "qbo_tax_code_name"],
+		as_dict=True,
+	)
+
+
+def rate_accounts(tax_map, side: str) -> dict:
+	"""QBO rate id to ERPNext account, for the rates of one side."""
+	field, doctype = TEMPLATES[side]
+	rates = [r for r in frappe.parse_json((tax_map or {}).get("qbo_rates") or "[]") if r.get("side") == side]
+	accounts = {r["id"]: r["account"] for r in rates if r.get("account")}
+	template = tax_map and tax_map.get(field)
+	if template and len(accounts) < len(rates):
+		rows = frappe.get_all(
+			"Sales Taxes and Charges" if side == "Sales" else "Purchase Taxes and Charges",
+			filters={"parent": template, "parenttype": doctype},
+			fields=["account_head", "description"],
+		)
+		for rate in rates:
+			named = [row.account_head for row in rows if row.description == rate.get("name")]
+			if rate["id"] not in accounts and (named or (len(rows) == 1 and len(rates) == 1)):
+				accounts[rate["id"]] = (named or [rows[0].account_head])[0]
+	return accounts
+
+
+def tax_lines(record: dict) -> list[dict]:
+	return [
+		line for line in (record.get("TxnTaxDetail") or {}).get("TaxLine") or [] if money(line.get("Amount"))
+	]
+
+
+def tax_rows(ctx, record: dict, side: str = "Sales") -> tuple[str | None, list[dict]]:
+	"""(template, tax rows) of a QBO transaction tax."""
+	lines = tax_lines(record)
+	if not lines:
+		return None, []
+	code = ref_value((record.get("TxnTaxDetail") or {}).get("TxnTaxCodeRef"))
+	tax_map = tax_map_of(ctx, code)
+	field = TEMPLATES[side][0]
+	if not tax_map or tax_map.status != "Mapped" or not tax_map.get(field):
+		raise ReviewNeeded(
+			TAX_NOT_MAPPED,
+			_("The QuickBooks tax code {0} has no mapping, so map it in the Mapping step.").format(
+				(tax_map or {}).get("qbo_tax_code_name") or code
+			),
+			detail={"tax_code": code},
+		)
+	accounts = rate_accounts(tax_map, side)
+	rows = []
+	for line in lines:
+		rate_id = ref_value((line.get("TaxLineDetail") or {}).get("TaxRateRef"))
+		if not accounts.get(rate_id):
+			raise ReviewNeeded(
+				TAX_NOT_MAPPED,
+				_("The QuickBooks tax rate {0} has no account in the template {1}.").format(
+					rate_id, tax_map.get(field)
+				),
+			)
+		rows.append(
+			{
+				"charge_type": "Actual",
+				"account_head": accounts[rate_id],
+				"description": (line.get("TaxLineDetail") or {}).get("TaxRateRef", {}).get("name")
+				or accounts[rate_id],
+				"tax_amount": money(line.get("Amount")),
+				"cost_center": default_cost_center(ctx),
+			}
+		)
+	return tax_map.get(field), rows
+
+
+def review_tax(ctx, record: dict, side: str = "Sales") -> list[tuple[str, float]]:
+	"""(account, amount) of each tax line for a review item, also when the code is not mapped."""
+	tax_map = tax_map_of(ctx, ref_value((record.get("TxnTaxDetail") or {}).get("TxnTaxCodeRef")))
+	accounts = rate_accounts(tax_map, side) if tax_map else {}
+	result = []
+	for line in tax_lines(record):
+		account = accounts.get(ref_value((line.get("TaxLineDetail") or {}).get("TaxRateRef")))
+		if account:
+			result.append((account, money(line.get("Amount"))))
+	return result

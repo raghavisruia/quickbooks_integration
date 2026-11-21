@@ -67,6 +67,11 @@ class QuickBooksClient:
 	def query(self, statement: str) -> dict:
 		return self.request("GET", "query", params={"query": statement}, metered=True, entity="query")
 
+	def cdc(self, entities: list[str], changed_since: str) -> dict:
+		"""Change data capture: the records of these entities changed since a time (SPEC 5.3)."""
+		params = {"entities": ",".join(entities), "changedSince": changed_since}
+		return self.request("GET", "cdc", params=params, metered=True, entity="cdc")
+
 	def report(self, report_name: str, params: dict | None = None) -> dict:
 		"""Read a report on the accrual basis (SPEC 5.7). Any other basis raises an error."""
 		params = {**(params or {}), "accounting_method": ACCOUNTING_METHOD}

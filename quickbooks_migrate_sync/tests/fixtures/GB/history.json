@@ -1,0 +1,2722 @@
+{
+ "scenario": "history",
+ "region": "GB",
+ "synthetic": false,
+ "recorded_on": "2026-11-21 04:43:48",
+ "interactions": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from Estimate where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae1b-089a20ef45f2aca001f5a3c0"
+    },
+    "body": {
+     "QueryResponse": {},
+     "time": "2026-11-21T06:43:39.316-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from PurchaseOrder where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae1b-3792b4837f3167ff0fa50699"
+    },
+    "body": {
+     "QueryResponse": {},
+     "time": "2026-11-21T06:43:39.776-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from Bill where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae1c-4904c5e512e9efee22d08bd9"
+    },
+    "body": {
+     "QueryResponse": {},
+     "time": "2026-11-21T06:43:40.212-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from VendorCredit where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae1c-769205253727cea258b3edba"
+    },
+    "body": {
+     "QueryResponse": {},
+     "time": "2026-11-21T06:43:40.608-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from Purchase where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae1c-7e1b99dd7346215d2025edfc"
+    },
+    "body": {
+     "QueryResponse": {
+      "Purchase": [
+       {
+        "AccountRef": {
+         "value": "81",
+         "name": "Current"
+        },
+        "PaymentType": "Check",
+        "EntityRef": {
+         "value": "53",
+         "name": "Bank of AnyCity",
+         "type": "Vendor"
+        },
+        "TotalAmt": 471.78,
+        "PrintStatus": "NotSet",
+        "GlobalTaxCalculation": "TaxExcluded",
+        "PurchaseEx": {
+         "any": [
+          {
+           "name": "{http://schema.intuit.com/finance/v3}NameValue",
+           "declaredType": "com.intuit.schema.finance.v3.NameValue",
+           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+           "value": {
+            "Name": "TxnType",
+            "Value": "3"
+           },
+           "nil": false,
+           "globalScope": true,
+           "typeSubstituted": false
+          }
+         ]
+        },
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "139",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-03-18T01:08:41-07:00",
+         "LastUpdatedTime": "2026-03-18T15:22:43-07:00"
+        },
+        "DocNumber": "2036",
+        "TxnDate": "2026-11-04",
+        "CurrencyRef": {
+         "value": "GBP",
+         "name": "British Pound Sterling"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Id": "1",
+          "Description": "interest exp on loan",
+          "Amount": 95.0,
+          "DetailType": "AccountBasedExpenseLineDetail",
+          "AccountBasedExpenseLineDetail": {
+           "AccountRef": {
+            "value": "28",
+            "name": "Interest expense"
+           },
+           "BillableStatus": "NotBillable",
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "Description": "principal",
+          "Amount": 376.78,
+          "DetailType": "AccountBasedExpenseLineDetail",
+          "AccountBasedExpenseLineDetail": {
+           "AccountRef": {
+            "value": "63",
+            "name": "Note Payable"
+           },
+           "BillableStatus": "NotBillable",
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ]
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1
+     },
+     "time": "2026-11-21T06:43:41.036-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from Invoice where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae1d-248970c828259adf39e3e43f"
+    },
+    "body": {
+     "QueryResponse": {
+      "Invoice": [
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "70",
+        "SyncToken": "4",
+        "MetaData": {
+         "CreateTime": "2026-03-17T11:32:00-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749310153"
+         },
+         "LastUpdatedTime": "2026-03-17T11:33:25-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1003",
+        "TxnDate": "2026-11-04",
+        "CurrencyRef": {
+         "value": "GBP",
+         "name": "British Pound Sterling"
+        },
+        "ExchangeRate": 1,
+        "LinkedTxn": [
+         {
+          "TxnId": "64",
+          "TxnType": "ReimburseCharge"
+         },
+         {
+          "TxnId": "65",
+          "TxnType": "ReimburseCharge"
+         },
+         {
+          "TxnId": "67",
+          "TxnType": "ReimburseCharge"
+         },
+         {
+          "TxnId": "69",
+          "TxnType": "ReimburseCharge"
+         },
+         {
+          "TxnId": "63",
+          "TxnType": "ReimburseCharge"
+         },
+         {
+          "TxnId": "71",
+          "TxnType": "Payment"
+         }
+        ],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Retreat - platinum level",
+          "Amount": 5000.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "15",
+            "name": "Retreat:Platinum retreat"
+           },
+           "UnitPrice": 5000,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "44",
+            "name": "Sales"
+           },
+           "TaxCodeRef": {
+            "value": "3"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Promotional items -- pens engraved",
+          "Amount": 100.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "64",
+            "TxnType": "ReimburseCharge",
+            "TxnLineId": "1"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ServiceDate": "2026-10-12",
+           "ItemRef": {
+            "value": "13",
+            "name": "Promotional items:Pens"
+           },
+           "UnitPrice": 4,
+           "MarkupInfo": {
+            "PercentBased": true,
+            "Value": 100.0,
+            "Percent": 100,
+            "MarkUpIncomeAccountRef": {
+             "value": "68",
+             "name": "Billable Expenses Income"
+            }
+           },
+           "Qty": 25,
+           "ItemAccountRef": {
+            "value": "68",
+            "name": "Billable Expenses Income"
+           },
+           "TaxCodeRef": {
+            "value": "3"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "3",
+          "LineNum": 3,
+          "Description": "100% markup for Promotional items -- pens engraved",
+          "Amount": 100.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "64",
+            "TxnType": "ReimburseCharge",
+            "TxnLineId": "2"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ServiceDate": "2026-10-12",
+           "MarkupInfo": {
+            "PercentBased": true,
+            "Value": 100.0,
+            "Percent": 100,
+            "MarkUpIncomeAccountRef": {
+             "value": "72",
+             "name": "Markup"
+            }
+           },
+           "ItemAccountRef": {
+            "value": "72",
+            "name": "Markup"
+           },
+           "TaxCodeRef": {
+            "value": "3"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "4",
+          "LineNum": 4,
+          "Description": "Promotional items - engraved padfolios",
+          "Amount": 187.5,
+          "LinkedTxn": [
+           {
+            "TxnId": "63",
+            "TxnType": "ReimburseCharge",
+            "TxnLineId": "1"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ServiceDate": "2026-10-12",
+           "ItemRef": {
+            "value": "10",
+            "name": "Promotional items:Pad folios"
+           },
+           "UnitPrice": 7.5,
+           "MarkupInfo": {
+            "PercentBased": true,
+            "Value": 187.5,
+            "Percent": 100,
+            "MarkUpIncomeAccountRef": {
+             "value": "68",
+             "name": "Billable Expenses Income"
+            }
+           },
+           "Qty": 25,
+           "ItemAccountRef": {
+            "value": "68",
+            "name": "Billable Expenses Income"
+           },
+           "TaxCodeRef": {
+            "value": "3"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "5",
+          "LineNum": 5,
+          "Description": "100% markup for Promotional items - engraved padfolios",
+          "Amount": 187.5,
+          "LinkedTxn": [
+           {
+            "TxnId": "63",
+            "TxnType": "ReimburseCharge",
+            "TxnLineId": "2"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ServiceDate": "2026-10-12",
+           "MarkupInfo": {
+            "PercentBased": true,
+            "Value": 187.5,
+            "Percent": 100,
+            "MarkUpIncomeAccountRef": {
+             "value": "72",
+             "name": "Markup"
+            }
+           },
+           "ItemAccountRef": {
+            "value": "72",
+            "name": "Markup"
+           },
+           "TaxCodeRef": {
+            "value": "3"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "6",
+          "LineNum": 6,
+          "Description": "promotional items -- misc engraved items",
+          "Amount": 83.25,
+          "LinkedTxn": [
+           {
+            "TxnId": "65",
+            "TxnType": "ReimburseCharge",
+            "TxnLineId": "1"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ServiceDate": "2026-10-12",
+           "ItemRef": {
+            "value": "12",
+            "name": "Promotional items:Misc"
+           },
+           "UnitPrice": 3.33,
+           "MarkupInfo": {
+            "PercentBased": true,
+            "Value": 83.25,
+            "Percent": 100,
+            "MarkUpIncomeAccountRef": {
+             "value": "68",
+             "name": "Billable Expenses Income"
+            }
+           },
+           "Qty": 25,
+           "ItemAccountRef": {
+            "value": "68",
+            "name": "Billable Expenses Income"
+           },
+           "TaxCodeRef": {
+            "value": "3"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "7",
+          "LineNum": 7,
+          "Description": "100% markup for promotional items -- misc engraved items",
+          "Amount": 83.25,
+          "LinkedTxn": [
+           {
+            "TxnId": "65",
+            "TxnType": "ReimburseCharge",
+            "TxnLineId": "2"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ServiceDate": "2026-10-12",
+           "MarkupInfo": {
+            "PercentBased": true,
+            "Value": 83.25,
+            "Percent": 100,
+            "MarkUpIncomeAccountRef": {
+             "value": "72",
+             "name": "Markup"
+            }
+           },
+           "ItemAccountRef": {
+            "value": "72",
+            "name": "Markup"
+           },
+           "TaxCodeRef": {
+            "value": "3"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "8",
+          "LineNum": 8,
+          "Description": "Venue Rental",
+          "Amount": 1000.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "69",
+            "TxnType": "ReimburseCharge",
+            "TxnLineId": "1"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ServiceDate": "2026-10-26",
+           "ItemRef": {
+            "value": "20",
+            "name": "General services:Venue Rental"
+           },
+           "UnitPrice": 1000,
+           "MarkupInfo": {
+            "PercentBased": true,
+            "Value": 1000.0,
+            "Percent": 20,
+            "MarkUpIncomeAccountRef": {
+             "value": "68",
+             "name": "Billable Expenses Income"
+            }
+           },
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "68",
+            "name": "Billable Expenses Income"
+           },
+           "TaxCodeRef": {
+            "value": "3"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "9",
+          "LineNum": 9,
+          "Description": "20% markup for Venue Rental",
+          "Amount": 200.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "69",
+            "TxnType": "ReimburseCharge",
+            "TxnLineId": "2"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ServiceDate": "2026-10-26",
+           "MarkupInfo": {
+            "PercentBased": true,
+            "Value": 200.0,
+            "Percent": 20,
+            "MarkUpIncomeAccountRef": {
+             "value": "72",
+             "name": "Markup"
+            }
+           },
+           "ItemAccountRef": {
+            "value": "72",
+            "name": "Markup"
+           },
+           "TaxCodeRef": {
+            "value": "3"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "12",
+          "LineNum": 10,
+          "Description": "Catering -- food & beverage",
+          "Amount": 1062.5,
+          "LinkedTxn": [
+           {
+            "TxnId": "67",
+            "TxnType": "ReimburseCharge",
+            "TxnLineId": "1"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ServiceDate": "2026-10-26",
+           "ItemRef": {
+            "value": "3",
+            "name": "General services:Catering"
+           },
+           "UnitPrice": 42.5,
+           "MarkupInfo": {
+            "PercentBased": true,
+            "Value": 1062.5,
+            "Percent": 20,
+            "MarkUpIncomeAccountRef": {
+             "value": "68",
+             "name": "Billable Expenses Income"
+            }
+           },
+           "Qty": 25,
+           "ItemAccountRef": {
+            "value": "68",
+            "name": "Billable Expenses Income"
+           },
+           "TaxCodeRef": {
+            "value": "3"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "13",
+          "LineNum": 11,
+          "Description": "20% markup for Catering -- food & beverage",
+          "Amount": 212.5,
+          "LinkedTxn": [
+           {
+            "TxnId": "67",
+            "TxnType": "ReimburseCharge",
+            "TxnLineId": "2"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ServiceDate": "2026-10-26",
+           "MarkupInfo": {
+            "PercentBased": true,
+            "Value": 212.5,
+            "Percent": 20,
+            "MarkUpIncomeAccountRef": {
+             "value": "72",
+             "name": "Markup"
+            }
+           },
+           "ItemAccountRef": {
+            "value": "72",
+            "name": "Markup"
+           },
+           "TaxCodeRef": {
+            "value": "3"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 8216.5,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 1643.3,
+         "TaxLine": [
+          {
+           "Amount": 1643.3,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "4"
+            },
+            "PercentBased": true,
+            "TaxPercent": 20,
+            "NetAmountTaxable": 8216.5
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "62",
+         "name": "Oxon - Retreat 2014"
+        },
+        "BillAddr": {
+         "Id": "62",
+         "Line1": "Oxon",
+         "City": "Oxon",
+         "PostalCode": "OX23 2JE",
+         "Lat": "INVALID",
+         "Long": "INVALID"
+        },
+        "ShipAddr": {
+         "Id": "62",
+         "Line1": "Oxon",
+         "City": "Oxon",
+         "PostalCode": "OX23 2JE",
+         "Lat": "INVALID",
+         "Long": "INVALID"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3"
+        },
+        "DueDate": "2026-11-18",
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 9859.8,
+        "HomeTotalAmt": 9859.8,
+        "PrintStatus": "NotSet",
+        "EmailStatus": "NotSet",
+        "Balance": 0,
+        "HomeBalance": 0
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1,
+      "totalCount": 1
+     },
+     "time": "2026-11-21T06:43:41.622-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from SalesReceipt where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae1e-60d433bd5046b7cf25b2950b"
+    },
+    "body": {
+     "QueryResponse": {},
+     "time": "2026-11-21T06:43:42.224-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from CreditMemo where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae1e-7b1064ce19c0efde19863fab"
+    },
+    "body": {
+     "QueryResponse": {},
+     "time": "2026-11-21T06:43:42.674-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from RefundReceipt where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae1f-49a082f55d4303f723af15d0"
+    },
+    "body": {
+     "QueryResponse": {},
+     "time": "2026-11-21T06:43:43.130-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from JournalEntry where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae1f-7776461d27cbbed654a39b0e"
+    },
+    "body": {
+     "QueryResponse": {},
+     "time": "2026-11-21T06:43:43.575-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/cdc",
+    "query": {
+     "entities": "InventoryAdjustment",
+     "changedSince": "2026-10-31T00:00:00",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae1f-50064bb74ec87f93434b4e07"
+    },
+    "body": {
+     "CDCResponse": [
+      {
+       "QueryResponse": [
+        {}
+       ]
+      }
+     ],
+     "time": "2026-11-21T06:43:44.121-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from Payment where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae20-43e6c0bd216742481490ff4f"
+    },
+    "body": {
+     "QueryResponse": {
+      "Payment": [
+       {
+        "CustomerRef": {
+         "value": "10",
+         "name": "Lew Plumbing"
+        },
+        "DepositToAccountRef": {
+         "value": "81"
+        },
+        "TotalAmt": 3970.2,
+        "UnappliedAmt": 0,
+        "ProcessPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "105",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-03-17T12:42:08-07:00",
+         "LastUpdatedTime": "2026-03-17T12:42:08-07:00"
+        },
+        "TxnDate": "2026-11-09",
+        "CurrencyRef": {
+         "value": "GBP",
+         "name": "British Pound Sterling"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Amount": 3970.2,
+          "LinkedTxn": [
+           {
+            "TxnId": "104",
+            "TxnType": "Invoice"
+           }
+          ],
+          "LineEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnId",
+              "Value": "104"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            },
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnOpenBalance",
+              "Value": "3970.20"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            },
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnReferenceNumber",
+              "Value": "1007"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "CustomerRef": {
+         "value": "62",
+         "name": "Oxon - Retreat 2014"
+        },
+        "DepositToAccountRef": {
+         "value": "81"
+        },
+        "TotalAmt": 9859.8,
+        "UnappliedAmt": 0,
+        "ProcessPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "71",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-03-17T11:33:25-07:00",
+         "LastUpdatedTime": "2026-03-17T11:33:25-07:00"
+        },
+        "TxnDate": "2026-11-19",
+        "CurrencyRef": {
+         "value": "GBP",
+         "name": "British Pound Sterling"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Amount": 9859.8,
+          "LinkedTxn": [
+           {
+            "TxnId": "70",
+            "TxnType": "Invoice"
+           }
+          ],
+          "LineEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnId",
+              "Value": "70"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            },
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnOpenBalance",
+              "Value": "9859.80"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            },
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "txnReferenceNumber",
+              "Value": "1003"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 2
+     },
+     "time": "2026-11-21T06:43:44.472-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from BillPayment where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae20-108b51342cba88a6705455e9"
+    },
+    "body": {
+     "QueryResponse": {},
+     "time": "2026-11-21T06:43:44.934-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from Transfer where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json;charset=UTF-8",
+     "intuit_tid": "1-6b01ae21-4c9191762e154f6f2f6967f8"
+    },
+    "body": {
+     "QueryResponse": {},
+     "time": "2026-11-21T06:43:45.542-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from CreditCardPayment where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae21-485936d50ac3fbbc743a8e43"
+    },
+    "body": {
+     "QueryResponse": {},
+     "time": "2026-11-21T06:43:45.938-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/query",
+    "query": {
+     "query": "select * from Deposit where TxnDate > '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae22-22416c403f54446e7671e330"
+    },
+    "body": {
+     "QueryResponse": {},
+     "time": "2026-11-21T06:43:46.368-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/reports/TrialBalance",
+    "query": {
+     "start_date": "2026-01-01",
+     "end_date": "2026-11-21",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae22-778e6e2b44562b4f68225b9d"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T06:43:46-08:00",
+      "ReportName": "TrialBalance",
+      "ReportBasis": "Accrual",
+      "StartPeriod": "2026-01-01",
+      "EndPeriod": "2026-11-21",
+      "SummarizeColumnsBy": "Total",
+      "Currency": "GBP",
+      "Option": [
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "",
+        "ColType": "Account"
+       },
+       {
+        "ColTitle": "Debit",
+        "ColType": "Money"
+       },
+       {
+        "ColTitle": "Credit",
+        "ColType": "Money"
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "ColData": [
+         {
+          "value": "Current",
+          "id": "81"
+         },
+         {
+          "value": "54458.25"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Debtors",
+          "id": "70"
+         },
+         {
+          "value": "3240.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Debtors - USD",
+          "id": "80"
+         },
+         {
+          "value": "30620.82"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Stock Asset",
+          "id": "65"
+         },
+         {
+          "value": "8411.93"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Accumulated Depreciation",
+          "id": "3"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "399.96"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Furniture and Equipment",
+          "id": "5"
+         },
+         {
+          "value": "2750.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Creditors",
+          "id": "71"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "5670.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Creditors - HKD",
+          "id": "74"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "0.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Visa Credit Card",
+          "id": "57"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "2077.60"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "VAT Control",
+          "id": "53"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "1590.01"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "VAT Suspense",
+          "id": "54"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "0.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Note Payable",
+          "id": "63"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "19348.30"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Opening Balance Equity",
+          "id": "55"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "29498.01"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Owner's Equity:Owner's Equity - Contributions",
+          "id": "61"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "25500.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Owner's Equity:Owner's Equity - Draws",
+          "id": "62"
+         },
+         {
+          "value": "1000.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Retained Earnings",
+          "id": "2"
+         },
+         {
+          "value": "517.49"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Billable Expenses Income",
+          "id": "68"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "45089.50"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Markup",
+          "id": "72"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "8991.75"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Sales",
+          "id": "44"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "15244.91"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Sales of Product Income",
+          "id": "66"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "9747.45"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Services",
+          "id": "1"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "1200.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Cost of sales",
+          "id": "67"
+         },
+         {
+          "value": "4875.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Cost of Sales - billable expenses",
+          "id": "69"
+         },
+         {
+          "value": "34577.21"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Depreciation Expense",
+          "id": "18"
+         },
+         {
+          "value": "299.97"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Dues and Subscriptions",
+          "id": "19"
+         },
+         {
+          "value": "650.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Insurance Expense-General Liability Insurance",
+          "id": "22"
+         },
+         {
+          "value": "3500.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Interest expense",
+          "id": "28"
+         },
+         {
+          "value": "1330.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Janitorial Expense",
+          "id": "30"
+         },
+         {
+          "value": "404.83"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Rent Expense",
+          "id": "41"
+         },
+         {
+          "value": "15000.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Utilities:Utilities - Electric & Gas",
+          "id": "58"
+         },
+         {
+          "value": "2080.99"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Utilities:Utilities - Water",
+          "id": "59"
+         },
+         {
+          "value": "661.28"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Exchange Gain or Loss",
+          "id": "52"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "20.28"
+         }
+        ]
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": "164377.77"
+          },
+          {
+           "value": "164377.77"
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/reports/InventoryValuationSummary",
+    "query": {
+     "start_date": "2026-11-21",
+     "end_date": "2026-11-21",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae23-3a997b6073f58adb08093a9d"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T06:43:47-08:00",
+      "ReportName": "InventoryValuationSummary",
+      "StartPeriod": "2026-11-21",
+      "EndPeriod": "2026-11-21",
+      "Currency": "GBP",
+      "Option": [
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "",
+        "ColType": "ProductsAndService"
+       },
+       {
+        "ColTitle": "SKU",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "Item/ItemSKU"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Qty",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "Quantity"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Asset Value",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "HomeAmount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Calc. Avg",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "AvgCost"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "General services"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "Header": {
+            "ColData": [
+             {
+              "value": "Badges"
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             }
+            ]
+           },
+           "Rows": {
+            "Row": [
+             {
+              "ColData": [
+               {
+                "value": "Name Badges",
+                "id": "18"
+               },
+               {
+                "value": "NB-8566"
+               },
+               {
+                "value": "5000"
+               },
+               {
+                "value": "7500.00"
+               },
+               {
+                "value": "1.50"
+               }
+              ],
+              "type": "Data"
+             }
+            ]
+           },
+           "Summary": {
+            "ColData": [
+             {
+              "value": "Total Badges"
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": "5000"
+             },
+             {
+              "value": "7500.00"
+             },
+             {
+              "value": "1.50"
+             }
+            ]
+           },
+           "type": "Section"
+          },
+          {
+           "ColData": [
+            {
+             "value": "Guest Book",
+             "id": "17"
+            },
+            {
+             "value": "GB-8100"
+            },
+            {
+             "value": "20"
+            },
+            {
+             "value": "250.00"
+            },
+            {
+             "value": "12.50"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "Water Bottles",
+             "id": "19"
+            },
+            {
+             "value": "WB-487"
+            },
+            {
+             "value": "1000"
+            },
+            {
+             "value": "5000.00"
+            },
+            {
+             "value": "5.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total General services"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "6020"
+          },
+          {
+           "value": "12750.00"
+          },
+          {
+           "value": "2.12"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "6020"
+          },
+          {
+           "value": "12750.00"
+          },
+          {
+           "value": "2.12"
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/reports/AgedReceivableDetail",
+    "query": {
+     "report_date": "2026-11-21",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae23-3ea8fbb851b0787043df373b"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T06:43:48-08:00",
+      "ReportName": "AgedReceivableDetail",
+      "EndPeriod": "2026-11-21",
+      "Currency": "GBP",
+      "Option": [
+       {
+        "Name": "report_date",
+        "Value": "2026-11-21"
+       },
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "tx_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Transaction Type",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "txn_type"
+         }
+        ]
+       },
+       {
+        "ColTitle": "No.",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "doc_num"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Customer",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "cust_name"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Location",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "dept_name"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Due Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "due_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Amount",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_home_amount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Open Balance",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_home_open_bal"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "91 or more days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-02-04"
+            },
+            {
+             "value": "Invoice",
+             "id": "126"
+            },
+            {
+             "value": "1011"
+            },
+            {
+             "value": "Benjamin Yeung",
+             "id": "3"
+            },
+            {
+             "value": "",
+             "id": ""
+            },
+            {
+             "value": "2026-03-06"
+            },
+            {
+             "value": "960.00"
+            },
+            {
+             "value": "960.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-03-06"
+            },
+            {
+             "value": "Invoice",
+             "id": "145"
+            },
+            {
+             "value": "1012"
+            },
+            {
+             "value": "Jordan Burgess",
+             "id": "16"
+            },
+            {
+             "value": "",
+             "id": ""
+            },
+            {
+             "value": "2026-04-05"
+            },
+            {
+             "value": "480.00"
+            },
+            {
+             "value": "480.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-03-06"
+            },
+            {
+             "value": "Invoice",
+             "id": "146"
+            },
+            {
+             "value": "1013"
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": "",
+             "id": ""
+            },
+            {
+             "value": "2026-04-05"
+            },
+            {
+             "value": "1800.00"
+            },
+            {
+             "value": "1800.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-03-16"
+            },
+            {
+             "value": "Invoice",
+             "id": "124"
+            },
+            {
+             "value": "1009"
+            },
+            {
+             "value": "Abercrombie International Group",
+             "id": "67"
+            },
+            {
+             "value": "",
+             "id": ""
+            },
+            {
+             "value": "2026-04-15"
+            },
+            {
+             "value": "30620.82"
+            },
+            {
+             "value": "30620.82"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 91 or more days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "33860.82"
+          },
+          {
+           "value": "33860.82"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "33860.82"
+          },
+          {
+           "value": "33860.82"
+          }
+         ]
+        },
+        "type": "Section"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/reports/AgedPayableDetail",
+    "query": {
+     "report_date": "2026-11-21",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b01ae24-5d9d2d4b2b494bd044aa8594"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T06:43:48-08:00",
+      "ReportName": "AgedPayableDetail",
+      "EndPeriod": "2026-11-21",
+      "Currency": "GBP",
+      "Option": [
+       {
+        "Name": "report_date",
+        "Value": "2026-11-21"
+       },
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "tx_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Transaction Type",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "txn_type"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Num",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "doc_num"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Location",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "dept_name"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Due Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "due_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Past Due",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "past_due"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Amount",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_neg_home_amount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Open Balance",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_neg_home_open_bal"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Vendor",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "vend_name"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "91 or more days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-02-04"
+            },
+            {
+             "value": "Bill",
+             "id": "131"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "",
+             "id": ""
+            },
+            {
+             "value": "2026-02-18"
+            },
+            {
+             "value": "276"
+            },
+            {
+             "value": "540.00"
+            },
+            {
+             "value": "540.00"
+            },
+            {
+             "value": "Kristina Gibson",
+             "id": "37"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-02-12"
+            },
+            {
+             "value": "Bill",
+             "id": "133"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "",
+             "id": ""
+            },
+            {
+             "value": "2026-02-18"
+            },
+            {
+             "value": "276"
+            },
+            {
+             "value": "240.00"
+            },
+            {
+             "value": "240.00"
+            },
+            {
+             "value": "Jennifer Hargreaves",
+             "id": "34"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-05-28"
+            },
+            {
+             "value": "Bill",
+             "id": "175"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "",
+             "id": ""
+            },
+            {
+             "value": "2026-05-28"
+            },
+            {
+             "value": "177"
+            },
+            {
+             "value": "1500.00"
+            },
+            {
+             "value": "1500.00"
+            },
+            {
+             "value": "Cass Hayden",
+             "id": "27"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-06-06"
+            },
+            {
+             "value": "Bill",
+             "id": "177"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "",
+             "id": ""
+            },
+            {
+             "value": "2026-06-06"
+            },
+            {
+             "value": "168"
+            },
+            {
+             "value": "390.00"
+            },
+            {
+             "value": "390.00"
+            },
+            {
+             "value": "Organization of Outstanding Event Planners",
+             "id": "54"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-06-28"
+            },
+            {
+             "value": "Bill",
+             "id": "180"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "",
+             "id": ""
+            },
+            {
+             "value": "2026-06-28"
+            },
+            {
+             "value": "146"
+            },
+            {
+             "value": "1500.00"
+            },
+            {
+             "value": "1500.00"
+            },
+            {
+             "value": "Mark Howard",
+             "id": "41"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-06-30"
+            },
+            {
+             "value": "Bill",
+             "id": "181"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "",
+             "id": ""
+            },
+            {
+             "value": "2026-06-30"
+            },
+            {
+             "value": "144"
+            },
+            {
+             "value": "1500.00"
+            },
+            {
+             "value": "1500.00"
+            },
+            {
+             "value": "Mark Howard",
+             "id": "41"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 91 or more days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "5670.00"
+          },
+          {
+           "value": "5670.00"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "5670.00"
+          },
+          {
+           "value": "5670.00"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

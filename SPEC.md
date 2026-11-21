@@ -134,7 +134,7 @@ These decisions come from the owner. They are final for version 1.
 | App | `apps/quickbooks_migrate_sync`, branch `develop`, installed on the site |
 | Site | `quickbooks.localhost`, port 8012, MariaDB |
 | Versions | Frappe 16.60, ERPNext 16.60, Python 3.14 |
-| Second site | `quickbooks-taxjar.localhost`: Frappe, ERPNext, the app, and `taxjar_integration`. Use it only for the TaxJar scenarios. Tests are enabled. It has no sandbox keys, so use the replay transport there. |
+| Second site | `quickbooks-taxjar.localhost`: Frappe, ERPNext, the app, and `taxjar_integration`. Use it only for the TaxJar scenarios. Tests are enabled. It has no sandbox keys, so use the replay transport there. Its site config has TaxJar keys for a live check: see "TaxJar keys on the second site" in section 13, phase 7. |
 | Quality reference | `apps/taxjar_integration` (branch `develop`, read only). It is **not installed** on `quickbooks.localhost`. Do not install it there, so that the main site proves the app works without it. |
 | Component explorer | `http://quickbooks.localhost:8012/desk/system/component-explorer`, source `apps/frappe/frappe/core/page/component_explorer/component_explorer.js` |
 | Command tool | `bench`. Do not use `pilot`. |
@@ -794,6 +794,24 @@ The turn limit in each phase section is for the one-phase command.
 | P7-S30 | After a recorded series of 20 mixed changes in the two systems, R1 to R4 pass. |
 
 Run P7-S28 on `quickbooks-taxjar.localhost`, where TaxJar is installed. Run P7-S27 on `quickbooks.localhost`, where it is not. The gate script runs the TaxJar test module on the second site. Mock only the TaxJar HTTP calls.
+
+**TaxJar keys on the second site.** The owner stored these keys in `sites/quickbooks-taxjar.localhost/site_config.json` on 21 Nov 2026. They are not in this repository. Read them with `frappe.conf.get`.
+
+| Key | Content |
+|---|---|
+| `taxjar_live_token` | A TaxJar API token for live mode. The owner said that it is temporary. |
+| `taxjar_api_mode` | `Live` |
+| `taxjar_nexus_address` | A dict with the fields of an Address document: 6 MetroTech Center, New York, NY 11201, United States. TaxJar names the city of this ZIP code "Brooklyn". |
+
+Rules for these keys:
+
+1. The tests for P7-S28 mock the TaxJar HTTP calls, as stated above. They must pass with no token. The token is only for an optional live check and for the screen check.
+2. The second site has no company and its setup wizard is not complete. Create the company through the test setup or the app wizard first. Do not write a credential before a company exists, because a TaxJar credential row needs a company.
+3. To configure TaxJar for a US company: create an Address from `taxjar_nexus_address` and link it to the company as the company address. Then call the setup methods of the TaxJar app (`taxjar_setup.save_connection`, `taxjar_setup.save_company_accounts`). Do not insert rows in the TaxJar Settings tables directly.
+4. The token is for a live TaxJar account. Use it only for read calls and tax calculation: `GET /v2/nexus/regions`, `GET /v2/rates`, `GET /v2/categories`, `POST /v2/taxes`. Keep `taxjar_create_transactions` off. Never create, update, or delete a TaxJar transaction or customer, because these go into the sales tax reports of the owner.
+5. On 21 Nov 2026 the TaxJar account had one nexus region: New York (`NY`). A calculation for a sale of 100.00 to the stored address returned a tax of 8.88 at the rate 8.875%. A ship-to address in a state with no nexus returns zero tax. This is a state of the account, not a defect of the app.
+6. Never write the token to a file in a repository, a log, a test, a recorded response, a phase report, or a screenshot.
+7. If the token is missing, expired, or refused, mark the live check as BLOCKED in the phase report and continue. The gate does not fail for this reason (section 14.3).
 
 ### Phase 8: Regions
 

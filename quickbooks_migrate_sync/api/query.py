@@ -13,6 +13,10 @@ NO_ACTIVE_FILTER = (
 )
 
 
+# QBO answers some entities under another key (docs/api-notes.md, phase 5).
+BODY_KEYS = {"CreditCardPayment": "CreditCardPaymentTxn"}
+
+
 def select_all(
 	entity: str, start: int = 1, page_size: int = MAX_QUERY_RESULTS, include_inactive: bool = True
 ) -> str:
@@ -62,7 +66,7 @@ def query_where(client, entity: str, where: str = "") -> list[dict]:
 	start = 1
 	while True:
 		response = client.query(select_where(entity, where, start))
-		page = (response.get("QueryResponse") or {}).get(entity) or []
+		page = (response.get("QueryResponse") or {}).get(BODY_KEYS.get(entity, entity)) or []
 		records.extend(page)
 		if len(page) < MAX_QUERY_RESULTS:
 			return records

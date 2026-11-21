@@ -207,13 +207,15 @@ def masters_job_running(connection_name: str) -> bool:
 JOB_STEPS = (
 	"masters",
 	"match",
-	"tax",
+	# "tax" is not here: the Mapping step shows a tax failure (tax_failure), and a later tax load
+	# clears it there.
 	"opening",
 	"opening:ledger",
 	"opening:invoices",
 	"opening:bills",
 	"opening:parties",
 	"opening:stock",
+	"opening:history",
 	"reconcile",
 )
 

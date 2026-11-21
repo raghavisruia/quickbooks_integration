@@ -10,6 +10,7 @@ const OPENING_STEP_LABELS = {
 	"opening:bills": __("Open bills"),
 	"opening:parties": __("Other party balances"),
 	"opening:stock": __("Stock"),
+	"opening:history": __("History import"),
 };
 
 class QuickBooksSetupMigrateStep {
@@ -158,10 +159,14 @@ class QuickBooksSetupMigrateStep {
 			onclick: start,
 		});
 		const $card = this.card_in($holder, __("Opening balances"), $button);
-		this.note($card, __("The ledger, the open invoices and bills, the other party balances, the employee balances, and the stock, as of the opening date."));
+		this.note($card, __("The ledger, the open invoices and bills, the other party balances, the employee balances, and the stock, as of the opening date. With a history start date, the history import follows."));
 		(opening.opening || []).forEach((run) => {
 			const label = OPENING_STEP_LABELS[run.step] || run.step;
-			$card.append(`<div class="qbs-kv"><span>${frappe.utils.escape_html(label)}</span><span>${__("{0} created", [run.records_created || 0])}</span></div>`);
+			const counts = run.records_in_review
+				? __("{0} created, {1} in review", [run.records_created || 0, run.records_in_review])
+				: __("{0} created", [run.records_created || 0]);
+			$card.append(`<div class="qbs-kv"><span>${frappe.utils.escape_html(label)}</span><span>${frappe.utils.escape_html(counts)}</span></div>`);
+			(run.warnings || []).forEach((warning) => $card.append(frappe.ui.alert({ title: warning, theme: "yellow" })));
 		});
 		if (opening.migration_complete) $card.append(frappe.ui.alert({ title: __("The migration is complete. Continue to Reconcile."), theme: "green" }));
 	}
