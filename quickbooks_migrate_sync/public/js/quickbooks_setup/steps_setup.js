@@ -53,9 +53,11 @@ class QuickBooksSetupFirstSteps {
 
 	test_connection(values, $result) {
 		return this.call("test_connection", { connection: values.connection, client_id: values.client_id, client_secret: values.client_secret }).then((res) => {
+			if (res.marked) {
+				// The refusal marked the connection, so the steps lock again. The message stays.
+				return this.load("connect").then(() => frappe.msgprint({ title: __("Connection Test Failed"), message: res.message, indicator: "red" }));
+			}
 			$result.empty().append(frappe.ui.alert({ title: res.message, theme: res.ok ? "green" : "red" }));
-			// A refused grant marks the connection, so the steps lock again.
-			if (res.kind === "token refused") this.load("connect");
 		}).catch(() => {});
 	}
 
@@ -77,8 +79,9 @@ class QuickBooksSetupFirstSteps {
 		const doc = this.doc();
 		const read = () => this.call("read_profile", { connection: this.connection }).then(() => {
 			frappe.ui.toast({ message: __("Company profile read") });
-			return this.load("company");
-		}).catch(() => this.load("company")); // A refused token locks the later steps again.
+			// A late answer does not pull the user back from a later step.
+			return this.cur === "company" && this.load("company");
+		}).catch(() => this.cur === "company" && this.load("company")); // A refused token locks the later steps again.
 		const $read = frappe.ui.button({ label: doc.home_currency ? __("Read again") : __("Read QuickBooks company"), variant: "outline", onclick: read });
 		const $profile = this.card(__("QuickBooks company"), $read);
 		if (!doc.home_currency) {

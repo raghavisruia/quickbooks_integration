@@ -93,3 +93,36 @@ def save_mapping(
 	values = json.loads(values) if isinstance(values, str) else (values or {})
 	tax_maps = json.loads(tax_maps) if isinstance(tax_maps, str) else (tax_maps or [])
 	return wizard.save_mapping(_connection(connection), values, tax_maps)
+
+
+# ------------------------------------------------------------ Migrate step (phase 3)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def get_migrate_state(connection: str) -> dict:
+	"""The masters progress, the match pairs, and the last check R1. Reads only."""
+	from quickbooks_migrate_sync.migrate.steps import migrate_state
+
+	return migrate_state(_connection(connection, "read"))
+
+
+@frappe.whitelist(methods=["POST"])
+def find_matches(connection: str) -> dict:
+	from quickbooks_migrate_sync.migrate.jobs import queue_match
+
+	return queue_match(_connection(connection))
+
+
+@frappe.whitelist(methods=["POST"])
+def accept_matches(connection: str, keys: list | str | None = None) -> dict:
+	from quickbooks_migrate_sync.migrate.steps import accept_matches as accept
+
+	keys = json.loads(keys) if isinstance(keys, str) else (keys or [])
+	return accept(_connection(connection), keys)
+
+
+@frappe.whitelist(methods=["POST"])
+def migrate_masters(connection: str) -> dict:
+	from quickbooks_migrate_sync.migrate.steps import queue_masters
+
+	return queue_masters(_connection(connection))

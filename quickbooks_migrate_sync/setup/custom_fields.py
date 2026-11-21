@@ -69,7 +69,24 @@ def get_custom_fields() -> dict:
 	]
 	for index, field in enumerate(fields):
 		field["insert_after"] = fields[index - 1]["fieldname"] if index else None
-	return {doctype: [dict(field) for field in fields] for doctype in SYNCED_DOCTYPES}
+	result = {doctype: [dict(field) for field in fields] for doctype in SYNCED_DOCTYPES}
+	result.update(MASTER_FIELDS)
+	return result
+
+
+# A QBO sub-customer keeps its parent (SPEC 6.1). ERPNext Customer has no parent field.
+MASTER_FIELDS = {
+	"Customer": [
+		{
+			"fieldname": "qbo_parent_customer",
+			"fieldtype": "Link",
+			"label": "QuickBooks Parent Customer",
+			"options": "Customer",
+			"insert_after": "customer_group",
+			"no_copy": 1,
+		}
+	]
+}
 
 
 def make_custom_fields() -> None:
@@ -87,4 +104,8 @@ def custom_fields_exist() -> bool:
 		)
 		if set(present) != set(FIELD_NAMES):
 			return False
+	for doctype, fields in MASTER_FIELDS.items():
+		for field in fields:
+			if not frappe.db.exists("Custom Field", {"dt": doctype, "fieldname": field["fieldname"]}):
+				return False
 	return True

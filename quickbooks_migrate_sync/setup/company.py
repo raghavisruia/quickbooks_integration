@@ -25,7 +25,11 @@ def set_company(
 		frappe.throw(
 			_("Read the QuickBooks company first, so the currency is known."), title=_("Profile Missing")
 		)
-	check_company_permission("read" if path == PATH_EXISTING else "create")
+	if path == PATH_EXISTING or (connection.company and connection.company_path == PATH_NEW):
+		# Path 2 reads a company. A second run of path 1 reuses the company it created.
+		check_company_permission("read")
+	else:
+		check_company_permission("create")
 	if path == PATH_EXISTING:
 		name = select_existing_company(connection, company)
 	else:
@@ -85,13 +89,18 @@ def company_change_values(connection) -> dict:
 
 
 def select_existing_company(connection, company: str | None) -> str:
-	if not company or not frappe.db.exists("Company", company):
-		frappe.throw(_("Select an existing company for path 2."), title=_("Company Missing"))
-	if not frappe.has_permission("Company", "read", doc=company):
+	# One message for a missing company and a company the user cannot read, so the
+	# message does not show which company names exist.
+	if (
+		not company
+		or not frappe.db.exists("Company", company)
+		or not frappe.has_permission("Company", "read", doc=company)
+	):
 		frappe.throw(
-			_("You cannot read company {0}, so ask for access to it or select another.").format(company),
-			frappe.PermissionError,
-			title=_("No Access to Company"),
+			_("No company {0} is available to you, so select another company for path 2.").format(
+				company or ""
+			),
+			title=_("Company Not Available"),
 		)
 	currency = frappe.db.get_value("Company", company, "default_currency")
 	if currency != connection.home_currency:

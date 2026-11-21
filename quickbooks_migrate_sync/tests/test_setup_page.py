@@ -25,7 +25,9 @@ class TestSetupPage(ReplayTestCase):
 			self.assertNotIn(secret, doc)
 		self.assertEqual(state["current_step"], "company")
 		self.assertEqual(state["connections"][0]["name"], state["connections"][0]["name"])
-		self.assertIn("migrate", state["locked_steps"])
+		# Phase 3 opens Migrate. The steps after it stay locked until their phases.
+		self.assertNotIn("migrate", state["locked_steps"])
+		self.assertIn("reconcile", state["locked_steps"])
 
 	def test_p1_s13_reader_can_read_the_state_and_cannot_run_a_write_step(self):
 		"""P1-S13: a user with only Accounts Manager reads the wizard state and cannot save a step."""

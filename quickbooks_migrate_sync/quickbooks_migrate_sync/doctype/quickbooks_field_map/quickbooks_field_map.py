@@ -104,9 +104,9 @@ class QuickBooksFieldMap(Document):
 		known = self.known_custom_field_names()
 		if name and known is not None and name.group(1) not in known:
 			frappe.throw(
-				_("QuickBooks has no custom field {0}, so use one of: {1}.").format(
-					name.group(1), ", ".join(sorted(known)) or _("none")
-				),
+				_(
+					"The last profile read found no custom field {0}, so use one of: {1}, or read the QuickBooks company again."
+				).format(name.group(1), ", ".join(sorted(known)) or _("none")),
 				title=_("Unknown Custom Field"),
 			)
 
@@ -116,10 +116,12 @@ class QuickBooksFieldMap(Document):
 		features = json.loads(raw) if raw else {}
 		if "custom_fields" not in features:
 			return None
+		# PurchaseOrder fields are the purchase side. The five sales entities share the sales side.
+		side = "purchase" if self.qbo_entity == "PurchaseOrder" else "sales"
 		return {
 			d["value"]
 			for d in features["custom_fields"]
-			if "CustomName" in (d.get("name") or "") and d.get("value")
+			if "CustomName" in (d.get("name") or "") and d.get("value") and d.get("side", "sales") == side
 		}
 
 	def validate_entity(self):

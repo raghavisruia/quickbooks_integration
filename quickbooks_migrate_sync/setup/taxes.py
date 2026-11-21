@@ -73,3 +73,56 @@ def upsert_tax_map(connection_name: str, code: dict, rates: dict) -> dict:
 		"qbo_tax_code_name": doc.qbo_tax_code_name,
 		"status": doc.status,
 	}
+
+
+def load_and_map(connection, client) -> None:
+	"""The tax mapping step: read the rates and codes, make the tax accounts, and map each code.
+
+	The region module builds the templates of each code it can map (US in this phase). The
+	other codes stay "Needs Mapping" for the user (P3-S07).
+	"""
+	from quickbooks_migrate_sync.engine.mapper import MapperContext
+	from quickbooks_migrate_sync.engine.registry import registry
+	from quickbooks_migrate_sync.migrate.masters import run_entity
+
+	# The rates post to the QBO tax payable accounts, so the accounts and agencies come first.
+	entities = ("Account", "TaxAgency", "TaxRate", "TaxCode")
+	data = {entity: query_all(client, entity) for entity in entities}
+	ctx = MapperContext.for_connection(connection)
+	ctx.data = data
+	# No write on the connection row here: a write after the QuickBooks calls can meet MariaDB
+	# error 1020. The completed TaxCode Sync Run is the "loaded" marker (wizard.tax_codes_loaded).
+	# Path 2 maps the accounts and agencies after the match decision, in the masters step. A rate
+	# whose payable account is not mapped yet waits, and its code stays for the user (B2).
+	for entity in entities if ctx.match_by_name else ("TaxRate", "TaxCode"):
+		run_entity(ctx, registry.get(entity), data[entity])
+
+
+def tax_codes_loaded(connection):
+	"""When the tax codes were last loaded: the marker field, or the last completed TaxCode run."""
+	return connection.tax_codes_loaded_on or frappe.db.get_value(
+		"QuickBooks Sync Run",
+		{"connection": connection.name, "step": "masters:TaxCode", "status": "Completed"},
+		"ended_at",
+		order_by="creation desc",
+	)
+
+
+def tax_map_rows(connection_name: str) -> list[dict]:
+	return frappe.get_all(
+		"QuickBooks Tax Map",
+		filters={"connection": connection_name},
+		fields=[
+			"name",
+			"qbo_tax_code_id",
+			"qbo_tax_code_name",
+			"rate_percent",
+			"tax_type",
+			"status",
+			"sales_template",
+			"purchase_template",
+			"item_tax_template",
+			"tax_account",
+		],
+		order_by="qbo_tax_code_name asc",
+	)

@@ -190,6 +190,9 @@ class TestWizard(WizardTestCase):
 			[r["name"] for r in rows], [r["name"] for r in rows_again], "no duplicate tax map rows"
 		)
 		self.assertEqual(frappe.db.count("QuickBooks Tax Map", {"connection": connection.name}), 2)
+		# This connection takes path 2: its accounts are mapped after the match decision, so the
+		# codes wait for the user (phase 3, B2). P3-S07 on path 1 is in test_masters.py.
+		self.assertEqual({r["status"] for r in rows_again}, {"Needs Mapping"})
 		account = frappe.get_all(
 			"Account", filters={"company": existing, "is_group": 0}, pluck="name", limit=1
 		)[0]
@@ -199,7 +202,14 @@ class TestWizard(WizardTestCase):
 			[{"name": r["name"], "status": "Ignored"} for r in rows],
 		)
 		self.assertEqual(frappe.db.get_value("QuickBooks Tax Map", rows[0]["name"], "status"), "Ignored")
-		wizard.save_mapping(connection, {}, [{"name": rows[0]["name"], "status": "Needs Mapping"}])
+		# Clearing the templates puts the code back to the user.
+		unmapped = {
+			"name": rows[0]["name"],
+			"status": "Needs Mapping",
+			"sales_template": "",
+			"purchase_template": "",
+		}
+		wizard.save_mapping(connection, {}, [unmapped])
 		self.assertEqual(
 			frappe.db.get_value("QuickBooks Tax Map", rows[0]["name"], "status"), "Needs Mapping"
 		)

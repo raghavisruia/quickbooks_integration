@@ -54,6 +54,7 @@ page_js = {
 	"quickbooks-setup": [
 		"public/js/quickbooks_setup/steps_setup.js",
 		"public/js/quickbooks_setup/steps_mapping.js",
+		"public/js/quickbooks_setup/steps_migrate.js",
 	]
 }
 

@@ -1,0 +1,66 @@
+"""QBO Customer to ERPNext Customer, or Project for IsProject (SPEC 6.1, P3-S02, P3-S04)."""
+
+import frappe
+
+from quickbooks_migrate_sync.engine.mapper import (
+	UNCHANGED,
+	Outcome,
+	active,
+	held_elsewhere,
+	ref_value,
+	shared_by_name,
+	upsert,
+)
+from quickbooks_migrate_sync.mappers.masters.party_links import sync_addresses, sync_contact
+
+
+def sort_records(records: list[dict]) -> list[dict]:
+	"""A parent comes before its sub-customers, and projects come last."""
+	return sorted(records, key=lambda r: (bool(r.get("IsProject")), int(r.get("Level") or 0)))
+
+
+def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
+	if record.get("IsProject"):
+		return project(ctx, record)
+	values = {
+		"customer_name": record["DisplayName"],
+		"customer_type": "Company" if record.get("CompanyName") else "Individual",
+		"customer_group": ctx.require("CustomerType", record.get("CustomerTypeRef")) or default_group(ctx),
+		"territory": default_territory(),
+		"default_currency": ref_value(record.get("CurrencyRef")) or ctx.currency,
+		"payment_terms": ctx.require("Term", record.get("SalesTermRef")),
+		"qbo_parent_customer": ctx.require("Customer", record.get("ParentRef")),
+		"disabled": 0 if active(record) else 1,
+	}
+	name = ctx.lookup("Customer", record["Id"]) or shared_by_name(
+		ctx, "Customer", "customer_name", record["DisplayName"]
+	)
+	if held_elsewhere(ctx, "Customer", name):
+		# A shared party (D3) keeps what the first realm gave it.
+		return Outcome(UNCHANGED, "Customer", name)
+	outcome = upsert("Customer", name, values)
+	sync_addresses(ctx, record, "Customer", outcome.name)
+	sync_contact(ctx, record, "Customer", outcome.name)
+	return outcome
+
+
+def project(ctx, record: dict) -> Outcome:
+	values = {
+		"project_name": record["DisplayName"],
+		"company": ctx.company,
+		"customer": ctx.require("Customer", record.get("ParentRef")),
+		"status": "Open" if active(record) else "Cancelled",
+	}
+	return upsert("Project", ctx.lookup("Customer", record["Id"]), values)
+
+
+def default_group(ctx) -> str:
+	return ctx.connection.default_customer_group or frappe.db.get_value(
+		"Customer Group", {"is_group": 0}, order_by="lft asc"
+	)
+
+
+def default_territory() -> str:
+	return frappe.db.get_value(
+		"Territory", {"is_group": 1, "parent_territory": ("is", "not set")}
+	) or frappe.db.get_value("Territory", {})

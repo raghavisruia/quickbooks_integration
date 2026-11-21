@@ -1,0 +1,136 @@
+"""QBO Account to ERPNext Account (SPEC 6.1, P3-S01).
+
+The root type comes from Classification, the account type from AccountSubType and AccountType.
+A QBO account with sub-accounts becomes a group account. A top-level account goes under the
+company root group of its root type. An inactive account becomes disabled.
+"""
+
+import frappe
+from frappe import _
+
+from quickbooks_migrate_sync.engine.mapper import Outcome, active, ref_value, unheld, upsert
+
+ROOT_TYPES = {
+	"Asset": "Asset",
+	"Liability": "Liability",
+	"Equity": "Equity",
+	"Revenue": "Income",
+	"Expense": "Expense",
+}
+ACCOUNT_TYPES = {
+	"Bank": "Bank",
+	"Accounts Receivable": "Receivable",
+	"Accounts Payable": "Payable",
+	"Fixed Asset": "Fixed Asset",
+	"Cost of Goods Sold": "Cost of Goods Sold",
+	"Equity": "Equity",
+}
+SUB_TYPES = {
+	"Inventory": "Stock",
+	"UndepositedFunds": "Cash",
+	"CashOnHand": "Cash",
+	"SalesTaxPayable": "Tax",
+	"GlobalTaxPayable": "Tax",
+	"GlobalTaxSuspense": "Tax",
+	"AccumulatedDepreciation": "Accumulated Depreciation",
+	"Depreciation": "Depreciation",
+	"RetainedEarnings": "Equity",
+}
+# The company defaults that phase 4 and 5 post to, from the mapped QBO accounts (path 1).
+COMPANY_DEFAULTS = {"Receivable": "default_receivable_account", "Payable": "default_payable_account"}
+
+
+def sort_records(records: list[dict]) -> list[dict]:
+	"""Parents first: an account needs its parent group before it."""
+	return sorted(
+		records, key=lambda r: (int(r.get("SubAccount") is True), len(r.get("FullyQualifiedName") or ""))
+	)
+
+
+def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
+	has_children = any(ref_value(r.get("ParentRef")) == record["Id"] for r in records)
+	values = {
+		"account_name": record["Name"],
+		"company": ctx.company,
+		"parent_account": parent_account(ctx, record),
+		"root_type": ROOT_TYPES.get(record.get("Classification")),
+		"is_group": 1 if has_children else 0,
+		"account_type": "" if has_children else account_type(record),
+		"account_currency": ref_value(record.get("CurrencyRef")) or ctx.currency,
+		"account_number": record.get("AcctNum") or None,
+		"disabled": 0 if active(record) else 1,
+	}
+	name = ctx.lookup("Account", record["Id"])
+	if name:
+		# Keep the name that the first run gave.
+		values["account_name"] = frappe.db.get_value("Account", name, "account_name")
+	else:
+		name = existing_account(ctx, record, values["is_group"])
+		if not name:
+			values["account_name"] = free_name(ctx, record)
+	return upsert("Account", name, values)
+
+
+def free_name(ctx, record: dict) -> str:
+	"""The QBO name, else the full QBO name, else the full name with a mark. The chart may hold the name."""
+	full_name = (record.get("FullyQualifiedName") or record["Name"]).replace(":", " - ")
+	for candidate in (record["Name"], full_name, _("{0} (QuickBooks)").format(full_name)):
+		if not frappe.db.exists("Account", {"company": ctx.company, "account_name": candidate}):
+			return candidate
+	return _("{0} (QuickBooks {1})").format(full_name, record["Id"])
+
+
+def account_type(record: dict) -> str:
+	return SUB_TYPES.get(record.get("AccountSubType")) or ACCOUNT_TYPES.get(record.get("AccountType"), "")
+
+
+def parent_account(ctx, record: dict) -> str:
+	if record.get("SubAccount"):
+		return ctx.require("Account", record.get("ParentRef"))
+	return root_group(ctx, ROOT_TYPES.get(record.get("Classification")))
+
+
+def root_group(ctx, root_type: str | None) -> str:
+	"""The top group of a root type in the company chart."""
+	name = frappe.db.get_value(
+		"Account",
+		{"company": ctx.company, "root_type": root_type, "is_group": 1, "parent_account": ("is", "not set")},
+	)
+	if not name:
+		frappe.throw(
+			_("Company {0} has no {1} root account, so create its chart of accounts first.").format(
+				ctx.company, root_type
+			),
+			title=_("Chart Missing"),
+		)
+	return name
+
+
+def existing_account(ctx, record: dict, is_group: int) -> str | None:
+	"""Path 1: a chart account with the same name and kind that no other QBO record holds."""
+	if not ctx.match_by_name:
+		return None
+	name = frappe.db.get_value(
+		"Account",
+		{
+			"company": ctx.company,
+			"account_name": record["Name"],
+			"is_group": is_group,
+			"root_type": ROOT_TYPES.get(record.get("Classification")),
+		},
+	)
+	return unheld(ctx, "Account", name)
+
+
+def after_entity(ctx, records: list[dict]) -> None:
+	"""Path 1: point the company defaults at the mapped QBO receivable and payable accounts."""
+	if not ctx.match_by_name or not ctx.company:
+		return
+	updates = {}
+	for record in records:
+		field = COMPANY_DEFAULTS.get(account_type(record))
+		name = ctx.lookup("Account", record["Id"])
+		if field and name and field not in updates and not frappe.db.get_value("Account", name, "is_group"):
+			updates[field] = name
+	if updates:
+		frappe.db.set_value("Company", ctx.company, updates)

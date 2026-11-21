@@ -83,16 +83,22 @@ def ensure_currency(code: str | None) -> str | None:
 
 def _custom_field_definitions(prefs: dict) -> list[dict]:
 	"""The legacy custom field switches and names from SalesFormsPrefs."""
+	groups = (
+		("sales", (prefs.get("SalesFormsPrefs") or {}).get("CustomField")),
+		("purchase", (prefs.get("VendorAndPurchasesPrefs") or {}).get("POCustomField")),
+	)
 	definitions = []
-	for group in (prefs.get("SalesFormsPrefs") or {}).get("CustomField") or []:
-		for field in group.get("CustomField") or []:
-			definitions.append(
-				{
-					"name": field.get("Name"),
-					"type": field.get("Type"),
-					"value": field.get("BooleanValue", field.get("StringValue")),
-				}
-			)
+	for side, fields in groups:
+		for group in fields or []:
+			for field in group.get("CustomField") or []:
+				definitions.append(
+					{
+						"name": field.get("Name"),
+						"type": field.get("Type"),
+						"value": field.get("BooleanValue", field.get("StringValue")),
+						"side": side,
+					}
+				)
 	return definitions
 
 

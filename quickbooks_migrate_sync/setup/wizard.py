@@ -1,23 +1,21 @@
 """The guided setup: step order, step state, and the step actions (SPEC section 8)."""
 
 import json
-from contextlib import contextmanager
 
 import frappe
 from frappe import _
 from frappe.utils import cint, flt, getdate, nowdate
 
-from quickbooks_migrate_sync.api.client import QuickBooksAuthError, QuickBooksClient
-from quickbooks_migrate_sync.api.errors import QuickBooksAPIError
-from quickbooks_migrate_sync.api.transport import TransportError
+from quickbooks_migrate_sync.api.client import QuickBooksClient
 from quickbooks_migrate_sync.setup.company import set_company
 from quickbooks_migrate_sync.setup.profile import PROFILE_FIELDS, read_company_profile
 from quickbooks_migrate_sync.setup.readiness import CHECK_FAILED, run_readiness_check
-from quickbooks_migrate_sync.setup.taxes import sync_tax_maps
+from quickbooks_migrate_sync.setup.step_errors import quickbooks_errors
+from quickbooks_migrate_sync.setup.taxes import load_and_map, tax_codes_loaded, tax_map_rows
 
 STEPS = ("connect", "company", "dates", "readiness", "mapping", "migrate", "reconcile", "sync_mode", "final")
 # Steps that later phases build. The wizard shows them locked.
-LOCKED_STEPS = ("migrate", "reconcile", "sync_mode", "final")
+LOCKED_STEPS = ("reconcile", "sync_mode", "final")
 MAPPING_FIELDS = (
 	"default_warehouse",
 	"temporary_opening_account",
@@ -40,7 +38,7 @@ def step_status(connection) -> dict:
 		"dates": bool(connection.cutover_date),
 		"readiness": bool(cint(connection.readiness_accepted)),
 		"mapping": bool(connection.temporary_opening_account)
-		and bool(connection.tax_codes_loaded_on)
+		and bool(tax_codes_loaded(connection))
 		and all(s != "Needs Mapping" for s in tax_maps),
 		"migrate": bool(cint(connection.migration_complete)),
 		"reconcile": bool(cint(connection.reconciled)),
@@ -83,6 +81,7 @@ def setup_state(connection_name: str | None = None) -> dict:
 		doc.pop(secret, None)
 	doc.update(connection.mirror_values())
 	doc["secret_hints"] = connection.get_secret_hints()
+	doc["tax_codes_loaded_on"] = tax_codes_loaded(connection)
 	state.update(
 		{
 			"connection": doc,
@@ -132,26 +131,6 @@ def default_cutover_date(company: str | None) -> str | None:
 		if not linked or not company or company in linked:
 			return str(row.year_end_date)
 	return None
-
-
-def tax_map_rows(connection_name: str) -> list[dict]:
-	return frappe.get_all(
-		"QuickBooks Tax Map",
-		filters={"connection": connection_name},
-		fields=[
-			"name",
-			"qbo_tax_code_id",
-			"qbo_tax_code_name",
-			"rate_percent",
-			"tax_type",
-			"status",
-			"sales_template",
-			"purchase_template",
-			"item_tax_template",
-			"tax_account",
-		],
-		order_by="qbo_tax_code_name asc",
-	)
 
 
 # ------------------------------------------------------------ step actions
@@ -230,23 +209,22 @@ def accept_readiness(connection, stock_value_tolerance) -> dict:
 
 
 def load_tax_codes(connection) -> list[dict]:
-	with quickbooks_errors():
-		return sync_tax_maps(connection, QuickBooksClient(connection))
-
-
-@contextmanager
-def quickbooks_errors():
-	"""Turn a QuickBooks failure in a step action into one titled sentence for the user."""
-	try:
-		yield
-	except QuickBooksAuthError as e:
-		frappe.throw(str(e), title=_("Reconnect Needed"))
-	except QuickBooksAPIError as e:
-		frappe.throw(e.info.message, title=_("QuickBooks Error"))
-	except TransportError:
+	if not connection.company:
 		frappe.throw(
-			_("QuickBooks is not reachable, so check the network."), title=_("QuickBooks Not Reachable")
+			_("The connection has no company yet, so finish the Company step first."),
+			title=_("Company Missing"),
 		)
+	from quickbooks_migrate_sync.migrate.jobs import masters_job_running
+
+	if masters_job_running(connection.name):
+		# The masters job writes the same Sync Runs and Tax Map rows.
+		frappe.throw(
+			_("The masters migration is running, so load the tax codes after it ends."),
+			title=_("Migration Running"),
+		)
+	with quickbooks_errors():
+		load_and_map(connection, QuickBooksClient(connection))
+	return tax_map_rows(connection.name)
 
 
 def save_mapping(connection, values: dict, tax_maps: list[dict]) -> dict:

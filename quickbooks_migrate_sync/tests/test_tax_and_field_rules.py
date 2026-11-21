@@ -56,3 +56,40 @@ class TestTaxAndFieldRules(ReplayTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			frappe.get_doc({**base, "qbo_field_path": "CustomField[Name=Ghost]"}).insert()
 		self.assertTrue(frappe.get_doc({**base, "qbo_field_path": "CustomField[Name=Crew]"}).insert().name)
+
+	def test_p2_s06_tax_map_rate_changes_only_through_the_load(self):
+		"""P2-S06 (phase 2 follow-up): the rate of a Tax Map row comes from QuickBooks."""
+		connection = make_connection("9800000000000043")
+		row = frappe.get_doc(
+			{"doctype": "QuickBooks Tax Map", "connection": connection.name, "qbo_tax_code_id": "QMS-RATE"}
+		)
+		row.flags.qbo_tax_sync = True
+		row.rate_percent = 8.25
+		row.insert()
+		row = frappe.get_doc("QuickBooks Tax Map", row.name)
+		row.rate_percent = 99
+		with self.assertRaises(frappe.ValidationError):
+			row.save()
+
+	def test_p2_s09_purchase_order_legacy_field_uses_the_purchase_names(self):
+		"""P2-S09 (phase 2 follow-up): a PurchaseOrder legacy field name is checked against the purchase side."""
+		features = {
+			"custom_fields": [
+				{"name": "SalesFormsPrefs.SalesCustomName1", "value": "Crew", "side": "sales"},
+				{"name": "PurchasePrefs.POCustomName1", "value": "Job No", "side": "purchase"},
+			]
+		}
+		connection = make_connection("9800000000000044", enabled_features=json.dumps(features))
+		base = {
+			"doctype": "QuickBooks Field Map",
+			"connection": connection.name,
+			"qbo_entity": "PurchaseOrder",
+			"source": "Legacy Custom Field",
+			"field_type": "Text",
+			"document_type": "Purchase Order",
+			"fieldname": "order_confirmation_no",
+			"direction": "Inbound",
+		}
+		self.assertTrue(frappe.get_doc({**base, "qbo_field_path": "CustomField[Name=Job No]"}).insert().name)
+		with self.assertRaises(frappe.ValidationError):
+			frappe.get_doc({**base, "qbo_field_path": "CustomField[Name=Crew]"}).insert()

@@ -79,7 +79,12 @@
 
 .qbs-skeleton { display: flex; flex-direction: column; gap: 12px; padding: 32px 0; }
 
+.qbs-migrate { display: flex; flex-direction: column; gap: 20px; }
+.qbs-migrate-row { display: grid; grid-template-columns: 140px 1fr auto auto; gap: 12px; align-items: center; }
+.qbs-migrate-counts { font-size: var(--text-sm); }
+
 @media (max-width: 768px) {
+	.qbs-migrate-row { grid-template-columns: 1fr; }
 	.qbs-tax-row { grid-template-columns: 1fr; }
 	.qbs-row { flex-direction: column; align-items: flex-start; }
 	.qbs-step-btn { font-size: 11px; }

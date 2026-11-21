@@ -10,6 +10,7 @@ from quickbooks_migrate_sync.tests.record import run as record
 PHASE_SCENARIOS = {
 	1: ["company_info"],
 	2: ["company", "masters"],
+	3: ["company", "masters"],
 }
 
 

@@ -43,7 +43,8 @@ def run_connection_test(connection, client_id: str | None = None, client_secret:
 		info = client.get("CompanyInfo", connection.realm_id).get("CompanyInfo") or {}
 	except QuickBooksAuthError as e:
 		frappe.log_error(title="QuickBooks connection test refused", message=str(e))
-		return refused_result(e)
+		# marked: the refusal changed the stored status, so the page reads the state again.
+		return {**refused_result(e), "marked": not form_keys}
 	except TransportError as e:
 		frappe.log_error(title="QuickBooks connection test failed", message=str(e))
 		return _result(False, KIND_NO_NETWORK, _("QuickBooks is not reachable, so check the network."))

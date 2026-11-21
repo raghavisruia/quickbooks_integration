@@ -87,7 +87,8 @@ class QuickBooksSetupMappingSteps {
 		this.save_step = () =>
 			this.call("save_mapping", { connection: this.connection, values: values(), tax_maps: tax_maps() }).then(() => {
 				frappe.ui.toast({ message: __("Mapping saved") });
-				return "mapping";
+				// load() stays on Mapping while a tax code still needs mapping.
+				return "migrate";
 			});
 	}
 
@@ -96,12 +97,19 @@ class QuickBooksSetupMappingSteps {
 		// One load at a time: two at once would race on the unique index of the tax code.
 		const load = () => {
 			if (this.tax_loading) return;
+			// The load maps the accounts too, so it can take a while. The step waits for it, and
+			// a late answer does not pull the user back from a later step.
 			this.tax_loading = true;
+			this.set_gate(__("The tax codes are loading, so wait for the load to end."));
 			return this.call("load_tax_codes", { connection: this.connection })
-				.then(() => this.load("mapping"))
-				.catch(() => this.load("mapping")) // A refused token locks the later steps again.
-				.finally(() => (this.tax_loading = false));
+				.then(() => this.cur === "mapping" && this.load("mapping"))
+				.catch(() => this.cur === "mapping" && this.load("mapping"))
+				.finally(() => {
+					this.tax_loading = false;
+					if (this.cur === "mapping") this.set_gate(null);
+				});
 		};
+
 		const loaded = !!this.doc().tax_codes_loaded_on;
 		const $reload = loaded ? frappe.ui.button({ label: __("Reload tax codes"), variant: "outline", onclick: load }) : null;
 		const $taxes = this.card(__("Tax codes"), $reload).addClass("qbs-taxes");

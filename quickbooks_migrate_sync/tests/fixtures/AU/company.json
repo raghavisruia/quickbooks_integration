@@ -2,7 +2,7 @@
  "scenario": "company",
  "region": "AU",
  "synthetic": false,
- "recorded_on": "2026-11-20 23:18:15",
+ "recorded_on": "2026-11-21 01:18:10",
  "interactions": [
   {
    "request": {
@@ -18,7 +18,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0161d6-475d9b0328886e83090a816b"
+     "intuit_tid": "1-6b017df1-6192f68b4ba9ec7e18a1f103"
     },
     "body": {
      "CompanyInfo": {
@@ -118,7 +118,7 @@
        "LastUpdatedTime": "2026-11-20T16:12:40-08:00"
       }
      },
-     "time": "2026-11-21T01:18:14.870-08:00"
+     "time": "2026-11-21T03:18:09.568-08:00"
     }
    }
   },
@@ -137,7 +137,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0161d7-3a30aeb74899cbf02867d110"
+     "intuit_tid": "1-6b017df1-79d4d63a245cf5e949e0670a"
     },
     "body": {
      "QueryResponse": {
@@ -404,7 +404,7 @@
       ],
       "maxResults": 1
      },
-     "time": "2026-11-21T01:18:15.449-08:00"
+     "time": "2026-11-21T03:18:10.192-08:00"
     }
    }
   }

@@ -94,6 +94,7 @@ class TestSetupRules(ReplayTestCase):
 		self.transport.add("POST", TOKEN_PATH, 400, {"error": "invalid_grant"}, {})
 		result = run_connection_test(connection, client_id=connection.client_id)
 		self.assertEqual(result["kind"], "token refused")
+		self.assertTrue(result["marked"], "the page reads the state again")
 		self.assertEqual(connection.token_store().read().get("status"), "Reconnect Needed")
 
 	def test_p2_s06_tax_code_for_both_sides_needs_two_templates(self):

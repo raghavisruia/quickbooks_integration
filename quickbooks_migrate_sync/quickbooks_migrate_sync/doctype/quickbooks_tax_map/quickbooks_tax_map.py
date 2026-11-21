@@ -1,6 +1,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from frappe.utils import flt
 
 from quickbooks_migrate_sync.setup.connection_rules import check_record_company
 
@@ -23,14 +24,19 @@ class QuickBooksTaxMap(Document):
 		if self.flags.qbo_tax_sync:
 			return
 		before = None if self.is_new() else self.get_doc_before_save()
-		for field in SOURCE_FIELDS:
-			if (self.get(field) or None) != ((before.get(field) if before else None) or None):
-				frappe.throw(
-					_("{0} comes from QuickBooks, so load the tax codes again in QuickBooks Setup.").format(
-						_(self.meta.get_label(field))
-					),
-					title=_("Field Set by QuickBooks"),
-				)
+		changed = [
+			f for f in SOURCE_FIELDS if (self.get(f) or None) != ((before.get(f) if before else None) or None)
+		]
+		rate_before = flt(before.rate_percent if before else 0, self.precision("rate_percent"))
+		if flt(self.rate_percent, self.precision("rate_percent")) != rate_before:
+			changed.append("rate_percent")
+		for field in changed:
+			frappe.throw(
+				_("{0} comes from QuickBooks, so load the tax codes again in QuickBooks Setup.").format(
+					_(self.meta.get_label(field))
+				),
+				title=_("Field Set by QuickBooks"),
+			)
 
 	def validate_company(self):
 		"""Each template and the tax account belong to the company of the connection."""
