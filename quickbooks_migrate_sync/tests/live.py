@@ -11,6 +11,13 @@ PHASE_SCENARIOS = {
 	1: ["company_info"],
 	2: ["company", "masters"],
 	3: ["company", "masters"],
+	4: ["company", "masters", "opening"],
+	5: ["company", "masters", "opening"],
+	6: ["company", "masters", "opening"],
+	7: ["company", "masters", "opening"],
+	8: ["company", "masters", "opening"],
+	9: ["company", "masters", "opening"],
+	10: ["company", "masters", "opening"],
 }
 
 

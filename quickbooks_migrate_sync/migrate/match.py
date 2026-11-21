@@ -44,7 +44,12 @@ def find_pairs(connection, data: dict) -> list[dict]:
 			matches = found.get(record[key], [])
 			if entity == "Account":
 				matches = same_kind_accounts(matches, record, data.get("Account", []))
-			if len(matches) == 1 and not record_map.find(connection.name, entity, record["Id"]):
+			# A document that another record of the connection holds is not a pair.
+			if (
+				len(matches) == 1
+				and not record_map.find(connection.name, entity, record["Id"])
+				and not held(connection, doctype, matches[0])
+			):
 				pairs.append(
 					{
 						"entity": entity,
@@ -72,14 +77,16 @@ def accept_pairs(connection, stored: list[dict], keys: list[dict]) -> int:
 				),
 				title=_("Pair Changed"),
 			)
+		# An empty sync token: the next masters run visits the pair once to link it (for an
+		# item, this company's Item Default), and then the row is current.
 		record_map.store(
 			connection.name,
 			pair["entity"],
-			pair["record"],
+			{**pair["record"], "SyncToken": ""},
 			"Synced",
 			pair["doctype"],
 			pair["name"],
-			_("Matched by name."),
+			record_map.MATCHED,
 		)
 		accepted += 1
 	return accepted
@@ -87,8 +94,19 @@ def accept_pairs(connection, stored: list[dict], keys: list[dict]) -> int:
 
 def still_valid(connection, pair: dict) -> bool:
 	doctype, field, _key, _company_field = MATCHERS[pair["entity"]]
-	return frappe.db.get_value(doctype, pair["name"], field) == pair["qbo_name"] and not record_map.find(
-		connection.name, pair["entity"], pair["qbo_id"]
+	return (
+		frappe.db.get_value(doctype, pair["name"], field) == pair["qbo_name"]
+		and not record_map.find(connection.name, pair["entity"], pair["qbo_id"])
+		and not held(connection, doctype, pair["name"])
+	)
+
+
+def held(connection, doctype: str, name: str) -> bool:
+	return bool(
+		frappe.db.exists(
+			"QuickBooks Record Map",
+			{"connection": connection.name, "document_type": doctype, "document_name": name},
+		)
 	)
 
 

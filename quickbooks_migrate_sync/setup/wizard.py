@@ -7,6 +7,7 @@ from frappe import _
 from frappe.utils import cint, flt, getdate, nowdate
 
 from quickbooks_migrate_sync.api.client import QuickBooksClient
+from quickbooks_migrate_sync.migrate.jobs import last_failure, masters_job_running
 from quickbooks_migrate_sync.setup.company import set_company
 from quickbooks_migrate_sync.setup.profile import PROFILE_FIELDS, read_company_profile
 from quickbooks_migrate_sync.setup.readiness import CHECK_FAILED, run_readiness_check
@@ -15,7 +16,7 @@ from quickbooks_migrate_sync.setup.taxes import load_and_map, tax_codes_loaded, 
 
 STEPS = ("connect", "company", "dates", "readiness", "mapping", "migrate", "reconcile", "sync_mode", "final")
 # Steps that later phases build. The wizard shows them locked.
-LOCKED_STEPS = ("reconcile", "sync_mode", "final")
+LOCKED_STEPS = ("sync_mode", "final")
 MAPPING_FIELDS = (
 	"default_warehouse",
 	"temporary_opening_account",
@@ -91,6 +92,10 @@ def setup_state(connection_name: str | None = None) -> dict:
 			"tax_maps": tax_map_rows(connection.name),
 			"default_cutover_date": default_cutover_date(connection.company),
 			"default_temporary_opening_account": default_temporary_opening_account(connection.company),
+			"job_running": masters_job_running(connection.name),
+			"last_failure": last_failure(connection.name),
+			# Only a later load of the tax codes clears a failure of the tax job.
+			"tax_failure": last_failure(connection.name, ("tax",), ("masters:TaxCode",)),
 		}
 	)
 	return state
@@ -214,8 +219,6 @@ def load_tax_codes(connection) -> list[dict]:
 			_("The connection has no company yet, so finish the Company step first."),
 			title=_("Company Missing"),
 		)
-	from quickbooks_migrate_sync.migrate.jobs import masters_job_running
-
 	if masters_job_running(connection.name):
 		# The masters job writes the same Sync Runs and Tax Map rows.
 		frappe.throw(

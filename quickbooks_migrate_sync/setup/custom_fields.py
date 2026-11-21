@@ -43,9 +43,17 @@ def get_custom_fields() -> dict:
 			"fieldtype": "Link",
 			"label": "QuickBooks Connection",
 			"options": "QuickBooks Connection",
+			"search_index": 1,
 			**READ_ONLY,
 		},
-		{"fieldname": "qbo_id", "fieldtype": "Data", "label": "QuickBooks ID", **READ_ONLY},
+		# The opening steps and the sync find their documents by these keys.
+		{
+			"fieldname": "qbo_id",
+			"fieldtype": "Data",
+			"label": "QuickBooks ID",
+			"search_index": 1,
+			**READ_ONLY,
+		},
 		{
 			"fieldname": "qbo_doc_number",
 			"fieldtype": "Data",

@@ -48,6 +48,8 @@ def main() -> int:
 			page.get_by_role("button", name="Reload tax codes").or_(
 				page.get_by_role("button", name="Load tax codes from QuickBooks")
 			).first.click()
+		# The load runs as a job. The page polls until it ends, and gates "Save & continue" meanwhile.
+		page.wait_for_function(f"() => !{WIZARD}.tax_loading", timeout=300000, polling=1000)
 		page.wait_for_function(
 			"() => { const b = [...document.querySelectorAll('.qbs-tax-row .es-badge')];"
 			" return b.length && b.every(x => x.innerText.trim() === 'Mapped'); }",

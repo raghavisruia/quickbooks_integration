@@ -23,7 +23,8 @@ from quickbooks_migrate_sync.engine.mapper import (
 )
 
 ORDER = {"Category": 0, "Service": 1, "NonInventory": 1, "Inventory": 1, "Group": 2}
-STOCK_UOM = "Nos"
+# QBO allows a fraction of a unit (3.5 hours of a service). "Nos" accepts whole numbers only.
+STOCK_UOM = "QuickBooks Unit"
 DEFAULT_FIELDS = ("income_account", "expense_account", "default_warehouse")
 
 
@@ -86,13 +87,31 @@ def item(ctx, record: dict) -> Outcome:
 			"disabled": 0 if active(record) else 1,
 		}
 		if not name:
-			values.update({"item_code": free_code(ctx, record), "stock_uom": STOCK_UOM})
+			values.update({"item_code": free_code(ctx, record), "stock_uom": stock_uom()})
 		outcome = upsert("Item", name, values)
 	if set_company_default(outcome.name, default) and outcome.action == UNCHANGED:
 		outcome = Outcome(UPDATED, "Item", outcome.name)
 	if flt(record.get("UnitPrice")) and not held_elsewhere(ctx, "Item", outcome.name):
 		selling_price(ctx, outcome.name, flt(record["UnitPrice"]))
 	return outcome
+
+
+def stock_uom() -> str:
+	if not frappe.db.exists("UOM", STOCK_UOM):
+		doc = frappe.get_doc({"doctype": "UOM", "uom_name": STOCK_UOM, "must_be_whole_number": 0})
+		mark_inbound(doc)
+		doc.insert()
+	return STOCK_UOM
+
+
+def link_pair(ctx, record: dict, item_code: str) -> None:
+	"""Path 2: an accepted item pair gets this company's Item Default and nothing else."""
+	default = {
+		"company": ctx.company,
+		"income_account": ctx.require("Account", record.get("IncomeAccountRef")),
+		"expense_account": ctx.require("Account", record.get("ExpenseAccountRef")),
+	}
+	set_company_default(item_code, default)
 
 
 def existing_item(ctx, record: dict) -> str | None:

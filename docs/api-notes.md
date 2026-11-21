@@ -13,7 +13,7 @@ method, the evidence, and the result. "Not verified" means no recorded response 
 | 4 | Which entities support sparse update | Not verified | Phase 7. |
 | 5 | `BookCloseDate` is readable | Verified in part in phase 2 | `Preferences.AccountingInfoPrefs` is readable in all four sandboxes (`tests/fixtures/<region>/company.json`). None of them has a book close date, and the key `BookCloseDate` is absent in that case. The app reads the key when it is present and treats an absent key as no close date. A sandbox with a set close date is needed to see the value format. |
 | 6 | Text encoding of US responses | Verified in part in phase 1 | The recorded US, GB, CA, and AU `CompanyInfo` responses (`tests/fixtures/<region>/company_info.json`) have `Content-Type: application/json` with no charset. The `requests` library (2.33) assumes UTF-8 for `application/json` without a charset, so the app decodes these bodies as UTF-8. No recorded response carried an accented character yet. Phase 8 (P8-S15) records a non-US company with accents and checks the decoding again. If a response declares ISO-8859-1 while the bytes are UTF-8, `response.text` would decode it wrongly, so the phase 8 check must look at the raw bytes too. |
-| 7 | `InventoryValuationSummary` accepts a past `report_date` | Not verified | Phase 4. |
+| 7 | `InventoryValuationSummary` accepts a past `report_date` | Verified in phase 4: not as `report_date` | With `report_date`, `end_date`, or `as_of_date` alone, the US sandbox answered with `DateMacro: today` and today's values. With `start_date` and `end_date` both set to the past date, the header shows that period (`StartPeriod` = `EndPeriod` = 2026-10-31) and the values as of that date (`tests/fixtures/US/opening.json`). For 2026-09-30 the report had no data, because the stock items start later. `api/reports.inventory_valuation` sends both dates. |
 | 8 | `Item.AvgCost` comes back in a read | Verified in phase 2: it does not | The four recorded Inventory items of the US sandbox (`tests/fixtures/US/masters.json`) have `QtyOnHand`, `PurchaseCost`, and `InvStartDate`, and no `AvgCost` key. The opening stock rate must come from the `InventoryValuationSummary` report (D14), not from the item. |
 | 9 | Maximum entities in one CDC call | Not verified | Phase 6. |
 | 10 | How a merge shows in CDC with no webhook | Not verified | Phase 6. |
@@ -21,6 +21,15 @@ method, the evidence, and the result. "Not verified" means no recorded response 
 | 12 | Attachment upload limits | Not verified | Phase 9. |
 | 13 | Auto Repeat accepts a draft reference while disabled | Not verified | Phase 9. |
 | 14 | A Sales Invoice name from a QBO number beside the naming series | Not verified | Phase 5. |
+
+## Facts seen in phase 4 recordings
+
+- `TrialBalance` takes `start_date` and `end_date`. Balance sheet accounts are cumulative as of `end_date`. Income and expense accounts cover the period, so with the fiscal year start they give the year to date (D7). With `end_date` alone the report uses "this month-to-date".
+- The trial balance columns are Account (with the account `id`), Debit, and Credit. The rows are flat, and a parent account has a row for its own balance.
+- `InventoryValuationSummary` columns are the item (with its `id`), SKU, Qty, Asset Value, and Calc. Avg.
+- A transaction query refuses `where Active in (true, false)`. `api/query.select_where` builds transaction queries without it.
+- `select * from Invoice where Balance > '0'` works. QBO cannot filter on `UnappliedAmt` or `RemainingCredit`, so the app reads all payments and credit memos.
+- QBO allows a fraction of a unit (3.5) and one item on many lines of one invoice.
 
 ## Facts seen in phase 2 recordings
 

@@ -8,7 +8,7 @@ company root group of its root type. An inactive account becomes disabled.
 import frappe
 from frappe import _
 
-from quickbooks_migrate_sync.engine.mapper import Outcome, active, ref_value, unheld, upsert
+from quickbooks_migrate_sync.engine.mapper import Outcome, active, mark_inbound, ref_value, unheld, upsert
 
 ROOT_TYPES = {
 	"Asset": "Asset",
@@ -37,7 +37,12 @@ SUB_TYPES = {
 	"RetainedEarnings": "Equity",
 }
 # The company defaults that phase 4 and 5 post to, from the mapped QBO accounts (path 1).
-COMPANY_DEFAULTS = {"Receivable": "default_receivable_account", "Payable": "default_payable_account"}
+COMPANY_DEFAULTS = {
+	"Receivable": "default_receivable_account",
+	"Payable": "default_payable_account",
+	# The Stock Reconciliation posts to the company stock account (phase 4, check R2).
+	"Stock": "default_inventory_account",
+}
 
 
 def sort_records(records: list[dict]) -> list[dict]:
@@ -134,3 +139,35 @@ def after_entity(ctx, records: list[dict]) -> None:
 			updates[field] = name
 	if updates:
 		frappe.db.set_value("Company", ctx.company, updates)
+
+
+def ledger_for(account: str, create: bool = True) -> str | None:
+	"""The ledger account that holds a QBO account's own balance.
+
+	A QBO parent account can hold a balance of its own. In ERPNext it is a group, which takes
+	no posting, so its own balance goes to one ledger child: "<name> (QuickBooks own)".
+	"""
+	is_group, account_name, company, root_type, currency = frappe.db.get_value(
+		"Account", account, ["is_group", "account_name", "company", "root_type", "account_currency"]
+	)
+	if not is_group:
+		return account
+	own_name = _("{0} (QuickBooks own)").format(account_name)
+	name = frappe.db.get_value(
+		"Account", {"company": company, "parent_account": account, "account_name": own_name}
+	)
+	if name or not create:
+		return name
+	doc = frappe.get_doc(
+		{
+			"doctype": "Account",
+			"account_name": own_name,
+			"company": company,
+			"parent_account": account,
+			"root_type": root_type,
+			"account_currency": currency,
+		}
+	)
+	mark_inbound(doc)
+	doc.insert()
+	return doc.name

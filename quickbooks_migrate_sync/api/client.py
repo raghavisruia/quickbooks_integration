@@ -10,10 +10,32 @@ from frappe.utils.synchronization import filelock
 
 from quickbooks_migrate_sync.api import budget, log
 from quickbooks_migrate_sync.api.constants import BASE_URLS, MAX_REQUEST_ID_LENGTH, MINOR_VERSION
-from quickbooks_migrate_sync.api.errors import KIND_AUTH, QuickBooksAPIError, parse_json_body
+from quickbooks_migrate_sync.api.errors import (
+	KIND_AUTH,
+	QuickBooksAPIError,
+	QuickBooksReportBasisError,
+	parse_json_body,
+)
 from quickbooks_migrate_sync.api.throttle import Throttle
 from quickbooks_migrate_sync.api.transport import Request, TransportError, get_transport
 from quickbooks_migrate_sync.auth.base import get_provider
+
+ACCOUNTING_METHOD = "Accrual"
+# These reports have no cash or accrual basis, so QBO sends no ReportBasis for them (SPEC 5.7).
+REPORTS_WITHOUT_BASIS = frozenset({"InventoryValuationSummary", "AgedReceivableDetail", "AgedPayableDetail"})
+
+
+def check_report_basis(report_name: str, body: dict) -> None:
+	"""Raise QuickBooksReportBasisError when the report is not on the accrual basis."""
+	basis = (body.get("Header") or {}).get("ReportBasis")
+	if basis is None and report_name in REPORTS_WITHOUT_BASIS:
+		return
+	if basis != ACCOUNTING_METHOD:
+		raise QuickBooksReportBasisError(
+			_(
+				"The QuickBooks report {0} came back on the basis {1}, not {2}, so the app cannot use it."
+			).format(report_name, basis or _("(none)"), ACCOUNTING_METHOD)
+		)
 
 
 class QuickBooksAuthError(Exception):
@@ -46,7 +68,11 @@ class QuickBooksClient:
 		return self.request("GET", "query", params={"query": statement}, metered=True, entity="query")
 
 	def report(self, report_name: str, params: dict | None = None) -> dict:
-		return self.request("GET", f"reports/{report_name}", params=params, metered=True, entity=report_name)
+		"""Read a report on the accrual basis (SPEC 5.7). Any other basis raises an error."""
+		params = {**(params or {}), "accounting_method": ACCOUNTING_METHOD}
+		body = self.request("GET", f"reports/{report_name}", params=params, metered=True, entity=report_name)
+		check_report_basis(report_name, body)
+		return body
 
 	def write(
 		self, entity: str, payload: dict, request_id: str | None = None, reference=None, params=None

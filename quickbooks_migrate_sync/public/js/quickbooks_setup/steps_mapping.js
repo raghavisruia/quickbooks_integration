@@ -57,6 +57,19 @@ class QuickBooksSetupMappingSteps {
 			});
 	}
 
+	poll_tax_codes(tries = 0) {
+		return this.call("get_setup_state", { connection: this.connection }).then((state) => {
+			if (state.job_running && tries < 300) {
+				return new Promise((resolve) => setTimeout(resolve, 2000)).then(() => this.poll_tax_codes(tries + 1));
+			}
+			this.tax_loading = false;
+			if (this.cur !== "mapping") return;
+			this.state = state;
+			this.render();
+			if (state.tax_failure) frappe.msgprint({ title: __("Tax Codes Not Loaded"), message: state.tax_failure, indicator: "red" });
+		});
+	}
+
 	// ------------------------------------------------------------ 5 mapping
 
 	render_mapping() {
@@ -97,18 +110,18 @@ class QuickBooksSetupMappingSteps {
 		// One load at a time: two at once would race on the unique index of the tax code.
 		const load = () => {
 			if (this.tax_loading) return;
-			// The load maps the accounts too, so it can take a while. The step waits for it, and
-			// a late answer does not pull the user back from a later step.
+			// The load runs as a job. The step waits for it, and a late answer does not pull the
+			// user back from a later step.
 			this.tax_loading = true;
 			this.set_gate(__("The tax codes are loading, so wait for the load to end."));
 			return this.call("load_tax_codes", { connection: this.connection })
-				.then(() => this.cur === "mapping" && this.load("mapping"))
-				.catch(() => this.cur === "mapping" && this.load("mapping"))
-				.finally(() => {
+				.then(() => this.poll_tax_codes())
+				.catch(() => {
 					this.tax_loading = false;
 					if (this.cur === "mapping") this.set_gate(null);
 				});
 		};
+
 
 		const loaded = !!this.doc().tax_codes_loaded_on;
 		const $reload = loaded ? frappe.ui.button({ label: __("Reload tax codes"), variant: "outline", onclick: load }) : null;

@@ -1,0 +1,3404 @@
+{
+ "scenario": "opening",
+ "region": "AU",
+ "synthetic": false,
+ "recorded_on": "2026-11-21 03:00:44",
+ "interactions": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458750020793/reports/AgedReceivableDetail",
+    "query": {
+     "report_date": "2026-10-31",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0195f8-74269cb562b66e350636182a"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T05:00:40-08:00",
+      "ReportName": "AgedReceivableDetail",
+      "EndPeriod": "2026-10-31",
+      "Currency": "AUD",
+      "Option": [
+       {
+        "Name": "report_date",
+        "Value": "2026-10-31"
+       },
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "tx_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Transaction Type",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "txn_type"
+         }
+        ]
+       },
+       {
+        "ColTitle": "No.",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "doc_num"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Customer",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "cust_name"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Due Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "due_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Amount",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_home_amount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Open Balance",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_home_open_bal"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "91 or more days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-01-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "127"
+            },
+            {
+             "value": "1008"
+            },
+            {
+             "value": "Benjamin Yeung",
+             "id": "3"
+            },
+            {
+             "value": "2026-02-14"
+            },
+            {
+             "value": "7150.00"
+            },
+            {
+             "value": "7150.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-02-14"
+            },
+            {
+             "value": "Invoice",
+             "id": "129"
+            },
+            {
+             "value": "1010"
+            },
+            {
+             "value": "Jordan Burgess",
+             "id": "17"
+            },
+            {
+             "value": "2026-03-16"
+            },
+            {
+             "value": "440.00"
+            },
+            {
+             "value": "440.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-02-14"
+            },
+            {
+             "value": "Invoice",
+             "id": "130"
+            },
+            {
+             "value": "1011"
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": "2026-03-16"
+            },
+            {
+             "value": "1650.00"
+            },
+            {
+             "value": "1650.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-03-20"
+            },
+            {
+             "value": "Invoice",
+             "id": "162"
+            },
+            {
+             "value": "1014"
+            },
+            {
+             "value": "Charlie Whitehead",
+             "id": "6"
+            },
+            {
+             "value": "2026-04-19"
+            },
+            {
+             "value": "3575.00"
+            },
+            {
+             "value": "3575.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-03-20"
+            },
+            {
+             "value": "Invoice",
+             "id": "166"
+            },
+            {
+             "value": "1016"
+            },
+            {
+             "value": "Jordan Burgess",
+             "id": "17"
+            },
+            {
+             "value": "2026-04-19"
+            },
+            {
+             "value": "4290.00"
+            },
+            {
+             "value": "4290.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-04-17"
+            },
+            {
+             "value": "Invoice",
+             "id": "161"
+            },
+            {
+             "value": "1013"
+            },
+            {
+             "value": "Charlie Whitehead",
+             "id": "6"
+            },
+            {
+             "value": "2026-05-17"
+            },
+            {
+             "value": "1320.00"
+            },
+            {
+             "value": "1320.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-06-21"
+            },
+            {
+             "value": "Invoice",
+             "id": "185"
+            },
+            {
+             "value": "1019"
+            },
+            {
+             "value": "Clement's Cleaners",
+             "id": "8"
+            },
+            {
+             "value": "2026-07-21"
+            },
+            {
+             "value": "450.00"
+            },
+            {
+             "value": "450.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 91 or more days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "18875.00"
+          },
+          {
+           "value": "18875.00"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "61 - 90 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-07-06"
+            },
+            {
+             "value": "Invoice",
+             "id": "192"
+            },
+            {
+             "value": "1022"
+            },
+            {
+             "value": "Jordan Burgess",
+             "id": "17"
+            },
+            {
+             "value": "2026-08-05"
+            },
+            {
+             "value": "6600.00"
+            },
+            {
+             "value": "6600.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 61 - 90 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "6600.00"
+          },
+          {
+           "value": "6600.00"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "25475.00"
+          },
+          {
+           "value": "25475.00"
+          }
+         ]
+        },
+        "type": "Section"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458750020793/reports/AgedPayableDetail",
+    "query": {
+     "report_date": "2026-10-31",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0195f9-5ac9ab8d4725fd2e23624504"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T05:00:41-08:00",
+      "ReportName": "AgedPayableDetail",
+      "EndPeriod": "2026-10-31",
+      "Currency": "AUD",
+      "Option": [
+       {
+        "Name": "report_date",
+        "Value": "2026-10-31"
+       },
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "tx_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Transaction Type",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "txn_type"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Num",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "doc_num"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Due Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "due_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Past Due",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "past_due"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Amount",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_neg_home_amount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Open Balance",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_neg_home_open_bal"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Vendor",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "vend_name"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "91 or more days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-01-22"
+            },
+            {
+             "value": "Bill",
+             "id": "24"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2026-02-06"
+            },
+            {
+             "value": "288"
+            },
+            {
+             "value": "220.00"
+            },
+            {
+             "value": "220.00"
+            },
+            {
+             "value": "Jennifer Hargreaves",
+             "id": "37"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-07-05"
+            },
+            {
+             "value": "Bill",
+             "id": "191"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2026-07-20"
+            },
+            {
+             "value": "124"
+            },
+            {
+             "value": "213.15"
+            },
+            {
+             "value": "213.15"
+            },
+            {
+             "value": "City Water Co",
+             "id": "31"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 91 or more days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "433.15"
+          },
+          {
+           "value": "433.15"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "433.15"
+          },
+          {
+           "value": "433.15"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458750020793/reports/TrialBalance",
+    "query": {
+     "start_date": "2026-01-01",
+     "end_date": "2026-10-31",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0195f9-441ca1c110f9c92e7538d419"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T05:00:41-08:00",
+      "ReportName": "TrialBalance",
+      "ReportBasis": "Accrual",
+      "StartPeriod": "2026-01-01",
+      "EndPeriod": "2026-10-31",
+      "SummarizeColumnsBy": "Total",
+      "Currency": "AUD",
+      "Option": [
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "",
+        "ColType": "Account"
+       },
+       {
+        "ColTitle": "Debit",
+        "ColType": "Money"
+       },
+       {
+        "ColTitle": "Credit",
+        "ColType": "Money"
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "ColData": [
+         {
+          "value": "Cash and cash equivalents",
+          "id": "13"
+         },
+         {
+          "value": "55186.98"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Westpac - EveryBusiness",
+          "id": "105"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "1375.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Accounts Receivable (A/R)",
+          "id": "95"
+         },
+         {
+          "value": "19434.35"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Inventory Asset",
+          "id": "87"
+         },
+         {
+          "value": "7725.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Accumulated depreciation on property, plant and equipment",
+          "id": "6"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "366.63"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Furniture and Equipment",
+          "id": "78"
+         },
+         {
+          "value": "2750.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Accounts Payable (A/P)",
+          "id": "92"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "433.15"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Accounts Payable (A/P) - HKD",
+          "id": "91"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "0.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Visa Credit Card",
+          "id": "86"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "3370.60"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "BAS Liabilities Payable",
+          "id": "71"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "1045.53"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "BAS Suspense",
+          "id": "72"
+         },
+         {
+          "value": "740.83"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Note Payable",
+          "id": "79"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "45478.88"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Opening Balance Equity",
+          "id": "90"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "8918.20"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Owner's Contribution",
+          "id": "97"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "10000.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Owner's Drawings",
+          "id": "96"
+         },
+         {
+          "value": "2000.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Retained Earnings",
+          "id": "2"
+         },
+         {
+          "value": "11427.99"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Share capital",
+          "id": "57"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "12750.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Billable Expenses Income",
+          "id": "75"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "16943.18"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Markup",
+          "id": "68"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "780.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Services",
+          "id": "1"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "12136.36"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Cost of Sales - billable expenses",
+          "id": "76"
+         },
+         {
+          "value": "5188.01"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Amortisation (and depreciation) expense",
+          "id": "8"
+         },
+         {
+          "value": "166.65"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Insurance - General",
+          "id": "27"
+         },
+         {
+          "value": "750.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Interest expense",
+          "id": "30"
+         },
+         {
+          "value": "380.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Rent or lease payments",
+          "id": "52"
+         },
+         {
+          "value": "6250.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Shipping and delivery expense",
+          "id": "58"
+         },
+         {
+          "value": "133.18"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Utilities - Electric & Gas",
+          "id": "83"
+         },
+         {
+          "value": "933.52"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Utilities - Water",
+          "id": "84"
+         },
+         {
+          "value": "534.03"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Exchange Gain or Loss",
+          "id": "70"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "3.01"
+         }
+        ]
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": "113600.54"
+          },
+          {
+           "value": "113600.54"
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458750020793/reports/InventoryValuationSummary",
+    "query": {
+     "start_date": "2026-10-31",
+     "end_date": "2026-10-31",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0195fa-18d403a0657c44806e450d20"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T05:00:42-08:00",
+      "ReportName": "InventoryValuationSummary",
+      "StartPeriod": "2026-10-31",
+      "EndPeriod": "2026-10-31",
+      "Currency": "AUD",
+      "Option": [
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "",
+        "ColType": "ProductsAndService"
+       },
+       {
+        "ColTitle": "SKU",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "Item/ItemSKU"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Qty",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "Quantity"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Asset Value",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "HomeAmount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Calc. Avg",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "AvgCost"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "General services"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "Header": {
+            "ColData": [
+             {
+              "value": "Badges"
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             }
+            ]
+           },
+           "Rows": {
+            "Row": [
+             {
+              "ColData": [
+               {
+                "value": "Name Badges",
+                "id": "18"
+               },
+               {
+                "value": "NB-1944"
+               },
+               {
+                "value": "5000"
+               },
+               {
+                "value": "7500.00"
+               },
+               {
+                "value": "1.50"
+               }
+              ],
+              "type": "Data"
+             }
+            ]
+           },
+           "Summary": {
+            "ColData": [
+             {
+              "value": "Total Badges"
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": "5000"
+             },
+             {
+              "value": "7500.00"
+             },
+             {
+              "value": "1.50"
+             }
+            ]
+           },
+           "type": "Section"
+          },
+          {
+           "ColData": [
+            {
+             "value": "Guest Book",
+             "id": "17"
+            },
+            {
+             "value": "GB-823"
+            },
+            {
+             "value": "20"
+            },
+            {
+             "value": "250.00"
+            },
+            {
+             "value": "12.50"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "Water Bottles",
+             "id": "19"
+            },
+            {
+             "value": "WB-0025"
+            },
+            {
+             "value": "1100"
+            },
+            {
+             "value": "5518.48"
+            },
+            {
+             "value": "5.02"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total General services"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "6120"
+          },
+          {
+           "value": "13268.48"
+          },
+          {
+           "value": "2.17"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "6120"
+          },
+          {
+           "value": "13268.48"
+          },
+          {
+           "value": "2.17"
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458750020793/query",
+    "query": {
+     "query": "select * from Invoice where Id in ('127', '129', '130', '162', '166', '161', '185', '192') startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0195fa-7751665a6fdb14071bb103bb"
+    },
+    "body": {
+     "QueryResponse": {
+      "Invoice": [
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "192",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-07-05T07:41:49-07:00",
+         "LastModifiedByRef": {
+          "value": "0"
+         },
+         "LastUpdatedTime": "2026-07-05T07:41:49-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1022",
+        "TxnDate": "2026-07-06",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Holiday party - gold level",
+          "Amount": 6000.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "TaxInclusiveAmt": 6600.0,
+           "ItemRef": {
+            "value": "7",
+            "name": "Holiday party:Gold party"
+           },
+           "UnitPrice": 2000,
+           "Qty": 3,
+           "ItemAccountRef": {
+            "value": "1",
+            "name": "Services"
+           },
+           "TaxCodeRef": {
+            "value": "10"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 6000.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 600.0,
+         "TaxLine": [
+          {
+           "Amount": 600.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "20"
+            },
+            "PercentBased": true,
+            "TaxPercent": 10,
+            "NetAmountTaxable": 6000.0
+           }
+          }
+         ]
+        },
+        "RecurDataRef": {
+         "value": "11"
+        },
+        "CustomerRef": {
+         "value": "17",
+         "name": "Jordan Burgess"
+        },
+        "CustomerMemo": {
+         "value": "Thanks for your business!  We appreciate referrals!"
+        },
+        "BillAddr": {
+         "Id": "15",
+         "Line1": "1 Success Way",
+         "City": "Sydney",
+         "CountrySubDivisionCode": "NSW",
+         "PostalCode": "2000",
+         "Lat": "-33.871226",
+         "Long": "150.897656"
+        },
+        "FreeFormAddress": false,
+        "SalesTermRef": {
+         "value": "3"
+        },
+        "DueDate": "2026-08-05",
+        "GlobalTaxCalculation": "TaxInclusive",
+        "TotalAmt": 6600.0,
+        "HomeTotalAmt": 6600.0,
+        "PrintStatus": "NotSet",
+        "EmailStatus": "NotSet",
+        "Balance": 6600.0,
+        "HomeBalance": 6600.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "185",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-06-20T07:38:37-07:00",
+         "LastModifiedByRef": {
+          "value": "0"
+         },
+         "LastUpdatedTime": "2026-06-20T07:38:37-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1019",
+        "TxnDate": "2026-06-21",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "promotional items -- misc engraved items",
+          "Amount": 409.09,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "TaxInclusiveAmt": 450.0,
+           "ItemRef": {
+            "value": "11",
+            "name": "Promotional items:Misc"
+           },
+           "UnitPrice": 0.9090889,
+           "Qty": 450,
+           "ItemAccountRef": {
+            "value": "75",
+            "name": "Billable Expenses Income"
+           },
+           "TaxCodeRef": {
+            "value": "10"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 409.09,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 40.91,
+         "TaxLine": [
+          {
+           "Amount": 40.91,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "20"
+            },
+            "PercentBased": true,
+            "TaxPercent": 10,
+            "NetAmountTaxable": 409.09
+           }
+          }
+         ]
+        },
+        "RecurDataRef": {
+         "value": "13"
+        },
+        "CustomerRef": {
+         "value": "8",
+         "name": "Clement's Cleaners"
+        },
+        "CustomerMemo": {
+         "value": "Thanks for your business!  We appreciate referrals!"
+        },
+        "BillAddr": {
+         "Id": "8",
+         "Line1": "101 River St",
+         "City": "Melbourne",
+         "CountrySubDivisionCode": "VIC",
+         "PostalCode": "3001",
+         "Lat": "-37.840717",
+         "Long": "144.88504"
+        },
+        "ShipAddr": {
+         "Id": "8",
+         "Line1": "101 River St",
+         "City": "Melbourne",
+         "CountrySubDivisionCode": "VIC",
+         "PostalCode": "3001",
+         "Lat": "-37.840717",
+         "Long": "144.88504"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3"
+        },
+        "DueDate": "2026-07-21",
+        "GlobalTaxCalculation": "TaxInclusive",
+        "TotalAmt": 450.0,
+        "HomeTotalAmt": 450.0,
+        "PrintStatus": "NotSet",
+        "EmailStatus": "NotSet",
+        "Balance": 450.0,
+        "HomeBalance": 450.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "166",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-04-20T16:53:03-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458750068025"
+         },
+         "LastUpdatedTime": "2026-04-20T16:53:03-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1016",
+        "TxnDate": "2026-03-20",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Name Badges",
+          "Amount": 900.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "18",
+            "name": "General services:Badges:Name Badges"
+           },
+           "ClassRef": {
+            "value": "200200000000000016360",
+            "name": "South"
+           },
+           "UnitPrice": 3,
+           "Qty": 300,
+           "ItemAccountRef": {
+            "value": "81",
+            "name": "Sales of Product Income"
+           },
+           "TaxCodeRef": {
+            "value": "10"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Water Bottles",
+          "Amount": 3000.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "19",
+            "name": "General services:Water Bottles"
+           },
+           "ClassRef": {
+            "value": "200200000000000016360",
+            "name": "South"
+           },
+           "UnitPrice": 10,
+           "Qty": 300,
+           "ItemAccountRef": {
+            "value": "81",
+            "name": "Sales of Product Income"
+           },
+           "TaxCodeRef": {
+            "value": "10"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 3900.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 390.0,
+         "TaxLine": [
+          {
+           "Amount": 390.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "20"
+            },
+            "PercentBased": true,
+            "TaxPercent": 10,
+            "NetAmountTaxable": 3900.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "17",
+         "name": "Jordan Burgess"
+        },
+        "CustomerMemo": {
+         "value": "Thanks for your business!  We appreciate referrals!"
+        },
+        "BillAddr": {
+         "Id": "15",
+         "Line1": "1 Success Way",
+         "City": "Sydney",
+         "CountrySubDivisionCode": "NSW",
+         "PostalCode": "2000",
+         "Lat": "-33.871226",
+         "Long": "150.897656"
+        },
+        "FreeFormAddress": false,
+        "SalesTermRef": {
+         "value": "3"
+        },
+        "DueDate": "2026-04-19",
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 4290.0,
+        "HomeTotalAmt": 4290.0,
+        "PrintStatus": "NotSet",
+        "EmailStatus": "NotSet",
+        "Balance": 4290.0,
+        "HomeBalance": 4290.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "162",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-04-20T16:47:54-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458750068025"
+         },
+         "LastUpdatedTime": "2026-04-20T16:47:54-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1014",
+        "TxnDate": "2026-03-20",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Name Badges",
+          "Amount": 750.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "18",
+            "name": "General services:Badges:Name Badges"
+           },
+           "ClassRef": {
+            "value": "200200000000000016359",
+            "name": "North"
+           },
+           "UnitPrice": 3,
+           "Qty": 250,
+           "ItemAccountRef": {
+            "value": "81",
+            "name": "Sales of Product Income"
+           },
+           "TaxCodeRef": {
+            "value": "10"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Water Bottles",
+          "Amount": 2500.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "19",
+            "name": "General services:Water Bottles"
+           },
+           "ClassRef": {
+            "value": "200200000000000016359",
+            "name": "North"
+           },
+           "UnitPrice": 10,
+           "Qty": 250,
+           "ItemAccountRef": {
+            "value": "81",
+            "name": "Sales of Product Income"
+           },
+           "TaxCodeRef": {
+            "value": "10"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 3250.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 325.0,
+         "TaxLine": [
+          {
+           "Amount": 325.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "20"
+            },
+            "PercentBased": true,
+            "TaxPercent": 10,
+            "NetAmountTaxable": 3250.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "6",
+         "name": "Charlie Whitehead"
+        },
+        "CustomerMemo": {
+         "value": "Thanks for your business!  We appreciate referrals!"
+        },
+        "BillAddr": {
+         "Id": "6",
+         "Line1": "14 Kerr St",
+         "City": "Melbourne",
+         "CountrySubDivisionCode": "VIC",
+         "PostalCode": "3001",
+         "Lat": "-37.7964762",
+         "Long": "144.9760071"
+        },
+        "FreeFormAddress": false,
+        "SalesTermRef": {
+         "value": "3"
+        },
+        "DueDate": "2026-04-19",
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 3575.0,
+        "HomeTotalAmt": 3575.0,
+        "PrintStatus": "NotSet",
+        "EmailStatus": "NotSet",
+        "Balance": 3575.0,
+        "HomeBalance": 3575.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "161",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-04-20T16:47:07-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458750068025"
+         },
+         "LastUpdatedTime": "2026-04-20T16:47:07-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1013",
+        "TxnDate": "2026-04-17",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "monthly consulting agreement",
+          "Amount": 1200.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "1",
+            "name": "General services:Services"
+           },
+           "ClassRef": {
+            "value": "200200000000000016358",
+            "name": "Administrative"
+           },
+           "UnitPrice": 150,
+           "Qty": 8,
+           "ItemAccountRef": {
+            "value": "1",
+            "name": "Services"
+           },
+           "TaxCodeRef": {
+            "value": "10"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 1200.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 120.0,
+         "TaxLine": [
+          {
+           "Amount": 120.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "20"
+            },
+            "PercentBased": true,
+            "TaxPercent": 10,
+            "NetAmountTaxable": 1200.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "6",
+         "name": "Charlie Whitehead"
+        },
+        "CustomerMemo": {
+         "value": "Thanks for your business!  We appreciate referrals!"
+        },
+        "BillAddr": {
+         "Id": "6",
+         "Line1": "14 Kerr St",
+         "City": "Melbourne",
+         "CountrySubDivisionCode": "VIC",
+         "PostalCode": "3001",
+         "Lat": "-37.7964762",
+         "Long": "144.9760071"
+        },
+        "FreeFormAddress": false,
+        "SalesTermRef": {
+         "value": "3"
+        },
+        "DueDate": "2026-05-17",
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 1320.0,
+        "HomeTotalAmt": 1320.0,
+        "PrintStatus": "NotSet",
+        "EmailStatus": "NotSet",
+        "Balance": 1320.0,
+        "HomeBalance": 1320.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "130",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-04-17T14:36:42-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458750068025"
+         },
+         "LastUpdatedTime": "2026-04-17T14:36:42-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1011",
+        "TxnDate": "2026-02-14",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Name Badges",
+          "Amount": 1500.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "18",
+            "name": "General services:Badges:Name Badges"
+           },
+           "UnitPrice": 3,
+           "Qty": 500,
+           "ItemAccountRef": {
+            "value": "81",
+            "name": "Sales of Product Income"
+           },
+           "TaxCodeRef": {
+            "value": "10"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 1500.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 150.0,
+         "TaxLine": [
+          {
+           "Amount": 150.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "20"
+            },
+            "PercentBased": true,
+            "TaxPercent": 10,
+            "NetAmountTaxable": 1500.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "1",
+         "name": "Adwin Ko"
+        },
+        "CustomerMemo": {
+         "value": "Thanks for your business!  We appreciate referrals!"
+        },
+        "BillAddr": {
+         "Id": "2",
+         "Line1": "25 Stone Drive",
+         "City": "Sydney",
+         "CountrySubDivisionCode": "NSW",
+         "PostalCode": "2001",
+         "Lat": "-33.737492",
+         "Long": "151.195909"
+        },
+        "FreeFormAddress": false,
+        "SalesTermRef": {
+         "value": "3"
+        },
+        "DueDate": "2026-03-16",
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 1650.0,
+        "HomeTotalAmt": 1650.0,
+        "PrintStatus": "NotSet",
+        "EmailStatus": "NotSet",
+        "Balance": 1650.0,
+        "HomeBalance": 1650.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "129",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-04-17T14:36:12-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458750068025"
+         },
+         "LastUpdatedTime": "2026-04-17T14:36:12-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1010",
+        "TxnDate": "2026-02-14",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "consult on event options and considerations",
+          "Amount": 400.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "1",
+            "name": "General services:Services"
+           },
+           "UnitPrice": 400,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "1",
+            "name": "Services"
+           },
+           "TaxCodeRef": {
+            "value": "10"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 400.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 40.0,
+         "TaxLine": [
+          {
+           "Amount": 40.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "20"
+            },
+            "PercentBased": true,
+            "TaxPercent": 10,
+            "NetAmountTaxable": 400.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "17",
+         "name": "Jordan Burgess"
+        },
+        "CustomerMemo": {
+         "value": "Thanks for your business!  We appreciate referrals!"
+        },
+        "BillAddr": {
+         "Id": "15",
+         "Line1": "1 Success Way",
+         "City": "Sydney",
+         "CountrySubDivisionCode": "NSW",
+         "PostalCode": "2000",
+         "Lat": "-33.871226",
+         "Long": "150.897656"
+        },
+        "FreeFormAddress": false,
+        "SalesTermRef": {
+         "value": "3"
+        },
+        "DueDate": "2026-03-16",
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 440.0,
+        "HomeTotalAmt": 440.0,
+        "PrintStatus": "NotSet",
+        "EmailStatus": "NotSet",
+        "Balance": 440.0,
+        "HomeBalance": 440.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "127",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-04-17T14:34:31-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458750068025"
+         },
+         "LastUpdatedTime": "2026-04-17T14:34:31-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1008",
+        "TxnDate": "2026-01-15",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Name Badges",
+          "Amount": 1500.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "18",
+            "name": "General services:Badges:Name Badges"
+           },
+           "UnitPrice": 3,
+           "Qty": 500,
+           "ItemAccountRef": {
+            "value": "81",
+            "name": "Sales of Product Income"
+           },
+           "TaxCodeRef": {
+            "value": "10"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Water Bottles",
+          "Amount": 5000.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "19",
+            "name": "General services:Water Bottles"
+           },
+           "UnitPrice": 10,
+           "Qty": 500,
+           "ItemAccountRef": {
+            "value": "81",
+            "name": "Sales of Product Income"
+           },
+           "TaxCodeRef": {
+            "value": "10"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 6500.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 650.0,
+         "TaxLine": [
+          {
+           "Amount": 650.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "20"
+            },
+            "PercentBased": true,
+            "TaxPercent": 10,
+            "NetAmountTaxable": 6500.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "3",
+         "name": "Benjamin Yeung"
+        },
+        "CustomerMemo": {
+         "value": "Thanks for your business!  We appreciate referrals!"
+        },
+        "BillAddr": {
+         "Id": "4",
+         "Line1": "9 Temple St",
+         "City": "Melbourne,",
+         "CountrySubDivisionCode": "VIC",
+         "PostalCode": "3001",
+         "Lat": "-37.869967",
+         "Long": "145.093636"
+        },
+        "FreeFormAddress": false,
+        "SalesTermRef": {
+         "value": "3"
+        },
+        "DueDate": "2026-02-14",
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 7150.0,
+        "HomeTotalAmt": 7150.0,
+        "PrintStatus": "NotSet",
+        "EmailStatus": "NotSet",
+        "Balance": 7150.0,
+        "HomeBalance": 7150.0
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 8,
+      "totalCount": 8
+     },
+     "time": "2026-11-21T05:00:42.992-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458750020793/query",
+    "query": {
+     "query": "select * from Bill where Id in ('24', '191') startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0195fb-499e762b6a7b38b864134a0d"
+    },
+    "body": {
+     "QueryResponse": {
+      "Bill": [
+       {
+        "SalesTermRef": {
+         "value": "2"
+        },
+        "DueDate": "2026-07-20",
+        "Balance": 213.15,
+        "HomeBalance": 213.15,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "191",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-07-04T07:38:35-07:00",
+         "LastModifiedByRef": {
+          "value": "0"
+         },
+         "LastUpdatedTime": "2026-07-04T07:38:35-07:00"
+        },
+        "TxnDate": "2026-07-05",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Monthly water service fee.",
+          "Amount": 193.77,
+          "LinkedTxn": [],
+          "DetailType": "AccountBasedExpenseLineDetail",
+          "AccountBasedExpenseLineDetail": {
+           "AccountRef": {
+            "value": "84",
+            "name": "Utilities - Water"
+           },
+           "BillableStatus": "NotBillable",
+           "TaxCodeRef": {
+            "value": "2"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 19.38,
+         "TaxLine": [
+          {
+           "Amount": 19.38,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "1"
+            },
+            "PercentBased": true,
+            "TaxPercent": 10,
+            "NetAmountTaxable": 193.77
+           }
+          }
+         ]
+        },
+        "RecurDataRef": {
+         "value": "21"
+        },
+        "VendorRef": {
+         "value": "31",
+         "name": "City Water Co"
+        },
+        "APAccountRef": {
+         "value": "92",
+         "name": "Accounts Payable (A/P)"
+        },
+        "TotalAmt": 213.15,
+        "GlobalTaxCalculation": "TaxInclusive"
+       },
+       {
+        "SalesTermRef": {
+         "value": "2"
+        },
+        "DueDate": "2026-02-06",
+        "VendorAddr": {
+         "Id": "31",
+         "Line1": "924 Chambers Road",
+         "City": "Sydney",
+         "CountrySubDivisionCode": "NSW",
+         "Lat": "-33.8908488",
+         "Long": "151.2704114"
+        },
+        "Balance": 220.0,
+        "HomeBalance": 220.0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "24",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-03-20T00:02:59-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458750068025"
+         },
+         "LastUpdatedTime": "2026-03-20T00:02:59-07:00"
+        },
+        "TxnDate": "2026-01-22",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 200.0,
+          "LinkedTxn": [],
+          "DetailType": "AccountBasedExpenseLineDetail",
+          "AccountBasedExpenseLineDetail": {
+           "AccountRef": {
+            "value": "93",
+            "name": "Janitorial Expense (deleted)"
+           },
+           "BillableStatus": "NotBillable",
+           "TaxCodeRef": {
+            "value": "2"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 20.0,
+         "TaxLine": [
+          {
+           "Amount": 20.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "1"
+            },
+            "PercentBased": true,
+            "TaxPercent": 10,
+            "NetAmountTaxable": 200.0
+           }
+          }
+         ]
+        },
+        "VendorRef": {
+         "value": "37",
+         "name": "Jennifer Hargreaves"
+        },
+        "APAccountRef": {
+         "value": "92",
+         "name": "Accounts Payable (A/P)"
+        },
+        "TotalAmt": 220.0,
+        "GlobalTaxCalculation": "TaxExcluded"
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 2,
+      "totalCount": 2
+     },
+     "time": "2026-11-21T05:00:43.662-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458750020793/query",
+    "query": {
+     "query": "select * from JournalEntry where TxnDate <= '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0195fc-3c3e3c2129c6f9ea584b3c0b"
+    },
+    "body": {
+     "QueryResponse": {
+      "JournalEntry": [
+       {
+        "Adjustment": false,
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 0,
+        "HomeTotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "195",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-07-11T07:39:04-07:00",
+         "LastUpdatedTime": "2026-07-11T07:39:04-07:00"
+        },
+        "DocNumber": "13",
+        "TxnDate": "2026-07-12",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Id": "0",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "8",
+            "name": "Amortisation (and depreciation) expense"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "6",
+            "name": "Accumulated depreciation on property, plant and equipment"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {},
+        "RecurDataRef": {
+         "value": "5"
+        }
+       },
+       {
+        "Adjustment": false,
+        "GlobalTaxCalculation": "NotApplicable",
+        "TotalAmt": 0,
+        "HomeTotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "145",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-04-17T22:01:46-07:00",
+         "LastUpdatedTime": "2026-04-17T22:01:46-07:00"
+        },
+        "TxnDate": "2026-04-19",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "PrivateNote": "Lodged GST",
+        "Line": [
+         {
+          "Id": "0",
+          "Description": "Lodged GST",
+          "Amount": 740.83,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "71",
+            "name": "BAS Liabilities Payable"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Description": "Lodged GST",
+          "Amount": 740.83,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "72",
+            "name": "BAS Suspense"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       },
+       {
+        "Adjustment": false,
+        "GlobalTaxCalculation": "NotApplicable",
+        "TotalAmt": 0,
+        "HomeTotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "143",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-04-17T22:00:34-07:00",
+         "LastUpdatedTime": "2026-04-17T22:00:34-07:00"
+        },
+        "TxnDate": "2026-04-19",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "PrivateNote": "Lodged GST",
+        "Line": [
+         {
+          "Id": "0",
+          "Description": "Lodged GST",
+          "Amount": 773.76,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "71",
+            "name": "BAS Liabilities Payable"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Description": "Lodged GST",
+          "Amount": 773.76,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "72",
+            "name": "BAS Suspense"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       },
+       {
+        "Adjustment": false,
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 0,
+        "HomeTotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "46",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-04-07T07:21:26-07:00",
+         "LastUpdatedTime": "2026-04-07T07:21:26-07:00"
+        },
+        "DocNumber": "12",
+        "TxnDate": "2026-04-08",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Id": "0",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "8",
+            "name": "Amortisation (and depreciation) expense"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "6",
+            "name": "Accumulated depreciation on property, plant and equipment"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       },
+       {
+        "Adjustment": false,
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 0,
+        "HomeTotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "7",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-03-19T23:39:46-07:00",
+         "LastUpdatedTime": "2026-03-19T23:45:02-07:00"
+        },
+        "DocNumber": "2",
+        "TxnDate": "2026-06-08",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Id": "0",
+          "Description": "depreciation",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "8",
+            "name": "Amortisation (and depreciation) expense"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Description": "depreciation",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "6",
+            "name": "Accumulated depreciation on property, plant and equipment"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       },
+       {
+        "Adjustment": false,
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 0,
+        "HomeTotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "16",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-03-19T23:43:55-07:00",
+         "LastUpdatedTime": "2026-03-19T23:43:55-07:00"
+        },
+        "DocNumber": "11",
+        "TxnDate": "2026-03-08",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Id": "0",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "8",
+            "name": "Amortisation (and depreciation) expense"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "6",
+            "name": "Accumulated depreciation on property, plant and equipment"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       },
+       {
+        "Adjustment": false,
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 0,
+        "HomeTotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "15",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-03-19T23:43:37-07:00",
+         "LastUpdatedTime": "2026-03-19T23:43:37-07:00"
+        },
+        "DocNumber": "10",
+        "TxnDate": "2026-02-05",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Id": "0",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "8",
+            "name": "Amortisation (and depreciation) expense"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "6",
+            "name": "Accumulated depreciation on property, plant and equipment"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       },
+       {
+        "Adjustment": false,
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 0,
+        "HomeTotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "14",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-03-19T23:43:17-07:00",
+         "LastUpdatedTime": "2026-03-19T23:43:17-07:00"
+        },
+        "DocNumber": "9",
+        "TxnDate": "2026-01-06",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Id": "0",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "8",
+            "name": "Amortisation (and depreciation) expense"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "6",
+            "name": "Accumulated depreciation on property, plant and equipment"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       },
+       {
+        "Adjustment": false,
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 0,
+        "HomeTotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "13",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-03-19T23:42:56-07:00",
+         "LastUpdatedTime": "2026-03-19T23:42:56-07:00"
+        },
+        "DocNumber": "8",
+        "TxnDate": "2025-12-06",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Id": "0",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "8",
+            "name": "Amortisation (and depreciation) expense"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "6",
+            "name": "Accumulated depreciation on property, plant and equipment"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       },
+       {
+        "Adjustment": false,
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 0,
+        "HomeTotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "11",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-03-19T23:42:12-07:00",
+         "LastUpdatedTime": "2026-03-19T23:42:12-07:00"
+        },
+        "DocNumber": "6",
+        "TxnDate": "2026-10-06",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Id": "0",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "8",
+            "name": "Amortisation (and depreciation) expense"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "6",
+            "name": "Accumulated depreciation on property, plant and equipment"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       },
+       {
+        "Adjustment": false,
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 0,
+        "HomeTotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "10",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-03-19T23:41:51-07:00",
+         "LastUpdatedTime": "2026-03-19T23:41:51-07:00"
+        },
+        "DocNumber": "5",
+        "TxnDate": "2026-09-08",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Id": "0",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "8",
+            "name": "Amortisation (and depreciation) expense"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "6",
+            "name": "Accumulated depreciation on property, plant and equipment"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       },
+       {
+        "Adjustment": false,
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 0,
+        "HomeTotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "9",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-03-19T23:41:22-07:00",
+         "LastUpdatedTime": "2026-03-19T23:41:22-07:00"
+        },
+        "DocNumber": "4",
+        "TxnDate": "2026-08-08",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Id": "0",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "8",
+            "name": "Amortisation (and depreciation) expense"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "6",
+            "name": "Accumulated depreciation on property, plant and equipment"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       },
+       {
+        "Adjustment": false,
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 0,
+        "HomeTotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "8",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-03-19T23:41:04-07:00",
+         "LastUpdatedTime": "2026-03-19T23:41:04-07:00"
+        },
+        "DocNumber": "3",
+        "TxnDate": "2026-07-08",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Id": "0",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "8",
+            "name": "Amortisation (and depreciation) expense"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Amount": 33.33,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "6",
+            "name": "Accumulated depreciation on property, plant and equipment"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       },
+       {
+        "Adjustment": false,
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 0,
+        "HomeTotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "6",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-03-19T23:37:47-07:00",
+         "LastUpdatedTime": "2026-03-19T23:37:47-07:00"
+        },
+        "DocNumber": "1",
+        "TxnDate": "2026-05-29",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "Line": [
+         {
+          "Id": "0",
+          "Description": "desks, chairs, conference table, computers, printer/scanner",
+          "Amount": 2750.0,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "78",
+            "name": "Furniture and Equipment"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Description": "desks, chairs, conference table, computers, printer/scanner",
+          "Amount": 2750.0,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "57",
+            "name": "Share capital"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 14,
+      "totalCount": 14
+     },
+     "time": "2026-11-21T05:00:44.224-08:00"
+    }
+   }
+  }
+ ]
+}

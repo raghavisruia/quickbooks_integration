@@ -2,8 +2,31 @@
  "scenario": "company",
  "region": "AU",
  "synthetic": false,
- "recorded_on": "2026-11-21 01:18:10",
+ "recorded_on": "2026-11-21 03:00:31",
  "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "oauth2/v1/tokens/bearer",
+    "query": {},
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json;charset=UTF-8",
+     "intuit_tid": "1-6b0195ec-49ab679e45a2cd7c4d99e115"
+    },
+    "body": {
+     "x_refresh_token_expires_in": 8681998,
+     "refresh_token": "[REDACTED]",
+     "access_token": "[REDACTED]",
+     "token_type": "bearer",
+     "expires_in": 3600
+    }
+   }
+  },
   {
    "request": {
     "method": "GET",
@@ -18,7 +41,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b017df1-6192f68b4ba9ec7e18a1f103"
+     "intuit_tid": "1-6b0195ed-6485932610f3a5cb534ec30c"
     },
     "body": {
      "CompanyInfo": {
@@ -118,7 +141,7 @@
        "LastUpdatedTime": "2026-11-20T16:12:40-08:00"
       }
      },
-     "time": "2026-11-21T03:18:09.568-08:00"
+     "time": "2026-11-21T05:00:30.089-08:00"
     }
    }
   },
@@ -137,7 +160,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b017df1-79d4d63a245cf5e949e0670a"
+     "intuit_tid": "1-6b0195ee-4405b4035c55495d69e91a31"
     },
     "body": {
      "QueryResponse": {
@@ -404,7 +427,7 @@
       ],
       "maxResults": 1
      },
-     "time": "2026-11-21T03:18:10.192-08:00"
+     "time": "2026-11-21T05:00:30.756-08:00"
     }
    }
   }

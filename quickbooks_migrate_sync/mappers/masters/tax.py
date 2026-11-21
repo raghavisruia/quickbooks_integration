@@ -49,8 +49,11 @@ def inbound_tax_rate(ctx, record: dict, records: list[dict]) -> Outcome:
 		record["Name"],
 		{"company": ctx.company, "account_type": "Tax", "is_group": 0},
 	)
-	if not name:
-		# Only a new account gets a free name. A linked account keeps its name.
+	if name:
+		# A linked account keeps its name, also one that a first run made free.
+		values["account_name"] = frappe.db.get_value("Account", name, "account_name")
+	else:
+		# Only a new account gets a free name.
 		values["account_name"] = free_name(
 			"Account", "account_name", record["Name"], record["Id"], {"company": ctx.company}
 		)

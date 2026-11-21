@@ -297,6 +297,12 @@ Not available through the API: payroll data, FIFO cost layers, full tax ID numbe
 
 ---
 
+### 5.7 Reports
+
+- Each report call sends `accounting_method=Accrual`. The client adds it, and a caller cannot change it.
+- The client raises an error when the response header `ReportBasis` is not "Accrual". The reconciliation compares accrual balances only, so a cash basis report gives wrong values.
+- Verified on the US sandbox on 2026-11-21: TrialBalance sends `ReportBasis`, and its value follows `accounting_method`. InventoryValuationSummary, AgedReceivableDetail, and AgedPayableDetail send no `ReportBasis`, with or without the parameter, because they have no basis. For these three reports only, a header with no `ReportBasis` is correct. Each other report must send `ReportBasis` = "Accrual".
+
 ## 6. Mapping
 
 Each mapper is one file with an inbound function and an outbound function. A mapper declares what it cannot represent. The engine sends such a case to review (D19).

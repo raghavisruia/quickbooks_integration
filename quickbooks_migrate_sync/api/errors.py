@@ -40,6 +40,10 @@ class ErrorInfo:
 	code: str | None = None
 
 
+class QuickBooksReportBasisError(Exception):
+	"""A report came back on a basis other than accrual (SPEC 5.7)."""
+
+
 class QuickBooksAPIError(Exception):
 	"""An HTTP response from Intuit that is not a success."""
 

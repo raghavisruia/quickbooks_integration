@@ -4,6 +4,12 @@ import frappe
 from frappe.utils import get_datetime, now_datetime
 
 DONE_STATUSES = ("Synced", "In Review", "Excluded")
+# The reason of a row that an accepted pair of the match step made (path 2).
+MATCHED = "Matched by name."
+
+
+def is_pair(row) -> bool:
+	return bool(row and row.reason == MATCHED and row.document_name)
 
 
 def find(connection: str, entity: str, qbo_id: str):

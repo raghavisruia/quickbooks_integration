@@ -1,6 +1,7 @@
 """Background job of the masters step (SPEC 9: migration steps run on the long queue)."""
 
 import json
+import pickle
 
 import frappe
 from frappe import _
@@ -20,6 +21,18 @@ JOB_TIMEOUT = 3600
 LOCK_TTL = 2 * 3600
 
 
+def take_lock(connection_name: str, holder: str, message: str) -> None:
+	"""Take the lock of the connection in one Redis transaction: SETNX and EXPIRE together, so
+	two starts cannot both pass and a dead worker cannot leave a lock with no expiry. The value
+	is pickled, as `set_value` stores it, so `get_value` reads it back (the chain of a slice)."""
+	pipe = frappe.cache.pipeline()
+	pipe.setnx(frappe.cache.make_key(lock_key(connection_name)), pickle.dumps(holder))
+	pipe.expire(frappe.cache.make_key(lock_key(connection_name)), LOCK_TTL)
+	taken, _expire = pipe.execute()
+	if not taken:
+		frappe.throw(message, title=_("Migration Running"))
+
+
 def lock_key(connection_name: str) -> str:
 	return f"qbo_masters_lock:{connection_name}"
 
@@ -28,16 +41,13 @@ def queue_masters(connection, slice_no: int = 0, user: str | None = None, chain:
 	"""Queue one slice. Slice 0 starts a chain and takes the lock of the connection (SPEC 9)."""
 	if not slice_no:
 		chain = frappe.generate_hash(length=12)
-		# SETNX takes the lock in one step, so two starts at the same time cannot both pass.
-		# The key carries the site prefix (make_key), as set_value would add it.
-		key = frappe.cache.make_key(lock_key(connection.name))
-		if not frappe.cache.setnx(key, chain):
-			frappe.throw(
-				_("The masters migration is running already, so wait for it to end."),
-				title=_("Migration Running"),
-			)
-		frappe.cache.expire(key, LOCK_TTL)
+		take_lock(
+			connection.name, chain, _("The masters migration is running already, so wait for it to end.")
+		)
 	else:
+		# Refresh only this chain's lock. A newer chain that took an expired lock keeps it.
+		if frappe.cache.get_value(lock_key(connection.name)) not in (None, chain):
+			return {"queued": False}
 		frappe.cache.set_value(lock_key(connection.name), chain, expires_in_sec=LOCK_TTL)
 	frappe.enqueue(
 		"quickbooks_migrate_sync.migrate.jobs.masters_job",
@@ -69,8 +79,18 @@ def masters_job(
 		# The open runs fail with the reason, so the page stops waiting and shows it.
 		frappe.db.rollback()
 		fail_runs(connection_name, "masters", e)
+		release_after_commit(connection_name, user)
+
+
+def release_after_commit(connection_name: str, user: str | None) -> None:
+	"""Free the lock and tell the page only after the job's writes are committed, so the page
+	never reads "not running" before the result or the failure exists."""
+
+	def release():
 		frappe.cache.delete_value(lock_key(connection_name))
 		publish(connection_name, user, None)
+
+	frappe.db.after_commit.add(release)
 
 
 def fail_runs(connection_name: str, step: str, error: Exception) -> None:
@@ -114,8 +134,7 @@ def map_slice(connection_name: str, slice_no: int, user: str | None, chain: str 
 		return
 	store_result(connection_name, "R1", check_counts(connection_name, data))
 	frappe.cache.delete_value(key)
-	frappe.cache.delete_value(lock_key(connection_name))
-	publish(connection_name, user, None)
+	release_after_commit(connection_name, user)
 
 
 def queue_match(connection) -> dict:
@@ -185,19 +204,74 @@ def masters_job_running(connection_name: str) -> bool:
 	return bool(frappe.cache.exists(lock_key(connection_name)))
 
 
-def last_failure(connection_name: str) -> str | None:
-	"""The reason of a failed match or masters job that came after the last good result."""
+JOB_STEPS = (
+	"masters",
+	"match",
+	"tax",
+	"opening",
+	"opening:ledger",
+	"opening:invoices",
+	"opening:bills",
+	"opening:parties",
+	"opening:stock",
+	"reconcile",
+)
+
+
+# A later good run of one of these steps clears an older failure. The tax step has its own
+# list: only a later load of the tax codes clears its failure (setup/wizard.py).
+GOOD_STEPS = ("R1", "match", "reconcile")
+
+
+def last_failure(
+	connection_name: str, steps: tuple = JOB_STEPS, good_steps: tuple = GOOD_STEPS
+) -> str | None:
+	"""The reason of a failed job of these steps that came after the last good result."""
 	row = frappe.db.get_value(
 		"QuickBooks Sync Run",
-		{"connection": connection_name, "step": ("in", ("masters", "match")), "status": "Failed"},
+		{"connection": connection_name, "step": ("in", steps), "status": "Failed"},
 		["creation", "error"],
 		order_by="creation desc",
 		as_dict=True,
 	)
 	good = frappe.db.get_value(
 		"QuickBooks Sync Run",
-		{"connection": connection_name, "step": ("in", ("R1", "match")), "status": "Completed"},
+		{
+			"connection": connection_name,
+			"step": ("in", good_steps),
+			"status": "Completed",
+		},
 		"creation",
 		order_by="creation desc",
 	)
 	return row.error if row and (not good or row.creation > good) else None
+
+
+def queue_tax_codes(connection) -> dict:
+	"""The tax mapping step reads four lists and maps the accounts, so it runs as a job (SPEC 9).
+	It takes the lock of the masters chain: the two write the same runs and rows."""
+	take_lock(connection.name, "tax", _("A migration job is running, so load the tax codes after it ends."))
+	frappe.enqueue(
+		"quickbooks_migrate_sync.migrate.jobs.tax_job",
+		queue="long",
+		timeout=JOB_TIMEOUT,
+		job_id=f"qbo-tax::{connection.name}",
+		deduplicate=True,
+		enqueue_after_commit=True,
+		connection_name=connection.name,
+		user=frappe.session.user,
+	)
+	return {"queued": True}
+
+
+def tax_job(connection_name: str, user: str | None = None) -> None:
+	from quickbooks_migrate_sync.api.client import QuickBooksClient
+	from quickbooks_migrate_sync.setup.taxes import load_and_map
+
+	try:
+		connection = frappe.get_doc("QuickBooks Connection", connection_name)
+		load_and_map(connection, QuickBooksClient(connection))
+	except Exception as e:
+		frappe.db.rollback()
+		fail_runs(connection_name, "tax", e)
+	release_after_commit(connection_name, user)

@@ -1,0 +1,629 @@
+{
+ "scenario": "report_cash_basis",
+ "region": "US",
+ "synthetic": false,
+ "recorded_on": "2026-11-21 02:28:38",
+ "interactions": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/reports/TrialBalance",
+    "query": {
+     "start_date": "2026-01-01",
+     "end_date": "2026-10-31",
+     "accounting_method": "Cash",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b018e75-79994e416a3c4e7051b259b5"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T04:28:37-08:00",
+      "ReportName": "TrialBalance",
+      "ReportBasis": "Cash",
+      "StartPeriod": "2026-01-01",
+      "EndPeriod": "2026-10-31",
+      "SummarizeColumnsBy": "Total",
+      "Currency": "USD",
+      "Option": [
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "",
+        "ColType": "Account"
+       },
+       {
+        "ColTitle": "Debit",
+        "ColType": "Money"
+       },
+       {
+        "ColTitle": "Credit",
+        "ColType": "Money"
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "ColData": [
+         {
+          "value": "Checking",
+          "id": "35"
+         },
+         {
+          "value": "2101.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Savings",
+          "id": "36"
+         },
+         {
+          "value": "800.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Undeposited Funds",
+          "id": "4"
+         },
+         {
+          "value": "2062.52"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Truck:Original Cost",
+          "id": "38"
+         },
+         {
+          "value": "13495.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Mastercard",
+          "id": "41"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "1003.73"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Arizona Dept. of Revenue Payable",
+          "id": "89"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "0.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Board of Equalization Payable",
+          "id": "90"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "209.92"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Loan Payable",
+          "id": "43"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "4000.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Notes Payable",
+          "id": "44"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "25000.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Opening Balance Equity",
+          "id": "34"
+         },
+         {
+          "value": "9905.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Design income",
+          "id": "82"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "862.50"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Discounts given",
+          "id": "86"
+         },
+         {
+          "value": "8.75"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services",
+          "id": "45"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "921.30"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services:Job Materials:Fountains and Garden Lighting",
+          "id": "48"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "828.80"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services:Job Materials:Plants and Soil",
+          "id": "49"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "1873.87"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services:Labor:Maintenance and Repair",
+          "id": "53"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "50.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Pest Control Services",
+          "id": "54"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "5.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Sales of Product Income",
+          "id": "79"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "44.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Services",
+          "id": "1"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "503.55"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Cost of Goods Sold",
+          "id": "80"
+         },
+         {
+          "value": "228.75"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Advertising",
+          "id": "7"
+         },
+         {
+          "value": "74.86"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Automobile",
+          "id": "55"
+         },
+         {
+          "value": "59.97"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Automobile:Fuel",
+          "id": "56"
+         },
+         {
+          "value": "349.41"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Equipment Rental",
+          "id": "29"
+         },
+         {
+          "value": "112.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Job Expenses",
+          "id": "58"
+         },
+         {
+          "value": "155.07"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Job Expenses:Job Materials:Decks and Patios",
+          "id": "64"
+         },
+         {
+          "value": "234.04"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Job Expenses:Job Materials:Plants and Soil",
+          "id": "66"
+         },
+         {
+          "value": "353.12"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Job Expenses:Job Materials:Sprinklers and Drip Systems",
+          "id": "67"
+         },
+         {
+          "value": "215.66"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Legal & Professional Fees",
+          "id": "12"
+         },
+         {
+          "value": "75.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Legal & Professional Fees:Accounting",
+          "id": "69"
+         },
+         {
+          "value": "325.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Legal & Professional Fees:Bookkeeper",
+          "id": "70"
+         },
+         {
+          "value": "55.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Legal & Professional Fees:Lawyer",
+          "id": "71"
+         },
+         {
+          "value": "400.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Maintenance and Repair",
+          "id": "72"
+         },
+         {
+          "value": "185.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Meals and Entertainment",
+          "id": "13"
+         },
+         {
+          "value": "28.49"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Office Expenses",
+          "id": "15"
+         },
+         {
+          "value": "18.08"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Rent or Lease",
+          "id": "17"
+         },
+         {
+          "value": "900.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Utilities:Gas and Electric",
+          "id": "76"
+         },
+         {
+          "value": "114.09"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Utilities:Telephone",
+          "id": "77"
+         },
+         {
+          "value": "130.86"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Miscellaneous",
+          "id": "14"
+         },
+         {
+          "value": "2916.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": "35302.67"
+          },
+          {
+           "value": "35302.67"
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

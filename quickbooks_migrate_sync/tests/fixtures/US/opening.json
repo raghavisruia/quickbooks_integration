@@ -1,0 +1,5485 @@
+{
+ "scenario": "opening",
+ "region": "US",
+ "synthetic": false,
+ "recorded_on": "2026-11-21 02:59:51",
+ "interactions": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/reports/AgedReceivableDetail",
+    "query": {
+     "report_date": "2026-10-31",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0195c3-49564c06797e8d0e5b2e9120"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T04:59:47-08:00",
+      "ReportName": "AgedReceivableDetail",
+      "EndPeriod": "2026-10-31",
+      "Currency": "USD",
+      "Option": [
+       {
+        "Name": "report_date",
+        "Value": "2026-10-31"
+       },
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "tx_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Transaction Type",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "txn_type"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Num",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "doc_num"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Customer",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "cust_name"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Due Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "due_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Amount",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_amount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Open Balance",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_open_bal"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "31 - 60 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-08-17"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1024"
+            },
+            {
+             "value": "Red Rock Diner",
+             "id": "20"
+            },
+            {
+             "value": "2026-09-16"
+            },
+            {
+             "value": "156.00"
+            },
+            {
+             "value": "156.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 31 - 60 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "156.00"
+          },
+          {
+           "value": "156.00"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "1 - 30 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-09-06"
+            },
+            {
+             "value": "Invoice",
+             "id": "60"
+            },
+            {
+             "value": "1016"
+            },
+            {
+             "value": "Kookies by Kathy",
+             "id": "16"
+            },
+            {
+             "value": "2026-10-06"
+            },
+            {
+             "value": "75.00"
+            },
+            {
+             "value": "75.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-09-07"
+            },
+            {
+             "value": "Invoice",
+             "id": "92"
+            },
+            {
+             "value": "1028"
+            },
+            {
+             "value": "Freeman Sporting Goods:55 Twin Lane",
+             "id": "9"
+            },
+            {
+             "value": "2026-10-07"
+            },
+            {
+             "value": "81.00"
+            },
+            {
+             "value": "81.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-09-07"
+            },
+            {
+             "value": "Invoice",
+             "id": "75"
+            },
+            {
+             "value": "1027"
+            },
+            {
+             "value": "Bill's Windsurf Shop",
+             "id": "2"
+            },
+            {
+             "value": "2026-10-07"
+            },
+            {
+             "value": "85.00"
+            },
+            {
+             "value": "85.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-09-30"
+            },
+            {
+             "value": "Invoice",
+             "id": "16"
+            },
+            {
+             "value": "1007"
+            },
+            {
+             "value": "John Melton",
+             "id": "13"
+            },
+            {
+             "value": "2026-10-30"
+            },
+            {
+             "value": "750.00"
+            },
+            {
+             "value": "450.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 1 - 30 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "991.00"
+          },
+          {
+           "value": "691.00"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-10-03"
+            },
+            {
+             "value": "Invoice",
+             "id": "68"
+            },
+            {
+             "value": "1022"
+            },
+            {
+             "value": "Jeff's Jalopies",
+             "id": "12"
+            },
+            {
+             "value": "2026-11-02"
+            },
+            {
+             "value": "81.00"
+            },
+            {
+             "value": "81.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-03"
+            },
+            {
+             "value": "Invoice",
+             "id": "67"
+            },
+            {
+             "value": "1021"
+            },
+            {
+             "value": "Amy's Bird Sanctuary",
+             "id": "1"
+            },
+            {
+             "value": "2026-11-02"
+            },
+            {
+             "value": "459.00"
+            },
+            {
+             "value": "239.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-11"
+            },
+            {
+             "value": "Invoice",
+             "id": "39"
+            },
+            {
+             "value": "1012"
+            },
+            {
+             "value": "Shara Barnett:Barnett Design",
+             "id": "23"
+            },
+            {
+             "value": "2026-11-10"
+            },
+            {
+             "value": "274.50"
+            },
+            {
+             "value": "274.50"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-16"
+            },
+            {
+             "value": "Invoice",
+             "id": "13"
+            },
+            {
+             "value": "1005"
+            },
+            {
+             "value": "Freeman Sporting Goods:55 Twin Lane",
+             "id": "9"
+            },
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "54.00"
+            },
+            {
+             "value": "4.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-16"
+            },
+            {
+             "value": "Invoice",
+             "id": "64"
+            },
+            {
+             "value": "1018"
+            },
+            {
+             "value": "Sushi by Katsuyuki",
+             "id": "25"
+            },
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "80.00"
+            },
+            {
+             "value": "80.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-22"
+            },
+            {
+             "value": "Invoice",
+             "id": "99"
+            },
+            {
+             "value": "1032"
+            },
+            {
+             "value": "Travis Waldron",
+             "id": "26"
+            },
+            {
+             "value": "2026-11-21"
+            },
+            {
+             "value": "414.72"
+            },
+            {
+             "value": "414.72"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-23"
+            },
+            {
+             "value": "Invoice",
+             "id": "69"
+            },
+            {
+             "value": "1023"
+            },
+            {
+             "value": "Red Rock Diner",
+             "id": "20"
+            },
+            {
+             "value": "2026-11-22"
+            },
+            {
+             "value": "70.00"
+            },
+            {
+             "value": "70.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-23"
+            },
+            {
+             "value": "Invoice",
+             "id": "65"
+            },
+            {
+             "value": "1019"
+            },
+            {
+             "value": "Sushi by Katsuyuki",
+             "id": "25"
+            },
+            {
+             "value": "2026-11-22"
+            },
+            {
+             "value": "80.00"
+            },
+            {
+             "value": "80.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-23"
+            },
+            {
+             "value": "Invoice",
+             "id": "34"
+            },
+            {
+             "value": "1010"
+            },
+            {
+             "value": "Weiskopf Consulting",
+             "id": "29"
+            },
+            {
+             "value": "2026-11-22"
+            },
+            {
+             "value": "375.00"
+            },
+            {
+             "value": "375.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-23"
+            },
+            {
+             "value": "Invoice",
+             "id": "49"
+            },
+            {
+             "value": "1015"
+            },
+            {
+             "value": "Paulsen Medical Supplies",
+             "id": "18"
+            },
+            {
+             "value": "2026-11-22"
+            },
+            {
+             "value": "954.75"
+            },
+            {
+             "value": "954.75"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-24"
+            },
+            {
+             "value": "Invoice",
+             "id": "106"
+            },
+            {
+             "value": "1034"
+            },
+            {
+             "value": "Rondonuwu Fruit and Vegi",
+             "id": "21"
+            },
+            {
+             "value": "2026-11-23"
+            },
+            {
+             "value": "78.60"
+            },
+            {
+             "value": "78.60"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-24"
+            },
+            {
+             "value": "Invoice",
+             "id": "103"
+            },
+            {
+             "value": "1033"
+            },
+            {
+             "value": "Geeta Kalapatapu",
+             "id": "10"
+            },
+            {
+             "value": "2026-11-23"
+            },
+            {
+             "value": "629.10"
+            },
+            {
+             "value": "629.10"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-25"
+            },
+            {
+             "value": "Invoice",
+             "id": "119"
+            },
+            {
+             "value": "1035"
+            },
+            {
+             "value": "Mark Cho",
+             "id": "17"
+            },
+            {
+             "value": "2026-11-24"
+            },
+            {
+             "value": "314.28"
+            },
+            {
+             "value": "314.28"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-25"
+            },
+            {
+             "value": "Invoice",
+             "id": "130"
+            },
+            {
+             "value": "1037"
+            },
+            {
+             "value": "Sonnenschein Family Store",
+             "id": "24"
+            },
+            {
+             "value": "2026-11-24"
+            },
+            {
+             "value": "362.07"
+            },
+            {
+             "value": "362.07"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-25"
+            },
+            {
+             "value": "Invoice",
+             "id": "129"
+            },
+            {
+             "value": "1036"
+            },
+            {
+             "value": "Freeman Sporting Goods:0969 Ocean View Road",
+             "id": "8"
+            },
+            {
+             "value": "2026-11-24"
+            },
+            {
+             "value": "477.50"
+            },
+            {
+             "value": "477.50"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "4704.52"
+          },
+          {
+           "value": "4434.52"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "5851.52"
+          },
+          {
+           "value": "5281.52"
+          }
+         ]
+        },
+        "type": "Section"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/reports/AgedPayableDetail",
+    "query": {
+     "report_date": "2026-10-31",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0195c4-4ef4c00822e5bf7774c30801"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T04:59:48-08:00",
+      "ReportName": "AgedPayableDetail",
+      "EndPeriod": "2026-10-31",
+      "Currency": "USD",
+      "Option": [
+       {
+        "Name": "report_date",
+        "Value": "2026-10-31"
+       },
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "tx_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Transaction Type",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "txn_type"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Num",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "doc_num"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Due Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "due_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Past Due",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "past_due"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Amount",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_neg_amount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Open Balance",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_neg_open_bal"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Vendor",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "vend_name"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "1 - 30 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-09-10"
+            },
+            {
+             "value": "Bill",
+             "id": "78"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2026-10-10"
+            },
+            {
+             "value": "42"
+            },
+            {
+             "value": "86.44"
+            },
+            {
+             "value": "86.44"
+            },
+            {
+             "value": "PG&E",
+             "id": "48"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-25"
+            },
+            {
+             "value": "Bill",
+             "id": "108"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2026-10-25"
+            },
+            {
+             "value": "27"
+            },
+            {
+             "value": "315.00"
+            },
+            {
+             "value": "315.00"
+            },
+            {
+             "value": "Robertson & Associates",
+             "id": "49"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-25"
+            },
+            {
+             "value": "Bill",
+             "id": "126"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2026-10-25"
+            },
+            {
+             "value": "27"
+            },
+            {
+             "value": "205.00"
+            },
+            {
+             "value": "205.00"
+            },
+            {
+             "value": "Norton Lumber and Building Materials",
+             "id": "46"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-10-18"
+            },
+            {
+             "value": "Bill",
+             "id": "19"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2026-10-28"
+            },
+            {
+             "value": "24"
+            },
+            {
+             "value": "241.23"
+            },
+            {
+             "value": "241.23"
+            },
+            {
+             "value": "Brosnahan Insurance Agency",
+             "id": "31"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 1 - 30 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "847.67"
+          },
+          {
+           "value": "847.67"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-10-23"
+            },
+            {
+             "value": "Bill",
+             "id": "44"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2026-11-22"
+            },
+            {
+             "value": "-1"
+            },
+            {
+             "value": "755.00"
+            },
+            {
+             "value": "755.00"
+            },
+            {
+             "value": "Diego's Road Warrior Bodyshop",
+             "id": "36"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "755.00"
+          },
+          {
+           "value": "755.00"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "1602.67"
+          },
+          {
+           "value": "1602.67"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/reports/TrialBalance",
+    "query": {
+     "start_date": "2026-01-01",
+     "end_date": "2026-10-31",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0195c4-0e464b7250e7a48919e462db"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T04:59:48-08:00",
+      "ReportName": "TrialBalance",
+      "ReportBasis": "Accrual",
+      "StartPeriod": "2026-01-01",
+      "EndPeriod": "2026-10-31",
+      "SummarizeColumnsBy": "Total",
+      "Currency": "USD",
+      "Option": [
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "",
+        "ColType": "Account"
+       },
+       {
+        "ColTitle": "Debit",
+        "ColType": "Money"
+       },
+       {
+        "ColTitle": "Credit",
+        "ColType": "Money"
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "ColData": [
+         {
+          "value": "Checking",
+          "id": "35"
+         },
+         {
+          "value": "2101.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Savings",
+          "id": "36"
+         },
+         {
+          "value": "800.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Accounts Receivable (A/R)",
+          "id": "84"
+         },
+         {
+          "value": "5281.52"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Inventory Asset",
+          "id": "81"
+         },
+         {
+          "value": "596.25"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Undeposited Funds",
+          "id": "4"
+         },
+         {
+          "value": "2062.52"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Truck:Original Cost",
+          "id": "38"
+         },
+         {
+          "value": "13495.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Accounts Payable (A/P)",
+          "id": "33"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "1602.67"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Mastercard",
+          "id": "41"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "1003.73"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Arizona Dept. of Revenue Payable",
+          "id": "89"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "0.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Board of Equalization Payable",
+          "id": "90"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "370.94"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Loan Payable",
+          "id": "43"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "4000.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Notes Payable",
+          "id": "44"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "25000.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Opening Balance Equity",
+          "id": "34"
+         },
+         {
+          "value": "9337.50"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Design income",
+          "id": "82"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "2250.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Discounts given",
+          "id": "86"
+         },
+         {
+          "value": "89.50"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services",
+          "id": "45"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "1477.50"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services:Job Materials:Fountains and Garden Lighting",
+          "id": "48"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "2246.50"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services:Job Materials:Plants and Soil",
+          "id": "49"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "2351.97"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services:Job Materials:Sprinklers and Drip Systems",
+          "id": "50"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "138.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services:Labor:Installation",
+          "id": "52"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "250.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Landscaping Services:Labor:Maintenance and Repair",
+          "id": "53"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "50.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Pest Control Services",
+          "id": "54"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "110.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Sales of Product Income",
+          "id": "79"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "912.75"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Services",
+          "id": "1"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "503.55"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Cost of Goods Sold",
+          "id": "80"
+         },
+         {
+          "value": "405.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Advertising",
+          "id": "7"
+         },
+         {
+          "value": "74.86"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Automobile",
+          "id": "55"
+         },
+         {
+          "value": "59.97"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Automobile:Fuel",
+          "id": "56"
+         },
+         {
+          "value": "349.41"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Equipment Rental",
+          "id": "29"
+         },
+         {
+          "value": "112.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Insurance",
+          "id": "11"
+         },
+         {
+          "value": "241.23"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Job Expenses",
+          "id": "58"
+         },
+         {
+          "value": "155.07"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Job Expenses:Job Materials:Decks and Patios",
+          "id": "64"
+         },
+         {
+          "value": "234.04"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Job Expenses:Job Materials:Plants and Soil",
+          "id": "66"
+         },
+         {
+          "value": "353.12"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Job Expenses:Job Materials:Sprinklers and Drip Systems",
+          "id": "67"
+         },
+         {
+          "value": "215.66"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Legal & Professional Fees",
+          "id": "12"
+         },
+         {
+          "value": "75.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Legal & Professional Fees:Accounting",
+          "id": "69"
+         },
+         {
+          "value": "640.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Legal & Professional Fees:Bookkeeper",
+          "id": "70"
+         },
+         {
+          "value": "55.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Legal & Professional Fees:Lawyer",
+          "id": "71"
+         },
+         {
+          "value": "400.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Maintenance and Repair",
+          "id": "72"
+         },
+         {
+          "value": "185.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Maintenance and Repair:Equipment Repairs",
+          "id": "75"
+         },
+         {
+          "value": "755.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Meals and Entertainment",
+          "id": "13"
+         },
+         {
+          "value": "28.49"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Office Expenses",
+          "id": "15"
+         },
+         {
+          "value": "18.08"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Rent or Lease",
+          "id": "17"
+         },
+         {
+          "value": "900.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Utilities:Gas and Electric",
+          "id": "76"
+         },
+         {
+          "value": "200.53"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Utilities:Telephone",
+          "id": "77"
+         },
+         {
+          "value": "130.86"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Miscellaneous",
+          "id": "14"
+         },
+         {
+          "value": "2916.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": "42267.61"
+          },
+          {
+           "value": "42267.61"
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/reports/InventoryValuationSummary",
+    "query": {
+     "start_date": "2026-10-31",
+     "end_date": "2026-10-31",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0195c5-079219e47125dbd6189577d7"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T04:59:49-08:00",
+      "ReportName": "InventoryValuationSummary",
+      "StartPeriod": "2026-10-31",
+      "EndPeriod": "2026-10-31",
+      "Currency": "USD",
+      "Option": [
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "",
+        "ColType": "ProductsAndService"
+       },
+       {
+        "ColTitle": "SKU",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "Item/ItemSKU"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Qty",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "Quantity"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Asset Value",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "HomeAmount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Calc. Avg",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "AvgCost"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "ColData": [
+         {
+          "value": "Pump",
+          "id": "11"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "25"
+         },
+         {
+          "value": "250.00"
+         },
+         {
+          "value": "10.00"
+         }
+        ],
+        "type": "Data"
+       },
+       {
+        "ColData": [
+         {
+          "value": "Rock Fountain",
+          "id": "5"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "2"
+         },
+         {
+          "value": "250.00"
+         },
+         {
+          "value": "125.00"
+         }
+        ],
+        "type": "Data"
+       },
+       {
+        "ColData": [
+         {
+          "value": "Sprinkler Heads",
+          "id": "16"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "25"
+         },
+         {
+          "value": "18.75"
+         },
+         {
+          "value": "0.75"
+         }
+        ],
+        "type": "Data"
+       },
+       {
+        "ColData": [
+         {
+          "value": "Sprinkler Pipes",
+          "id": "17"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "31"
+         },
+         {
+          "value": "77.50"
+         },
+         {
+          "value": "2.50"
+         }
+        ],
+        "type": "Data"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "83"
+          },
+          {
+           "value": "596.25"
+          },
+          {
+           "value": "7.18"
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from Invoice where Id in ('70', '60', '92', '75', '16', '68', '67', '39', '13', '64', '99', '69', '65', '34', '49', '106', '103', '119', '130', '129') startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0195c5-2d7f4ab65a725b1d5c6d621b"
+    },
+    "body": {
+     "QueryResponse": {
+      "Invoice": [
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "130",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-25T13:16:17-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-25T13:16:17-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1037",
+        "TxnDate": "2026-10-25",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [
+         {
+          "TxnId": "100",
+          "TxnType": "Estimate"
+         }
+        ],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Rock Fountain",
+          "Amount": 275.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "100",
+            "TxnType": "Estimate"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "5",
+            "name": "Rock Fountain"
+           },
+           "UnitPrice": 275,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "79",
+            "name": "Sales of Product Income"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Fountain Pump",
+          "Amount": 12.75,
+          "LinkedTxn": [
+           {
+            "TxnId": "100",
+            "TxnType": "Estimate"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "11",
+            "name": "Pump"
+           },
+           "UnitPrice": 12.75,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "79",
+            "name": "Sales of Product Income"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "3",
+          "LineNum": 3,
+          "Description": "Concrete for fountain installation",
+          "Amount": 47.5,
+          "LinkedTxn": [
+           {
+            "TxnId": "100",
+            "TxnType": "Estimate"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "3",
+            "name": "Concrete"
+           },
+           "UnitPrice": 9.5,
+           "Qty": 5,
+           "ItemAccountRef": {
+            "value": "48",
+            "name": "Landscaping Services:Job Materials:Fountains and Garden Lighting"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 335.25,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TxnTaxCodeRef": {
+          "value": "2"
+         },
+         "TotalTax": 26.82,
+         "TaxLine": [
+          {
+           "Amount": 26.82,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "3"
+            },
+            "PercentBased": true,
+            "TaxPercent": 8,
+            "NetAmountTaxable": 335.25
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "24",
+         "name": "Sonnenschein Family Store"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "95",
+         "Line1": "Russ Sonnenschein",
+         "Line2": "Sonnenschein Family Store",
+         "Line3": "5647 Cypress Hill Ave.",
+         "Line4": "Middlefield, CA  94303",
+         "Lat": "37.4238562",
+         "Long": "-122.1141681"
+        },
+        "ShipAddr": {
+         "Id": "25",
+         "Line1": "5647 Cypress Hill Ave.",
+         "City": "Middlefield",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94303",
+         "Lat": "37.4238562",
+         "Long": "-122.1141681"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-24",
+        "TotalAmt": 362.07,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 362.07
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "129",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-25T13:15:36-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-25T13:15:36-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1036",
+        "TxnDate": "2026-10-25",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Sod",
+          "Amount": 50.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "14",
+            "name": "Sod"
+           },
+           "UnitPrice": 10,
+           "Qty": 5,
+           "ItemAccountRef": {
+            "value": "49",
+            "name": "Landscaping Services:Job Materials:Plants and Soil"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "2 cubic ft. bag",
+          "Amount": 50.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "15",
+            "name": "Soil"
+           },
+           "UnitPrice": 10,
+           "Qty": 5,
+           "ItemAccountRef": {
+            "value": "49",
+            "name": "Landscaping Services:Job Materials:Plants and Soil"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "3",
+          "LineNum": 3,
+          "Description": "Weekly Gardening Service",
+          "Amount": 87.5,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "6",
+            "name": "Gardening"
+           },
+           "UnitPrice": 25,
+           "Qty": 3.5,
+           "ItemAccountRef": {
+            "value": "45",
+            "name": "Landscaping Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "4",
+          "LineNum": 4,
+          "Description": "Rock Fountain",
+          "Amount": 275.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "5",
+            "name": "Rock Fountain"
+           },
+           "UnitPrice": 275,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "79",
+            "name": "Sales of Product Income"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "5",
+          "LineNum": 5,
+          "Description": "Fountain Pump",
+          "Amount": 15.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "11",
+            "name": "Pump"
+           },
+           "UnitPrice": 15,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "79",
+            "name": "Sales of Product Income"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 477.5,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "8",
+         "name": "0969 Ocean View Road"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "94",
+         "Line1": "Sasha Tillou",
+         "Line2": "Freeman Sporting Goods",
+         "Line3": "370 Easy St.",
+         "Line4": "Middlefield, CA  94482",
+         "Lat": "INVALID",
+         "Long": "INVALID"
+        },
+        "ShipAddr": {
+         "Id": "8",
+         "Line1": "370 Easy St.",
+         "City": "Middlefield",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94482",
+         "Lat": "37.4031672",
+         "Long": "-122.0642815"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-24",
+        "TotalAmt": 477.5,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 477.5
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "119",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-25T12:57:24-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-25T12:57:24-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1035",
+        "TxnDate": "2026-10-25",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Rock Fountain",
+          "Amount": 275.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "5",
+            "name": "Rock Fountain"
+           },
+           "UnitPrice": 275,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "79",
+            "name": "Sales of Product Income"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Sprinkler Pipes",
+          "Amount": 16.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "17",
+            "name": "Sprinkler Pipes"
+           },
+           "UnitPrice": 4,
+           "Qty": 4,
+           "ItemAccountRef": {
+            "value": "79",
+            "name": "Sales of Product Income"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 291.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TxnTaxCodeRef": {
+          "value": "2"
+         },
+         "TotalTax": 23.28,
+         "TaxLine": [
+          {
+           "Amount": 23.28,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "3"
+            },
+            "PercentBased": true,
+            "TaxPercent": 8,
+            "NetAmountTaxable": 291.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "17",
+         "name": "Mark Cho"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "91",
+         "Line1": "Mark Cho",
+         "Line2": "36 Willow Rd",
+         "Line3": "Menlo Park, CA  94304",
+         "Lat": "37.3813444",
+         "Long": "-122.1802812"
+        },
+        "ShipAddr": {
+         "Id": "17",
+         "Line1": "36 Willow Rd",
+         "City": "Menlo Park",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94304",
+         "Lat": "37.450412",
+         "Long": "-122.170593"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-24",
+        "TotalAmt": 314.28,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 314.28
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "106",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-24T13:45:12-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-24T13:45:12-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1034",
+        "TxnDate": "2026-10-24",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [
+         {
+          "TxnId": "53",
+          "TxnType": "TimeActivity"
+         },
+         {
+          "TxnId": "54",
+          "TxnType": "TimeActivity"
+         }
+        ],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Tree and Shrub Trimming",
+          "Amount": 30.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ServiceDate": "2026-10-23",
+           "ItemRef": {
+            "value": "18",
+            "name": "Trimming"
+           },
+           "UnitPrice": 15,
+           "Qty": 2,
+           "ItemAccountRef": {
+            "value": "45",
+            "name": "Landscaping Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Garden Lighting",
+          "Amount": 45.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ServiceDate": "2026-10-23",
+           "ItemRef": {
+            "value": "8",
+            "name": "Lighting"
+           },
+           "UnitPrice": 15,
+           "Qty": 3,
+           "ItemAccountRef": {
+            "value": "48",
+            "name": "Landscaping Services:Job Materials:Fountains and Garden Lighting"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 75.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TxnTaxCodeRef": {
+          "value": "2"
+         },
+         "TotalTax": 3.6,
+         "TaxLine": [
+          {
+           "Amount": 3.6,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "3"
+            },
+            "PercentBased": true,
+            "TaxPercent": 8,
+            "NetAmountTaxable": 45.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "21",
+         "name": "Rondonuwu Fruit and Vegi"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "88",
+         "Line1": "Rondonuwu Fruit and Vegi",
+         "Line2": "847 California Ave.",
+         "Line3": "San Jose, CA  95021",
+         "Lat": "37.01",
+         "Long": "-121.57"
+        },
+        "ShipAddr": {
+         "Id": "22",
+         "Line1": "847 California Ave.",
+         "City": "San Jose",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "95021",
+         "Lat": "37.3313585",
+         "Long": "-121.911372"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-23",
+        "TotalAmt": 78.6,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 78.6
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "103",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-10-24T13:41:59-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-24T13:42:08-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1033",
+        "TxnDate": "2026-10-24",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [
+         {
+          "TxnId": "41",
+          "TxnType": "Estimate"
+         }
+        ],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Rock Fountain",
+          "Amount": 275.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "41",
+            "TxnType": "Estimate"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "5",
+            "name": "Rock Fountain"
+           },
+           "UnitPrice": 275,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "48",
+            "name": "Landscaping Services:Job Materials:Fountains and Garden Lighting"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Custom Design",
+          "Amount": 262.5,
+          "LinkedTxn": [
+           {
+            "TxnId": "41",
+            "TxnType": "Estimate"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "4",
+            "name": "Design"
+           },
+           "UnitPrice": 75,
+           "Qty": 3.5,
+           "ItemAccountRef": {
+            "value": "82",
+            "name": "Design income"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "3",
+          "LineNum": 3,
+          "Description": "Fountain Pump",
+          "Amount": 45.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "41",
+            "TxnType": "Estimate"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "11",
+            "name": "Pump"
+           },
+           "UnitPrice": 22.5,
+           "Qty": 2,
+           "ItemAccountRef": {
+            "value": "48",
+            "name": "Landscaping Services:Job Materials:Fountains and Garden Lighting"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 582.5,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TxnTaxCodeRef": {
+          "value": "2"
+         },
+         "TotalTax": 46.6,
+         "TaxLine": [
+          {
+           "Amount": 46.6,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "3"
+            },
+            "PercentBased": true,
+            "TaxPercent": 8,
+            "NetAmountTaxable": 582.5
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "10",
+         "name": "Geeta Kalapatapu"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "87",
+         "Line1": "Geeta Kalapatapu",
+         "Line2": "1987 Main St.",
+         "Line3": "Middlefield, CA  94303",
+         "Lat": "37.4530553",
+         "Long": "-122.1178261"
+        },
+        "ShipAddr": {
+         "Id": "10",
+         "Line1": "1987 Main St.",
+         "City": "Middlefield",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94303",
+         "Lat": "37.445013",
+         "Long": "-122.1391443"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-23",
+        "TotalAmt": 629.1,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 629.1
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "67",
+        "SyncToken": "2",
+        "MetaData": {
+         "CreateTime": "2026-10-24T12:40:06-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-24T13:39:32-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1021",
+        "TxnDate": "2026-10-03",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [
+         {
+          "TxnId": "101",
+          "TxnType": "Payment"
+         }
+        ],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "2 cubic ft. bag",
+          "Amount": 150.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "15",
+            "name": "Soil"
+           },
+           "UnitPrice": 10,
+           "Qty": 15,
+           "ItemAccountRef": {
+            "value": "49",
+            "name": "Landscaping Services:Job Materials:Plants and Soil"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Rock Fountain",
+          "Amount": 275.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "5",
+            "name": "Rock Fountain"
+           },
+           "UnitPrice": 275,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "48",
+            "name": "Landscaping Services:Job Materials:Fountains and Garden Lighting"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 425.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TxnTaxCodeRef": {
+          "value": "2"
+         },
+         "TotalTax": 34.0,
+         "TaxLine": [
+          {
+           "Amount": 34.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "3"
+            },
+            "PercentBased": true,
+            "TaxPercent": 8,
+            "NetAmountTaxable": 425.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "1",
+         "name": "Amy's Bird Sanctuary"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "74",
+         "Line1": "Amy Lauterbach",
+         "Line2": "Amy's Bird Sanctuary",
+         "Line3": "4581 Finch St.",
+         "Line4": "Bayshore, CA  94326",
+         "Lat": "INVALID",
+         "Long": "INVALID"
+        },
+        "ShipAddr": {
+         "Id": "2",
+         "Line1": "4581 Finch St.",
+         "City": "Bayshore",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94326",
+         "Lat": "INVALID",
+         "Long": "INVALID"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-02",
+        "TotalAmt": 459.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NotSet",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 239.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "99",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-24T13:36:31-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-24T13:36:31-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1032",
+        "TxnDate": "2026-10-22",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Sod",
+          "Amount": 300.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "14",
+            "name": "Sod"
+           },
+           "UnitPrice": 15,
+           "Qty": 20,
+           "ItemAccountRef": {
+            "value": "49",
+            "name": "Landscaping Services:Job Materials:Plants and Soil"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Garden Rocks",
+          "Amount": 84.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "13",
+            "name": "Rocks"
+           },
+           "UnitPrice": 12,
+           "Qty": 7,
+           "ItemAccountRef": {
+            "value": "48",
+            "name": "Landscaping Services:Job Materials:Fountains and Garden Lighting"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 384.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TxnTaxCodeRef": {
+          "value": "2"
+         },
+         "TotalTax": 30.72,
+         "TaxLine": [
+          {
+           "Amount": 30.72,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "3"
+            },
+            "PercentBased": true,
+            "TaxPercent": 8,
+            "NetAmountTaxable": 384.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "26",
+         "name": "Travis Waldron"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "85",
+         "Line1": "Travis Waldron",
+         "Line2": "78 First St.",
+         "Line3": "Monlo Park, CA  94304",
+         "Lat": "37.3813444",
+         "Long": "-122.1802812"
+        },
+        "ShipAddr": {
+         "Id": "27",
+         "Line1": "78 First St.",
+         "City": "Monlo Park",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94304",
+         "Lat": "37.4585825",
+         "Long": "-122.1352789"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-21",
+        "TotalAmt": 414.72,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 414.72
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "68",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-10-24T12:41:24-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-24T13:25:43-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1022",
+        "TxnDate": "2026-10-03",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Weekly Gardening Service",
+          "Amount": 75.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "6",
+            "name": "Gardening"
+           },
+           "UnitPrice": 25,
+           "Qty": 3,
+           "ItemAccountRef": {
+            "value": "45",
+            "name": "Landscaping Services"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 75.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TxnTaxCodeRef": {
+          "value": "2"
+         },
+         "TotalTax": 6.0,
+         "TaxLine": [
+          {
+           "Amount": 6.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "3"
+            },
+            "PercentBased": true,
+            "TaxPercent": 8,
+            "NetAmountTaxable": 75.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "12",
+         "name": "Jeff's Jalopies"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "75",
+         "Line1": "Jeff Chin",
+         "Line2": "Jeff's Jalopies",
+         "Line3": "12 Willow Rd.",
+         "Line4": "Menlo Park, CA  94305",
+         "Lat": "37.4135757",
+         "Long": "-122.1689284"
+        },
+        "ShipAddr": {
+         "Id": "12",
+         "Line1": "12 Willow Rd.",
+         "City": "Menlo Park",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94305",
+         "Lat": "37.4495308",
+         "Long": "-122.1726923"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-02",
+        "TotalAmt": 81.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 81.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "13",
+        "SyncToken": "2",
+        "MetaData": {
+         "CreateTime": "2026-10-22T15:05:48-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-24T13:23:52-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1005",
+        "TxnDate": "2026-10-16",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [
+         {
+          "TxnId": "33",
+          "TxnType": "Payment"
+         }
+        ],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Weekly Gardening Service",
+          "Amount": 50.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "6",
+            "name": "Gardening"
+           },
+           "UnitPrice": 25,
+           "Qty": 2,
+           "ItemAccountRef": {
+            "value": "45",
+            "name": "Landscaping Services"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 50.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TxnTaxCodeRef": {
+          "value": "2"
+         },
+         "TotalTax": 4.0,
+         "TaxLine": [
+          {
+           "Amount": 4.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "3"
+            },
+            "PercentBased": true,
+            "TaxPercent": 8,
+            "NetAmountTaxable": 50.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "9",
+         "name": "55 Twin Lane"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "51",
+         "Line1": "Amelia",
+         "Line2": "Freeman Sporting Goods",
+         "Line3": "370 Easy St.",
+         "Line4": "Middlefield, CA  94482",
+         "Lat": "INVALID",
+         "Long": "INVALID"
+        },
+        "ShipAddr": {
+         "Id": "9",
+         "Line1": "370 Easy St.",
+         "City": "Middlefield",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94482",
+         "Lat": "37.4031672",
+         "Long": "-122.0642815"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-15",
+        "TotalAmt": 54.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 4.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "92",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-10-24T13:22:13-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-24T13:22:27-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1028",
+        "TxnDate": "2026-09-07",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Weekly Gardening Service",
+          "Amount": 75.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "6",
+            "name": "Gardening"
+           },
+           "UnitPrice": 25,
+           "Qty": 3,
+           "ItemAccountRef": {
+            "value": "45",
+            "name": "Landscaping Services"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 75.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TxnTaxCodeRef": {
+          "value": "2"
+         },
+         "TotalTax": 6.0,
+         "TaxLine": [
+          {
+           "Amount": 6.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "3"
+            },
+            "PercentBased": true,
+            "TaxPercent": 8,
+            "NetAmountTaxable": 75.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "9",
+         "name": "55 Twin Lane"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "81",
+         "Line1": "Amelia",
+         "Line2": "Freeman Sporting Goods",
+         "Line3": "370 Easy St.",
+         "Line4": "Middlefield, CA  94482",
+         "Lat": "INVALID",
+         "Long": "INVALID"
+        },
+        "ShipAddr": {
+         "Id": "9",
+         "Line1": "370 Easy St.",
+         "City": "Middlefield",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94482",
+         "Lat": "37.4031672",
+         "Long": "-122.0642815"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-10-07",
+        "TotalAmt": 81.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 81.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "75",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-24T12:54:08-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-24T12:54:08-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1027",
+        "TxnDate": "2026-09-07",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Weekly Gardening Service",
+          "Amount": 50.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "6",
+            "name": "Gardening"
+           },
+           "UnitPrice": 25,
+           "Qty": 2,
+           "ItemAccountRef": {
+            "value": "45",
+            "name": "Landscaping Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Pest Control Services",
+          "Amount": 35.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "10",
+            "name": "Pest Control"
+           },
+           "UnitPrice": 35,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "54",
+            "name": "Pest Control Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 85.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "2",
+         "name": "Bill's Windsurf Shop"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "80",
+         "Line1": "Bill Lucchini",
+         "Line2": "Bill's Windsurf Shop",
+         "Line3": "12 Ocean Dr.",
+         "Line4": "Half Moon Bay, CA  94213",
+         "Lat": "INVALID",
+         "Long": "INVALID"
+        },
+        "FreeFormAddress": false,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-10-07",
+        "TotalAmt": 85.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 85.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "70",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-24T12:44:45-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-24T12:44:45-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1024",
+        "TxnDate": "2026-08-17",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Sprinkler Pipes",
+          "Amount": 48.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "17",
+            "name": "Sprinkler Pipes"
+           },
+           "UnitPrice": 4,
+           "Qty": 12,
+           "ItemAccountRef": {
+            "value": "50",
+            "name": "Landscaping Services:Job Materials:Sprinklers and Drip Systems"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Sprinkler Pipes",
+          "Amount": 60.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "17",
+            "name": "Sprinkler Pipes"
+           },
+           "UnitPrice": 4,
+           "Qty": 15,
+           "ItemAccountRef": {
+            "value": "50",
+            "name": "Landscaping Services:Job Materials:Sprinklers and Drip Systems"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "3",
+          "LineNum": 3,
+          "Description": "Garden Rocks",
+          "Amount": 48.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "13",
+            "name": "Rocks"
+           },
+           "UnitPrice": 12,
+           "Qty": 4,
+           "ItemAccountRef": {
+            "value": "48",
+            "name": "Landscaping Services:Job Materials:Fountains and Garden Lighting"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 156.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "20",
+         "name": "Red Rock Diner"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "77",
+         "Line1": "Stephanie Martini",
+         "Line2": "Red Rock Diner",
+         "Line3": "500 Red Rock Rd.",
+         "Line4": "Bayshore, CA  94326",
+         "Lat": "INVALID",
+         "Long": "INVALID"
+        },
+        "ShipAddr": {
+         "Id": "21",
+         "Line1": "500 Red Rock Rd.",
+         "City": "Bayshore",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94326",
+         "Lat": "INVALID",
+         "Long": "INVALID"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-09-16",
+        "TotalAmt": 156.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NotSet",
+        "EmailStatus": "NeedToSend",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 156.0,
+        "DeliveryInfo": {
+         "DeliveryType": "Email"
+        }
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "69",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-24T12:42:59-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-24T12:42:59-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1023",
+        "TxnDate": "2026-10-23",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [
+         {
+          "TxnId": "46",
+          "TxnType": "Estimate"
+         }
+        ],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Pest Control Services",
+          "Amount": 70.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "46",
+            "TxnType": "Estimate"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "10",
+            "name": "Pest Control"
+           },
+           "UnitPrice": 35,
+           "Qty": 2,
+           "ItemAccountRef": {
+            "value": "54",
+            "name": "Pest Control Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 70.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "20",
+         "name": "Red Rock Diner"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "76",
+         "Line1": "Stephanie Martini",
+         "Line2": "Red Rock Diner",
+         "Line3": "500 Red Rock Rd.",
+         "Line4": "Bayshore, CA  94326",
+         "Lat": "INVALID",
+         "Long": "INVALID"
+        },
+        "ShipAddr": {
+         "Id": "21",
+         "Line1": "500 Red Rock Rd.",
+         "City": "Bayshore",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94326",
+         "Lat": "INVALID",
+         "Long": "INVALID"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-22",
+        "TotalAmt": 70.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 70.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "65",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-10-23T15:29:27-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-24T12:18:01-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1019",
+        "TxnDate": "2026-10-23",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Weekly Gardening Service",
+          "Amount": 80.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "6",
+            "name": "Gardening"
+           },
+           "UnitPrice": 20,
+           "Qty": 4,
+           "ItemAccountRef": {
+            "value": "45",
+            "name": "Landscaping Services"
+           },
+           "TaxCodeRef": {
+            "value": "TAX"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 80.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "25",
+         "name": "Sushi by Katsuyuki"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "72",
+         "Line1": "Katsuyuki Yanagawa",
+         "Line2": "Sushi by Katsuyuki",
+         "Line3": "898 Elm St.",
+         "Line4": "Maplewood, NJ  07040",
+         "Lat": "40.7312956",
+         "Long": "-74.2707509"
+        },
+        "ShipAddr": {
+         "Id": "26",
+         "Line1": "898 Elm St.",
+         "City": "Maplewood",
+         "CountrySubDivisionCode": "NJ",
+         "PostalCode": "07040",
+         "Lat": "40.7312816",
+         "Long": "-74.2652908"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-22",
+        "TotalAmt": 80.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 80.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "64",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-23T15:29:00-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-23T15:29:00-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1018",
+        "TxnDate": "2026-10-16",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Weekly Gardening Service",
+          "Amount": 80.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "6",
+            "name": "Gardening"
+           },
+           "UnitPrice": 20,
+           "Qty": 4,
+           "ItemAccountRef": {
+            "value": "45",
+            "name": "Landscaping Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 80.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "25",
+         "name": "Sushi by Katsuyuki"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "71",
+         "Line1": "Katsuyuki Yanagawa",
+         "Line2": "Sushi by Katsuyuki",
+         "Line3": "898 Elm St.",
+         "Line4": "Maplewood, NJ  07040",
+         "Lat": "40.7312956",
+         "Long": "-74.2707509"
+        },
+        "ShipAddr": {
+         "Id": "26",
+         "Line1": "898 Elm St.",
+         "City": "Maplewood",
+         "CountrySubDivisionCode": "NJ",
+         "PostalCode": "07040",
+         "Lat": "40.7312816",
+         "Long": "-74.2652908"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-15",
+        "TotalAmt": 80.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 80.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "60",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-23T15:18:18-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-23T15:18:18-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1016",
+        "TxnDate": "2026-09-06",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Weekly Gardening Service",
+          "Amount": 75.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "6",
+            "name": "Gardening"
+           },
+           "UnitPrice": 25,
+           "Qty": 3,
+           "ItemAccountRef": {
+            "value": "45",
+            "name": "Landscaping Services"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 75.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "16",
+         "name": "Kookies by Kathy"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "69",
+         "Line1": "Kathy Kuplis",
+         "Line2": "Kookies by Kathy",
+         "Line3": "789 Sugar Lane",
+         "Line4": "Middlefield, CA  94303",
+         "Lat": "37.4530553",
+         "Long": "-122.1178261"
+        },
+        "FreeFormAddress": false,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-10-06",
+        "TotalAmt": 75.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NotSet",
+        "EmailStatus": "NeedToSend",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 75.0,
+        "DeliveryInfo": {
+         "DeliveryType": "Email"
+        }
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "49",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-23T11:43:20-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-23T11:43:20-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1015",
+        "TxnDate": "2026-10-23",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [
+         {
+          "TxnId": "48",
+          "TxnType": "Estimate"
+         }
+        ],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Custom Design",
+          "Amount": 300.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "48",
+            "TxnType": "Estimate"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "4",
+            "name": "Design"
+           },
+           "UnitPrice": 75,
+           "Qty": 4,
+           "ItemAccountRef": {
+            "value": "82",
+            "name": "Design income"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Installation of landscape design",
+          "Amount": 250.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "48",
+            "TxnType": "Estimate"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "7",
+            "name": "Installation"
+           },
+           "UnitPrice": 50,
+           "Qty": 5,
+           "ItemAccountRef": {
+            "value": "52",
+            "name": "Landscaping Services:Labor:Installation"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "3",
+          "LineNum": 3,
+          "Description": "Rock Fountain",
+          "Amount": 275.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "48",
+            "TxnType": "Estimate"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "5",
+            "name": "Rock Fountain"
+           },
+           "UnitPrice": 275,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "48",
+            "name": "Landscaping Services:Job Materials:Fountains and Garden Lighting"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "4",
+          "LineNum": 4,
+          "Description": "Garden Rocks",
+          "Amount": 180.0,
+          "LinkedTxn": [
+           {
+            "TxnId": "48",
+            "TxnType": "Estimate"
+           }
+          ],
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "13",
+            "name": "Rocks"
+           },
+           "UnitPrice": 22.5,
+           "Qty": 8,
+           "ItemAccountRef": {
+            "value": "48",
+            "name": "Landscaping Services:Job Materials:Fountains and Garden Lighting"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 1005.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         },
+         {
+          "Amount": 50.25,
+          "DetailType": "DiscountLineDetail",
+          "DiscountLineDetail": {
+           "PercentBased": true,
+           "DiscountPercent": 5,
+           "DiscountAccountRef": {
+            "value": "86",
+            "name": "Discounts given"
+           }
+          }
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "18",
+         "name": "Paulsen Medical Supplies"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "68",
+         "Line1": "Kathy Paulsen",
+         "Line2": "Paulsen Medical Supplies",
+         "Line3": "900 Main St.",
+         "Line4": "Middlefield, CA  94303",
+         "Lat": "37.4530553",
+         "Long": "-122.1178261"
+        },
+        "ShipAddr": {
+         "Id": "19",
+         "Line1": "38921 S. Boise Ave",
+         "City": "Middlefield",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94304",
+         "Lat": "37.3989376",
+         "Long": "-122.1443935"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-22",
+        "TotalAmt": 954.75,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NotSet",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 954.75
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "39",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-23T11:16:52-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-23T11:16:52-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1012",
+        "TxnDate": "2026-10-11",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Sprinkler Heads",
+          "Amount": 30.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "16",
+            "name": "Sprinkler Heads"
+           },
+           "UnitPrice": 2,
+           "Qty": 15,
+           "ItemAccountRef": {
+            "value": "50",
+            "name": "Landscaping Services:Job Materials:Sprinklers and Drip Systems"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Rock Fountain",
+          "Amount": 275.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "5",
+            "name": "Rock Fountain"
+           },
+           "UnitPrice": 275,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "48",
+            "name": "Landscaping Services:Job Materials:Fountains and Garden Lighting"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 305.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         },
+         {
+          "Amount": 30.5,
+          "DetailType": "DiscountLineDetail",
+          "DiscountLineDetail": {
+           "PercentBased": true,
+           "DiscountPercent": 10,
+           "DiscountAccountRef": {
+            "value": "86",
+            "name": "Discounts given"
+           }
+          }
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "23",
+         "name": "Barnett Design"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "58",
+         "Line1": "Shara Barnett",
+         "Line2": "Barnett Design",
+         "Line3": "19 Main St.",
+         "Line4": "Middlefield, CA  94303",
+         "Lat": "37.4530553",
+         "Long": "-122.1178261"
+        },
+        "ShipAddr": {
+         "Id": "24",
+         "Line1": "19 Main St.",
+         "City": "Middlefield",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94303",
+         "Lat": "37.445013",
+         "Long": "-122.1391443"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-10",
+        "TotalAmt": 274.5,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NeedToSend",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 274.5,
+        "DeliveryInfo": {
+         "DeliveryType": "Email"
+        }
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "34",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-23T11:09:08-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-23T11:09:08-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1010",
+        "TxnDate": "2026-10-23",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Custom Design",
+          "Amount": 375.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "4",
+            "name": "Design"
+           },
+           "UnitPrice": 75,
+           "Qty": 5,
+           "ItemAccountRef": {
+            "value": "82",
+            "name": "Design income"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 375.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "29",
+         "name": "Weiskopf Consulting"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "56",
+         "Line1": "Nicola Weiskopf",
+         "Line2": "Weiskopf Consulting",
+         "Line3": "45612 Main St.",
+         "Line4": "Bayshore, CA  94326",
+         "Lat": "INVALID",
+         "Long": "INVALID"
+        },
+        "ShipAddr": {
+         "Id": "30",
+         "Line1": "45612 Main St.",
+         "City": "Bayshore",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94326",
+         "Lat": "45.256574",
+         "Long": "-66.0943698"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-11-22",
+        "TotalAmt": 375.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NotSet",
+        "EmailStatus": "NeedToSend",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 375.0,
+        "DeliveryInfo": {
+         "DeliveryType": "Email"
+        }
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "16",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-10-22T15:10:40-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-23T11:06:49-07:00"
+        },
+        "CustomField": [],
+        "DocNumber": "1007",
+        "TxnDate": "2026-09-30",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [
+         {
+          "TxnId": "32",
+          "TxnType": "Payment"
+         }
+        ],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Custom Design",
+          "Amount": 750.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "4",
+            "name": "Design"
+           },
+           "UnitPrice": 75,
+           "Qty": 10,
+           "ItemAccountRef": {
+            "value": "82",
+            "name": "Design income"
+           },
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 750.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 0
+        },
+        "CustomerRef": {
+         "value": "13",
+         "name": "John Melton"
+        },
+        "CustomerMemo": {
+         "value": "Thank you for your business and have a great day!"
+        },
+        "BillAddr": {
+         "Id": "53",
+         "Line1": "John Melton",
+         "Line2": "85 Pine St.",
+         "Line3": "Menlo Park, CA  94304",
+         "Lat": "37.3813444",
+         "Long": "-122.1802812"
+        },
+        "ShipAddr": {
+         "Id": "13",
+         "Line1": "85 Pine St.",
+         "City": "Menlo Park",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94304",
+         "Lat": "37.4451342",
+         "Long": "-122.1409626"
+        },
+        "FreeFormAddress": true,
+        "SalesTermRef": {
+         "value": "3",
+         "name": "Net 30"
+        },
+        "DueDate": "2026-10-30",
+        "TotalAmt": 750.0,
+        "ApplyTaxAfterDiscount": false,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "BillEmail": {
+         "Address": "user@example.com"
+        },
+        "Balance": 450.0
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 20,
+      "totalCount": 20
+     },
+     "time": "2026-11-21T04:59:49.725-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from Bill where Id in ('78', '108', '126', '19', '44') startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0195c6-45101467799bc37b4b56a539"
+    },
+    "body": {
+     "QueryResponse": {
+      "Bill": [
+       {
+        "DueDate": "2026-10-25",
+        "VendorAddr": {
+         "Id": "40",
+         "Line1": "4528 Country Road",
+         "City": "Middlefield",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94303",
+         "Lat": "37.3752919",
+         "Long": "-122.1692159"
+        },
+        "Balance": 205.0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "126",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-25T13:10:36-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-25T13:10:36-07:00"
+        },
+        "TxnDate": "2026-10-25",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Fountain Pump",
+          "Amount": 80.0,
+          "LinkedTxn": [],
+          "DetailType": "ItemBasedExpenseLineDetail",
+          "ItemBasedExpenseLineDetail": {
+           "BillableStatus": "NotBillable",
+           "ItemRef": {
+            "value": "11",
+            "name": "Pump"
+           },
+           "UnitPrice": 10,
+           "Qty": 8,
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "2",
+          "LineNum": 2,
+          "Description": "Rock Fountain",
+          "Amount": 125.0,
+          "LinkedTxn": [],
+          "DetailType": "ItemBasedExpenseLineDetail",
+          "ItemBasedExpenseLineDetail": {
+           "BillableStatus": "NotBillable",
+           "ItemRef": {
+            "value": "5",
+            "name": "Rock Fountain"
+           },
+           "UnitPrice": 125,
+           "Qty": 1,
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "VendorRef": {
+         "value": "46",
+         "name": "Norton Lumber and Building Materials"
+        },
+        "APAccountRef": {
+         "value": "33",
+         "name": "Accounts Payable (A/P)"
+        },
+        "TotalAmt": 205.0
+       },
+       {
+        "DueDate": "2026-10-25",
+        "VendorAddr": {
+         "Id": "43",
+         "Line1": "P.O. Box 147",
+         "City": "Bayshore",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94326",
+         "Lat": "45.2720537",
+         "Long": "-79.7935909"
+        },
+        "Balance": 315.0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "108",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-25T12:36:59-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-25T12:36:59-07:00"
+        },
+        "TxnDate": "2026-10-25",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 315.0,
+          "LinkedTxn": [],
+          "DetailType": "AccountBasedExpenseLineDetail",
+          "AccountBasedExpenseLineDetail": {
+           "AccountRef": {
+            "value": "69",
+            "name": "Legal & Professional Fees:Accounting"
+           },
+           "BillableStatus": "NotBillable",
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "VendorRef": {
+         "value": "49",
+         "name": "Robertson & Associates"
+        },
+        "APAccountRef": {
+         "value": "33",
+         "name": "Accounts Payable (A/P)"
+        },
+        "TotalAmt": 315.0
+       },
+       {
+        "SalesTermRef": {
+         "value": "3"
+        },
+        "DueDate": "2026-10-10",
+        "VendorAddr": {
+         "Id": "42",
+         "Line1": "4 Main St.",
+         "City": "Palo Alto",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94303",
+         "Lat": "37.445013",
+         "Long": "-122.1391443"
+        },
+        "Balance": 86.44,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "78",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-24T13:00:36-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-24T13:00:36-07:00"
+        },
+        "TxnDate": "2026-09-10",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 86.44,
+          "LinkedTxn": [],
+          "DetailType": "AccountBasedExpenseLineDetail",
+          "AccountBasedExpenseLineDetail": {
+           "AccountRef": {
+            "value": "76",
+            "name": "Utilities:Gas and Electric"
+           },
+           "BillableStatus": "NotBillable",
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "VendorRef": {
+         "value": "48",
+         "name": "PG&E"
+        },
+        "APAccountRef": {
+         "value": "33",
+         "name": "Accounts Payable (A/P)"
+        },
+        "TotalAmt": 86.44
+       },
+       {
+        "SalesTermRef": {
+         "value": "3"
+        },
+        "DueDate": "2026-11-22",
+        "Balance": 755.0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "44",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-23T11:31:42-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-23T11:31:42-07:00"
+        },
+        "TxnDate": "2026-10-23",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Description": "Repairs on the truck",
+          "Amount": 755.0,
+          "LinkedTxn": [],
+          "DetailType": "AccountBasedExpenseLineDetail",
+          "AccountBasedExpenseLineDetail": {
+           "AccountRef": {
+            "value": "75",
+            "name": "Maintenance and Repair:Equipment Repairs"
+           },
+           "BillableStatus": "NotBillable",
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "VendorRef": {
+         "value": "36",
+         "name": "Diego's Road Warrior Bodyshop"
+        },
+        "APAccountRef": {
+         "value": "33",
+         "name": "Accounts Payable (A/P)"
+        },
+        "TotalAmt": 755.0
+       },
+       {
+        "SalesTermRef": {
+         "value": "5"
+        },
+        "DueDate": "2026-10-28",
+        "VendorAddr": {
+         "Id": "32",
+         "Line1": "P.O. Box 5",
+         "City": "Middlefield",
+         "CountrySubDivisionCode": "CA",
+         "PostalCode": "94482",
+         "Lat": "43.8249453",
+         "Long": "-79.2639122"
+        },
+        "Balance": 241.23,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "19",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-22T15:24:48-07:00",
+         "LastModifiedByRef": {
+          "value": "9341458749186934"
+         },
+         "LastUpdatedTime": "2026-10-22T15:24:48-07:00"
+        },
+        "TxnDate": "2026-10-18",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 241.23,
+          "LinkedTxn": [],
+          "DetailType": "AccountBasedExpenseLineDetail",
+          "AccountBasedExpenseLineDetail": {
+           "AccountRef": {
+            "value": "11",
+            "name": "Insurance"
+           },
+           "BillableStatus": "NotBillable",
+           "TaxCodeRef": {
+            "value": "NON"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "VendorRef": {
+         "value": "31",
+         "name": "Brosnahan Insurance Agency"
+        },
+        "APAccountRef": {
+         "value": "33",
+         "name": "Accounts Payable (A/P)"
+        },
+        "TotalAmt": 241.23
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 5,
+      "totalCount": 5
+     },
+     "time": "2026-11-21T04:59:50.759-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from JournalEntry where TxnDate <= '2026-10-31' startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0195c7-7265c70b2227c1e04f3aae76"
+    },
+    "body": {
+     "QueryResponse": {
+      "JournalEntry": [
+       {
+        "Adjustment": false,
+        "TotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "8",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-22T10:04:24-07:00",
+         "LastUpdatedTime": "2026-10-22T10:04:24-07:00"
+        },
+        "TxnDate": "2026-10-22",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "Opening Balance",
+        "Line": [
+         {
+          "Id": "0",
+          "Description": "Opening Balance",
+          "Amount": 25000.0,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "44",
+            "name": "Notes Payable"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Description": "Opening Balance",
+          "Amount": 25000.0,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "34",
+            "name": "Opening Balance Equity"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       },
+       {
+        "Adjustment": false,
+        "TotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "7",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-22T10:03:25-07:00",
+         "LastUpdatedTime": "2026-10-22T10:03:25-07:00"
+        },
+        "TxnDate": "2026-10-22",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "Opening Balance",
+        "Line": [
+         {
+          "Id": "0",
+          "Description": "Opening Balance",
+          "Amount": 4000.0,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "43",
+            "name": "Loan Payable"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Description": "Opening Balance",
+          "Amount": 4000.0,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "34",
+            "name": "Opening Balance Equity"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       },
+       {
+        "Adjustment": false,
+        "TotalAmt": 0,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "6",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-10-21T12:11:06-07:00",
+         "LastUpdatedTime": "2026-10-21T12:11:06-07:00"
+        },
+        "TxnDate": "2026-10-09",
+        "CurrencyRef": {
+         "value": "USD",
+         "name": "United States Dollar"
+        },
+        "PrivateNote": "Opening Balance",
+        "Line": [
+         {
+          "Id": "0",
+          "Description": "Opening Balance",
+          "Amount": 13495.0,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Debit",
+           "AccountRef": {
+            "value": "38",
+            "name": "Truck:Original Cost"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Id": "1",
+          "Description": "Opening Balance",
+          "Amount": 13495.0,
+          "DetailType": "JournalEntryLineDetail",
+          "JournalEntryLineDetail": {
+           "PostingType": "Credit",
+           "AccountRef": {
+            "value": "34",
+            "name": "Opening Balance Equity"
+           }
+          },
+          "CustomExtensions": []
+         }
+        ],
+        "TxnTaxDetail": {}
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 3,
+      "totalCount": 3
+     },
+     "time": "2026-11-21T04:59:51.310-08:00"
+    }
+   }
+  }
+ ]
+}

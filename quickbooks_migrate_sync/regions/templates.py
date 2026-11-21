@@ -55,9 +55,17 @@ def build_templates(ctx, tax_map, code: dict) -> bool:
 
 
 def template(ctx, doctype: str, title: str, rows: list[dict]) -> str:
-	name = frappe.db.get_value(doctype, {"title": title, "company": ctx.company})
-	if name:
-		return name
+	"""A template with this title and the same rows is reused. A template with other rows (a
+	user's own, or a changed QBO rate) is not changed: the code gets a new template."""
+	from quickbooks_migrate_sync.engine.mapper import child_tables_differ, free_name
+
+	for name in frappe.get_all(
+		doctype, filters={"company": ctx.company, "title": ("like", f"{title}%")}, pluck="name"
+	):
+		doc = frappe.get_doc(doctype, name)
+		if doc.title.startswith(title) and not child_tables_differ(doc, {"taxes": rows}):
+			return name
+	title = free_name(doctype, "title", title, title, {"company": ctx.company})
 	doc = frappe.get_doc({"doctype": doctype, "title": title, "company": ctx.company, "taxes": rows})
 	mark_inbound(doc)
 	doc.insert()

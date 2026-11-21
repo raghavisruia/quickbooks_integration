@@ -1,0 +1,188 @@
+"""Jobs of the opening steps and the reconciliation (SPEC 7.5 steps 5 to 8 and 11, SPEC 9).
+
+Each job takes the lock of the connection, like the masters chain, so two jobs never write the
+same runs and documents together.
+"""
+
+import frappe
+from frappe import _
+
+from quickbooks_migrate_sync.migrate.jobs import (
+	JOB_TIMEOUT,
+	LOCK_TTL,
+	SLICE,
+	fail_runs,
+	lock_key,
+	release_after_commit,
+	take_lock,
+)
+
+
+def queue(
+	connection, method: str, holder: str, step: int = 0, part: int = 0, chain: str | None = None
+) -> dict:
+	"""Queue one job of the chain. The first job takes the lock of the connection with a new chain
+	id. Each later job refreshes the lock only while it still holds the chain id (SPEC 9)."""
+	if chain is None:
+		chain = f"{holder}-{frappe.generate_hash(length=10)}"
+		take_lock(connection.name, chain, _("A migration job is running, so wait for it to end."))
+	elif not refresh_lock(connection.name, chain):
+		lost_lock(connection.name, holder)
+		return {"queued": False}
+	frappe.enqueue(
+		f"quickbooks_migrate_sync.migrate.opening_jobs.{method}",
+		queue="long",
+		timeout=JOB_TIMEOUT,
+		job_id=f"qbo-{holder}::{connection.name}::{chain}::{step}::{part}",
+		deduplicate=True,
+		enqueue_after_commit=True,
+		connection_name=connection.name,
+		step=step,
+		part=part,
+		chain=chain,
+		user=frappe.session.user,
+	)
+	return {"queued": True}
+
+
+def lost_lock(connection_name: str, step: str) -> None:
+	"""A chain that lost its lock stops. When no other chain holds the lock, its open runs fail with
+	the reason, so the page shows it. When a newer chain holds the lock, the open runs are that
+	chain's, so they stay as they are."""
+	if frappe.cache.get_value(lock_key(connection_name)) is not None:
+		return
+	fail_runs(
+		connection_name,
+		step,
+		frappe.ValidationError(
+			_("The job lock ended or another job took it, so this run stopped. Start it again.")
+		),
+	)
+
+
+def refresh_lock(connection_name: str, chain: str) -> bool:
+	"""Keep the lock alive for this chain. A chain that lost its lock stops."""
+	if frappe.cache.get_value(lock_key(connection_name)) != chain:
+		return False
+	frappe.cache.set_value(lock_key(connection_name), chain, expires_in_sec=LOCK_TTL)
+	return True
+
+
+def queue_opening(connection) -> dict:
+	from quickbooks_migrate_sync.migrate.jobs import latest_result
+
+	r1 = latest_result(connection.name, "R1")
+	if not r1 or r1.get("result") != "PASS":
+		frappe.throw(
+			_("Check R1 has not passed, so migrate the masters first."), title=_("Masters Not Complete")
+		)
+	return queue(connection, "opening_job", "opening")
+
+
+def queue_reconciliation(connection) -> dict:
+	if not connection.migration_complete:
+		frappe.throw(
+			_("The opening balances are not migrated yet, so run that step first."),
+			title=_("Migration Not Complete"),
+		)
+	return queue(connection, "reconcile_job", "reconcile")
+
+
+def opening_job(
+	connection_name: str, step: int = 0, part: int = 0, chain: str | None = None, user: str | None = None
+) -> None:
+	"""Worker: one step (or one slice of a step) of the opening. The framework commits each job,
+	so a long opening never runs in one transaction, and a stopped chain continues where it was.
+	The last job marks the migration complete after its commit, then reconciles."""
+	from quickbooks_migrate_sync.api.client import QuickBooksClient
+	from quickbooks_migrate_sync.migrate.opening import STEP_NAMES, opening_dates, run_step
+	from quickbooks_migrate_sync.migrate.opening_data import read_opening
+
+	key = f"qbo_opening_data:{connection_name}"
+	if chain and not refresh_lock(connection_name, chain):
+		lost_lock(connection_name, "opening")
+		return
+	try:
+		connection = frappe.get_doc("QuickBooks Connection", connection_name)
+		data = frappe.cache.get_value(key) if step or part else None
+		if data is None:
+			data = read_opening(QuickBooksClient(connection), *opening_dates(connection))
+			frappe.cache.set_value(key, data, expires_in_sec=6 * 3600)
+		_run, more = run_step(connection, data, STEP_NAMES[step], SLICE)
+		if more:
+			queue(connection, "opening_job", "opening", step, part + 1, chain)
+			return
+		if step + 1 < len(STEP_NAMES):
+			queue(connection, "opening_job", "opening", step + 1, 0, chain)
+			return
+		frappe.cache.delete_value(key)
+		# The flag and the reconciliation come after this job's documents are committed.
+		frappe.db.after_commit.add(lambda: finish_opening(connection_name, chain, user))
+	except Exception as e:
+		frappe.db.rollback()
+		fail_runs(connection_name, "opening", e)
+		release_after_commit(connection_name, user)
+
+
+def finish_opening(connection_name: str, chain: str | None, user: str | None) -> None:
+	from quickbooks_migrate_sync.reconcile.run import set_connection_values
+
+	set_connection_values(connection_name, {"migration_complete": 1})
+	frappe.enqueue(
+		"quickbooks_migrate_sync.migrate.opening_jobs.reconcile_job",
+		queue="long",
+		timeout=JOB_TIMEOUT,
+		job_id=f"qbo-reconcile::{connection_name}::{chain}",
+		deduplicate=True,
+		# This function runs after the commit already, so the job can go to the queue now.
+		enqueue_after_commit=False,
+		connection_name=connection_name,
+		chain=chain,
+		user=user,
+	)
+
+
+def reconcile_job(
+	connection_name: str, step: int = 0, part: int = 0, chain: str | None = None, user: str | None = None
+) -> None:
+	from quickbooks_migrate_sync.reconcile.run import run as reconcile
+
+	if chain and not refresh_lock(connection_name, chain):
+		lost_lock(connection_name, "reconcile")
+		return
+	try:
+		reconcile(connection_name, raise_on_fail=False)
+	except Exception as e:
+		frappe.db.rollback()
+		fail_runs(connection_name, "reconcile", e)
+	release_after_commit(connection_name, user)
+
+
+def reconcile_state(connection) -> dict:
+	"""The last reconciliation, the opening runs, and the job state, for the wizard."""
+	import json
+
+	from quickbooks_migrate_sync.migrate.jobs import last_failure, masters_job_running
+
+	detail = frappe.db.get_value(
+		"QuickBooks Sync Run",
+		{"connection": connection.name, "step": "reconcile", "status": "Completed"},
+		["detail", "creation"],
+		order_by="creation desc",
+		as_dict=True,
+	)
+	opening = frappe.get_all(
+		"QuickBooks Sync Run",
+		filters={"connection": connection.name, "step": ("like", "opening:%"), "status": "Completed"},
+		fields=["step", "records_created", "creation"],
+		order_by="creation desc",
+		limit=10,
+	)
+	return {
+		"reconciliation": json.loads(detail.detail) if detail else None,
+		"reconciled_on": detail.creation if detail else None,
+		"opening": opening,
+		"migration_complete": connection.migration_complete,
+		"job_running": masters_job_running(connection.name),
+		"failure": last_failure(connection.name),
+	}

@@ -36,16 +36,15 @@ def masters_connection(realm: str, company: str | None, **values):
 		frappe.get_all("QuickBooks Connection", filters={"company": company}, pluck="name") if company else []
 	):
 		frappe.db.set_value("QuickBooks Connection", name, "company", None)
-	return make_connection(
-		realm,
-		environment="Production",
-		company=company or "",
-		home_currency="USD",
-		country="US",
-		region_module="US",
-		cutover_date="2025-12-31",
-		**values,
-	)
+	defaults = {
+		"environment": "Production",
+		"company": company or "",
+		"home_currency": "USD",
+		"country": "US",
+		"region_module": "US",
+		"cutover_date": "2025-12-31",
+	}
+	return make_connection(realm, **{**defaults, **values})
 
 
 class MastersTestCase(ReplayTestCase):

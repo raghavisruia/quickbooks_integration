@@ -82,8 +82,17 @@ def accept_readiness(connection: str, stock_value_tolerance: float | str | None 
 
 
 @frappe.whitelist(methods=["POST"])
-def load_tax_codes(connection: str) -> list:
-	return wizard.load_tax_codes(_connection(connection))
+def load_tax_codes(connection: str) -> dict:
+	"""Queue the tax mapping step. The page polls the state until the job ends."""
+	from quickbooks_migrate_sync.migrate.jobs import queue_tax_codes
+
+	connection = _connection(connection)
+	if not connection.company:
+		frappe.throw(
+			frappe._("The connection has no company yet, so finish the Company step first."),
+			title=frappe._("Company Missing"),
+		)
+	return queue_tax_codes(connection)
 
 
 @frappe.whitelist(methods=["POST"])
@@ -126,3 +135,28 @@ def migrate_masters(connection: str) -> dict:
 	from quickbooks_migrate_sync.migrate.steps import queue_masters
 
 	return queue_masters(_connection(connection))
+
+
+# ------------------------------------------------------------ Opening and Reconcile (phase 4)
+
+
+@frappe.whitelist(methods=["POST"])
+def migrate_opening(connection: str) -> dict:
+	from quickbooks_migrate_sync.migrate.opening_jobs import queue_opening
+
+	return queue_opening(_connection(connection))
+
+
+@frappe.whitelist(methods=["POST"])
+def run_reconciliation(connection: str) -> dict:
+	from quickbooks_migrate_sync.migrate.opening_jobs import queue_reconciliation
+
+	return queue_reconciliation(_connection(connection))
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def get_reconcile_state(connection: str) -> dict:
+	"""The last reconciliation and the opening runs. Reads only."""
+	from quickbooks_migrate_sync.migrate.opening_jobs import reconcile_state
+
+	return reconcile_state(_connection(connection, "read"))

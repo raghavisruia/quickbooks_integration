@@ -4,6 +4,14 @@
 
 const MIGRATE_EVENT = "qbo_migrate_progress";
 
+const OPENING_STEP_LABELS = {
+	"opening:ledger": __("Ledger"),
+	"opening:invoices": __("Open invoices"),
+	"opening:bills": __("Open bills"),
+	"opening:parties": __("Other party balances"),
+	"opening:stock": __("Stock"),
+};
+
 class QuickBooksSetupMigrateStep {
 	render_migrate() {
 		this.watch_migrate();
@@ -22,25 +30,31 @@ class QuickBooksSetupMigrateStep {
 		$holder = $holder || this.$body.find(".qbs-migrate");
 		if (!$holder.length) return;
 		clearTimeout(this.migrate_timer);
-		return this.call("get_migrate_state", { connection: this.connection })
-			.then((state) => {
+		return Promise.all([
+			this.call("get_migrate_state", { connection: this.connection }),
+			this.call("get_reconcile_state", { connection: this.connection }),
+		])
+			.then(([state, opening]) => {
 				if (this.cur !== "migrate") return;
 				// Build the new view apart, and swap it in only when it is complete. A render
 				// error then shows as an alert, not as an empty card.
 				const $next = $('<div class="qbs-migrate-view"></div>');
 				try {
 					if (state.failure) $next.append(frappe.ui.alert({ title: __("The last job stopped"), description: state.failure, theme: "red" }));
+					const stopped = !state.job_running && (state.masters || []).some((r) => r.status === "Running");
+					if (stopped) $next.append(frappe.ui.alert({ title: __("A run stopped before its end. Use Migrate masters to resume it."), theme: "yellow" }));
 					if (state.job_running) $next.append(frappe.ui.alert({ title: __("The masters migration is running. The rows update as it goes."), theme: "blue" }));
 					if (state.needs_match) this.render_match($next, state.pairs);
 					this.render_masters($next, state.masters || []);
 					this.render_r1($next, state.r1);
+					this.render_opening($next, state, opening);
 				} catch (e) {
 					console.error(e);
 					$next.empty().append(frappe.ui.alert({ title: __("The migration state could not show"), description: String(e), theme: "red" }));
 				}
 				$holder.empty().append($next.children());
 				// Poll while the job runs, in case a realtime event does not arrive.
-				if (state.job_running || (state.masters || []).some((r) => r.status === "Running")) {
+				if (state.job_running) {
 					this.migrate_timer = setTimeout(() => this.refresh_migrate(), 3000);
 				}
 			})
@@ -125,6 +139,31 @@ class QuickBooksSetupMigrateStep {
 		(r1.rows || []).filter((row) => !row.ok).forEach((row) => {
 			this.note($card, __("{0}: {1} in QuickBooks, {2} migrated.", [__(row.entity), row.qbo, row.erpnext]));
 		});
+	}
+
+	render_opening($holder, state, opening) {
+		const ready = state.r1 && state.r1.result === "PASS";
+		const start = () =>
+			this.call("migrate_opening", { connection: this.connection })
+				.then(() => {
+					frappe.ui.toast({ message: __("The opening balances migration started.") });
+					this.refresh_migrate();
+				})
+				.catch(() => {});
+		const $button = frappe.ui.button({
+			label: __("Migrate opening balances"),
+			variant: "solid",
+			disabled: !ready || state.job_running,
+			tooltip: !ready ? __("Check R1 must pass first.") : state.job_running ? __("A migration job is running.") : undefined,
+			onclick: start,
+		});
+		const $card = this.card_in($holder, __("Opening balances"), $button);
+		this.note($card, __("The ledger, the open invoices and bills, the other party balances, the employee balances, and the stock, as of the opening date."));
+		(opening.opening || []).forEach((run) => {
+			const label = OPENING_STEP_LABELS[run.step] || run.step;
+			$card.append(`<div class="qbs-kv"><span>${frappe.utils.escape_html(label)}</span><span>${__("{0} created", [run.records_created || 0])}</span></div>`);
+		});
+		if (opening.migration_complete) $card.append(frappe.ui.alert({ title: __("The migration is complete. Continue to Reconcile."), theme: "green" }));
 	}
 
 	card_in($holder, title, $right) {

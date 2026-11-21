@@ -11,7 +11,15 @@ from frappe.utils import cint, get_datetime, now_datetime
 
 from quickbooks_migrate_sync.api.query import query_all
 from quickbooks_migrate_sync.engine import record_map
-from quickbooks_migrate_sync.engine.mapper import CREATED, EXCLUDED, IN_REVIEW, UPDATED, MapperContext
+from quickbooks_migrate_sync.engine.mapper import (
+	CREATED,
+	EXCLUDED,
+	IN_REVIEW,
+	UNCHANGED,
+	UPDATED,
+	MapperContext,
+	Outcome,
+)
 from quickbooks_migrate_sync.engine.registry import registry
 
 STEP_PREFIX = "masters:"
@@ -69,7 +77,10 @@ def chain_finished(connection: str, entity: str, chain: str) -> bool:
 def run_entity(ctx, entry, records: list[dict], max_records: int | None = None, on_progress=None, chain=None):
 	handler = frappe.get_attr(entry.module)
 	module = frappe.get_module(entry.module.rsplit(".", 1)[0])
-	ordered = module.sort_records(records) if hasattr(module, "sort_records") else records
+	# QBO gives no fixed order. Sorting by Id first makes the order the same on each read, so
+	# a resumed run's cursor points at the same records (the entity sort below is stable).
+	by_id = sorted(records, key=lambda r: (len(str(r["Id"])), str(r["Id"])))
+	ordered = module.sort_records(by_id) if hasattr(module, "sort_records") else by_id
 	run = open_run(ctx.connection.name, entry.entity)
 	run.records_read = len(ordered)
 	run.cursor_after = chain
@@ -121,7 +132,9 @@ def map_one(ctx, entity: str, handler, record: dict, records: list[dict], run, c
 		return False
 	frappe.db.savepoint("qbo_master")
 	try:
-		outcome = handler(ctx, record, records)
+		outcome = (
+			link_pair(ctx, handler, record, row) if record_map.is_pair(row) else handler(ctx, record, records)
+		)
 		status = STATUS_BY_ACTION.get(outcome.action, "Synced")
 		# The store is in the savepoint too: a clash on a unique index fails this record only.
 		record_map.store(
@@ -145,6 +158,15 @@ def map_one(ctx, entity: str, handler, record: dict, records: list[dict], run, c
 	field = COUNTERS.get(outcome.action, "records_skipped")
 	run.set(field, cint(run.get(field)) + 1)
 	return True
+
+
+def link_pair(ctx, handler, record: dict, row):
+	"""An accepted pair links an existing record and never changes its fields. A module with
+	`link_pair` adds what this company needs, such as an item's Item Default."""
+	module = frappe.get_module(handler.__module__)
+	if hasattr(module, "link_pair"):
+		module.link_pair(ctx, record, row.document_name)
+	return Outcome(UNCHANGED, row.document_type, row.document_name, record_map.MATCHED)
 
 
 def open_run(connection: str, entity: str):

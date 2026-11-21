@@ -3,7 +3,7 @@
 import frappe
 
 from quickbooks_migrate_sync.setup.custom_fields import make_custom_fields, remove_custom_fields
-from quickbooks_migrate_sync.setup.roles import make_roles, remove_roles
+from quickbooks_migrate_sync.setup.roles import make_read_permissions, make_roles, remove_roles
 
 
 def after_install():
@@ -16,6 +16,7 @@ def after_migrate():
 
 def setup_app():
 	make_roles()
+	make_read_permissions()
 	make_custom_fields()
 
 

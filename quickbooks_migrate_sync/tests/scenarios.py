@@ -41,8 +41,35 @@ def read_all(entity: str):
 	return step
 
 
+# The opening date of the recorded opening data. Test connections use the same dates, so a
+# replay matches the recorded report and query statements.
+RECORDED_OPENING_DATE = "2026-10-31"
+RECORDED_YEAR_START = "2026-01-01"
+
+
+def read_opening_data(client, context):
+	from quickbooks_migrate_sync.migrate.opening_data import read_opening
+
+	context["opening"] = read_opening(client, RECORDED_OPENING_DATE, RECORDED_YEAR_START)
+
+
+def read_cash_basis_trial_balance(client, context):
+	"""A real cash basis response for the SPEC 5.7 test. QuickBooksClient.report always sends
+	Accrual, so this step uses the low-level request with accounting_method=Cash."""
+	params = {
+		"start_date": RECORDED_YEAR_START,
+		"end_date": RECORDED_OPENING_DATE,
+		"accounting_method": "Cash",
+	}
+	context["cash_basis"] = client.request(
+		"GET", "reports/TrialBalance", params=params, metered=True, entity="TrialBalance"
+	)
+
+
 SCENARIOS = {
 	"company_info": [read_company_info],
 	"company": [read_company_info, read_preferences],
 	"masters": [read_all(entity) for entity in MASTER_ENTITIES],
+	"opening": [read_opening_data],
+	"report_cash_basis": [read_cash_basis_trial_balance],
 }
