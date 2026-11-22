@@ -94,6 +94,10 @@ def upsert(
 	ignore_mandatory: bool = False,
 ) -> Outcome:
 	"""Create the document, or update it only when a value differs. A second run changes nothing."""
+	from quickbooks_migrate_sync.engine.field_map import inbound_values
+
+	# The inbound rows of the Field Map (D38).
+	values = inbound_values(doctype, values)
 	if name and frappe.db.exists(doctype, name):
 		doc = frappe.get_doc(doctype, name)
 		changed = {k: v for k, v in values.items() if not same(doc.get(k), v)}

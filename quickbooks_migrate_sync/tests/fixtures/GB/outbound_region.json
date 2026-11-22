@@ -2,7 +2,7 @@
  "scenario": "outbound_region",
  "region": "GB",
  "synthetic": false,
- "recorded_on": "2026-11-21 14:09:16",
+ "recorded_on": "2026-11-21 15:44:10",
  "interactions": [
   {
    "request": {
@@ -18,7 +18,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json;charset=UTF-8",
-     "intuit_tid": "1-6b0232a9-75eb040628f948c20bfdf4a9"
+     "intuit_tid": "1-6b0248e7-557d19fd357a691b6c9eb0e5"
     },
     "body": {
      "TaxCode": {
@@ -61,7 +61,7 @@
        "LastUpdatedTime": "2026-03-13T15:12:44-07:00"
       }
      },
-     "time": "2026-11-21T16:09:14.224-08:00"
+     "time": "2026-11-21T17:44:07.872-08:00"
     }
    }
   },
@@ -79,7 +79,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232aa-55291b387ad530b749ba9284"
+     "intuit_tid": "1-6b0248e8-5e168a34452f2728757a8901"
     },
     "body": {
      "TaxRate": {
@@ -109,7 +109,7 @@
        "LastUpdatedTime": "2026-03-13T15:12:43-07:00"
       }
      },
-     "time": "2026-11-21T16:09:14.658-08:00"
+     "time": "2026-11-21T17:44:08.256-08:00"
     }
    }
   },
@@ -120,12 +120,12 @@
     "query": {
      "minorversion": "75"
     },
-    "body_hash": "4e6c09fd76e81d97caa154da5cfec96f158ae6508e261a073cea9fe5229e8217",
+    "body_hash": "a322b85f11ba4a67f9e6dbc5874821fcb45098d1aaf5e7fcff93681669eae50f",
     "body": {
      "CustomerRef": {
       "value": "1"
      },
-     "DocNumber": "QMS-G1121140912",
+     "DocNumber": "QMS-G1121154406",
      "TxnDate": "2026-12-10",
      "PrivateNote": "QMS-TEST-G1",
      "GlobalTaxCalculation": "TaxExcluded",
@@ -171,7 +171,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232aa-03b817e53ec69eae436aefb3"
+     "intuit_tid": "1-6b0248e8-52db22404c7e19691d657d0b"
     },
     "body": {
      "Invoice": {
@@ -183,17 +183,17 @@
       "AllowOnlineAffirmPayment": false,
       "domain": "QBO",
       "sparse": false,
-      "Id": "192",
+      "Id": "197",
       "SyncToken": "0",
       "MetaData": {
-       "CreateTime": "2026-11-21T16:09:15-08:00",
+       "CreateTime": "2026-11-21T17:44:09-08:00",
        "LastModifiedByRef": {
         "value": "9341458749310153"
        },
-       "LastUpdatedTime": "2026-11-21T16:09:15-08:00"
+       "LastUpdatedTime": "2026-11-21T17:44:09-08:00"
       },
       "CustomField": [],
-      "DocNumber": "QMS-G1121140912",
+      "DocNumber": "QMS-G1121154406",
       "TxnDate": "2026-12-10",
       "CurrencyRef": {
        "value": "GBP",
@@ -261,7 +261,7 @@
        "Long": "-0.5417373"
       },
       "ShipFromAddr": {
-       "Id": "78",
+       "Id": "83",
        "Line1": "2500 Garcia Ave",
        "Line2": "SomeCity",
        "Line3": "LO",
@@ -276,14 +276,14 @@
       "Balance": 120.0,
       "HomeBalance": 120.0
      },
-     "time": "2026-11-21T16:09:15.116-08:00"
+     "time": "2026-11-21T17:44:08.742-08:00"
     }
    }
   },
   {
    "request": {
     "method": "GET",
-    "path": "v3/company/9341458749259448/invoice/192",
+    "path": "v3/company/9341458749259448/invoice/197",
     "query": {
      "minorversion": "75"
     },
@@ -294,7 +294,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232ab-75365b63400519ac499c2d51"
+     "intuit_tid": "1-6b0248e9-5a35ddad4619bafa3173bda9"
     },
     "body": {
      "Invoice": {
@@ -306,17 +306,17 @@
       "AllowOnlineAffirmPayment": false,
       "domain": "QBO",
       "sparse": false,
-      "Id": "192",
+      "Id": "197",
       "SyncToken": "0",
       "MetaData": {
-       "CreateTime": "2026-11-21T16:09:15-08:00",
+       "CreateTime": "2026-11-21T17:44:09-08:00",
        "LastModifiedByRef": {
         "value": "9341458749310153"
        },
-       "LastUpdatedTime": "2026-11-21T16:09:15-08:00"
+       "LastUpdatedTime": "2026-11-21T17:44:09-08:00"
       },
       "CustomField": [],
-      "DocNumber": "QMS-G1121140912",
+      "DocNumber": "QMS-G1121154406",
       "TxnDate": "2026-12-10",
       "CurrencyRef": {
        "value": "GBP",
@@ -384,7 +384,7 @@
        "Long": "-0.5417373"
       },
       "ShipFromAddr": {
-       "Id": "78",
+       "Id": "83",
        "Line1": "2500 Garcia Ave",
        "Line2": "SomeCity",
        "Line3": "LO",
@@ -399,7 +399,7 @@
       "Balance": 120.0,
       "HomeBalance": 120.0
      },
-     "time": "2026-11-21T16:09:15.960-08:00"
+     "time": "2026-11-21T17:44:09.537-08:00"
     }
    }
   },
@@ -411,9 +411,9 @@
      "operation": "void",
      "minorversion": "75"
     },
-    "body_hash": "4e5af265a532e28c2f51c7b1f718cb022d35a0ca5192d0636eb09aa603d9cb75",
+    "body_hash": "196da91d07fe7e02efc78f2eaf3e73caea88839c4ce8d35c58bbbae1b5fbaecf",
     "body": {
-     "Id": "192",
+     "Id": "197",
      "SyncToken": "0"
     }
    },
@@ -421,7 +421,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232ac-0a91dfce49cd26221eabdf27"
+     "intuit_tid": "1-6b0248e9-37fb423a58da82c207a73ed3"
     },
     "body": {
      "Invoice": {
@@ -433,17 +433,17 @@
       "AllowOnlineAffirmPayment": false,
       "domain": "QBO",
       "sparse": false,
-      "Id": "192",
+      "Id": "197",
       "SyncToken": "1",
       "MetaData": {
-       "CreateTime": "2026-11-21T16:09:15-08:00",
+       "CreateTime": "2026-11-21T17:44:09-08:00",
        "LastModifiedByRef": {
         "value": "9341458749310153"
        },
-       "LastUpdatedTime": "2026-11-21T16:09:17-08:00"
+       "LastUpdatedTime": "2026-11-21T17:44:10-08:00"
       },
       "CustomField": [],
-      "DocNumber": "QMS-G1121140912",
+      "DocNumber": "QMS-G1121154406",
       "TxnDate": "2026-12-10",
       "CurrencyRef": {
        "value": "GBP",
@@ -510,7 +510,7 @@
        "Long": "-0.5417373"
       },
       "ShipFromAddr": {
-       "Id": "78",
+       "Id": "83",
        "Line1": "2500 Garcia Ave",
        "Line2": "SomeCity",
        "Line3": "LO",
@@ -525,7 +525,7 @@
       "Balance": 0,
       "HomeBalance": 0
      },
-     "time": "2026-11-21T16:09:16.526-08:00"
+     "time": "2026-11-21T17:44:10.049-08:00"
     }
    }
   }

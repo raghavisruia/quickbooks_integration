@@ -32,6 +32,7 @@ class QuickBooksReview {
 		const route = frappe.route_options || {};
 		this.connection = page.add_field({ fieldname: "connection", label: __("Connection"), fieldtype: "Link", options: "QuickBooks Connection", default: route.connection, change: () => this.refresh() });
 		frappe.route_options = null;
+		this.$fields = $('<div class="qbs-review-fields"></div>').appendTo(page.main);
 		this.$tabs = $('<div class="qbs-review-tabs"></div>').appendTo(page.main);
 		this.$list = $('<div class="qbs-review-list"></div>').appendTo(page.main);
 		this.$pager = $('<div class="qbs-review-pager"></div>').appendTo(page.main);
@@ -54,8 +55,23 @@ class QuickBooksReview {
 		// Rule 4.4.6: an action that the user cannot run stays visible, disabled, with the reason.
 		const reason = data.can_act ? "" : __("A QuickBooks Manager runs the actions.");
 		[this.bulk, this.bulk_retry].forEach(($b) => $b.prop("disabled", !data.can_act).attr("title", reason));
+		this.render_fields(data.unsynced_fields || []);
 		this.render_tabs(data.counts);
 		this.render_rows(data);
+	}
+
+	// D38, P9-S08: each custom field with no Field Map row shows once, not once for each document.
+	render_fields(fields) {
+		this.$fields.empty();
+		if (!fields.length) return;
+		const esc = frappe.utils.escape_html;
+		const items = fields.map((f) => `<li>${esc(__(f.document_type))}: ${esc(__(f.label))} (${esc(f.fieldname)}), ${esc(__("not synced"))}</li>`).join("");
+		const $alert = frappe.ui.alert({
+			title: __("{0} custom fields are not synced", [fields.length]),
+			description: __("QuickBooks gets no value of these fields. Add a QuickBooks Field Map row to sync one."),
+			theme: "yellow",
+		});
+		this.$fields.append($alert, $(`<ul class="qbs-review-field-list">${items}</ul>`));
 	}
 
 	render_tabs(counts) {

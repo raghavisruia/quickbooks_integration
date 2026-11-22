@@ -18,8 +18,8 @@ method, the evidence, and the result. "Not verified" means no recorded response 
 | 9 | Maximum entities in one CDC call | Not verified | Phase 6. |
 | 10 | How a merge shows in CDC with no webhook | Not verified | Phase 6. |
 | 11 | Maximum operations in one batch request | Not verified | Phase 5. |
-| 12 | Attachment upload limits | Not verified | Phase 9. |
-| 13 | Auto Repeat accepts a draft reference while disabled | Not verified | Phase 9. |
+| 12 | Attachment upload limits | Verified in part in phase 9 | A multipart `POST /upload` took a text file of 44 bytes, a PNG of 70 bytes, and a text file of 1,260,000 bytes, each on the invoice QMS-H01 (`tests/seed_extras.py`; the Attachable `Size` has the byte count, `tests/fixtures/US/extras.json`). The Intuit documentation gives 100 MB for each file and a list of file types; the loop did not upload a file of that size or a refused type. The app checks the connection size limit (10 MB by default) before each upload and each download. |
+| 13 | Auto Repeat accepts a draft reference while disabled | Verified in phase 9 | Outside the test mode, a disabled Auto Repeat inserts on a draft Purchase Invoice with the status Disabled and no next date; enabled, it gets the status Active and a next date, and the invoice gets the `auto_repeat` link. ERPNext sets `allow_auto_repeat` to 0 on Sales Invoice and Purchase Invoice, and Auto Repeat then refuses them, so the app sets a Property Setter on install (`setup/auto_repeat.py`). The tests skip this check (`frappe.in_test`), so the check ran on the site with a rollback. |
 | 14 | A Sales Invoice name from a QBO number beside the naming series | Not verified | Phase 5. |
 
 ## Facts seen in phase 4 recordings
@@ -72,3 +72,12 @@ method, the evidence, and the result. "Not verified" means no recorded response 
 - A billable expense markup line is a `SalesItemLineDetail` with no `ItemRef`, only an `ItemAccountRef` (GB).
 - The sandboxes hold differences inside QBO: the inventory report and the stock ledger disagree (GB, AU, CA), and the AU receivable ledger has 6,040.65 that no aged report row holds.
 - An adjustment tax code (CA "GST/HST Adjustment", AU "Adjustment") has no rate on either side.
+
+## Phase 9 facts (US sandbox, 2026-11-22, `tests/fixtures/US/extras.json`)
+
+- `POST /budget` makes a budget (`tests/seed_extras.py`). A read gives `BudgetType`, `BudgetEntryType` ("Monthly"), `StartDate`, `EndDate`, and one `BudgetDetail` row for each account and month, with `BudgetDate` on the first day of the month, `Amount`, and `AccountRef`. A row can also have `CustomerRef`, `ClassRef`, or `DepartmentRef` (not in the recording).
+- A `RecurringTransaction` query gives each template as an object with one key, the entity (`Bill` in the US sandbox), whose record has `RecurringInfo` (`Name`, `RecurType`, `Active`, `ScheduleInfo` with `IntervalType`, `NumInterval`, `DayOfMonth`, `NextDate`). The record has no `TxnDate` and no `DocNumber`.
+- An `Attachable` has `FileName`, `Size` (bytes), `ContentType`, `AttachableRef` (each with `EntityRef` `type` and `value`), and `TempDownloadUri`. The link is signed in its query and needs no token. The same link with no query gives HTTP 401, so the recorder keeps the path and drops the query (`tests/redaction.strip_download_queries`).
+- The upload answers with `AttachableResponse[0].Attachable`. A delete is `POST /attachable?operation=delete` with `Id` and `SyncToken`.
+- The API does not turn on a legacy custom field: a `Preferences` update of `SalesFormsPrefs.UseSalesCustom1` answers 200 and the value stays false. An invoice write with `CustomField` `DefinitionId` "1" keeps the value all the same, and a read gives it back (`QMS-X01`, ID 619, deleted after the recording). P9-S06 uses that recorded write; the field has no name in the Preferences, so a Field Map row uses the path `CustomField[DefinitionId=1]`.
+

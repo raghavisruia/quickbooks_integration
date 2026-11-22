@@ -14,7 +14,8 @@ class Request:
 	url: str
 	headers: dict = field(default_factory=dict)
 	params: dict = field(default_factory=dict)
-	body: str | None = None
+	# A JSON text, or the bytes of a multipart upload (phase 9).
+	body: str | bytes | None = None
 	timeout: int = REQUEST_TIMEOUT_SECONDS
 
 	@property
@@ -27,6 +28,8 @@ class Response:
 	status: int
 	headers: dict = field(default_factory=dict)
 	text: str = ""
+	# The raw bytes: an attachment download is a binary file (phase 9).
+	content: bytes = b""
 
 	def json(self):
 		return json.loads(self.text) if self.text else None
@@ -73,7 +76,7 @@ class RequestsTransport:
 		except requests.RequestException as e:
 			# A socket closed mid-body or a bad encoding is also a transport fault.
 			raise TransportError("connection", str(e)) from e
-		return Response(status=raw.status_code, headers=dict(raw.headers), text=raw.text)
+		return Response(status=raw.status_code, headers=dict(raw.headers), text=raw.text, content=raw.content)
 
 
 _override = None

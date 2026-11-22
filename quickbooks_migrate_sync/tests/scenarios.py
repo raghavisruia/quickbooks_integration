@@ -130,6 +130,13 @@ def run_outbound_region(client, context):
 	run_all(client, context)
 
 
+def run_extras(client, context):
+	"""The budgets, recurring templates, attachments, and custom field of phase 9 (tests/extras_scenario.py)."""
+	from quickbooks_migrate_sync.tests.extras_scenario import run_all
+
+	run_all(client, context)
+
+
 SCENARIOS = {
 	"company_info": [read_company_info],
 	"company": [read_company_info, read_preferences],
@@ -142,4 +149,5 @@ SCENARIOS = {
 	"outbound": [run_outbound],
 	"two_way": [run_two_way],
 	"outbound_region": [run_outbound_region],
+	"extras": [run_extras],
 }

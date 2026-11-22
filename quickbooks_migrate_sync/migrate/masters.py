@@ -132,9 +132,14 @@ def map_one(ctx, entity: str, handler, record: dict, records: list[dict], run, c
 		return False
 	frappe.db.savepoint("qbo_master")
 	try:
-		outcome = (
-			link_pair(ctx, handler, record, row) if record_map.is_pair(row) else handler(ctx, record, records)
-		)
+		from quickbooks_migrate_sync.engine.field_map import scope
+
+		with scope(ctx.connection.name, entity, record):
+			outcome = (
+				link_pair(ctx, handler, record, row)
+				if record_map.is_pair(row)
+				else handler(ctx, record, records)
+			)
 		status = STATUS_BY_ACTION.get(outcome.action, "Synced")
 		# The store is in the savepoint too: a clash on a unique index fails this record only.
 		record_map.store(

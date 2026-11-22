@@ -191,6 +191,11 @@ class Gate:
 				"--kwargs",
 				json.dumps({"region": region, "phase": self.phase}),
 			)
+			refused = re.search(r"BLOCKED: sandbox token refused for (\w+)", result.output)
+			if result.returncode == 0 and refused:
+				# SPEC 14.3: a refused token blocks the region, as a missing one does.
+				self.blocked.append(f"live check, {refused.group(0)}")
+				continue
 			self.step(
 				f"8 live check {region}",
 				result.returncode == 0,

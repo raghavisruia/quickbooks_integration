@@ -29,7 +29,9 @@ def report(ctx, qbo_id: str, account: str, gap: float, tolerance: float, summary
 		close_own(ctx, qbo_id)
 		return
 	if closed_with(ctx, qbo_id, gap):
-		# The user closed the item of this gap already (posted by hand): a second run keeps it closed.
+		# The user closed the item of this gap already (posted by hand): a second run keeps it
+		# closed, and an open item of another amount closes (phase 8 follow-up 4).
+		close_own(ctx, qbo_id)
 		return
 	detail = {"accounts": {account: gap, ctx.temp_account: -gap}, "ledger_difference": 1}
 	text = _("{0} QuickBooks has {1} more on {2} than its report rows.").format(summary, gap, account)

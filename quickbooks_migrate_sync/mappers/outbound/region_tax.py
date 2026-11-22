@@ -67,7 +67,16 @@ def no_tax_code(ctx, row) -> str:
 
 def rate_of(tax_map, taxes, side: str, field: str, doc) -> list[dict]:
 	"""The QBO rate of each tax row, in the order of the rows."""
-	rates = [r for r in frappe.parse_json(tax_map.qbo_rates or "[]") if r.get("side") == side]
+	from quickbooks_migrate_sync.mappers.transactions.tax import rate_accounts
+
+	# A rate with no stored account (Generic builds no template) takes the account of its template
+	# row, as the inbound side does (phase 8 follow-up 3).
+	accounts = rate_accounts(tax_map, side)
+	rates = [
+		{**r, "account": r.get("account") or accounts.get(r.get("id"))}
+		for r in frappe.parse_json(tax_map.qbo_rates or "[]")
+		if r.get("side") == side
+	]
 	if (
 		doc.get("taxes_and_charges")
 		and doc.taxes_and_charges == tax_map.get(field)

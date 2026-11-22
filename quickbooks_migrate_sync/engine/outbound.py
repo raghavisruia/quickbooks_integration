@@ -88,7 +88,8 @@ def company_of(doc) -> str | None:
 	return frappe.db.get_value("QuickBooks Connection", {"mode": TWO_WAY}, "company")
 
 
-def handle(doc, operation: str) -> None:
+def handle(doc, operation: str, counted: bool = False) -> None:
+	"""`counted`: the retry job counted this try (phase 8 follow-up 5)."""
 	from quickbooks_migrate_sync.mappers.outbound import (
 		EXCLUDED_DOCTYPES,
 		MASTER_DOCTYPES,
@@ -105,7 +106,7 @@ def handle(doc, operation: str) -> None:
 	if operation == CANCEL:
 		# D24: a cancel voids or deletes the QBO record, also of a document that came from QBO.
 		if row and (row.qbo_id or row.origin == "ERPNext"):
-			queue(connection, doc, row, CANCEL)
+			queue(connection, doc, row, CANCEL, counted=counted)
 		return
 	if row and row.origin == "QuickBooks" and doc.doctype not in MASTER_DOCTYPES:
 		# The document came from QBO: its QBO record exists, and the inbound flow keeps it.
@@ -129,9 +130,9 @@ def handle(doc, operation: str) -> None:
 		# name that the inbound flow made unique, or a QBO value that ERPNext does not keep, stays.
 		keys = changed_keys(doc)
 		if keys:
-			queue(connection, doc, row, UPDATE, keys)
+			queue(connection, doc, row, UPDATE, keys, counted=counted)
 		return
-	queue(connection, doc, row, UPDATE if row and row.qbo_id else CREATE)
+	queue(connection, doc, row, UPDATE if row and row.qbo_id else CREATE, counted=counted)
 
 
 def changed_keys(doc) -> list[str]:
@@ -230,7 +231,7 @@ def mark_form(doc, connection: str, status: str, reason: str | None, qbo_id: str
 		frappe.db.set_value(doc.doctype, doc.name, values, update_modified=False)
 
 
-def queue(connection, doc, row, operation: str, keys: list[str] | None = None) -> None:
+def queue(connection, doc, row, operation: str, keys: list[str] | None = None, counted: bool = False) -> None:
 	"""Store the operation that waits (and the master fields of an update), then queue the job. The
 	job id has the change time of the document: a save during a running push gets its own job."""
 	row = set_status(connection, doc, row, QUEUED, None)
@@ -244,7 +245,7 @@ def queue(connection, doc, row, operation: str, keys: list[str] | None = None) -
 			json.dumps(sorted(set(known) | set(keys))) if keys and not full_waits else None
 		)
 	row.db_set(pending)
-	queue_job(row.name, operation, connection.name, str(doc.modified))
+	queue_job(row.name, operation, connection.name, str(doc.modified), counted=counted)
 
 
 def queue_job(

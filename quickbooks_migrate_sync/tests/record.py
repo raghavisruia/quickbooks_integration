@@ -5,6 +5,7 @@ Command:
       --kwargs "{'region': 'US', 'scenario': 'company_info'}"
 """
 
+import base64
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -44,7 +45,8 @@ class RecordingTransport:
 
 	def _interaction(self, request, response) -> dict:
 		path = urlsplit(request.url).path.lstrip("/")
-		secret_body = redaction.has_secret_body(path)
+		# The bytes of an upload are stored as their digest only (phase 9).
+		secret_body = redaction.has_secret_body(path) or isinstance(request.body, bytes)
 		try:
 			body = json.loads(response.text) if response.text else None
 			body = (
@@ -54,12 +56,18 @@ class RecordingTransport:
 			)
 		except ValueError:
 			body = redaction.redact_text(response.text, self.secrets)
+		binary = None
+		if not is_text(response.headers):
+			# An attachment file: its bytes as base64, not as text (phase 9).
+			body, binary = None, base64.b64encode(response.content).decode()
+		body = redaction.strip_download_queries(body)
 		return {
 			"request": {
 				"method": request.method.upper(),
 				"path": path,
 				"query": {k: str(v) for k, v in (request.params or {}).items() if k != "requestid"},
-				"body_hash": None if secret_body else body_digest(request.body),
+				# An upload keeps the digest of its bytes; a secret body keeps nothing.
+				"body_hash": None if redaction.has_secret_body(path) else body_digest(request.body),
 				"body": None
 				if secret_body
 				else _json_or_text(redaction.redact_text(request.body, self.secrets)),
@@ -68,6 +76,7 @@ class RecordingTransport:
 				"status": response.status,
 				"headers": {k: v for k, v in response.headers.items() if k.lower() in RESPONSE_HEADERS_KEPT},
 				"body": body,
+				**({"content_b64": binary} if binary is not None else {}),
 			},
 		}
 
@@ -121,7 +130,12 @@ def get_sandbox_connection(region: str):
 		frappe.db.commit()  # nosemgrep: frappe-manual-commit
 		name = doc.name
 	connection = frappe.get_doc("QuickBooks Connection", name)
-	if TokenStore(name).read().get("refresh_token") != tokens[region]:
+	stored = TokenStore(name).read()
+	if stored.get("refresh_token") and stored.get("status") != "Reconnect Needed":
+		# The store is the newest token: a poll of the same connection can refresh it after the
+		# last write-back. The older site config token must never replace it (phase 9).
+		return connection
+	if stored.get("refresh_token") != tokens[region]:
 		# Through the side path, so the refresh lock sees it and the write never waits on this transaction.
 		TokenStore(name).set_refresh_token(tokens[region])
 		connection.reload_token_state()
@@ -149,6 +163,11 @@ def write_fixture(region: str, scenario: str, interactions: list[dict]) -> str:
 	}
 	path.write_text(json.dumps(payload, indent=1) + "\n")
 	return str(path)
+
+
+def is_text(headers: dict) -> bool:
+	kind = next((v for k, v in headers.items() if k.lower() == "content-type"), "") or ""
+	return not kind or kind.startswith(("application/json", "text/", "application/xml"))
 
 
 def _json_or_text(text):

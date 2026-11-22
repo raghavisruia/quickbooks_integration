@@ -1,5 +1,6 @@
 """Replay transport: returns recorded responses and never reaches the network."""
 
+import base64
 import hashlib
 import json
 import os
@@ -44,10 +45,10 @@ def request_key(
 	return (method.upper(), parts.path.lstrip("/"), canonical, body_hash)
 
 
-def body_digest(body: str | None) -> str | None:
+def body_digest(body: str | bytes | None) -> str | None:
 	if not body:
 		return None
-	return hashlib.sha256(body.encode()).hexdigest()
+	return hashlib.sha256(body if isinstance(body, bytes) else body.encode()).hexdigest()
 
 
 class ReplayTransport:
@@ -111,8 +112,17 @@ class ReplayTransport:
 			)
 		body = recorded.get("body")
 		text = body if isinstance(body, str) or body is None else json.dumps(body)
+		# A binary file is stored as base64 (tests/record.py).
+		content = (
+			base64.b64decode(recorded["content_b64"])
+			if recorded.get("content_b64")
+			else (text or "").encode()
+		)
 		return Response(
-			status=int(recorded["status"]), headers=dict(recorded.get("headers") or {}), text=text or ""
+			status=int(recorded["status"]),
+			headers=dict(recorded.get("headers") or {}),
+			text=text or "",
+			content=content,
 		)
 
 	def _pop(self, key: tuple) -> dict | None:

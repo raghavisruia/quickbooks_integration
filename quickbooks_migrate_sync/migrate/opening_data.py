@@ -50,6 +50,9 @@ def read_migration(client, connection) -> dict:
 	if connection.history_start_date:
 		data["history"] = read_history(client, opening_date, today(), today_year_start(connection))
 		data["history"]["started_at"] = str(now_datetime())
+	from quickbooks_migrate_sync.migrate.extras import read_extras
+
+	data["extras"] = read_extras(client, connection)
 	return data
 
 

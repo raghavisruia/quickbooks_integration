@@ -18,6 +18,8 @@ MAX_BODY_CHARS = 20000
 SECRET_PATTERNS = [
 	re.compile(r"(?i)(bearer|basic)\s+[A-Za-z0-9._~+/=-]+"),
 	re.compile(r'(?i)("?(access_token|refresh_token|client_secret|id_token)"?\s*[:=]\s*"?)[^"&\s,}]+'),
+	# The signed query of an Intuit document link (an Attachable download or thumbnail, phase 9).
+	re.compile(r'(https?://[^\s"?]*intuit\.com[^\s"?]*\?)[^\s"]*'),
 ]
 
 

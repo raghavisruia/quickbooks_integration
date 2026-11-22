@@ -251,6 +251,10 @@ def store(doc, row, entity: str, record: dict) -> None:
 	from quickbooks_migrate_sync.engine.push_cancel import close_outbound_items
 
 	close_outbound_items(doc, _("The document went to QuickBooks."))
+	from quickbooks_migrate_sync.engine.attachments_out import queue_existing
+
+	# A file attached before the first push goes now (D30, round 1 of phase 9).
+	queue_existing(doc)
 	if doc.meta.has_field("qbo_doc_number") and record.get("DocNumber"):
 		frappe.db.set_value(
 			doc.doctype, doc.name, "qbo_doc_number", record["DocNumber"], update_modified=False

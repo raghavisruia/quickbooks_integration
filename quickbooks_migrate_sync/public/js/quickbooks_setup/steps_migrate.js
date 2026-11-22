@@ -11,6 +11,7 @@ const OPENING_STEP_LABELS = {
 	"opening:parties": __("Other party balances"),
 	"opening:stock": __("Stock"),
 	"opening:history": __("History import"),
+	"opening:extras": __("Budgets, recurring templates, and attachments"),
 };
 
 class QuickBooksSetupMigrateStep {

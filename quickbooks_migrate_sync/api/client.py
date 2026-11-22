@@ -109,10 +109,13 @@ class QuickBooksClient:
 		entity: str | None = None,
 		request_id: str | None = None,
 		reference=None,
+		raw_body: bytes | None = None,
+		content_type: str | None = None,
 	) -> dict:
+		"""`raw_body` and `content_type`: a multipart upload (api/attachments.py), with a request id."""
 		url = f"{self.base_url}/v3/company/{self.connection.realm_id}/{path}"
 		params = {**(params or {}), "minorversion": MINOR_VERSION}
-		body = json.dumps(payload) if payload is not None else None
+		body = raw_body if raw_body is not None else json.dumps(payload) if payload is not None else None
 		is_write = method.upper() != "GET"
 		if is_write:
 			params["requestid"] = request_id or make_request_id(self.connection.name, method, path, body)
@@ -120,7 +123,16 @@ class QuickBooksClient:
 		token = self.ensure_access_token()
 		while True:
 			response = self._send_once(
-				method, url, params, body, token, metered, entity, params.get("requestid"), reference
+				method,
+				url,
+				params,
+				body,
+				token,
+				metered,
+				entity,
+				params.get("requestid"),
+				reference,
+				content_type,
 			)
 			if response.status == 401 and not refreshed:
 				refreshed = True
@@ -136,10 +148,12 @@ class QuickBooksClient:
 				raise QuickBooksAPIError(response, f"{method} {path}")
 			return parse_json_body(response, f"{method} {path}")
 
-	def _send_once(self, method, url, params, body, token, metered, entity, request_id, reference):
+	def _send_once(
+		self, method, url, params, body, token, metered, entity, request_id, reference, content_type=None
+	):
 		headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
 		if body is not None:
-			headers["Content-Type"] = "application/json"
+			headers["Content-Type"] = content_type or "application/json"
 		entry = log.LogEntry(
 			self.connection.name,
 			method,
@@ -151,7 +165,9 @@ class QuickBooksClient:
 			reference_doctype=getattr(reference, "doctype", None),
 			reference_name=getattr(reference, "name", None),
 		)
-		entry.request = log.describe_request(method, url, params, headers, body)
+		# The bytes of an upload are not text: the log keeps their size only.
+		logged = body if not isinstance(body, bytes) else f"<{len(body)} bytes>"
+		entry.request = log.describe_request(method, url, params, headers, logged)
 		self.throttle.wait_for_slot()
 		started = time.monotonic()
 		try:

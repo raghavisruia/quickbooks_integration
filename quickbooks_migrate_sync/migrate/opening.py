@@ -4,6 +4,7 @@ import frappe
 from frappe.utils import now_datetime
 
 from quickbooks_migrate_sync.migrate import (
+	extras,
 	history,
 	opening_invoices,
 	opening_ledger,
@@ -21,6 +22,8 @@ STEPS = (
 	("stock", lambda ctx, n=None: opening_stock.run(ctx)),
 	# Step 10 of SPEC 7.5. It does nothing without a history start date.
 	("history", lambda ctx, n=None: history.run(ctx, n)),
+	# Phase 9: budgets, recurring templates, and attachments (D28 to D30).
+	("extras", lambda ctx, n=None: extras.run(ctx, n)),
 )
 STEP_NAMES = tuple(name for name, _function in STEPS)
 

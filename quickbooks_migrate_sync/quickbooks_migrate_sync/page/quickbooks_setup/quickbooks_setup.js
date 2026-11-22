@@ -19,7 +19,7 @@ const STEPS = [
 	{ key: "migrate", label: __("Migrate"), title: __("Migrate the QuickBooks data"), next_label: __("Migrate masters") },
 	{ key: "reconcile", label: __("Reconcile"), title: __("Reconcile the two ledgers"), next_label: __("Run reconciliation") },
 	{ key: "sync_mode", label: __("Sync Mode"), title: __("Sync Mode") },
-	{ key: "final", label: __("Final Move"), title: __("Final Move") },
+	{ key: "final", label: __("Final Move"), title: __("Move to ERPNext"), next_label: __("Enable selected") },
 ];
 const STEP_KEYS = STEPS.map((s) => s.key);
 const SEVERITY_THEME = { action: "red", warning: "yellow", info: "blue" };

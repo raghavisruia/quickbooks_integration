@@ -84,8 +84,13 @@ def entity_of(doc) -> str:
 
 
 def build(ctx, entity: str, doc) -> dict:
+	from quickbooks_migrate_sync.engine.field_map import apply_outbound
+
 	if doc.doctype in masters.ENTITIES:
-		return masters.BUILDERS[entity](ctx, doc)
-	if doc.doctype == "Stock Entry":
-		return journals.stock_entry(ctx, doc)
-	return BUILDERS[entity](ctx, doc)
+		payload = masters.BUILDERS[entity](ctx, doc)
+	elif doc.doctype == "Stock Entry":
+		payload = journals.stock_entry(ctx, doc)
+	else:
+		payload = BUILDERS[entity](ctx, doc)
+	# The outbound rows of the Field Map (D38).
+	return apply_outbound(ctx.connection.name, entity, doc, payload)

@@ -284,7 +284,10 @@ def submit(
 	sign: int = 1,
 ):
 	"""Insert with the QBO number as the name (D25), compare the totals (D20), then submit."""
-	doc = frappe.get_doc(doc_dict)
+	from quickbooks_migrate_sync.engine.field_map import inbound_values
+
+	# The inbound rows of the Field Map (D38).
+	doc = frappe.get_doc(inbound_values(doc_dict["doctype"], doc_dict))
 	check_closed_period(doc)
 	mark_inbound(doc)
 	from quickbooks_migrate_sync.integrations.taxjar import inbound
@@ -301,6 +304,9 @@ def submit(
 				),
 				erpnext_total=erpnext_total,
 			)
+	if frappe.flags.qbo_draft:
+		# A recurring template stays a draft, with its Auto Repeat (D29, migrate/recurring.py).
+		return doc
 	with inbound(doc):
 		doc.submit()
 	return doc

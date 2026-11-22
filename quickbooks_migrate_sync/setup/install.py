@@ -18,10 +18,16 @@ def setup_app():
 	make_roles()
 	make_read_permissions()
 	make_custom_fields()
+	from quickbooks_migrate_sync.setup.auto_repeat import allow_auto_repeat
+
+	allow_auto_repeat()
 
 
 def before_uninstall():
+	from quickbooks_migrate_sync.setup.auto_repeat import remove_auto_repeat
+
 	remove_custom_fields()
+	remove_auto_repeat()
 	remove_roles()
 	frappe.clear_cache()
 

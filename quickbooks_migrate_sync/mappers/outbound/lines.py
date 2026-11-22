@@ -149,10 +149,13 @@ def tax_override(ctx, doc, side: str) -> tuple[dict, str | None]:
 	mapping holds the document in review (D21, P7-S22)."""
 	# Each tax row, also a row of 0: a zero-rated or exempt template keeps its own code, which goes
 	# on the VAT or GST return (round 3 of phase 8).
-	taxes = list(doc.get("taxes") or [])
-	if ctx.us:
-		# The US code is TAX or NON, so a row of 0 carries nothing (SPEC 5.5).
-		taxes = [row for row in taxes if money(row.tax_amount)]
+	# A row of 0 stays only on a tax account: a charge row of 0 is no tax (phase 8 follow-up 2). The
+	# US code is TAX or NON, so there a row of 0 carries nothing (SPEC 5.5).
+	taxes = [
+		row
+		for row in doc.get("taxes") or []
+		if money(row.tax_amount) or (not ctx.us and is_tax_account(row.account_head))
+	]
 	if not taxes:
 		# Outside the US QBO needs GlobalTaxCalculation; a document with no tax has none (SPEC 5.5).
 		return ({} if ctx.us else {"GlobalTaxCalculation": "NotApplicable"}), None
@@ -171,7 +174,7 @@ def tax_override(ctx, doc, side: str) -> tuple[dict, str | None]:
 					"The charge {0} on the account {1} is not a tax, so post the document in QuickBooks by hand."
 				).format(row.description or row.idx, row.account_head),
 			)
-	tax_map = tax_map_of(ctx, doc, side)
+	tax_map = tax_map_of(ctx, doc, side, taxes)
 	if not tax_map:
 		raise OutboundReview(
 			TAX_NOT_MAPPED,
@@ -191,7 +194,7 @@ def is_tax_account(account: str) -> bool:
 	return frappe.get_cached_value("Account", account, "account_type") == "Tax"
 
 
-def tax_map_of(ctx, doc, side: str):
+def tax_map_of(ctx, doc, side: str, taxes: list):
 	"""The Mapped tax map row of the document's tax template, else of the account of its one row."""
 	fields = ["name", "qbo_tax_code_id", "qbo_rates", "tax_account", "sales_template", "purchase_template"]
 	base = {"connection": ctx.connection.name, "status": "Mapped"}
@@ -202,7 +205,8 @@ def tax_map_of(ctx, doc, side: str):
 		)
 		if found:
 			return found
-	heads = {row.account_head for row in doc.taxes}
+	# The heads of the rows that carry tax (phase 8 follow-up 1).
+	heads = {row.account_head for row in taxes}
 	if len(heads) == 1:
 		return frappe.db.get_value(
 			"QuickBooks Tax Map", {**base, "tax_account": heads.pop()}, fields, as_dict=True

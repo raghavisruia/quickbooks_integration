@@ -2,7 +2,7 @@
  "scenario": "outbound_region",
  "region": "CA",
  "synthetic": false,
- "recorded_on": "2026-11-21 14:09:53",
+ "recorded_on": "2026-11-21 15:44:47",
  "interactions": [
   {
    "request": {
@@ -18,7 +18,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json;charset=UTF-8",
-     "intuit_tid": "1-6b0232ce-63e3a3ca14d8f5227193fe75"
+     "intuit_tid": "1-6b02490c-460dc1eb2801e0e352ffe61c"
     },
     "body": {
      "TaxCode": {
@@ -61,7 +61,7 @@
        "LastUpdatedTime": "2026-06-06T21:58:46-07:00"
       }
      },
-     "time": "2026-11-21T16:09:50.695-08:00"
+     "time": "2026-11-21T17:44:44.586-08:00"
     }
    }
   },
@@ -79,7 +79,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232ce-3820dbec10a8b87b2ffb8426"
+     "intuit_tid": "1-6b02490d-3b9552573f4f2967356636c6"
     },
     "body": {
      "TaxRate": {
@@ -109,7 +109,7 @@
        "LastUpdatedTime": "2026-06-06T21:58:45-07:00"
       }
      },
-     "time": "2026-11-21T16:09:51.089-08:00"
+     "time": "2026-11-21T17:44:45.136-08:00"
     }
    }
   },
@@ -120,12 +120,12 @@
     "query": {
      "minorversion": "75"
     },
-    "body_hash": "daeeec24559f97fdacef2b6f33adf6a083345a14aae21d941838b1c608d94898",
+    "body_hash": "05a277a62c7b130b12acde6fe5bfffbbde0370f128914b80b0a6bc872fb2d322",
     "body": {
      "CustomerRef": {
       "value": "1"
      },
-     "DocNumber": "QMS-G1121140949",
+     "DocNumber": "QMS-G1121154443",
      "TxnDate": "2026-12-10",
      "PrivateNote": "QMS-TEST-G1",
      "GlobalTaxCalculation": "TaxExcluded",
@@ -171,7 +171,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232cf-5c5e00651d9842cf09e36238"
+     "intuit_tid": "1-6b02490d-36a96d9c1f9d21490ae2172e"
     },
     "body": {
      "Invoice": {
@@ -183,17 +183,17 @@
       "AllowOnlineAffirmPayment": false,
       "domain": "QBO",
       "sparse": false,
-      "Id": "191",
+      "Id": "196",
       "SyncToken": "0",
       "MetaData": {
-       "CreateTime": "2026-11-21T16:09:52-08:00",
+       "CreateTime": "2026-11-21T17:44:46-08:00",
        "LastModifiedByRef": {
         "value": "9341458750046020"
        },
-       "LastUpdatedTime": "2026-11-21T16:09:52-08:00"
+       "LastUpdatedTime": "2026-11-21T17:44:46-08:00"
       },
       "CustomField": [],
-      "DocNumber": "QMS-G1121140949",
+      "DocNumber": "QMS-G1121154443",
       "TxnDate": "2026-12-10",
       "CurrencyRef": {
        "value": "CAD",
@@ -262,7 +262,7 @@
        "Long": "INVALID"
       },
       "ShipFromAddr": {
-       "Id": "72",
+       "Id": "77",
        "Line1": "5100 Spectrum Way",
        "Line2": "Cooksville ON  L4W 5S2"
       },
@@ -275,14 +275,14 @@
       "Balance": 113.0,
       "HomeBalance": 113.0
      },
-     "time": "2026-11-21T16:09:51.539-08:00"
+     "time": "2026-11-21T17:44:45.587-08:00"
     }
    }
   },
   {
    "request": {
     "method": "GET",
-    "path": "v3/company/9341458750020757/invoice/191",
+    "path": "v3/company/9341458750020757/invoice/196",
     "query": {
      "minorversion": "75"
     },
@@ -293,7 +293,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232d0-05dcd3987cbf71d964137bbe"
+     "intuit_tid": "1-6b02490e-28990ba1383ececc3dc5e6aa"
     },
     "body": {
      "Invoice": {
@@ -305,17 +305,17 @@
       "AllowOnlineAffirmPayment": false,
       "domain": "QBO",
       "sparse": false,
-      "Id": "191",
+      "Id": "196",
       "SyncToken": "0",
       "MetaData": {
-       "CreateTime": "2026-11-21T16:09:52-08:00",
+       "CreateTime": "2026-11-21T17:44:46-08:00",
        "LastModifiedByRef": {
         "value": "9341458750046020"
        },
-       "LastUpdatedTime": "2026-11-21T16:09:52-08:00"
+       "LastUpdatedTime": "2026-11-21T17:44:46-08:00"
       },
       "CustomField": [],
-      "DocNumber": "QMS-G1121140949",
+      "DocNumber": "QMS-G1121154443",
       "TxnDate": "2026-12-10",
       "CurrencyRef": {
        "value": "CAD",
@@ -384,7 +384,7 @@
        "Long": "INVALID"
       },
       "ShipFromAddr": {
-       "Id": "72",
+       "Id": "77",
        "Line1": "5100 Spectrum Way",
        "Line2": "Cooksville ON  L4W 5S2"
       },
@@ -397,7 +397,7 @@
       "Balance": 113.0,
       "HomeBalance": 113.0
      },
-     "time": "2026-11-21T16:09:52.326-08:00"
+     "time": "2026-11-21T17:44:46.344-08:00"
     }
    }
   },
@@ -409,9 +409,9 @@
      "operation": "void",
      "minorversion": "75"
     },
-    "body_hash": "f14afac439f7145ef7aee3e301246b8a1398d3e3a2ffe2dfd5df75ef960d084a",
+    "body_hash": "5af4a8e43be54de6b5c8f3f0ca2eaf0f84e083c28b317398de422412d7d5abe5",
     "body": {
-     "Id": "191",
+     "Id": "196",
      "SyncToken": "0"
     }
    },
@@ -419,7 +419,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232d0-56951cac50e44b8a55c6ebe1"
+     "intuit_tid": "1-6b02490e-74cb1d71683d596511f7f6d8"
     },
     "body": {
      "Invoice": {
@@ -431,17 +431,17 @@
       "AllowOnlineAffirmPayment": false,
       "domain": "QBO",
       "sparse": false,
-      "Id": "191",
+      "Id": "196",
       "SyncToken": "1",
       "MetaData": {
-       "CreateTime": "2026-11-21T16:09:52-08:00",
+       "CreateTime": "2026-11-21T17:44:46-08:00",
        "LastModifiedByRef": {
         "value": "9341458750046020"
        },
-       "LastUpdatedTime": "2026-11-21T16:09:53-08:00"
+       "LastUpdatedTime": "2026-11-21T17:44:47-08:00"
       },
       "CustomField": [],
-      "DocNumber": "QMS-G1121140949",
+      "DocNumber": "QMS-G1121154443",
       "TxnDate": "2026-12-10",
       "CurrencyRef": {
        "value": "CAD",
@@ -509,7 +509,7 @@
        "Long": "INVALID"
       },
       "ShipFromAddr": {
-       "Id": "72",
+       "Id": "77",
        "Line1": "5100 Spectrum Way",
        "Line2": "Cooksville ON  L4W 5S2"
       },
@@ -522,7 +522,7 @@
       "Balance": 0,
       "HomeBalance": 0
      },
-     "time": "2026-11-21T16:09:52.838-08:00"
+     "time": "2026-11-21T17:44:46.828-08:00"
     }
    }
   }

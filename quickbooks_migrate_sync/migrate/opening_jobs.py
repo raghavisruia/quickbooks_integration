@@ -131,6 +131,12 @@ def opening_job(
 
 			# Written in this job's transaction: an after-commit write would never commit.
 			frappe.db.set_default(future_key(connection_name), future_after)
+		if cursor:
+			from quickbooks_migrate_sync.engine.attachments import PULL_KEY
+
+			# The daily pull of attachments starts where the migration read; in this job's
+			# transaction too (round 2 of phase 9).
+			frappe.db.set_default(PULL_KEY.format(connection_name), cursor)
 		# The flag and the reconciliation come after this job's documents are committed.
 		frappe.db.after_commit.add(lambda: finish_opening(connection_name, chain, user, cursor))
 	except Exception as e:

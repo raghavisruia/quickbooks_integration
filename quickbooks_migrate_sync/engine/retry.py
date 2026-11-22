@@ -74,7 +74,7 @@ def retry_push(row_name: str) -> str:
 		# The hook failed before it queued anything: run its checks again (D23, SPEC 6.3), which
 		# queue the push (round 2 of phase 7).
 		doc = frappe.get_doc(row.document_type, row.document_name)
-		handle(doc, CANCEL if doc.docstatus == 2 else UPDATE if row.qbo_id else CREATE)
+		handle(doc, CANCEL if doc.docstatus == 2 else UPDATE if row.qbo_id else CREATE, counted=True)
 		return frappe.db.get_value("QuickBooks Record Map", row.name, "status")
 	except frappe.QueryDeadlockError, frappe.QueryTimeoutError:
 		# The transaction is lost: the job must stop and run again (phase 7 follow-up 3).

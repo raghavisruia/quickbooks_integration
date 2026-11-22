@@ -1,0 +1,22 @@
+Phase gate for phase 9
+[PASS] 1 migrate
+[PASS] 2 tests: 415 tests, 0 failures, 0 errors
+[PASS] 2b TaxJar site tests: 3 tests, 0 failures, 0 errors
+[PASS] 3 scenario IDs: 148 IDs
+[PASS] 4 ruff
+[PASS] 5 semgrep: 48 files, 0 findings
+[PASS] 6 audit conventions: 
+    audit_conventions: 0 finding(s)
+[PASS] 7 reconciliation: 
+    US: PASS
+    GB: PASS
+    CA: PASS
+    AU: PASS
+    RECONCILIATION PASS
+    {"result": "PASS", "regions": {"US": "PASS", "GB": "PASS", "CA": "PASS", "AU": "PASS"}}
+[PASS] 8 live check GB
+[PASS] 8 live check CA
+[PASS] 8 live check AU
+[BLOCKED] live check, BLOCKED: sandbox token refused for US
+PHASE 9 GATE: PASS
+Result: PASS with blocked scenarios

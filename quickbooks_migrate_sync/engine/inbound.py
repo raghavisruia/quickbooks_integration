@@ -125,7 +125,10 @@ def process(ctx, entity: str, record: dict, sync: bool = False, apply_held: bool
 			resolve_reviews(ctx.connection.name, entity, record["Id"], _("Voided in QuickBooks."))
 			return EXCLUDED
 		start_amend(cancelled)
-		result = handler(ctx, record)
+		from quickbooks_migrate_sync.engine.field_map import scope
+
+		with scope(ctx.connection.name, entity, record):
+			result = handler(ctx, record)
 		doc, second = result if isinstance(result, tuple) else (result, None)
 		stored = record_map.store(ctx.connection.name, entity, record, SYNCED, doc.doctype, doc.name)
 		stored.db_set(

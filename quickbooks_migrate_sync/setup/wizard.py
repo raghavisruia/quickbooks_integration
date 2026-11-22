@@ -16,7 +16,7 @@ from quickbooks_migrate_sync.setup.taxes import load_and_map, tax_codes_loaded, 
 
 STEPS = ("connect", "company", "dates", "readiness", "mapping", "migrate", "reconcile", "sync_mode", "final")
 # Steps that later phases build. The wizard shows them locked.
-LOCKED_STEPS = ("sync_mode", "final")
+LOCKED_STEPS = ("sync_mode",)
 MAPPING_FIELDS = (
 	"default_warehouse",
 	"temporary_opening_account",

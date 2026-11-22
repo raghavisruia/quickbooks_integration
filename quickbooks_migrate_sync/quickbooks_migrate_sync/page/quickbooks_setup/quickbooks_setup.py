@@ -160,3 +160,22 @@ def get_reconcile_state(connection: str) -> dict:
 	from quickbooks_migrate_sync.migrate.opening_jobs import reconcile_state
 
 	return reconcile_state(_connection(connection, "read"))
+
+
+# ------------------------------------------------------------ Final Move (phase 9)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def get_final_state(connection: str) -> dict:
+	"""The Auto Repeat records of the recurring templates (D29). Reads only."""
+	from quickbooks_migrate_sync.setup.final_move import final_state
+
+	return final_state(_connection(connection, "read"))
+
+
+@frappe.whitelist(methods=["POST"])
+def enable_auto_repeats(connection: str, names: list | str | None = None) -> dict:
+	from quickbooks_migrate_sync.setup.final_move import enable
+
+	names = json.loads(names) if isinstance(names, str) else (names or [])
+	return enable(_connection(connection), names)

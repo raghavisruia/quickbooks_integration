@@ -2,7 +2,7 @@
  "scenario": "history",
  "region": "CA",
  "synthetic": false,
- "recorded_on": "2026-11-21 14:09:47",
+ "recorded_on": "2026-11-21 15:44:40",
  "interactions": [
   {
    "request": {
@@ -19,11 +19,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232bf-0c8d9ac67c40b0697ec9711f"
+     "intuit_tid": "1-6b0248fd-6e224e8763a8a62120e69eba"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T16:09:35.828-08:00"
+     "time": "2026-11-21T17:44:29.856-08:00"
     }
    }
   },
@@ -42,11 +42,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c0-4c2dacba0937a1a05404d9d4"
+     "intuit_tid": "1-6b0248fe-568f33fc2d209bfb53a3efc5"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T16:09:36.451-08:00"
+     "time": "2026-11-21T17:44:30.383-08:00"
     }
    }
   },
@@ -65,11 +65,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c0-522fe1a54097a62f0e24bb6e"
+     "intuit_tid": "1-6b0248fe-6103e86c0ee0a943381eb347"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T16:09:36.958-08:00"
+     "time": "2026-11-21T17:44:30.909-08:00"
     }
    }
   },
@@ -88,11 +88,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c1-703cd75e50fce33430836acb"
+     "intuit_tid": "1-6b0248ff-241ae23c07705bd321423d72"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T16:09:37.354-08:00"
+     "time": "2026-11-21T17:44:31.306-08:00"
     }
    }
   },
@@ -111,7 +111,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c1-42f575352b2959c069b53b7d"
+     "intuit_tid": "1-6b0248ff-56b551b03df48f0f26085158"
     },
     "body": {
      "QueryResponse": {
@@ -559,7 +559,7 @@
       "startPosition": 1,
       "maxResults": 4
      },
-     "time": "2026-11-21T16:09:37.776-08:00"
+     "time": "2026-11-21T17:44:31.850-08:00"
     }
    }
   },
@@ -578,7 +578,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c2-2d9714a838b03f2b4a8ec1be"
+     "intuit_tid": "1-6b024900-39db4a180b157b5d2f64c332"
     },
     "body": {
      "QueryResponse": {
@@ -791,7 +791,7 @@
       "maxResults": 2,
       "totalCount": 2
      },
-     "time": "2026-11-21T16:09:38.569-08:00"
+     "time": "2026-11-21T17:44:32.445-08:00"
     }
    }
   },
@@ -810,11 +810,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c3-7f4b905856aa1aaa11f7a1e2"
+     "intuit_tid": "1-6b024901-799b29f96c21c1802e1b7ab1"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T16:09:39.205-08:00"
+     "time": "2026-11-21T17:44:33.084-08:00"
     }
    }
   },
@@ -833,11 +833,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c3-6029038513cca35403427381"
+     "intuit_tid": "1-6b024901-350a18965462ba7360f40380"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T16:09:39.727-08:00"
+     "time": "2026-11-21T17:44:33.606-08:00"
     }
    }
   },
@@ -856,11 +856,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c4-2352bda3309c3dc61b739d25"
+     "intuit_tid": "1-6b024901-0f79dd8b1167c15554b09704"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T16:09:40.224-08:00"
+     "time": "2026-11-21T17:44:34.040-08:00"
     }
    }
   },
@@ -879,7 +879,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c4-2e88320257fe97f36c854f0f"
+     "intuit_tid": "1-6b024902-211dc03b255b0b7e4798c820"
     },
     "body": {
      "QueryResponse": {
@@ -954,7 +954,7 @@
       "maxResults": 1,
       "totalCount": 1
      },
-     "time": "2026-11-21T16:09:40.647-08:00"
+     "time": "2026-11-21T17:44:34.498-08:00"
     }
    }
   },
@@ -974,7 +974,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c4-610cef061e8436584c85c37e"
+     "intuit_tid": "1-6b024902-358d40bd34a45c3244b745fd"
     },
     "body": {
      "CDCResponse": [
@@ -984,7 +984,7 @@
        ]
       }
      ],
-     "time": "2026-11-21T16:09:41.185-08:00"
+     "time": "2026-11-21T17:44:35.140-08:00"
     }
    }
   },
@@ -1003,7 +1003,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c5-337048b23c35e6236dec7aef"
+     "intuit_tid": "1-6b024903-1aa996dc4134b2b952cdbaa6"
     },
     "body": {
      "QueryResponse": {
@@ -1166,7 +1166,7 @@
       "startPosition": 1,
       "maxResults": 2
      },
-     "time": "2026-11-21T16:09:41.567-08:00"
+     "time": "2026-11-21T17:44:35.480-08:00"
     }
    }
   },
@@ -1185,11 +1185,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c6-2eed1b2948e3c5433d880943"
+     "intuit_tid": "1-6b024903-0d7e14d8364a5afd6d7e907e"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T16:09:42.178-08:00"
+     "time": "2026-11-21T17:44:36.034-08:00"
     }
    }
   },
@@ -1208,11 +1208,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json;charset=UTF-8",
-     "intuit_tid": "1-6b0232c6-2f8e78d2738c7f6e4d45f217"
+     "intuit_tid": "1-6b024904-581df7ed3dc0c75274625777"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T16:09:42.851-08:00"
+     "time": "2026-11-21T17:44:36.667-08:00"
     }
    }
   },
@@ -1231,11 +1231,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c7-4a49ec1075f523e1715ea6e5"
+     "intuit_tid": "1-6b024904-160506ec2658c3a130ba7ac8"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T16:09:43.311-08:00"
+     "time": "2026-11-21T17:44:37.065-08:00"
     }
    }
   },
@@ -1254,11 +1254,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c7-2704dc8701b4e2ea2f07b49d"
+     "intuit_tid": "1-6b024905-19a5e009205806c959bc6a79"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T16:09:43.810-08:00"
+     "time": "2026-11-21T17:44:37.568-08:00"
     }
    }
   },
@@ -1279,11 +1279,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c8-752d840712dd65937fb69bc4"
+     "intuit_tid": "1-6b024905-587c89ed636305bf48b0e682"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T16:09:44-08:00",
+      "Time": "2026-11-21T17:44:38-08:00",
       "ReportName": "TrialBalance",
       "ReportBasis": "Accrual",
       "StartPeriod": "2026-01-01",
@@ -1802,11 +1802,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c8-7af9d9f10c55cf727ba9af0f"
+     "intuit_tid": "1-6b024906-3833d22a075051841d400c3c"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T16:09:45-08:00",
+      "Time": "2026-11-21T17:44:38-08:00",
       "ReportName": "InventoryValuationSummary",
       "StartPeriod": "2026-11-21",
       "EndPeriod": "2026-11-21",
@@ -2086,11 +2086,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232c9-66df2b527041321e3c852101"
+     "intuit_tid": "1-6b024907-4900f0c9426b439b75a14836"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T16:09:45-08:00",
+      "Time": "2026-11-21T17:44:39-08:00",
       "ReportName": "AgedReceivableDetail",
       "EndPeriod": "2026-11-21",
       "Currency": "CAD",
@@ -2884,11 +2884,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232ca-352bec1b2c74a864656ade03"
+     "intuit_tid": "1-6b024907-55f7b4643644dd296ff03e9d"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T16:09:46-08:00",
+      "Time": "2026-11-21T17:44:39-08:00",
       "ReportName": "AgedPayableDetail",
       "EndPeriod": "2026-11-21",
       "Currency": "CAD",
@@ -3168,11 +3168,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0232ca-4823e8176ce34dd8228b6ecb"
+     "intuit_tid": "1-6b024908-6937598f4abf517b711acdc6"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T16:09:47-08:00",
+      "Time": "2026-11-21T17:44:40-08:00",
       "ReportName": "GeneralLedger",
       "ReportBasis": "Accrual",
       "StartPeriod": "2026-11-01",

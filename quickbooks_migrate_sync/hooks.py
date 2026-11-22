@@ -56,6 +56,7 @@ page_js = {
 		"public/js/quickbooks_setup/steps_mapping.js",
 		"public/js/quickbooks_setup/steps_migrate.js",
 		"public/js/quickbooks_setup/steps_reconcile.js",
+		"public/js/quickbooks_setup/steps_final.js",
 	]
 }
 
@@ -220,6 +221,8 @@ doc_events = {
 			"Employee",
 		)
 	},
+	# D30: a file on a synced document goes to QBO in two-way sync.
+	"File": {"after_insert": "quickbooks_migrate_sync.engine.attachments_out.on_file_insert"},
 }
 del _OUT
 
@@ -235,6 +238,8 @@ scheduler_events = {
 	"daily_long": [
 		"quickbooks_migrate_sync.tasks.daily_log_cleanup",
 		"quickbooks_migrate_sync.engine.poll.daily_full_pass",
+		# D30: the attachments that QBO changed after the migration.
+		"quickbooks_migrate_sync.engine.attachments.pull_daily",
 	],
 }
 

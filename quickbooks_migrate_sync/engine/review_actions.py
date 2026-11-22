@@ -191,12 +191,24 @@ def post_journal(item, **_kwargs) -> dict:
 	return {"document": doc.name}
 
 
+NOT_LINKED = ("Budget", "RecurringTransaction", "Attachable")
+
+
 def link(item, doctype: str | None = None, docname: str | None = None, **_kwargs) -> dict:
 	if not (doctype and docname and frappe.db.exists(doctype, docname)):
 		frappe.throw(_("Select a document that exists."), title=_("Document Missing"))
 	from quickbooks_migrate_sync.engine.registry import registry
 
 	entry = registry.get(item.qbo_entity)
+	if item.qbo_entity in NOT_LINKED:
+		# A budget or a recurring template is no posting: the user makes it by hand, then
+		# ignores the item (round 2 of phase 9).
+		frappe.throw(
+			_("A QuickBooks {0} links to no posting, so make it by hand, then ignore this item.").format(
+				item.qbo_entity
+			),
+			title=_("Link Not Supported"),
+		)
 	allowed = {entry.doctype if entry else None, "Journal Entry", "Payment Entry"}
 	if doctype not in allowed:
 		frappe.throw(

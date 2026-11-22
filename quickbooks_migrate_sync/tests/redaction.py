@@ -27,3 +27,24 @@ def redact_headers(headers: dict) -> dict:
 
 def has_secret_body(path: str) -> bool:
 	return any(path.endswith(secret_path) for secret_path in SECRET_BODY_PATHS)
+
+
+# Intuit document links: their query holds a signature or a user token (SPEC 1 rule 8).
+SIGNED_LINK = re.compile(r"(https?://[^\s\"?]*intuit\.com[^\s\"?]*)\?[^\s\"]*")
+SECRET_MARKERS = ("user-auth-info", "intuit_apikey", "X-Amz-", "Signature=")
+
+
+def strip_download_queries(body):
+	"""An Attachable has signed links (`TempDownloadUri`, `ThumbnailTempDownloadUri`, valid for 15
+	minutes). Their query holds the signature or a user token, so the fixture keeps each link of
+	a `...Uri` key, and each Intuit link, with no query (phase 9)."""
+	if isinstance(body, dict):
+		return {
+			k: (v.split("?", 1)[0] if k.endswith("Uri") and isinstance(v, str) else strip_download_queries(v))
+			for k, v in body.items()
+		}
+	if isinstance(body, list):
+		return [strip_download_queries(v) for v in body]
+	if isinstance(body, str):
+		return SIGNED_LINK.sub(r"\1", body)
+	return body

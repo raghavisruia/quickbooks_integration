@@ -9,6 +9,7 @@ import json
 import frappe
 
 from quickbooks_migrate_sync.engine import review_actions
+from quickbooks_migrate_sync.engine.field_map import unsynced_fields
 
 CATEGORIES = (
 	"Unsupported Structure",
@@ -56,6 +57,7 @@ def get_review(connection: str, category: str | None = None, start: int = 0) -> 
 		),
 		"total": counts.get(category or "All", counts["All"]),
 		"can_act": bool(frappe.has_permission("QuickBooks Connection", "write", connection)),
+		"unsynced_fields": unsynced_fields(connection),
 	}
 
 
