@@ -13,7 +13,8 @@ from frappe import _
 
 from quickbooks_integration.migrate import jobs
 from quickbooks_integration.migrate.steps import PATH_EXISTING
-from quickbooks_integration.setup.books_result import books_result, check_labels
+from quickbooks_integration.setup.books_result import books_result
+from quickbooks_integration.setup.failures import plain_error
 from quickbooks_integration.setup.readiness import CHECK_FAILED, CHECKED_KEY
 
 READINESS_FLAG = "qbo_readiness_queued:{0}"
@@ -187,12 +188,18 @@ def stop_reason(connection, state: dict, running: bool, is_started: bool) -> str
 	always has a reason, so the step never waits for a job that does not run."""
 	if running:
 		return None
-	since = frappe.db.get_value(
-		"QuickBooks Sync Run",
-		{"connection": connection.name, "step": CHAIN_START},
-		"creation",
-		order_by="creation desc",
-	)
+	# A failure from before the start of the chain, or from before the last finished check of the
+	# books, is history (final UX pass of phase 13).
+	marks = [
+		frappe.db.get_value(
+			"QuickBooks Sync Run",
+			{"connection": connection.name, "step": step, "status": "Completed"},
+			"creation",
+			order_by="creation desc",
+		)
+		for step in (CHAIN_START, "reconcile")
+	]
+	since = max((mark for mark in marks if mark), default=None)
 	reason = failed_since(connection.name, since) or counts_failure(r1_since(connection.name, since))
 	if reason:
 		return reason
@@ -221,7 +228,7 @@ def failed_since(connection_name: str, since) -> str | None:
 	if not runs:
 		return None
 	newest = max(runs, key=lambda r: r.modified)
-	return newest.error or _("A job stopped.")
+	return plain_error(newest.error)
 
 
 def r1_since(connection_name: str, since) -> dict | None:
@@ -250,10 +257,19 @@ def counts_failure(r1: dict | None) -> str | None:
 		return None
 	rows = [row for row in r1.get("rows") or [] if not row.get("ok")]
 	if not rows:
-		return _("Some QuickBooks records are not in ERPNext yet.")
-	return "; ".join(
-		_("{0}: {1} in QuickBooks, {2} in ERPNext").format(row["entity"], row["qbo"], row["erpnext"])
+		return _(
+			"Some QuickBooks records are not in ERPNext yet. Fix the failed records on the QuickBooks Sync page, then click Resume."
+		)
+	from quickbooks_integration.engine.monitor_types import type_label
+
+	# Plain words, and what to do (final UX pass of phase 13).
+	parts = [
+		_("{0}: {1} of {2} are in ERPNext").format(type_label(row["entity"]), row["erpnext"], row["qbo"])
 		for row in rows[:5]
+	]
+	# The full check of the books is not on the screen yet at this point (round 4 of phase 13).
+	return _("{0}. Fix the failed records on the QuickBooks Sync page, then click Resume.").format(
+		"; ".join(parts)
 	)
 
 

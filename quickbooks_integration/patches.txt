@@ -7,3 +7,4 @@
 quickbooks_integration.patches.v1.remove_retired_rights
 
 quickbooks_integration.patches.v1.add_monitor_indexes
+quickbooks_integration.patches.v1.update_sidebar_and_workspace

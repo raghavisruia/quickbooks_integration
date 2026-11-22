@@ -64,7 +64,7 @@ frappe.ui.form.on("QuickBooks Connection", {
 			frm.call("sync_now").then((r) => {
 				const result = r.message || {};
 				if (result.reason) frappe.msgprint({ title: __("No Poll"), message: frappe.utils.escape_html(result.reason), indicator: "orange" });
-				else frappe.ui.toast({ message: __("The poll is queued. The Sync Monitor shows the result.") });
+				else frappe.ui.toast({ message: __("ERPNext checks QuickBooks now. The QuickBooks Sync page shows the result.") });
 			})
 		);
 		if (["Connected", "Reconnect Needed"].includes(frm.doc.status)) add(__("Disconnect"), () => disconnect(frm));

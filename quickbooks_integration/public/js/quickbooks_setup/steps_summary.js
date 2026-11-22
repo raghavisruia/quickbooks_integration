@@ -12,7 +12,8 @@ class QuickBooksSetupSummary {
 		if (done) $('<span class="qbs-done-tick"></span>').html(frappe.utils.icon("check", "sm")).appendTo($head);
 		$('<h2 class="qbs-done-title"></h2>').text(done ? __("QuickBooks is connected") : __("Your QuickBooks companies")).appendTo($head);
 		$('<span class="qbs-grow"></span>').appendTo($head);
-		$head.append(frappe.ui.button({ label: __("Add another company"), icon: "plus", variant: "outline", onclick: () => this.start_new() }));
+		// With no company, the empty state has the one action (final UX pass).
+		if (companies.length) $head.append(frappe.ui.button({ label: __("Add another company"), icon: "plus", variant: "outline", onclick: () => this.start_new() }));
 
 		if (!companies.length) {
 			this.$body.append(frappe.ui.empty_state({ icon: "plug", title: __("No QuickBooks company yet"), description: __("Connect your first QuickBooks company."), actions: [{ label: __("Start setup"), variant: "solid", onclick: () => this.start_new() }] }));
@@ -32,6 +33,7 @@ class QuickBooksSetupSummary {
 		const env = __(c.environment);
 		if (!c.setup_complete) {
 			$meta.text(`${env} · ${__("Next step: {0}", [c.next_step])}`);
+			$side.append(frappe.ui.badge({ label: __("In setup"), theme: "blue" }));
 			$side.append(frappe.ui.button({ label: __("Continue setup"), variant: "outline", size: "sm", onclick: () => this.open_company(c.name) }));
 			return;
 		}

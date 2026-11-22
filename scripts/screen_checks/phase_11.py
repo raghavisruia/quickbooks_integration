@@ -53,7 +53,7 @@ SAMPLE_STATES = (
 	),
 	(
 		"migrate-failed",
-		"w.paint_migrate({...%s, failure:'Customer: 30 in QuickBooks, 29 in ERPNext'});"
+		"w.paint_migrate({...%s, failure:'Customer: 29 of 30 are in ERPNext. Fix the failed records on the QuickBooks Sync page, then click Resume.'});"
 		% (VIEW % (CHECKLIST % ("failed", "waiting"))),
 	),
 	(
@@ -62,6 +62,15 @@ SAMPLE_STATES = (
 		" {name:'sample2', qbo_tax_code_name:'Out of scope', rate_percent:0, tax_type:'Sales', status:'Ignored'}]; w.render();",
 	),
 	("taxes-loading", "w.state.job_running = true; w.render(); w.state.job_running = false;"),
+	(
+		"taxes-error",
+		"w.state.tax_failure = 'QuickBooks did not answer. Try again in a minute.'; w.render(); w.state.tax_failure = null;",
+	),
+	(
+		"migrate-check-failed",
+		"w.paint_migrate({...%s, started:false, readiness:{failed:true, actions:[], notes:[]}});"
+		% (VIEW % (CHECKLIST % ("waiting", "waiting"))),
+	),
 	("connect-live-on", "$('.qbs-body input[data-fieldname=live_updates]').click();"),
 	("summary-empty", "w.state.companies = []; w.cur = 'summary'; w.render();"),
 	("shell-loading", "w.render_loading();"),
@@ -189,6 +198,20 @@ def main() -> int:
 				page.evaluate(f"() => {{ const w = {WIZARD}; {script} }}")
 				shot(f"state-{name}", 600)
 				checks.append((f"state {name}", "the sample state renders"))
+
+			# The Company step of a company that has not moved data: the form with its choices.
+			page.evaluate(f"() => {{ {WIZARD}.connection = 'QBC-0008'; {WIZARD}.load('company'); }}")
+			page.wait_for_function(
+				f"() => {WIZARD}.cur === 'company' && !document.querySelector('.qbs-body > .qbs-skeleton')",
+				timeout=60000,
+			)
+			shot("step-3-company-form")
+			checks.append(
+				(
+					"company form",
+					"the Company step of QBC-0008 shows Create new / Use existing, the start date, and older transactions",
+				)
+			)
 
 			# Activate on Go live: the setup is complete, and the summary opens.
 			open_step(page, connection, "go_live")

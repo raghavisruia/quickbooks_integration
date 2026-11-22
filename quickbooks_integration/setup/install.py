@@ -20,6 +20,9 @@ def setup_app():
 	from quickbooks_integration.setup.auto_repeat import allow_auto_repeat
 
 	allow_auto_repeat()
+	from quickbooks_integration.setup.workspace import setup_workspace
+
+	setup_workspace()
 	# Last: its DDL commits, also the rows above, when an uninstall test makes them again.
 	make_custom_fields()
 
@@ -29,6 +32,9 @@ def before_uninstall():
 
 	remove_custom_fields()
 	remove_auto_repeat()
+	from quickbooks_integration.setup.workspace import remove_workspace_parts
+
+	remove_workspace_parts()
 	remove_roles()
 	frappe.clear_cache()
 

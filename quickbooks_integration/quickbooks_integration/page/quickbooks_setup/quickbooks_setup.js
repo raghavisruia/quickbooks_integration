@@ -69,6 +69,7 @@ class QuickBooksSetup {
 				<footer class="qbs-foot">
 					<div class="qbs-back-mount"></div>
 					<span class="qbs-grow"></span>
+					<span class="qbs-gate-hint"></span>
 					<div class="qbs-next-mount"></div>
 				</footer>
 			</div>
@@ -210,9 +211,11 @@ class QuickBooksSetup {
 			});
 	}
 
+	// A step that is not ready says why next to its button, not only after a click (final UX pass).
 	set_gate(message) {
 		this.gate_message = message || null;
 		this.$root.find(".qbs-next").toggleClass("qbs-next-gated", !!message);
+		this.$root.find(".qbs-gate-hint").text(message || "");
 	}
 
 	set_next_label(label) {
@@ -239,7 +242,7 @@ class QuickBooksSetup {
 			frappe.ui.empty_state({
 				icon: "circle-alert",
 				title: __("The setup could not load"),
-				description: __("Read the message, then try again."),
+				description: __("Something went wrong. Try again."),
 				actions: [{ label: __("Try again"), variant: "solid", onclick: () => this.load() }],
 			})
 		);

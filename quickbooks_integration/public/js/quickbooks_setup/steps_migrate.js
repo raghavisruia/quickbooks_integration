@@ -237,7 +237,8 @@ class QuickBooksSetupMigrateStep {
 		const date = result.opening_date ? frappe.datetime.str_to_user(result.opening_date) : "";
 		// The checks run on the opening date, and again today after older transactions.
 		const checked = result.checked_on ? frappe.datetime.str_to_user(result.checked_on) : "";
-		const when = result.today ? __("on the opening date ({0}) and on {1}", [date, checked]) : __("on the opening date ({0})", [date]);
+		// The opening date is the day before the older transactions (final UX pass).
+		const when = result.today ? __("on the opening date ({0}, the day before the older transactions) and on {1}", [date, checked]) : __("on the opening date ({0})", [date]);
 		$('<span class="qbs-result-text"></span>').text(result.match ? __("ERPNext agrees with QuickBooks {0}.", [when]) : __("Some values in ERPNext differ from QuickBooks {0}.", [when])).appendTo($head);
 		// Only the checks that differ show here; "See the full check" opens every row (W5).
 		const differ = result.checks.filter((check) => !check.ok);

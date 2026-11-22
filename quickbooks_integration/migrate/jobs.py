@@ -94,6 +94,35 @@ def masters_job(
 		release_after_commit(connection_name, user)
 
 
+# The mark of a fault in the code in a stored job error. The page shows a plain sentence for it.
+FAULT_MARK = "[fault] "
+
+
+def is_user_error(error: Exception) -> bool:
+	"""True for an error whose text is a sentence for the user."""
+	from quickbooks_integration.api.client import QuickBooksAuthError
+	from quickbooks_integration.api.errors import QuickBooksAPIError, QuickBooksReportBasisError
+
+	user = (frappe.ValidationError, frappe.PermissionError, QuickBooksAuthError, QuickBooksAPIError)
+	return isinstance(error, (*user, QuickBooksReportBasisError))
+
+
+def error_text(error: Exception) -> str:
+	"""The stored text of a job error: the sentence of a user error; the one-sentence message of a
+	network error or a QuickBooks answer; else the class and text of the fault, with FAULT_MARK."""
+	from quickbooks_integration.api.errors import QuickBooksAPIError, classify_error
+	from quickbooks_integration.api.transport import TransportError
+
+	if isinstance(error, TransportError | QuickBooksAPIError):
+		info = classify_error(error)
+		# The message of a call says that the call runs again; a job does not (round 4 of phase 13).
+		return _("QuickBooks did not complete the request. Try again.") if info.retryable else info.message
+	text = frappe.utils.strip_html(str(error)).strip()
+	if is_user_error(error) and text:
+		return text
+	return f"{FAULT_MARK}{type(error).__name__}: {text}"
+
+
 def release_after_commit(connection_name: str, user: str | None, step: str = "migrate") -> None:
 	"""Free the lock and tell the page only after the job's writes are committed, so the page
 	never reads "not running" before the result or the failure exists."""
@@ -106,8 +135,10 @@ def release_after_commit(connection_name: str, user: str | None, step: str = "mi
 
 
 def fail_runs(connection_name: str, step: str, error: Exception) -> None:
-	"""Mark the open runs Failed. A failure before the first run stores one Failed run."""
-	reason = f"{type(error).__name__}: {frappe.utils.strip_html(str(error))}"[:500]
+	"""Mark the open runs Failed. A failure before the first run stores one Failed run. The stored
+	text is a sentence for the user, or a fault in the code with the mark FAULT_MARK, which the page
+	shows as one plain sentence (rounds 2 and 3 of phase 13)."""
+	reason = error_text(error)[:500]
 	failed = {"status": "Failed", "error": reason, "ended_at": now_datetime()}
 	names = frappe.get_all(
 		"QuickBooks Sync Run",
@@ -238,7 +269,7 @@ def masters_job_running(connection_name: str) -> bool:
 JOB_STEPS = (
 	"masters",
 	"match",
-	# "tax" is not here: the Mapping step shows a tax failure (tax_failure), and a later tax load
+	# "tax" is not here: the Map taxes step shows a tax failure (tax_failure), and a later tax load
 	# clears it there.
 	"opening",
 	"opening:ledger",

@@ -29,6 +29,17 @@ def get_setup_state(connection: str | None = None, companies: int | str = 1) -> 
 	return wizard.setup_state(connection, bool(frappe.utils.cint(companies)))
 
 
+@frappe.whitelist(methods=["GET", "POST"])
+def get_setup_status() -> dict:
+	"""For the alert of the workspace (P13-S03): can the user open the setup page, and is a
+	connection that the user can read set up? A user who cannot open the setup page gets no alert."""
+	can_setup = frappe.get_doc("Page", "quickbooks-setup").is_permitted()
+	if not can_setup or not frappe.has_permission("QuickBooks Connection", "read"):
+		return {"can_setup": bool(can_setup), "any_complete": False}
+	done = frappe.get_list("QuickBooks Connection", filters={"setup_complete": 1}, pluck="name", limit=1)
+	return {"can_setup": True, "any_complete": bool(done)}
+
+
 # ------------------------------------------------------------ Connect
 
 

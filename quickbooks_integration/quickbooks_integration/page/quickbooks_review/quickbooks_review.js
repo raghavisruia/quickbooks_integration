@@ -110,7 +110,7 @@ class QuickBooksReview {
 					icon: "check",
 					title: __("No open review items"),
 					description: __("Each QuickBooks record in this category posted or was closed."),
-					actions: [{ label: __("Open the Sync Monitor"), onclick: () => frappe.set_route("quickbooks-sync-monitor", { connection: this.connection.get_value() }) }],
+					actions: [{ label: __("Open QuickBooks Sync"), onclick: () => frappe.set_route("quickbooks-sync-monitor", { connection: this.connection.get_value() }) }],
 				})
 			);
 			return;

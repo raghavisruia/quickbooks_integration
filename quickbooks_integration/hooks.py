@@ -34,6 +34,9 @@ add_to_apps_screen = [
 # Includes in <head>
 # ------------------
 
+# The "Other" group of the QuickBooks sidebar closes again after the user leaves its pages.
+app_include_js = ["/assets/quickbooks_integration/js/desk_sidebar.js"]
+
 # include js, css files in header of desk.html
 
 # include js, css files in header of web template
@@ -147,6 +150,8 @@ after_uninstall = "quickbooks_integration.setup.install.after_uninstall"
 # The outbound hooks (SPEC 7.4, phase 7). A hook never fails the user's action.
 _OUT = "quickbooks_integration.engine.outbound."
 doc_events = {
+	# The setup alert stays first in the QuickBooks workspace after a save in the desk editor.
+	"Workspace": {"validate": "quickbooks_integration.setup.workspace.keep_alert"},
 	**{
 		doctype: {"on_submit": _OUT + "on_submit", "on_cancel": _OUT + "on_cancel"}
 		for doctype in (

@@ -49,7 +49,7 @@ quickbooks_integration.render_sync_row = async function (frm) {
 			align: "end",
 			open_delay: 200,
 			close_delay: 150,
-			content: () => quickbooks_integration.sync_card(text, sync.link),
+			content: () => quickbooks_integration.sync_card(text, sync.link, sync.can_retry ? () => quickbooks_integration.retry_sync(frm) : null),
 		});
 	}
 	quickbooks_integration.add_sync_buttons(frm, sync);
@@ -57,7 +57,7 @@ quickbooks_integration.render_sync_row = async function (frm) {
 
 // The hover card: one sentence and one link. The reason comes from QuickBooks or ERPNext, so it
 // is text, never HTML.
-quickbooks_integration.sync_card = function (text, link) {
+quickbooks_integration.sync_card = function (text, link, retry) {
 	const $card = $('<div class="qbs-sync-card" style="display: flex; flex-direction: column; gap: 6px; max-width: 280px;"></div>');
 	if (text) $("<div></div>").text(text).appendTo($card);
 	if (link) {
@@ -65,7 +65,22 @@ quickbooks_integration.sync_card = function (text, link) {
 		if (link.external) $a.attr({ target: "_blank", rel: "noopener noreferrer" });
 		$card.append($a);
 	}
+	// A failed record that the user may retry: the card offers Retry too (phase 12 follow-up 5).
+	if (retry) {
+		$('<a href="#" class="qbs-sync-card-link"></a>')
+			.text(`${__("Retry")} →`)
+			.on("click", (e) => {
+				e.preventDefault();
+				retry();
+			})
+			.appendTo($card);
+	}
 	return $card;
+};
+
+quickbooks_integration.retry_sync = async function (frm) {
+	await frappe.xcall(`${QBS_SYNC_METHOD}.retry_document`, { doctype: frm.doctype, name: frm.doc.name });
+	frappe.ui.toast({ message: __("QuickBooks tries the record again.") });
 };
 
 quickbooks_integration.add_sync_buttons = function (frm, sync) {
@@ -75,10 +90,7 @@ quickbooks_integration.add_sync_buttons = function (frm, sync) {
 	frm.remove_custom_button(__("View Log"), group);
 	const view_log = () => frappe.set_route("List", "QuickBooks API Log", { connection: sync.connection, entity: sync.qbo_entity });
 	// The retry runs as a job; the realtime event repaints the row when it ends.
-	const retry = async () => {
-		await frappe.xcall(`${QBS_SYNC_METHOD}.retry_document`, { doctype: frm.doctype, name: frm.doc.name });
-		frappe.ui.toast({ message: __("QuickBooks tries the record again.") });
-	};
+	const retry = () => quickbooks_integration.retry_sync(frm);
 	const $retry = frm.add_custom_button(__("Retry"), () => sync.can_retry && retry(), group);
 	// A disabled control stays visible and says why (SPEC 4.4 rule 6).
 	if (!sync.can_retry) {

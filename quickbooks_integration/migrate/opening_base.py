@@ -24,7 +24,7 @@ class OpeningContext:
 		self.more = False
 		if not self.temp_account:
 			frappe.throw(
-				_("The connection has no temporary opening account, so set it in the Mapping step."),
+				_("The connection has no opening balance account, so set it in the Map taxes step."),
 				title=_("Opening Account Missing"),
 			)
 		self.cost_center = frappe.get_cached_value("Company", self.company, "cost_center")

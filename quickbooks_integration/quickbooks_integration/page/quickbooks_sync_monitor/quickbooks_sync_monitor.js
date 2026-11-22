@@ -68,6 +68,19 @@ class QuickBooksSync {
 		// A phone hides the head actions; the page menu holds them too.
 		this.page.add_menu_item(__("Check again"), () => this.refresh());
 		this.page.add_menu_item(__("Export"), () => this.export());
+		// The records behind this page: not in the sidebar (W9), so the menu links them (P13-S06).
+		[
+			["QuickBooks Record Map", __("Record Map")],
+			["QuickBooks Sync Run", __("Sync Runs")],
+			["QuickBooks Review Item", __("Review Items")],
+			["QuickBooks Webhook Event", __("Webhook Events")],
+			["QuickBooks Tax Map", __("Tax Maps")],
+			["QuickBooks Connection", __("Connections")],
+		].forEach(([doctype, label]) => {
+			// The connection list has no connection field; the other lists filter on it.
+			const filter = () => (this.connection && doctype !== "QuickBooks Connection" ? { connection: this.connection } : {});
+			this.page.add_menu_item(label, () => frappe.set_route("List", doctype, filter()));
+		});
 	}
 
 	make_filters() {
@@ -173,7 +186,9 @@ class QuickBooksSync {
 	render_loading() {
 		this.datatable = null;
 		this.$cards.empty().append(frappe.ui.skeleton({ width: "100%", height: "96px" }));
-		this.$table.empty().append(frappe.ui.skeleton({ width: "100%", height: "240px" }));
+		// Skeleton rows in the shape of the table (phase 12 follow-up 4).
+		this.$table.empty();
+		[1, 2, 3, 4, 5, 6].forEach(() => this.$table.append($('<div class="qbs-sync-skeleton-row"></div>').append(frappe.ui.skeleton({ width: "100%", height: "32px" }))));
 		this.$foot.empty();
 	}
 

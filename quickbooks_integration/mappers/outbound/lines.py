@@ -178,7 +178,7 @@ def tax_override(ctx, doc, side: str) -> tuple[dict, str | None]:
 	if not tax_map:
 		raise OutboundReview(
 			TAX_NOT_MAPPED,
-			_("The tax {0} has no QuickBooks tax code, so map it in the Mapping step.").format(
+			_("The tax {0} has no QuickBooks tax code, so map it in the Map taxes step.").format(
 				doc.get("taxes_and_charges") or taxes[0].account_head
 			),
 		)

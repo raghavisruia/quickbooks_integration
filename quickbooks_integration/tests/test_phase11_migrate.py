@@ -42,7 +42,10 @@ class TestPhase11Migrate(Phase11TestCase):
 		jobs.store_result(connection.name, "R1", {"check": "R1", "result": "FAIL", "rows": [failed]})
 		sync_run(connection.name, "masters:Item", "Completed")
 		view = page.get_migrate_state(connection.name)
-		self.assertEqual(view["failure"], "Item: 12 in QuickBooks, 11 in ERPNext")
+		self.assertEqual(
+			view["failure"],
+			"Item: 11 of 12 are in ERPNext. Fix the failed records on the QuickBooks Sync page, then click Resume.",
+		)
 		self.assertEqual(statuses(view)["masters"], "failed")
 		with mock.patch(
 			"quickbooks_integration.migrate.steps.queue_masters", return_value={"queued": True}
@@ -169,10 +172,10 @@ class TestPhase11Migrate(Phase11TestCase):
 		self.chain_start(connection)
 		# The real failure path: fail_runs marks the open run Failed (round 5 of phase 11).
 		with mock.patch.object(frappe, "log_error"):
-			jobs.fail_runs(connection.name, "masters", Exception("QuickBooks refused the token."))
-		self.assertEqual(
-			page.get_migrate_state(connection.name)["failure"], "Exception: QuickBooks refused the token."
-		)
+			jobs.fail_runs(
+				connection.name, "masters", frappe.ValidationError("QuickBooks refused the token.")
+			)
+		self.assertEqual(page.get_migrate_state(connection.name)["failure"], "QuickBooks refused the token.")
 
 	def test_p11_s11_a_masters_job_that_fails_before_its_first_run_gives_its_reason(self):
 		"""Round 4 blocker: a read that fails before the first entity stores the step "masters"; the
@@ -216,3 +219,66 @@ class TestPhase11Migrate(Phase11TestCase):
 		self.assertTrue(migration.readiness_queued(connection.name))
 		frappe.db.after_rollback.run()
 		self.assertFalse(migration.readiness_queued(connection.name))
+
+	def test_p11_s11_a_fault_in_the_code_reads_as_a_plain_sentence(self):
+		"""Final UX pass of phase 13: a Python fault shows no class name or code text; an app message
+		keeps its sentence; a failure before the last finished check of the books does not show."""
+		self.assertEqual(
+			migration.plain_error("ValidationError: Select a start date."), "Select a start date."
+		)
+		self.assertNotIn("NameError", migration.plain_error("NameError: name 'x' is not defined"))
+		connection = self.us_connection()
+		sync_run(connection.name, "opening:ledger", "Failed", "NameError: name 'x' is not defined")
+		self.age_runs(connection.name)
+		jobs.store_result(connection.name, "reconcile", {"result": "PASS", "checks": []})
+		connection.db_set("migration_complete", 1)
+		self.assertIsNone(page.get_migrate_state(connection.name)["failure"])
+
+	def test_p11_s11_a_message_error_keeps_its_sentence(self):
+		"""Rounds 2 and 3 of phase 13: fail_runs stores the sentence of a message error (also of a
+		subclass, for example a missing fiscal year) and marks a fault in the code; the page shows a
+		plain sentence for a fault, and never an OS path or a class name."""
+		from erpnext.accounts.utils import FiscalYearError
+
+		from quickbooks_integration.api.client import QuickBooksAuthError
+		from quickbooks_integration.api.transport import TransportError
+		from quickbooks_integration.setup import wizard
+
+		connection = self.us_connection()
+		fault = "A job stopped because of a fault in the app. The Error Log has the details."
+		cases = [
+			(FiscalYearError("No fiscal year covers 2019-01-01."), "No fiscal year covers 2019-01-01."),
+			(
+				frappe.ValidationError("Account: X can only change through stock."),
+				"Account: X can only change through stock.",
+			),
+			(KeyError("x"), fault),
+			(PermissionError(13, "Permission denied", "/home/frappe/x"), fault),
+			(frappe.DoesNotExistError(), fault),
+			(
+				QuickBooksAuthError("QuickBooks refused the credentials."),
+				"QuickBooks refused the credentials.",
+			),
+			(frappe.PermissionError("You cannot change this company."), "You cannot change this company."),
+		]
+		for error, shown in cases:
+			with mock.patch.object(frappe, "log_error"):
+				jobs.fail_runs(connection.name, "opening", error)
+			self.assertEqual(page.get_migrate_state(connection.name)["failure"], shown, repr(error))
+		# A job does not run a call again: the text asks the user to try again (round 4).
+		network = TransportError("timeout", "HTTPSConnectionPool(host=x): Read timed out.")
+		self.assertEqual(jobs.error_text(network), "QuickBooks did not complete the request. Try again.")
+		self.assertEqual(
+			migration.plain_error("QuickBooksReportBasisError: Set the report basis to Accrual."),
+			"Set the report basis to Accrual.",
+		)
+		# The Map taxes step shows a fault of the tax load in plain words too.
+		with mock.patch.object(frappe, "log_error"):
+			jobs.fail_runs(connection.name, "tax", KeyError("x"))
+		self.assertEqual(wizard.setup_state(connection.name)["tax_failure"], fault)
+		self.assertEqual(migration.plain_error("ValidationError: Select a date."), "Select a date.")
+		self.assertEqual(migration.plain_error("PermissionError: "), fault)
+		self.assertEqual(
+			migration.plain_error("Error: Value missing for Item."), "Error: Value missing for Item."
+		)
+		self.assertEqual(migration.plain_error("NameError: name 'x' is not defined"), fault)

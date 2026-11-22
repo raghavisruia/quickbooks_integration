@@ -1,8 +1,9 @@
-"""The data of the Sync Monitor page (SPEC 8, D16, D23, P6-S16).
+"""The data of the QuickBooks Sync page (SPEC 8, D16, D23, P6-S16, Phase 12).
 
-The page reads the record map rows of a connection: a count for each status tab, one page of rows
-with the filters applied on the server, an Excel export of the filtered rows, the call budget,
-and the alerts (the budget, an old cursor). A bulk retry tries the failed rows again.
+The page reads the record map rows of a connection: the count of each status tab and group, one
+page of rows with the filters applied on the server, an Excel export of the filtered rows, and
+the alerts (paused, a failed check, the call budget above 90 %). A bulk retry tries the failed
+rows again.
 """
 
 import re

@@ -10,6 +10,7 @@ from quickbooks_integration.api.client import QuickBooksClient
 from quickbooks_integration.migrate.jobs import last_failure, masters_job_running
 from quickbooks_integration.setup.company import set_company
 from quickbooks_integration.setup.connection_rules import migration_started
+from quickbooks_integration.setup.failures import plain_failure, tax_failure
 from quickbooks_integration.setup.profile import PROFILE_FIELDS, read_company_profile
 from quickbooks_integration.setup.readiness import CHECK_FAILED, run_readiness_check
 from quickbooks_integration.setup.step_errors import quickbooks_errors
@@ -111,9 +112,9 @@ def setup_state(connection_name: str | None = None, with_companies: bool = True)
 			"default_cutover_date": default_cutover_date(connection.company),
 			"default_temporary_opening_account": default_temporary_opening_account(connection.company),
 			"job_running": masters_job_running(connection.name),
-			"last_failure": last_failure(connection.name),
+			"last_failure": plain_failure(last_failure(connection.name)),
 			# Only a later load of the tax codes clears a failure of the tax job.
-			"tax_failure": last_failure(connection.name, ("tax",), ("masters:TaxCode",)),
+			"tax_failure": tax_failure(connection.name),
 		}
 	)
 	return state

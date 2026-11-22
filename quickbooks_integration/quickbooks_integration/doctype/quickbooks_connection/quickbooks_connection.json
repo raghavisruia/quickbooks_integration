@@ -506,7 +506,7 @@
    "options": "Supplier Group"
   },
   {
-   "description": "The time the Mapping step last loaded the QuickBooks tax codes.",
+   "description": "The time the Map taxes step last loaded the QuickBooks tax codes.",
    "fieldname": "tax_codes_loaded_on",
    "fieldtype": "Datetime",
    "label": "Tax Codes Loaded On",

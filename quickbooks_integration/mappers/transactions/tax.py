@@ -72,7 +72,7 @@ def tax_rows(ctx, record: dict, side: str = "Sales") -> tuple[str | None, list[d
 		if not tax_map or tax_map.status != "Mapped":
 			raise ReviewNeeded(
 				TAX_NOT_MAPPED,
-				_("The QuickBooks tax code {0} has no mapping, so map it in the Mapping step.").format(
+				_("The QuickBooks tax code {0} has no mapping, so map it in the Map taxes step.").format(
 					(tax_map or {}).get("qbo_tax_code_name") or code
 				),
 				detail={"tax_code": code},

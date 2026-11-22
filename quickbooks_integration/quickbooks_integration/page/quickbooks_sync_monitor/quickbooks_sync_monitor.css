@@ -28,6 +28,7 @@
 .qbs-sync-card-synced .es-stat-card__value { color: var(--ink-green-6, var(--green-600)); }
 .qbs-sync-tab-count { margin-left: 6px; font-size: var(--text-xs); }
 
+.qbs-sync-skeleton-row { padding: 4px 0; }
 .qbs-sync-status { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .qbs-sync-info { color: var(--text-muted); display: inline-flex; }
 .qbs-sync-card { display: flex; flex-direction: column; gap: 8px; max-width: 300px; font-size: var(--text-sm); }

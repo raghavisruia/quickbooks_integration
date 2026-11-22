@@ -10,12 +10,12 @@ These pages are for the person who sets up the connection and runs the migration
 
 ## Do a task
 
-- [Setup wizard](setup-wizard.md): each step of QuickBooks Setup, what to enter, and what to do when a step fails.
-- [Review page](review.md): each review category, what causes it, and which action fixes it.
+- [Setup wizard](setup-wizard.md): the six steps of QuickBooks Setup and the summary, what to enter, and what each message means.
+- [Review page](review.md): each review category, what causes it, and which action fixes it. Also the QuickBooks Sync page.
 
 ## Understand the app
 
-- [Modes](modes.md): Migrate, One-way Sync, and Two-way Sync, how to move between them, the pause, and the Final Move.
+- [Modes](modes.md): Migrate, One-way Sync, and Two-way Sync, how to choose them, the pause, the QuickBooks row on a document, and the move to ERPNext only.
 
 ## Look up a fact
 
@@ -24,12 +24,14 @@ These pages are for the person who sets up the connection and runs the migration
 
 ## The screens of the app
 
-The QuickBooks workspace links to each screen.
+The sidebar of the QuickBooks workspace links to the main screens. The search and the menu of the QuickBooks Sync page reach the other records, for example QuickBooks Connection.
 
-| Screen | Route | Use |
+| Screen | Sidebar | Use |
 | :- | :- | :- |
-| QuickBooks Setup | `/desk/quickbooks-setup` | The guided setup, from Connect to Final Move. |
-| QuickBooks Connection | `/desk/quickbooks-connection` | The settings of each connection, the mode, and the actions Connect, Test Connection, Pause, Sync Now, and Disconnect. |
-| QuickBooks Sync Monitor | `/desk/quickbooks-sync-monitor` | The sync status and the reason of each record, the call budget, and the bulk retry. |
-| QuickBooks Review | `/desk/quickbooks-review` | The records that the app did not post, with the actions. |
-| QuickBooks Reconciliation | Script report | The checks R1 to R6, with the QuickBooks value and the ERPNext value of each row. |
+| QuickBooks Setup | **Setup** > **QuickBooks Setup** | The guided setup in six steps, from **Before you start** to **Go live**, and the summary of the companies. |
+| QuickBooks Sync | **Sync** > **QuickBooks Sync** | The sync status and the reason of each record, the alerts, and **Retry selected**. |
+| QuickBooks Review | **Sync** > **Review** | The records that the app did not post, with the actions. |
+| QuickBooks Reconciliation | **Reports** > **Reconciliation** | The check that the books match, with the QuickBooks value and the ERPNext value of each row. |
+| QuickBooks Connection | Search, or **Connections** in the menu of QuickBooks Sync | The settings of each connection, the mode, and the actions Connect, Test Connection, Pause, Sync Now, and Disconnect. |
+
+The form of a synced document also shows a **QuickBooks** row with the sync status. See [the modes](modes.md#the-quickbooks-row-on-a-document).

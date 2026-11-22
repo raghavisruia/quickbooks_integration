@@ -7,17 +7,15 @@ from frappe.tests import IntegrationTestCase
 
 APP_ROOT = Path(__file__).resolve().parents[2]
 CODE = APP_ROOT / "quickbooks_integration"
-STEPS = (
-	"Connect",
-	"Company",
-	"Dates and Mode",
-	"Readiness",
-	"Mapping",
-	"Migrate",
-	"Reconcile",
-	"Sync Mode",
-	"Final Move",
-)
+
+
+def wizard_steps() -> tuple:
+	"""Phase 13: the steps of the page come from its step list (six steps and a summary)."""
+	from quickbooks_integration.setup.step_list import step_list
+
+	return tuple(step["label"] for step in step_list())
+
+
 CATEGORIES = (
 	"Unsupported Structure",
 	"Tax Not Mapped",
@@ -41,7 +39,7 @@ class TestPhase10Docs(IntegrationTestCase):
 		(one row for each message title in the code), and the limits of SPEC 5.4 and 6.3."""
 		docs = APP_ROOT / "docs"
 		self.assertTrue((docs / "getting-started.md").exists())
-		self.assertLessEqual(set(STEPS), headings(docs / "setup-wizard.md"))
+		self.assertLessEqual(set(wizard_steps()), headings(docs / "setup-wizard.md"))
 		self.assertLessEqual({"Migrate", "One-way Sync", "Two-way Sync"}, headings(docs / "modes.md"))
 		review = docs / "review.md"
 		for category in CATEGORIES:

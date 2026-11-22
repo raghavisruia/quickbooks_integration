@@ -11,6 +11,8 @@ PATH_EXISTING = "Existing Company"
 
 
 def migrate_state(connection) -> dict:
+	from quickbooks_integration.setup.failures import plain_failure
+
 	match = jobs.latest_result(connection.name, "match") if connection.company_path == PATH_EXISTING else None
 	return {
 		"needs_match": connection.company_path == PATH_EXISTING,
@@ -18,7 +20,7 @@ def migrate_state(connection) -> dict:
 		"masters": progress(connection.name),
 		"r1": jobs.latest_result(connection.name, "R1"),
 		"job_running": jobs.masters_job_running(connection.name),
-		"failure": jobs.last_failure(connection.name),
+		"failure": plain_failure(jobs.last_failure(connection.name)),
 	}
 
 

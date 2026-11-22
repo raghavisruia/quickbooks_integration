@@ -36,6 +36,7 @@
 .qbs-body { padding: 16px 0 28px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
 .qbs-foot { display: flex; align-items: center; gap: 10px; padding: 18px 0; }
 .qbs-grow { flex: 1; }
+.qbs-gate-hint { font-size: var(--text-sm); color: var(--text-muted); text-align: right; }
 /* Looks disabled but stays a real button, so a click can say what is missing. */
 .qbs-wizard .es-button.qbs-next-gated,
 .qbs-wizard .es-button.qbs-next-gated:hover { opacity: 0.45; }

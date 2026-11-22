@@ -92,7 +92,7 @@ def warehouse(ctx) -> str:
 	)
 	if not name:
 		frappe.throw(
-			_("The company has no warehouse, so set the default warehouse in the Mapping step."),
+			_("The company has no warehouse, so set the warehouse in More options of the Map taxes step."),
 			title=_("Warehouse Missing"),
 		)
 	return name

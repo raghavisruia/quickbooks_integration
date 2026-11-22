@@ -267,7 +267,11 @@ class TestPhase11Setup(Phase11TestCase):
 		view = page.get_migrate_state(connection.name)
 		self.assertEqual(view["checklist"][0]["status"], "failed")
 		# The reason shows, so the step offers Resume (round 1 of phase 11).
-		self.assertEqual(view["failure"], "Customer: 30 in QuickBooks, 29 in ERPNext")
+		# Phase 13 (final UX pass): plain words and the next step.
+		self.assertEqual(
+			view["failure"],
+			"Customer: 29 of 30 are in ERPNext. Fix the failed records on the QuickBooks Sync page, then click Resume.",
+		)
 		self.assertIn(
 			'__("You can leave this page. The migration continues.")',
 			js_source("public/js/quickbooks_setup/steps_migrate.js"),
