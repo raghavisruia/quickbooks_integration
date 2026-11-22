@@ -508,6 +508,8 @@ The connection selects the module from `CompanyInfo.Country`. The user can chang
 
 Read the matching TaxJar screen before you build each one.
 
+**Override (22 Nov 2026):** Phases 11 to 13 replace the rows for QuickBooks Setup, QuickBooks Sync Monitor, Synced document forms, and Workspace and sidebar. The text about `frappe.ui.stepper` and the 9-step list no longer applies. The wizard has 6 steps and a summary, with a `frappe.ui.Progress` header (Phase 11, `docs/ux-wireframes.md` W0 to W7).
+
 | Screen | Type | Content |
 |---|---|---|
 | **QuickBooks Setup** | Desk page | A guided wizard with `frappe.ui.stepper`. Steps: Connect, Company, Dates and Mode, Readiness, Mapping (accounts, taxes, dimensions, warehouse), Migrate (live progress for each step), Reconcile, Sync Mode, Final Move. Each step saves through its own method and is safe to run again. The Connect step has a connection test that does not save. The Final Move step lists the disabled Auto Repeat records (D29) with an enable action. |
@@ -614,6 +616,66 @@ A phase is complete when all of these are true.
 5. **Commit.** The work is committed on `develop` with a message that names the phase.
 
 Phase 1 builds `phase_gate.py` and `audit_conventions.py`. After phase 1, a change to either script needs a note in the phase report, and the change must not remove a check.
+
+### 12.1 Loop rules for phases 11 to 13
+
+These rules add to SPEC sections 1 and 12. They do not replace them.
+
+- **Phase order:** for each phase, do the work in this order.
+  1. Fix the follow-up items of the last phase report.
+  2. Do the work.
+  3. Write the scenario tests (`P11-Sxx` and so on).
+  4. Write the screen check `scripts/screen_checks/phase_<N>.py`.
+  5. Run the gate: `python apps/quickbooks_integration/scripts/phase_gate.py <N> --save`.
+  6. Run the review rounds.
+  7. Write the report `docs/phase-reports/phase-<N>.md`.
+  8. Commit on `develop` with the message "Phase <N>: …". Commit at a gate pass without asking. Never push.
+- **Review rounds:** the same rules as phases 1 to 10.
+  - Rounds 1 and 2 read all of the phase code. Round 3 and later read only the last fix.
+  - "Approve" means 0 blockers and 2 issues or fewer. After round 4 with 0 blockers, the verdict is "Approve with follow-up".
+  - A blocker always needs a fix and a new round.
+- **UX review:** each round also has one fresh subagent for UX. It gets the following, and no conclusion of the loop:
+  - the new screenshots
+  - `docs/ux-wireframes.md`
+  - the TaxJar screenshots in `/Users/raghav/launchpad/projects/benches/v16-erpnext/apps/taxjar_integration/docs/src/public/images/` (`guided-setup-start`, `setup-step2-connect` to `setup-step6-nexus`, `setup-summary`, `transaction-sync-page`, `sync-summary-strip`, `invoice-sync-status-hover`, and `.github/images/workspace.png`)
+
+  It checks five things:
+  - The screen matches the wireframe.
+  - The screen matches the TaxJar look: spacing, card style, title size, and the footer.
+  - No jargon shows (see the copy table).
+  - Each screen has one primary button.
+  - The empty, loading, and error states exist.
+
+  A missing state or a jargon word is an issue. A screen that does not match its wireframe is a blocker.
+- **Components:** use only components of the component explorer (`apps/frappe/frappe/core/page/component_explorer/component_explorer.js`), plus:
+  - `frappe.ui.form.make_control`
+  - `frappe.ui.Dialog`
+  - `frappe.DataTable`
+  - `frappe.confirm`
+
+  These parts may use minimal CSS, as TaxJar does. Each one gets a comment that names the gap.
+  - the card shell
+  - the setting row (the label and description on the left, the control on the right)
+  - the numbered checklist
+  - the step captions
+
+  If a screen needs any other new component, use the closest explorer component. Write the gap under "Owner questions" in the phase report. Do not stop the run.
+- **Copy:** all user text is in ASD-STE100. Do not use these words in the UI:
+
+  | Old word | New word |
+  |---|---|
+  | cutover | start date |
+  | masters | customers, suppliers, and items |
+  | R1 to R6, PASS/FAIL | Books match / Books do not match, with each check in plain words |
+  | path, region module | (no replacement; do not show) |
+  | temporary opening | opening balance account |
+
+- **Secrets:**
+  - Never write a token or a password to a file, a log, a test, or a fixture.
+  - The screen password comes from `QMS_SCREEN_PASSWORD` (dev value `qms-manager-pass-2026`). Use it on the command line only.
+  - Never print secret site config keys.
+- **Live site:** QBC-0007 on `quickbooks.localhost:8012` is the live connection for the screen checks. After a check, put back any mode or flag that the check changed.
+- **Restart:** the bench worker can hold old code. After a server change, run `bench restart` or tell the owner, as SPEC 14 says.
 
 ---
 
@@ -857,6 +919,169 @@ Rules for these keys:
 | P10-S06 | The README states the purpose, the install steps, the Intuit app setup, and the modes. |
 | P10-S07 | A review against the `deep-app-audit` security and correctness rule files finds 0 open items of high severity. The phase report lists each rule group and its result. |
 | P10-S08 | The full gate for phases 1 to 10 passes with the live check for all four regions. |
+
+### Phase 11: Setup wizard (6 steps and a summary)
+
+Files: `page/quickbooks_setup/*`, `public/js/quickbooks_setup/steps_*.js`, `setup/wizard.py`, `setup/final_move.py`, `api/oauth.py`, `migrate/jobs.py`, `migrate/opening_jobs.py`, `setup/readiness.py`.
+
+**Shell (copy `taxjar_setup.js` lines 29–34, 144–193, 210–254, 271–313, 372–412, and the CSS):**
+- The page has an 880 px panel.
+- The step header is `frappe.ui.Progress({intervals: true, interval_count: 6})`. A row of clickable captions sits under it: done steps are dark, the current step is bold, and later steps are muted and disabled.
+- The title is 24 px, weight 700, and one sentence follows it.
+- **Footer:**
+  - Back is outline and is hidden on step 1.
+  - One solid primary button.
+  - A gated button stays clickable and says what is missing in an orange toast.
+  - While it works, the button is busy and ignores a second click.
+- **State:** the page loads the state on each `on_page_show`. A finished setup always opens on the summary.
+- **Step list:** it comes from the server only. The JS copy goes away.
+- **Old route:** `/desk/quickbooks-setup` redirects to `/desk/quickbooks/quickbooks-setup`.
+
+**Server:**
+- **`STEPS` in `setup/wizard.py`:** start, connect, company, taxes, migrate, go_live.
+  - `start` is complete once the connection exists.
+  - `LOCKED_STEPS` goes away.
+  - Readiness moves into `migrate`.
+- **`api/oauth.py`:** the callback goes to `/desk/quickbooks/quickbooks-setup?connection=…`. It queues the profile read as a short job.
+- **`start_migration(connection)`:** a new method that starts the chain or resumes it.
+  - When R1 passes, the masters chain queues the opening (`opening_jobs.queue_opening`), with the same lock.
+  - An existing company must have the match decision first.
+- **Automatic jobs:** when the step opens, the taxes step queues the tax code load and the migrate step queues readiness, but only if no result exists. The jobs publish `qbo_setup_progress`, and the page listens to it.
+- **`save_go_live(connection, sync_on, direction, rules, auto_repeats)`:**
+  - It sets the mode through the controller rules: Migrate, One-way Sync, or Two-way Sync.
+  - It saves the sync rules and enables the selected Auto Repeat records.
+  - It sets `setup_complete`.
+- **`setup_state`:** it adds `summary` (connection rows, company rows, review count, last poll).
+- **Page methods:** put them in `quickbooks_setup.py`, each with `methods=` and type hints.
+
+**Scenarios:**
+- P11-S01: A new connection opens on "Before you start". The redirect URI shows with a Copy button.
+- P11-S02: "Connect to QuickBooks" saves the keys and returns the Intuit URL. A changed secret saves first.
+- P11-S03: After OAuth, the callback queues the profile read and redirects to the new route. The Connect step shows "Connected" with the company name, country, and currency.
+- P11-S04: The webhook token field shows only when "Live updates from QuickBooks" is on.
+- P11-S05: The Company step saves "Create new" or "Use existing" and the start date in one save. "Bring older transactions" off clears the history start date.
+- P11-S06: Opening the Taxes step queues the tax load once. A second open does not queue it again.
+- P11-S07: The Taxes step does not continue while a code is "To map". The toast names the code.
+- P11-S08: Opening the Migrate step queues readiness once. Only the items with severity "action" show as rows. The other items show in a count with a hover card.
+- P11-S09: `start_migration` refuses without the match decision on an existing company.
+- P11-S10: R1 PASS in the masters chain queues the opening. R1 FAIL stops the chain and stores the reason. "Resume" starts again from the step that stopped.
+- P11-S11: The Migrate step shows the four checklist rows with their states (waiting, running, done, failed) and "You can leave this page."
+- P11-S12: At the end of the chain, a "Books match" or "Books do not match" badge shows. Each check is in plain words. The review count links to Review.
+- P11-S13: Go live with sync off sets Migrate mode. Sync on with "QuickBooks → ERPNext" sets One-way Sync. "Both ways" sets Two-way Sync and keeps the D23 rules.
+- P11-S14: The recurring documents card shows only when templates exist. "Activate" enables the selected ones and sets `setup_complete`.
+- P11-S15: A finished setup opens on the summary. "Edit configuration" opens Connect, and each step is reachable.
+- P11-S16: The wizard text has none of the forbidden words. A test scans the JS strings.
+- P11-S17: Each step has a loading state, an empty state, and an error state.
+- P11-S18: `has_app_permission` gives True for a QuickBooks Manager, an Accounts Manager, a System Manager, and the Administrator, and False for other users.
+
+**Screen check `phase_11.py`:**
+- It takes one screenshot of each step and of the summary on QBC-0007, at 1400×900. It also takes one screenshot at 390×844 for mobile.
+- It checks that the console has no errors.
+- It saves the screenshots to `docs/phase-reports/screens/phase-11/`.
+
+**Tests to change, each with its reason under SPEC 1 rule 4:**
+- `test_wizard.py`
+- `test_wizard_rules.py`
+- `test_setup_page.py`
+- `test_extras.py` (Final Move becomes Go live)
+
+### Phase 12: Document status and the sync page
+
+Files: `public/js/qbo_form_badge.js`, `api/document_sync.py`, `page/quickbooks_sync_monitor/*`, `engine/monitor.py`.
+
+**Document status (copy `taxjar_utils.js` lines 2643–3000, `render_sync_status_sidebar_pill`):**
+- **Placement:** one sidebar row after `.sidebar-meta-details`.
+- **Content:** the QuickBooks logo (20 px), the bold muted caption "QuickBooks", and a `frappe.ui.badge` on the right.
+- **Statuses:**
+
+  | Status | Color | When |
+  |---|---|---|
+  | Synced | green | |
+  | Queued | blue | |
+  | Failed | red | |
+  | In review | amber | |
+  | Conflict | red | |
+  | Excluded | gray | |
+  | Submit to sync | amber | a draft in Two-way Sync |
+  | Cancelled | gray | |
+  | Failed to cancel | red | |
+
+- **Hidden:** no row shows when the company has no connection, or when the connection is in Migrate mode.
+- **Hover card:** `frappe.ui.hover_card` (side bottom, align end, open 200 ms, close 150 ms). It shows the reason, or "Synced {comment_when}", with one link: "Open in QuickBooks" or "Open the review item".
+- **Toolbar:** the "QuickBooks" group keeps Retry and View Log.
+- **Live update:** the realtime event `qbo_document_sync_update` repaints the row.
+
+**Sync page "QuickBooks Sync" (copy the TaxJar `taxjar_transactions` page pattern):** see wireframe W8.
+- **Title:** "QuickBooks Sync". The route stays.
+- **Header:** "Checked {relative time} (↻)" and Export.
+- **Alerts:** an alert shows only when sync is paused (with Resume), when the last poll failed, or when the call budget is above 90 %.
+- **Filters:** Company, From, To, Type (plain words), and Direction.
+- **Stat cards:** `frappe.ui.stat_cards` in four groups: All; Needs you (Failed, In review); In progress (Queued); Done (Synced, Excluded). A click on a card opens its tab.
+- **Table:** Date, Document, Type, Direction (→ QB / ← QB), Amount, and Status. The status hover card holds the reason, the API log link, and "Open in QuickBooks".
+- **Paging:** 20, 50, or 100 rows, with page numbers. "Retry selected" shows on the Failed and All tabs.
+- **Removed:** the Entity, QuickBooks ID, Reason, and API log columns, the budget meter, and the "Last poll" card.
+
+**Scenarios:**
+- P12-S01: A synced Sales Invoice shows the logo row with the green "Synced" badge after `.sidebar-meta-details`.
+- P12-S02: A draft in Two-way Sync shows "Submit to sync". A document in Migrate mode shows no row.
+- P12-S03: A failed document shows the reason in the hover card, and Retry is in the toolbar.
+- P12-S04: A cancelled synced document shows "Cancelled". A failed void shows "Failed to cancel".
+- P12-S05: The realtime update repaints the row without a reload.
+- P12-S06: `monitor.summary` gives the four group counts. A card click selects its tab.
+- P12-S07: The Type column uses plain words. No raw QuickBooks entity name shows.
+- P12-S08: The Direction filter and the Company filter limit the rows on the server.
+- P12-S09: Paging gives 20, 50, or 100 rows.
+- P12-S10: The budget alert shows only above 90 %. The paused alert has Resume.
+- P12-S11: The status hover card has the reason, the API log link, and "Open in QuickBooks".
+
+**Screen check `phase_12.py`:**
+- the row on a synced, a failed, and a draft document
+- the hover card
+- the sync page on each tab
+- the empty state
+
+### Phase 13: Sidebar, workspace, docs, and the final UX pass
+
+Files: `sidebar/quickbooks/quickbooks.json`, `workspace/quickbooks/quickbooks.json`, `setup/install.py`, `public/js/desk_sidebar.js` (new, from TaxJar), `hooks.py`, `patches.txt`, and `docs/*`.
+
+**Sidebar (wireframe W9):**
+- Home.
+- Setup: QuickBooks Setup.
+- Sync: QuickBooks Sync, Review.
+- Reports: Reconciliation.
+- Other: QuickBooks API Logs, QuickBooks Settings, Field Maps.
+
+The "Other" group is closed by default. The install step marks it `keep_closed`, as TaxJar does. `desk_sidebar.js` is a copy of the TaxJar one: it closes the group again when the user leaves its pages, unless the user clicked it.
+
+**Removed from the sidebar and the workspace:** Record Map, Sync Runs, Review Items, Tax Maps, Webhook Events, and Connections. Search and the links on the pages still reach them.
+
+**Workspace:**
+- Three cards that match the sidebar: Sync, Reports, and Other.
+- A blue `frappe.ui.alert` "Set up QuickBooks Integration · Go to guided setup →". It shows only while no connection has `setup_complete`.
+
+**Patch:** a patch updates the sidebar and the workspace records on the existing sites.
+
+**Docs:**
+- Rewrite `docs/setup-wizard.md` and `docs/getting-started.md` for the new steps.
+- Add the new sync page and status row to `docs/review.md` and `docs/modes.md`.
+- Add a row to `docs/messages.md` for each new message title.
+
+**Final UX pass:**
+- Run all screen checks again (phases 11 to 13).
+- A fresh UX subagent compares every screen with `docs/ux-wireframes.md` and the TaxJar screenshots.
+- Fix the blockers and issues it finds.
+
+**Scenarios:**
+- P13-S01: The sidebar has exactly the groups and links of W9, in that order.
+- P13-S02: "Other" is closed on load and closes again after the user leaves an API log page.
+- P13-S03: The workspace shows the setup alert until a connection has `setup_complete`.
+- P13-S04: The patch updates an existing site's sidebar and workspace, and it is idempotent.
+- P13-S05: The docs name each wizard step as the UI names it. A test compares the step titles.
+- P13-S06: The removed doctypes stay reachable by search and by the page links.
+
+**Screen check `phase_13.py`:** the sidebar (groups open and closed), the workspace with and without the alert, and each link in the sidebar.
+
+**Verification at the end of Phase 13:** `phase_gate.py 13 --save` passes; `phase_11.py`, `phase_12.py`, and `phase_13.py` pass with no console errors; the reports `phase-11.md` to `phase-13.md` have the verdict "Approve" or "Approve with follow-up".
 
 ---
 
