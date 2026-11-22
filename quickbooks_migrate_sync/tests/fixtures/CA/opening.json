@@ -2,7 +2,7 @@
  "scenario": "opening",
  "region": "CA",
  "synthetic": false,
- "recorded_on": "2026-11-21 16:38:39",
+ "recorded_on": "2026-11-21 17:19:55",
  "interactions": [
   {
    "request": {
@@ -20,11 +20,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0255ab-52c0b7ed5e02111c5ae5f03b"
+     "intuit_tid": "1-6b025f57-0a33eff11bc2cb917efc3d4a"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T18:38:35-08:00",
+      "Time": "2026-11-21T19:19:51-08:00",
       "ReportName": "AgedReceivableDetail",
       "EndPeriod": "2026-10-31",
       "Currency": "CAD",
@@ -980,11 +980,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0255ac-3fa28caa6daac742135566cc"
+     "intuit_tid": "1-6b025f58-4c5389681f91e48c2640cf6a"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T18:38:36-08:00",
+      "Time": "2026-11-21T19:19:52-08:00",
       "ReportName": "AgedPayableDetail",
       "EndPeriod": "2026-10-31",
       "Currency": "CAD",
@@ -1276,7 +1276,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0255ac-373cd21f586d0dba68196604"
+     "intuit_tid": "1-6b025f58-60ee6da276464030208170a5"
     },
     "body": {
      "BatchItemResponse": [
@@ -3619,7 +3619,7 @@
        "bId": "2"
       }
      ],
-     "time": "2026-11-21T18:38:37.330-08:00"
+     "time": "2026-11-21T19:19:53.491-08:00"
     }
    }
   },
@@ -3640,11 +3640,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0255ad-7172fa952fc7007c57856430"
+     "intuit_tid": "1-6b025f59-5777f51e5d9b21d30bd8d8f5"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T18:38:37-08:00",
+      "Time": "2026-11-21T19:19:54-08:00",
       "ReportName": "TrialBalance",
       "ReportBasis": "Accrual",
       "StartPeriod": "2026-01-01",
@@ -4163,11 +4163,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0255ae-3c69762d418c8aa341c7e950"
+     "intuit_tid": "1-6b025f5a-62c491b32df015ec5a82f84d"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T18:38:38-08:00",
+      "Time": "2026-11-21T19:19:54-08:00",
       "ReportName": "InventoryValuationSummary",
       "StartPeriod": "2026-10-31",
       "EndPeriod": "2026-10-31",

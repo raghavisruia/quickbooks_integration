@@ -59,6 +59,7 @@ class ReplayTransport:
 
 	def __init__(self, interactions: list[dict] | None = None):
 		self._queues: dict[tuple, list[dict]] = defaultdict(list)
+		self._batch_items: dict[str, list[dict]] = defaultdict(list)
 		self.requests: list[Request] = []
 		for interaction in interactions or []:
 			self.add_interaction(interaction)
@@ -80,6 +81,28 @@ class ReplayTransport:
 		)
 		key = (request["method"].upper(), request["path"].lstrip("/"), query, request.get("body_hash"))
 		self._queues[key].append(interaction["response"])
+		if request.get("body_hash") and request.get("body") is None and request["path"].endswith("/upload"):
+			# A byte body (an upload) keeps only its digest; the bytes hold the file name, which a
+			# test cannot fix, so the answer also serves a request with other bytes (phase 10).
+			self._queues[(*key[:3], None)].append(interaction["response"])
+		self.add_batch_items(request, interaction["response"])
+
+	def add_batch_items(self, request: dict, response: dict) -> None:
+		"""A recorded batch answer, kept by the query text of each operation, so a batch of other
+		queries, or of the same queries in another order, gets the right list (phase 10)."""
+		body = request.get("body")
+		answers = (
+			(response.get("body") or {}).get("BatchItemResponse")
+			if isinstance(response.get("body"), dict)
+			else None
+		)
+		if not request["path"].endswith("/batch") or not isinstance(body, dict) or not answers:
+			return
+		by_id = {a.get("bId"): a for a in answers}
+		for item in body.get("BatchItemRequest") or []:
+			answer = by_id.get(item.get("bId"))
+			if answer is not None:
+				self._batch_items[item["Query"]].append({k: v for k, v in answer.items() if k != "bId"})
 
 	def add(
 		self,
@@ -101,13 +124,18 @@ class ReplayTransport:
 
 	def send(self, request: Request) -> Response:
 		self.requests.append(request)
-		recorded = self._pop(request_key(request.method, request.url, request.params, request.body))
-		if recorded is None:
-			recorded = self._pop(
-				request_key(request.method, request.url, request.params, request.body, with_body=False)
+		if request.method.upper() == "POST" and request.path.endswith("/batch"):
+			# Each operation by its query text; a batch never takes the answer of another batch
+			# body, whose operations could be other lists (phase 10).
+			recorded = self.batch_from_queries(request) or self._pop(
+				request_key(request.method, request.url, request.params, request.body)
 			)
-		if recorded is None and request.method.upper() == "POST" and request.path.endswith("/batch"):
-			recorded = self.batch_from_queries(request)
+		else:
+			recorded = self._pop(request_key(request.method, request.url, request.params, request.body))
+			if recorded is None:
+				recorded = self._pop(
+					request_key(request.method, request.url, request.params, request.body, with_body=False)
+				)
 		if recorded is None:
 			raise ReplayMiss(
 				f"No recorded response for {request.method} {request.path} with params {request.params}."
@@ -128,10 +156,9 @@ class ReplayTransport:
 		)
 
 	def batch_from_queries(self, request: Request) -> dict | None:
-		"""A fixture of an earlier phase holds one recorded query for each statement of a batch
-		(P10-S01; the US token was refused, so its fixtures could not be recorded again). The
-		answer puts the recorded answer of each statement in the shape of a recorded batch answer
-		(tests/fixtures/AU/masters.json). Each statement must have its recorded answer."""
+		"""The answer of a batch, built for each operation from the recorded answer of its query
+		text: an operation of a recorded batch answer, else a recorded single query (a fixture of
+		an earlier phase). Each operation must have its recorded answer, or the batch misses."""
 		items = []
 		base = request.url.rsplit("/batch", 1)[0] + "/query"
 		for item in json.loads(request.body or "{}").get("BatchItemRequest") or []:
@@ -141,6 +168,10 @@ class ReplayTransport:
 				{"query": item["Query"], "minorversion": request.params.get("minorversion")},
 				None,
 			)
+			kept = self._batch_items.get(item["Query"])
+			if kept:
+				items.append({"bId": item["bId"], **(kept.pop(0) if len(kept) > 1 else kept[0])})
+				continue
 			answer = self._pop(key)
 			if answer is None or not isinstance(answer.get("body"), dict):
 				return None

@@ -27,8 +27,11 @@ def rate_rows(rate_list: dict | None, rates: dict, side: str) -> list[dict]:
 
 def sync_tax_maps(connection, client) -> list[dict]:
 	"""Create one Tax Map row for each QBO tax code. Existing rows keep their mapping."""
-	rates = {r["Id"]: r for r in query_all(client, "TaxRate")}
-	codes = query_all(client, "TaxCode")
+	from quickbooks_migrate_sync.api.batch import read_lists
+
+	lists = read_lists(client, ("TaxRate", "TaxCode"))
+	rates = {r["Id"]: r for r in lists["TaxRate"]}
+	codes = lists["TaxCode"]
 	rows = [upsert_tax_map(connection.name, code, rates) for code in codes]
 	# The marker tells "loaded, no codes" apart from "not loaded".
 	connection.db_set("tax_codes_loaded_on", now_datetime())
@@ -94,7 +97,9 @@ def load_and_map(connection, client) -> None:
 
 	# The rates post to the QBO tax payable accounts, so the accounts and agencies come first.
 	entities = ("Account", "TaxAgency", "TaxRate", "TaxCode")
-	data = {entity: query_all(client, entity) for entity in entities}
+	from quickbooks_migrate_sync.api.batch import read_lists
+
+	data = read_lists(client, entities)
 	ctx = MapperContext.for_connection(connection)
 	ctx.data = data
 	# No write on the connection row here: a write after the QuickBooks calls can meet MariaDB

@@ -158,7 +158,9 @@ def match_job(connection_name: str, user: str | None = None) -> None:
 	connection = frappe.get_doc("QuickBooks Connection", connection_name)
 	client = QuickBooksClient(connection)
 	try:
-		data = {entity: query_all(client, entity) for entity in MATCHERS}
+		from quickbooks_migrate_sync.api.batch import read_lists
+
+		data = read_lists(client, list(MATCHERS))
 		store_result(connection_name, "match", {"pairs": find_pairs(connection, data)})
 	except Exception as e:
 		frappe.db.rollback()

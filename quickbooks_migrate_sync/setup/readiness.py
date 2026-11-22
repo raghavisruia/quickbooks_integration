@@ -54,7 +54,10 @@ def record_failure(connection_name: str) -> None:
 
 
 def read_lists(client) -> dict:
-	return {entity: query_all(client, entity) for entity in ("Customer", "Vendor", "Employee", "Item")}
+	"""The lists that the check needs, in one batch request (P10-S01)."""
+	from quickbooks_migrate_sync.api.batch import read_lists
+
+	return read_lists(client, ("Customer", "Vendor", "Employee", "Item"))
 
 
 def run_readiness_check(connection, client) -> list[dict]:

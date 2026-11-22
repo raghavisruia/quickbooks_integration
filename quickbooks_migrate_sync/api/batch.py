@@ -70,3 +70,11 @@ def fault_error(fault: dict) -> QuickBooksAPIError:
 			((fault.get("Error") or [{}])[0]).get("Message") or code or _("no reason given")
 		)
 	return error
+
+
+def read_lists(client, entities) -> dict:
+	"""Every record of each list entity, in batch requests (P10-S01). The query of each list is the
+	one of `query_all`, so a list reads the same records in one request or in a batch."""
+	from quickbooks_migrate_sync.api.query import select_all
+
+	return query_many(client, {e: (e, lambda start, e=e: select_all(e, start)) for e in entities})

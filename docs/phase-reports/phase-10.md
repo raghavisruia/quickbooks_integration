@@ -1,6 +1,6 @@
 # Phase 10 report: Final work
 
-Result: **PASS**. The phase is "PASS with blocked scenarios" (SPEC 14.3.2). Blocked: the US live check ("BLOCKED: sandbox token refused for US"; the token was lost in phase 9, see phase-9.md). The GB, CA, and AU sandboxes had a token. The code review verdict is **Approve** (round 4: 0 blockers, 2 issues). The full review of the complete app (round 1) and the rounds after it end with 0 blockers. The open items are under "Follow-up".
+Result: **PASS**. All four sandbox regions had a token, so no scenario is blocked. The US token was refused from phase 9 until the owner gave a new one at the end of this phase; the last gate runs include the US live check. The code review verdict is **Approve** (round 4: 0 blockers, 2 issues). The full review of the complete app (round 1) and the rounds after it end with 0 blockers. The open items are under "Follow-up".
 
 ## Phase 9 follow-up items (corrected first)
 
@@ -27,7 +27,8 @@ A check of each "Follow-up" list of phases 2 to 8 against the next reports and t
 ## Sandbox changes and recordings
 
 - The masters, opening, and history reads use batch requests (P10-S01). The `masters`, `opening`, and `history` fixtures of GB, CA, and AU were recorded again with real batch requests.
-- The US token was refused (phase 9), so the US fixtures keep one recorded query for each statement. The replay answers a batch request of such a fixture from the recorded answer of each statement, in the shape of a recorded batch answer (`tests/replay.batch_from_queries`); each statement must have its recorded answer.
+- The owner gave a new US token at the end of the phase (`set_us_token`, a one-time script in the session scratch folder, not in the repository; it prints no token). The live check of the gate then recorded the US fixtures again, with batch requests, and the last gate run replays them.
+- The replay still answers a batch request of a fixture with one recorded query for each statement, from the recorded answer of each statement (`tests/replay.batch_from_queries`), for a fixture that has not been recorded again.
 - VERIFY 11: a batch of 30 operations works; 31 give fault 1040 ("The Batch Limit is 30"). A fault of one operation comes back in its own item with its `bId`.
 
 ## Scenarios and tests
@@ -64,7 +65,7 @@ Phase gate for phase 10
 [PASS] 2b TaxJar site tests: 3 tests, 0 failures, 0 errors
 [PASS] 3 scenario IDs: 156 IDs
 [PASS] 4 ruff
-[PASS] 5 semgrep: 64 files, 0 findings
+[PASS] 5 semgrep: 7 files, 0 findings
 [PASS] 6 audit conventions: 
     audit_conventions: 0 finding(s)
 [PASS] 7 reconciliation: 
@@ -74,12 +75,11 @@ Phase gate for phase 10
     AU: PASS
     RECONCILIATION PASS
     {"result": "PASS", "regions": {"US": "PASS", "GB": "PASS", "CA": "PASS", "AU": "PASS"}}
+[PASS] 8 live check US
 [PASS] 8 live check GB
 [PASS] 8 live check CA
 [PASS] 8 live check AU
-[BLOCKED] live check, BLOCKED: sandbox token refused for US
 PHASE 10 GATE: PASS
-Result: PASS with blocked scenarios
 ```
 
 ## Code review
@@ -208,6 +208,16 @@ Phase 10 is the last phase, so these items are for the owner (SPEC 14.4), with t
 4. **Nit (round 4 N2).** No test of the push guard on a Conflict row.
 5. **Nit (round 4 N3).** A local import of `timedelta` in `api/cdc.py`.
 
+### Changes after round 4 (the new US recording)
+
+The owner gave a new US token after round 4. The gate then recorded the US fixtures again, with batch requests, and five tests failed on them. These changes make the app and the tests fit the new recording. No review round read them, because the limit is 4 rounds (SPEC 12):
+
+- The readiness check, the tax step, and the match step read their lists in one batch request (`api/batch.read_lists`), as the masters step does. Before, each sent one query for each list.
+- The replay answers each operation of a batch by its query text, from a recorded batch answer or from a recorded single query. A batch never takes the answer of another batch body, whose operations could be other lists.
+- The replay also serves a recorded upload for a request with other bytes: the bytes hold the file name, which a test cannot fix.
+- The tests read the ID of the invoice QMS-X01 from the fixture, because each recording makes the invoice again.
+- The wizard tests read the recorded lists through `recorded_rows`, which also reads a batch answer.
+
 ## Security and correctness audit
 
 The rule files of the `deep-app-audit` skill are not on this machine (SPEC 4.2 says that only a person starts that audit, and SPEC 14.4 lists it for the owner). The full review of round 1 used the eight groups of the `frappe-code-review` checklist instead, over the four areas of the app. The table gives the findings of each group in round 1, and their state after the fixes.
@@ -256,7 +266,6 @@ The checks ran on the connection QBC-0007 as `qms-manager@example.com`. The brow
 
 ## Known limits
 
-- The US live check is BLOCKED until the owner gets a new US token (SPEC 14.1) and reconnects QBC-0007.
 - The open items of the last review round (below, "Follow-up").
 
 ## What the owner reviews (SPEC 14.4)
@@ -264,7 +273,6 @@ The checks ran on the connection QBC-0007 as `qms-manager@example.com`. The brow
 1. `scripts/phase_gate.py` and `scripts/audit_conventions.py`. Phase 9 changed step 8: a refused token blocks a region (phase-9.md, "Gate script change").
 2. The Reconciliation report for the US sandbox, against the QBO screens.
 3. The assessment flow by hand: an invoice in QBO, an invoice in ERPNext, an edit of each.
-4. Each BLOCKED scenario (the US live check of phases 9 and 10) and each design choice in the phase reports.
+4. The US live check that was BLOCKED in phase 9, and each design choice in the phase reports.
 5. The `deep-app-audit` skill.
 6. The production Intuit app and its review by Intuit.
-7. A new US sandbox token (SPEC 14.1).

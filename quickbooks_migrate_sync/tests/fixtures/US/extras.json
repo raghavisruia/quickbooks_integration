@@ -2,7 +2,7 @@
  "scenario": "extras",
  "region": "US",
  "synthetic": false,
- "recorded_on": "2026-11-21 14:22:30",
+ "recorded_on": "2026-11-21 17:19:23",
  "interactions": [
   {
    "request": {
@@ -19,7 +19,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0235bd-372659c347b530e05738f855"
+     "intuit_tid": "1-6b025f32-2a8944264452e9570311273c"
     },
     "body": {
      "QueryResponse": {
@@ -238,7 +238,7 @@
       "startPosition": 1,
       "maxResults": 1
      },
-     "time": "2026-11-21T16:22:21.540-08:00"
+     "time": "2026-11-21T19:19:14.582-08:00"
     }
    }
   },
@@ -257,7 +257,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0235bd-07ea4c4709141ab113868a3c"
+     "intuit_tid": "1-6b025f32-5bdd55a524d60c565bed6838"
     },
     "body": {
      "QueryResponse": {
@@ -420,7 +420,7 @@
       "startPosition": 1,
       "maxResults": 2
      },
-     "time": "2026-11-21T16:22:21.955-08:00"
+     "time": "2026-11-21T19:19:15.062-08:00"
     }
    }
   },
@@ -439,7 +439,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0235be-47388a0509588a9b566cb124"
+     "intuit_tid": "1-6b025f33-3b32b92a69e0e9f551f2fa56"
     },
     "body": {
      "QueryResponse": {
@@ -525,7 +525,7 @@
       "startPosition": 1,
       "maxResults": 3
      },
-     "time": "2026-11-21T16:22:22.595-08:00"
+     "time": "2026-11-21T19:19:15.695-08:00"
     }
    }
   },
@@ -541,7 +541,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "text/plain",
-     "intuit_tid": "1-6b0235c0-0af735b62b16495b324bf0cb"
+     "intuit_tid": "1-6b025f35-6920406922df42146b03f6ef"
     },
     "body": "QMS-TEST attachment of the history invoice.\n"
    }
@@ -558,7 +558,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "image/png",
-     "intuit_tid": "1-6b0235c0-455ac3c91e5a89a3701453aa"
+     "intuit_tid": "1-6b025f35-6752e6c865ab8c5a406e70a8"
     },
     "body": null,
     "content_b64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
@@ -608,7 +608,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0235c0-24c3156b0dfa1f2a6ad13469"
+     "intuit_tid": "1-6b025f36-3d39b58e1a78f03072a8410e"
     },
     "body": {
      "Invoice": {
@@ -620,14 +620,14 @@
       "AllowOnlineAffirmPayment": false,
       "domain": "QBO",
       "sparse": false,
-      "Id": "619",
+      "Id": "723",
       "SyncToken": "0",
       "MetaData": {
-       "CreateTime": "2026-11-21T16:22:25-08:00",
+       "CreateTime": "2026-11-21T19:19:18-08:00",
        "LastModifiedByRef": {
         "value": "9341458749186934"
        },
-       "LastUpdatedTime": "2026-11-21T16:22:25-08:00"
+       "LastUpdatedTime": "2026-11-21T19:19:18-08:00"
       },
       "CustomField": [
        {
@@ -690,7 +690,7 @@
        "Long": "-122.4336537"
       },
       "ShipFromAddr": {
-       "Id": "276",
+       "Id": "316",
        "Line1": "123 Sierra Way",
        "Line2": "San Pablo, CA  87999"
       },
@@ -701,14 +701,14 @@
       "EmailStatus": "NotSet",
       "Balance": 25.0
      },
-     "time": "2026-11-21T16:22:24.975-08:00"
+     "time": "2026-11-21T19:19:18.266-08:00"
     }
    }
   },
   {
    "request": {
     "method": "GET",
-    "path": "v3/company/9341458749322711/invoice/619",
+    "path": "v3/company/9341458749322711/invoice/723",
     "query": {
      "minorversion": "75"
     },
@@ -719,7 +719,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0235c2-6a2f26bf770af9c912c784c0"
+     "intuit_tid": "1-6b025f37-2b669d0f2c3d43285b07488c"
     },
     "body": {
      "Invoice": {
@@ -731,14 +731,14 @@
       "AllowOnlineAffirmPayment": false,
       "domain": "QBO",
       "sparse": false,
-      "Id": "619",
+      "Id": "723",
       "SyncToken": "0",
       "MetaData": {
-       "CreateTime": "2026-11-21T16:22:25-08:00",
+       "CreateTime": "2026-11-21T19:19:18-08:00",
        "LastModifiedByRef": {
         "value": "9341458749186934"
        },
-       "LastUpdatedTime": "2026-11-21T16:22:25-08:00"
+       "LastUpdatedTime": "2026-11-21T19:19:18-08:00"
       },
       "CustomField": [
        {
@@ -801,7 +801,7 @@
        "Long": "-122.4336537"
       },
       "ShipFromAddr": {
-       "Id": "276",
+       "Id": "316",
        "Line1": "123 Sierra Way",
        "Line2": "San Pablo, CA  87999"
       },
@@ -812,7 +812,7 @@
       "EmailStatus": "NotSet",
       "Balance": 25.0
      },
-     "time": "2026-11-21T16:22:26.308-08:00"
+     "time": "2026-11-21T19:19:19.594-08:00"
     }
    }
   },
@@ -823,37 +823,37 @@
     "query": {
      "minorversion": "75"
     },
-    "body_hash": null,
+    "body_hash": "d1c315f050a9001b983e5a1dc18e30f15454203b690d3bf36914872bbe18b1a3",
     "body": null
    },
    "response": {
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0235c2-094844f55ec9e36d4d2baf17"
+     "intuit_tid": "1-6b025f37-40e7bbec2c5ce44f2c13c3ac"
     },
     "body": {
      "AttachableResponse": [
       {
        "Attachable": {
         "FileName": "qms-test-outbound.txt",
-        "FileAccessUri": "/v3/company/9341458749322711/download/1000000022",
-        "TempDownloadUri": "https://financialdocument.platform.intuit.com/v2/no-user-cred/documents/d15d620b-24f8-4358-846c-2a9c16458a61/sources/1",
+        "FileAccessUri": "/v3/company/9341458749322711/download/1000000002",
+        "TempDownloadUri": "https://financialdocument.platform.intuit.com/v2/no-user-cred/documents/80392954-ce70-425e-ae6c-51fd0cda8756/sources/1",
         "Size": 28,
         "ContentType": "text/plain",
-        "documentId": "d15d620b-24f8-4358-846c-2a9c16458a61",
+        "documentId": "80392954-ce70-425e-ae6c-51fd0cda8756",
         "domain": "QBO",
         "sparse": false,
-        "Id": "1000000022",
+        "Id": "1000000002",
         "SyncToken": "0",
         "MetaData": {
-         "CreateTime": "2026-11-21T16:22:28.000-08:00",
-         "LastUpdatedTime": "2026-11-21T16:22:28.000-08:00"
+         "CreateTime": "2026-11-21T19:19:21.000-08:00",
+         "LastUpdatedTime": "2026-11-21T19:19:21.000-08:00"
         },
         "AttachableRef": [
          {
           "EntityRef": {
-           "value": "619",
+           "value": "723",
            "type": "Invoice"
           },
           "IncludeOnSend": false
@@ -862,14 +862,14 @@
        }
       }
      ],
-     "time": "2026-11-21T16:22:26.847-08:00"
+     "time": "2026-11-21T19:19:20.156-08:00"
     }
    }
   },
   {
    "request": {
     "method": "GET",
-    "path": "v3/company/9341458749322711/attachable/1000000022",
+    "path": "v3/company/9341458749322711/attachable/1000000002",
     "query": {
      "minorversion": "75"
     },
@@ -880,35 +880,35 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0235c4-267c556b41c21a6706fd098b"
+     "intuit_tid": "1-6b025f39-4f92d81d7fe644852c8b045e"
     },
     "body": {
      "Attachable": {
       "FileName": "qms-test-outbound.txt",
-      "FileAccessUri": "/v3/company/9341458749322711/download/1000000022",
-      "TempDownloadUri": "https://financialdocument.platform.intuit.com/v2/no-user-cred/documents/d15d620b-24f8-4358-846c-2a9c16458a61/sources/1",
+      "FileAccessUri": "/v3/company/9341458749322711/download/1000000002",
+      "TempDownloadUri": "https://financialdocument.platform.intuit.com/v2/no-user-cred/documents/80392954-ce70-425e-ae6c-51fd0cda8756/sources/1",
       "Size": 28,
       "ContentType": "text/plain",
-      "documentId": "d15d620b-24f8-4358-846c-2a9c16458a61",
+      "documentId": "80392954-ce70-425e-ae6c-51fd0cda8756",
       "domain": "QBO",
       "sparse": false,
-      "Id": "1000000022",
+      "Id": "1000000002",
       "SyncToken": "0",
       "MetaData": {
-       "CreateTime": "2026-11-21T16:22:28-08:00",
-       "LastUpdatedTime": "2026-11-21T16:22:28-08:00"
+       "CreateTime": "2026-11-21T19:19:21-08:00",
+       "LastUpdatedTime": "2026-11-21T19:19:21-08:00"
       },
       "AttachableRef": [
        {
         "EntityRef": {
-         "value": "619",
+         "value": "723",
          "type": "Invoice"
         },
         "IncludeOnSend": false
        }
       ]
      },
-     "time": "2026-11-21T16:22:28.242-08:00"
+     "time": "2026-11-21T19:19:21.531-08:00"
     }
    }
   },
@@ -920,9 +920,9 @@
      "operation": "delete",
      "minorversion": "75"
     },
-    "body_hash": "3c1e98cecd9dca605098a1117ae82c19e9e06296ad638674f7cbfd246ac3565a",
+    "body_hash": "e25b43e6e69f82460333e428b4e6c284c9e1fbe3763d004044dfa08cef29b989",
     "body": {
-     "Id": "1000000022",
+     "Id": "1000000002",
      "SyncToken": "0"
     }
    },
@@ -930,16 +930,16 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0235c4-3551036e4ed3c19b246d6189"
+     "intuit_tid": "1-6b025f39-20a5a12d751ab5fe23067daf"
     },
     "body": {
      "Attachable": {
       "domain": "QBO",
       "status": "Deleted",
       "sparse": false,
-      "Id": "1000000022"
+      "Id": "1000000002"
      },
-     "time": "2026-11-21T16:22:29.388-08:00"
+     "time": "2026-11-21T19:19:22.625-08:00"
     }
    }
   },
@@ -951,9 +951,9 @@
      "operation": "delete",
      "minorversion": "75"
     },
-    "body_hash": "d3408c9e5838b31350c4285b421aff0cd31b01905d5594179d063c959e8d00f9",
+    "body_hash": "8eec04f151d4afb8040c5845b85f10dd7b592e7d04cb434e1f3e808611dd4881",
     "body": {
-     "Id": "619",
+     "Id": "723",
      "SyncToken": "0"
     }
    },
@@ -961,15 +961,15 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0235c5-4f347f81422b0d1b18aa0262"
+     "intuit_tid": "1-6b025f3a-3f8c97211c3ebc28109c7c2c"
     },
     "body": {
      "Invoice": {
       "domain": "QBO",
       "status": "Deleted",
-      "Id": "619"
+      "Id": "723"
      },
-     "time": "2026-11-21T16:22:29.754-08:00"
+     "time": "2026-11-21T19:19:23.040-08:00"
     }
    }
   }

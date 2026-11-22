@@ -1,6 +1,6 @@
 """Phase 9 in two-way sync: the push of an attachment, and the Field Map (P9-S05 to P9-S08).
 
-The recorded `extras` fixture holds the invoice QMS-X01 (ID 619) with the value of legacy custom
+The recorded `extras` fixture holds the invoice QMS-X01 with the value of legacy custom
 field 1, and the upload of a file to it (tests/extras_scenario.py).
 """
 
@@ -17,8 +17,6 @@ from quickbooks_migrate_sync.tests.extras_scenario import CUSTOM_VALUE, OUTBOUND
 from quickbooks_migrate_sync.tests.outbound_case import OutboundTestCase
 from quickbooks_migrate_sync.tests.replay import load_fixture
 
-X01 = "619"
-
 
 def recorded(method: str, path_end: str, part: str = "response") -> dict:
 	for interaction in load_fixture("US", "extras")["interactions"]:
@@ -26,6 +24,10 @@ def recorded(method: str, path_end: str, part: str = "response") -> dict:
 		if request["method"] == method and request["path"].endswith(path_end):
 			return interaction[part]["body"]
 	raise AssertionError(f"No recorded {method} {path_end}")
+
+
+# The ID of QMS-X01 in the recording: each recording makes the invoice again (tests/extras_scenario.py).
+X01 = recorded("POST", "/invoice")["Invoice"]["Id"]
 
 
 class TestFieldMapSync(OutboundTestCase):
@@ -65,7 +67,7 @@ class TestFieldMapSync(OutboundTestCase):
 		enqueue.assert_called_once_with(file.name, self.connection.name)
 		self.assertEqual(attachments_out.push_file(file.name, self.connection.name), "Synced")
 		upload = next(r for r in self.realm.requests if r.path.endswith("/upload"))
-		self.assertIn(b'"value": "619"', upload.body)
+		self.assertIn(f'"value": "{X01}"'.encode(), upload.body)
 		self.assertIn(OUTBOUND_FILE[2], upload.body)
 		made = recorded("POST", "/upload")["AttachableResponse"][0]["Attachable"]
 		row = self.row("Attachable", made["Id"])

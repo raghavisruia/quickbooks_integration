@@ -2,7 +2,7 @@
  "scenario": "cdc_recent",
  "region": "GB",
  "synthetic": false,
- "recorded_on": "2026-11-21 16:38:25",
+ "recorded_on": "2026-11-21 17:19:40",
  "interactions": [
   {
    "request": {
@@ -10,7 +10,7 @@
     "path": "v3/company/9341458749259448/cdc",
     "query": {
      "entities": "Account,Term,Class,Department,CustomerType,Employee,PaymentMethod,Customer,Vendor,Item,Estimate,PurchaseOrder,Bill,VendorCredit,Purchase,Invoice,SalesReceipt,CreditMemo,RefundReceipt,JournalEntry,InventoryAdjustment,Payment,BillPayment,Transfer,CreditCardPayment,Deposit",
-     "changedSince": "2026-11-20T16:38:22-10:00",
+     "changedSince": "2026-11-20T17:19:38-10:00",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -20,7 +20,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0255a0-4aa11dbd22daedfd28d456f8"
+     "intuit_tid": "1-6b025f4b-2c1b27a35279f9990ee55a7c"
     },
     "body": {
      "CDCResponse": [
@@ -1679,11 +1679,419 @@
            "EmailStatus": "NotSet",
            "Balance": 0,
            "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "199",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T18:38:28-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458749310153"
+            },
+            "LastUpdatedTime": "2026-11-21T18:38:29-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121163825",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "GBP",
+            "name": "British Pound Sterling"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "44",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "3"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "4"
+               },
+               "PercentBased": true,
+               "TaxPercent": 20,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "Windsor",
+            "City": "Berks",
+            "PostalCode": "SL3 6BW.",
+            "Lat": "51.5080623",
+            "Long": "-0.5417373"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "85",
+            "Line1": "2500 Garcia Ave",
+            "Line2": "SomeCity",
+            "Line3": "LO",
+            "Line4": "CR2 6XH"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "200",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T18:49:02-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458749310153"
+            },
+            "LastUpdatedTime": "2026-11-21T18:49:03-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121164859",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "GBP",
+            "name": "British Pound Sterling"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "44",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "3"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "4"
+               },
+               "PercentBased": true,
+               "TaxPercent": 20,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "Windsor",
+            "City": "Berks",
+            "PostalCode": "SL3 6BW.",
+            "Lat": "51.5080623",
+            "Long": "-0.5417373"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "86",
+            "Line1": "2500 Garcia Ave",
+            "Line2": "SomeCity",
+            "Line3": "LO",
+            "Line4": "CR2 6XH"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "201",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T18:57:46-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458749310153"
+            },
+            "LastUpdatedTime": "2026-11-21T18:57:47-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121165743",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "GBP",
+            "name": "British Pound Sterling"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "44",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "3"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "4"
+               },
+               "PercentBased": true,
+               "TaxPercent": 20,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "Windsor",
+            "City": "Berks",
+            "PostalCode": "SL3 6BW.",
+            "Lat": "51.5080623",
+            "Long": "-0.5417373"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "87",
+            "Line1": "2500 Garcia Ave",
+            "Line2": "SomeCity",
+            "Line3": "LO",
+            "Line4": "CR2 6XH"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "202",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T19:10:32-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458749310153"
+            },
+            "LastUpdatedTime": "2026-11-21T19:10:33-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121171029",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "GBP",
+            "name": "British Pound Sterling"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "44",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "3"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "4"
+               },
+               "PercentBased": true,
+               "TaxPercent": 20,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "Windsor",
+            "City": "Berks",
+            "PostalCode": "SL3 6BW.",
+            "Lat": "51.5080623",
+            "Long": "-0.5417373"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "88",
+            "Line1": "2500 Garcia Ave",
+            "Line2": "SomeCity",
+            "Line3": "LO",
+            "Line4": "CR2 6XH"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
           }
          ],
          "startPosition": 1,
-         "maxResults": 16,
-         "totalCount": 16
+         "maxResults": 20,
+         "totalCount": 20
         },
         {},
         {
@@ -1731,7 +2139,7 @@
            "SyncToken": "0",
            "MetaData": {
             "CreateTime": "2026-03-17T10:05:26-07:00",
-            "LastUpdatedTime": "2026-11-21T18:19:48-08:00"
+            "LastUpdatedTime": "2026-11-21T19:10:33-08:00"
            }
           },
           {
@@ -1754,7 +2162,7 @@
            "SyncToken": "0",
            "MetaData": {
             "CreateTime": "2026-03-13T15:12:42-07:00",
-            "LastUpdatedTime": "2026-11-21T18:19:48-08:00"
+            "LastUpdatedTime": "2026-11-21T19:10:33-08:00"
            }
           }
          ],
@@ -1819,7 +2227,7 @@
            "SyncToken": "0",
            "MetaData": {
             "CreateTime": "2026-03-17T07:21:57-07:00",
-            "LastUpdatedTime": "2026-11-21T18:19:48-08:00"
+            "LastUpdatedTime": "2026-11-21T19:10:33-08:00"
            },
            "GivenName": "Adwin",
            "FamilyName": "Ko",
@@ -1844,7 +2252,7 @@
        ]
       }
      ],
-     "time": "2026-11-21T18:38:24.930-08:00"
+     "time": "2026-11-21T19:19:40.583-08:00"
     }
    }
   }

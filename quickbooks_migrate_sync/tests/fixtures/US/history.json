@@ -2,2018 +2,2283 @@
  "scenario": "history",
  "region": "US",
  "synthetic": false,
- "recorded_on": "2026-11-21 14:07:16",
+ "recorded_on": "2026-11-21 17:17:52",
  "interactions": [
   {
    "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
+    "method": "POST",
+    "path": "v3/company/9341458749322711/batch",
     "query": {
-     "query": "select * from Estimate where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b023228-339824714e1ba8dd233dc30d"
-    },
+    "body_hash": "07e5d17142e36b78ea8efd08632824001f1a3f5f82cc10712df74807efcc24c6",
     "body": {
-     "QueryResponse": {
-      "Estimate": [
-       {
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "152",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:15-08:00",
-         "LastUpdatedTime": "2026-11-21T05:10:15-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "QMS-H08",
-        "TxnDate": "2026-11-09",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H08",
-        "TxnStatus": "Pending",
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Amount": 60.0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "2",
-            "name": "Hours"
-           },
-           "UnitPrice": 30,
-           "Qty": 2,
-           "ItemAccountRef": {
-            "value": "1",
-            "name": "Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 60.0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 0
-        },
-        "CustomerRef": {
-         "value": "6",
-         "name": "Dylan Sollfrank"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "101",
-         "Line1": "123 Sierra Way",
-         "Line2": "San Pablo, CA  87999"
-        },
-        "TotalAmt": 60.0,
-        "ApplyTaxAfterDiscount": false,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet"
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 1
-     },
-     "time": "2026-11-21T16:07:04.455-08:00"
+     "BatchItemRequest": [
+      {
+       "bId": "0",
+       "Query": "select * from Estimate where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "1",
+       "Query": "select * from PurchaseOrder where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "2",
+       "Query": "select * from Bill where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "3",
+       "Query": "select * from VendorCredit where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "4",
+       "Query": "select * from Purchase where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "5",
+       "Query": "select * from Invoice where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "6",
+       "Query": "select * from SalesReceipt where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "7",
+       "Query": "select * from CreditMemo where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "8",
+       "Query": "select * from RefundReceipt where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "9",
+       "Query": "select * from JournalEntry where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "10",
+       "Query": "select * from Payment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "11",
+       "Query": "select * from BillPayment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "12",
+       "Query": "select * from Transfer where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "13",
+       "Query": "select * from CreditCardPayment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "14",
+       "Query": "select * from Deposit where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      }
+     ]
     }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
-    "query": {
-     "query": "select * from PurchaseOrder where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
    },
    "response": {
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b023228-74df960c5db93c1728ff1057"
+     "intuit_tid": "1-6b025edb-6c571a214f7aa28a307713a0"
     },
     "body": {
-     "QueryResponse": {
-      "PurchaseOrder": [
-       {
-        "EmailStatus": "NotSet",
-        "POStatus": "Open",
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "158",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:23-08:00",
-         "LastModifiedByRef": {
-          "value": "9341458749186934"
-         },
-         "LastUpdatedTime": "2026-11-21T05:10:23-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "QMS-H14",
-        "TxnDate": "2026-11-13",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H14",
-        "LinkedTxn": [],
-        "Line": [
+     "BatchItemResponse": [
+      {
+       "QueryResponse": {
+        "Estimate": [
          {
-          "Id": "1",
-          "LineNum": 1,
-          "Amount": 50.0,
-          "DetailType": "ItemBasedExpenseLineDetail",
-          "ItemBasedExpenseLineDetail": {
-           "BillableStatus": "NotBillable",
-           "ItemRef": {
-            "value": "11",
-            "name": "Pump"
-           },
-           "UnitPrice": 10,
-           "Qty": 5,
-           "TaxCodeRef": {
-            "value": "NON"
-           }
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "152",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:15-08:00",
+           "LastUpdatedTime": "2026-11-21T05:10:15-08:00"
           },
-          "CustomExtensions": []
-         }
-        ],
-        "VendorRef": {
-         "value": "41",
-         "name": "Hicks Hardware"
-        },
-        "APAccountRef": {
-         "value": "33",
-         "name": "Accounts Payable (A/P)"
-        },
-        "TotalAmt": 50.0
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 1,
-      "totalCount": 1
-     },
-     "time": "2026-11-21T16:07:05.025-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
-    "query": {
-     "query": "select * from Bill where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b023229-5d3265236c69ddd310056e2a"
-    },
-    "body": {
-     "QueryResponse": {
-      "Bill": [
-       {
-        "DueDate": "2026-12-10",
-        "VendorAddr": {
-         "Id": "37",
-         "Line1": "42 Main St.",
-         "City": "Middlefield",
-         "CountrySubDivisionCode": "CA",
-         "PostalCode": "94303",
-         "Lat": "37.445013",
-         "Long": "-122.1391443"
-        },
-        "Balance": 0,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "153",
-        "SyncToken": "1",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:17-08:00",
-         "LastModifiedByRef": {
-          "value": "9341458749186934"
-         },
-         "LastUpdatedTime": "2026-11-21T05:10:19-08:00"
-        },
-        "DocNumber": "QMS-H09",
-        "TxnDate": "2026-11-10",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H09",
-        "LinkedTxn": [
-         {
-          "TxnId": "155",
-          "TxnType": "BillPaymentCheck"
-         }
-        ],
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Amount": 100.0,
-          "LinkedTxn": [],
-          "DetailType": "ItemBasedExpenseLineDetail",
-          "ItemBasedExpenseLineDetail": {
-           "BillableStatus": "NotBillable",
-           "ItemRef": {
-            "value": "11",
-            "name": "Pump"
-           },
-           "UnitPrice": 10,
-           "Qty": 10,
-           "TaxCodeRef": {
-            "value": "NON"
-           }
+          "CustomField": [],
+          "DocNumber": "QMS-H08",
+          "TxnDate": "2026-11-09",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
           },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "2",
-          "LineNum": 2,
-          "Description": "QMS-TEST office supplies",
-          "Amount": 20.0,
-          "LinkedTxn": [],
-          "DetailType": "AccountBasedExpenseLineDetail",
-          "AccountBasedExpenseLineDetail": {
-           "AccountRef": {
-            "value": "15",
-            "name": "Office Expenses"
-           },
-           "BillableStatus": "NotBillable",
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         }
-        ],
-        "VendorRef": {
-         "value": "41",
-         "name": "Hicks Hardware"
-        },
-        "APAccountRef": {
-         "value": "33",
-         "name": "Accounts Payable (A/P)"
-        },
-        "TotalAmt": 120.0
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 1,
-      "totalCount": 1
-     },
-     "time": "2026-11-21T16:07:05.604-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
-    "query": {
-     "query": "select * from VendorCredit where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b02322a-4e7bfab41701aeae4c22ec50"
-    },
-    "body": {
-     "QueryResponse": {
-      "VendorCredit": [
-       {
-        "VendorAddr": {
-         "Id": "37",
-         "Line1": "42 Main St.",
-         "City": "Middlefield",
-         "CountrySubDivisionCode": "CA",
-         "PostalCode": "94303",
-         "Lat": "37.445013",
-         "Long": "-122.1391443"
-        },
-        "Balance": 0,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "154",
-        "SyncToken": "1",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:18-08:00",
-         "LastUpdatedTime": "2026-11-21T05:10:19-08:00"
-        },
-        "DocNumber": "QMS-H10",
-        "TxnDate": "2026-11-11",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H10",
-        "LinkedTxn": [
-         {
-          "TxnId": "155",
-          "TxnType": "BillPayment"
-         }
-        ],
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Description": "QMS-TEST returned supplies",
-          "Amount": 5.0,
-          "DetailType": "AccountBasedExpenseLineDetail",
-          "AccountBasedExpenseLineDetail": {
-           "AccountRef": {
-            "value": "15",
-            "name": "Office Expenses"
-           },
-           "BillableStatus": "NotBillable",
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         }
-        ],
-        "VendorRef": {
-         "value": "41",
-         "name": "Hicks Hardware"
-        },
-        "APAccountRef": {
-         "value": "33",
-         "name": "Accounts Payable (A/P)"
-        },
-        "TotalAmt": 5.0
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 1,
-      "totalCount": 1
-     },
-     "time": "2026-11-21T16:07:06.214-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
-    "query": {
-     "query": "select * from Purchase where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b02322a-29f1808317a0ac8f3f7f990a"
-    },
-    "body": {
-     "QueryResponse": {
-      "Purchase": [
-       {
-        "AccountRef": {
-         "value": "35",
-         "name": "Checking"
-        },
-        "PaymentType": "Cash",
-        "TotalAmt": 15.0,
-        "PurchaseEx": {
-         "any": [
-          {
-           "name": "{http://schema.intuit.com/finance/v3}NameValue",
-           "declaredType": "com.intuit.schema.finance.v3.NameValue",
-           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-           "value": {
-            "Name": "TxnType",
-            "Value": "54"
-           },
-           "nil": false,
-           "globalScope": true,
-           "typeSubstituted": false
-          }
-         ]
-        },
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "157",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:22-08:00",
-         "LastUpdatedTime": "2026-11-21T05:10:22-08:00"
-        },
-        "TxnDate": "2026-11-12",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H13",
-        "Line": [
-         {
-          "Id": "1",
-          "Description": "QMS-TEST cash purchase",
-          "Amount": 15.0,
-          "DetailType": "AccountBasedExpenseLineDetail",
-          "AccountBasedExpenseLineDetail": {
-           "AccountRef": {
-            "value": "15",
-            "name": "Office Expenses"
-           },
-           "BillableStatus": "NotBillable",
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         }
-        ]
-       },
-       {
-        "AccountRef": {
-         "value": "41",
-         "name": "Mastercard"
-        },
-        "PaymentType": "CreditCard",
-        "EntityRef": {
-         "value": "33",
-         "name": "Chin's Gas and Oil",
-         "type": "Vendor"
-        },
-        "Credit": false,
-        "TotalAmt": 10.0,
-        "PurchaseEx": {
-         "any": [
-          {
-           "name": "{http://schema.intuit.com/finance/v3}NameValue",
-           "declaredType": "com.intuit.schema.finance.v3.NameValue",
-           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-           "value": {
-            "Name": "TxnType",
-            "Value": "54"
-           },
-           "nil": false,
-           "globalScope": true,
-           "typeSubstituted": false
-          }
-         ]
-        },
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "156",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:20-08:00",
-         "LastUpdatedTime": "2026-11-21T05:10:20-08:00"
-        },
-        "DocNumber": "QMS-H12",
-        "TxnDate": "2026-11-12",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H12",
-        "Line": [
-         {
-          "Id": "1",
-          "Amount": 10.0,
-          "DetailType": "ItemBasedExpenseLineDetail",
-          "ItemBasedExpenseLineDetail": {
-           "BillableStatus": "NotBillable",
-           "ItemRef": {
-            "value": "11",
-            "name": "Pump"
-           },
-           "UnitPrice": 10,
-           "Qty": 1,
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         }
-        ]
-       },
-       {
-        "AccountRef": {
-         "value": "41",
-         "name": "Mastercard"
-        },
-        "PaymentType": "CreditCard",
-        "Credit": false,
-        "TotalAmt": 34.0,
-        "PurchaseEx": {
-         "any": [
-          {
-           "name": "{http://schema.intuit.com/finance/v3}NameValue",
-           "declaredType": "com.intuit.schema.finance.v3.NameValue",
-           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-           "value": {
-            "Name": "TxnType",
-            "Value": "1"
-           },
-           "nil": false,
-           "globalScope": true,
-           "typeSubstituted": false
-          }
-         ]
-        },
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "144",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-19T14:04:25-08:00",
-         "LastUpdatedTime": "2026-11-19T14:04:25-08:00"
-        },
-        "TxnDate": "2026-11-19",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "Line": [
-         {
-          "Id": "1",
-          "Amount": 34.0,
-          "DetailType": "AccountBasedExpenseLineDetail",
-          "AccountBasedExpenseLineDetail": {
-           "AccountRef": {
-            "value": "55",
-            "name": "Automobile"
-           },
-           "BillableStatus": "NotBillable",
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          }
-         }
-        ]
-       },
-       {
-        "AccountRef": {
-         "value": "41",
-         "name": "Mastercard"
-        },
-        "PaymentType": "CreditCard",
-        "EntityRef": {
-         "value": "57",
-         "name": "Squeaky Kleen Car Wash",
-         "type": "Vendor"
-        },
-        "Credit": false,
-        "TotalAmt": 19.99,
-        "PurchaseEx": {
-         "any": [
-          {
-           "name": "{http://schema.intuit.com/finance/v3}NameValue",
-           "declaredType": "com.intuit.schema.finance.v3.NameValue",
-           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-           "value": {
-            "Name": "TxnType",
-            "Value": "1"
-           },
-           "nil": false,
-           "globalScope": true,
-           "typeSubstituted": false
-          }
-         ]
-        },
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "142",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-08T14:37:54-08:00",
-         "LastUpdatedTime": "2026-11-08T14:37:54-08:00"
-        },
-        "TxnDate": "2026-11-06",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "Line": [
-         {
-          "Id": "1",
-          "Amount": 19.99,
-          "DetailType": "AccountBasedExpenseLineDetail",
-          "AccountBasedExpenseLineDetail": {
-           "AccountRef": {
-            "value": "55",
-            "name": "Automobile"
-           },
-           "BillableStatus": "NotBillable",
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          }
-         }
-        ]
-       },
-       {
-        "AccountRef": {
-         "value": "41",
-         "name": "Mastercard"
-        },
-        "PaymentType": "CreditCard",
-        "Credit": true,
-        "TotalAmt": 900.0,
-        "PurchaseEx": {
-         "any": [
-          {
-           "name": "{http://schema.intuit.com/finance/v3}NameValue",
-           "declaredType": "com.intuit.schema.finance.v3.NameValue",
-           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-           "value": {
-            "Name": "TxnType",
-            "Value": "11"
-           },
-           "nil": false,
-           "globalScope": true,
-           "typeSubstituted": false
-          }
-         ]
-        },
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "139",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-08T14:35:37-08:00",
-         "LastUpdatedTime": "2026-11-08T14:35:37-08:00"
-        },
-        "TxnDate": "2026-11-08",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "Monthly Payment",
-        "Line": [
-         {
-          "Id": "1",
-          "Amount": 900.0,
-          "DetailType": "AccountBasedExpenseLineDetail",
-          "AccountBasedExpenseLineDetail": {
-           "AccountRef": {
-            "value": "35",
-            "name": "Checking"
-           },
-           "BillableStatus": "NotBillable",
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         }
-        ]
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 5
-     },
-     "time": "2026-11-21T16:07:06.833-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
-    "query": {
-     "query": "select * from Invoice where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b02322b-20ee80c4698a5bb13b922760"
-    },
-    "body": {
-     "QueryResponse": {
-      "Invoice": [
-       {
-        "AllowIPNPayment": false,
-        "AllowOnlinePayment": true,
-        "AllowOnlineCreditCardPayment": true,
-        "AllowOnlineACHPayment": true,
-        "AllowOnlinePayPalPayment": false,
-        "AllowOnlineAffirmPayment": false,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "417",
-        "SyncToken": "1",
-        "MetaData": {
-         "CreateTime": "2026-11-21T12:59:50-08:00",
-         "LastModifiedByRef": {
-          "value": "9341458749186934"
-         },
-         "LastUpdatedTime": "2026-11-21T13:00:00-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "ACC-SINV-2026-00108",
-        "TxnDate": "2026-11-21",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "Voided - QMS-TEST-SCREEN",
-        "LinkedTxn": [],
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Description": "Hours",
-          "Amount": 0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "2",
-            "name": "Hours"
-           },
-           "Qty": 0,
-           "ItemAccountRef": {
-            "value": "1",
-            "name": "Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 0
-        },
-        "CustomerRef": {
-         "value": "3",
-         "name": "Cool Cars"
-        },
-        "BillAddr": {
-         "Id": "4",
-         "Line1": "65 Ocean Dr.",
-         "City": "Half Moon Bay",
-         "CountrySubDivisionCode": "CA",
-         "PostalCode": "94213",
-         "Lat": "37.4300318",
-         "Long": "-122.4336537"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "202",
-         "Line1": "123 Sierra Way",
-         "Line2": "San Pablo, CA  87999"
-        },
-        "DueDate": "2026-11-21",
-        "TotalAmt": 0,
-        "ApplyTaxAfterDiscount": false,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet",
-        "Balance": 0
-       },
-       {
-        "AllowIPNPayment": false,
-        "AllowOnlinePayment": true,
-        "AllowOnlineCreditCardPayment": true,
-        "AllowOnlineACHPayment": true,
-        "AllowOnlinePayPalPayment": false,
-        "AllowOnlineAffirmPayment": false,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "391",
-        "SyncToken": "1",
-        "MetaData": {
-         "CreateTime": "2026-11-21T12:38:35-08:00",
-         "LastModifiedByRef": {
-          "value": "9341458749186934"
-         },
-         "LastUpdatedTime": "2026-11-21T12:38:44-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "ACC-SINV-2026-00107",
-        "TxnDate": "2026-11-21",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "Voided - QMS-TEST-SCREEN",
-        "LinkedTxn": [],
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Description": "Hours",
-          "Amount": 0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "2",
-            "name": "Hours"
-           },
-           "Qty": 0,
-           "ItemAccountRef": {
-            "value": "1",
-            "name": "Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 0
-        },
-        "CustomerRef": {
-         "value": "3",
-         "name": "Cool Cars"
-        },
-        "BillAddr": {
-         "Id": "4",
-         "Line1": "65 Ocean Dr.",
-         "City": "Half Moon Bay",
-         "CountrySubDivisionCode": "CA",
-         "PostalCode": "94213",
-         "Lat": "37.4300318",
-         "Long": "-122.4336537"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "192",
-         "Line1": "123 Sierra Way",
-         "Line2": "San Pablo, CA  87999"
-        },
-        "DueDate": "2026-11-21",
-        "TotalAmt": 0,
-        "ApplyTaxAfterDiscount": false,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet",
-        "Balance": 0
-       },
-       {
-        "AllowIPNPayment": false,
-        "AllowOnlinePayment": true,
-        "AllowOnlineCreditCardPayment": true,
-        "AllowOnlineACHPayment": true,
-        "AllowOnlinePayPalPayment": false,
-        "AllowOnlineAffirmPayment": false,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "365",
-        "SyncToken": "1",
-        "MetaData": {
-         "CreateTime": "2026-11-21T12:09:02-08:00",
-         "LastModifiedByRef": {
-          "value": "9341458749186934"
-         },
-         "LastUpdatedTime": "2026-11-21T12:09:12-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "ACC-SINV-2026-00106",
-        "TxnDate": "2026-11-21",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "Voided - QMS-TEST-SCREEN",
-        "LinkedTxn": [],
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Description": "Hours",
-          "Amount": 0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "2",
-            "name": "Hours"
-           },
-           "Qty": 0,
-           "ItemAccountRef": {
-            "value": "1",
-            "name": "Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 0
-        },
-        "CustomerRef": {
-         "value": "3",
-         "name": "Cool Cars"
-        },
-        "BillAddr": {
-         "Id": "4",
-         "Line1": "65 Ocean Dr.",
-         "City": "Half Moon Bay",
-         "CountrySubDivisionCode": "CA",
-         "PostalCode": "94213",
-         "Lat": "37.4300318",
-         "Long": "-122.4336537"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "182",
-         "Line1": "123 Sierra Way",
-         "Line2": "San Pablo, CA  87999"
-        },
-        "DueDate": "2026-11-21",
-        "TotalAmt": 0,
-        "ApplyTaxAfterDiscount": false,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet",
-        "Balance": 0
-       },
-       {
-        "AllowIPNPayment": false,
-        "AllowOnlinePayment": true,
-        "AllowOnlineCreditCardPayment": true,
-        "AllowOnlineACHPayment": true,
-        "AllowOnlinePayPalPayment": false,
-        "AllowOnlineAffirmPayment": false,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "364",
-        "SyncToken": "1",
-        "MetaData": {
-         "CreateTime": "2026-11-21T12:07:55-08:00",
-         "LastModifiedByRef": {
-          "value": "9341458749186934"
-         },
-         "LastUpdatedTime": "2026-11-21T12:08:07-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "ACC-SINV-2026-00105",
-        "TxnDate": "2026-11-21",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "Voided - QMS-TEST-SCREEN",
-        "LinkedTxn": [],
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Description": "Hours",
-          "Amount": 0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "2",
-            "name": "Hours"
-           },
-           "Qty": 0,
-           "ItemAccountRef": {
-            "value": "1",
-            "name": "Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 0
-        },
-        "CustomerRef": {
-         "value": "3",
-         "name": "Cool Cars"
-        },
-        "BillAddr": {
-         "Id": "4",
-         "Line1": "65 Ocean Dr.",
-         "City": "Half Moon Bay",
-         "CountrySubDivisionCode": "CA",
-         "PostalCode": "94213",
-         "Lat": "37.4300318",
-         "Long": "-122.4336537"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "181",
-         "Line1": "123 Sierra Way",
-         "Line2": "San Pablo, CA  87999"
-        },
-        "DueDate": "2026-11-21",
-        "TotalAmt": 0,
-        "ApplyTaxAfterDiscount": false,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet",
-        "Balance": 0
-       },
-       {
-        "AllowIPNPayment": false,
-        "AllowOnlinePayment": true,
-        "AllowOnlineCreditCardPayment": true,
-        "AllowOnlineACHPayment": true,
-        "AllowOnlinePayPalPayment": false,
-        "AllowOnlineAffirmPayment": false,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "278",
-        "SyncToken": "1",
-        "MetaData": {
-         "CreateTime": "2026-11-21T11:21:24-08:00",
-         "LastModifiedByRef": {
-          "value": "9341458749186934"
-         },
-         "LastUpdatedTime": "2026-11-21T11:21:34-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "ACC-SINV-2026-00104",
-        "TxnDate": "2026-11-21",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "Voided - QMS-TEST-SCREEN",
-        "LinkedTxn": [],
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Description": "Hours",
-          "Amount": 0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "2",
-            "name": "Hours"
-           },
-           "Qty": 0,
-           "ItemAccountRef": {
-            "value": "1",
-            "name": "Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 0
-        },
-        "CustomerRef": {
-         "value": "3",
-         "name": "Cool Cars"
-        },
-        "BillAddr": {
-         "Id": "4",
-         "Line1": "65 Ocean Dr.",
-         "City": "Half Moon Bay",
-         "CountrySubDivisionCode": "CA",
-         "PostalCode": "94213",
-         "Lat": "37.4300318",
-         "Long": "-122.4336537"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "147",
-         "Line1": "123 Sierra Way",
-         "Line2": "San Pablo, CA  87999"
-        },
-        "DueDate": "2026-11-21",
-        "TotalAmt": 0,
-        "ApplyTaxAfterDiscount": false,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet",
-        "Balance": 0
-       },
-       {
-        "AllowIPNPayment": false,
-        "AllowOnlinePayment": true,
-        "AllowOnlineCreditCardPayment": true,
-        "AllowOnlineACHPayment": true,
-        "AllowOnlinePayPalPayment": false,
-        "AllowOnlineAffirmPayment": false,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "277",
-        "SyncToken": "1",
-        "MetaData": {
-         "CreateTime": "2026-11-21T11:19:14-08:00",
-         "LastModifiedByRef": {
-          "value": "9341458749186934"
-         },
-         "LastUpdatedTime": "2026-11-21T11:20:45-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "ACC-SINV-2026-00103",
-        "TxnDate": "2026-11-21",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "Voided - QMS-TEST-SCREEN",
-        "LinkedTxn": [],
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Description": "Hours",
-          "Amount": 0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "2",
-            "name": "Hours"
-           },
-           "Qty": 0,
-           "ItemAccountRef": {
-            "value": "1",
-            "name": "Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 0
-        },
-        "CustomerRef": {
-         "value": "3",
-         "name": "Cool Cars"
-        },
-        "BillAddr": {
-         "Id": "4",
-         "Line1": "65 Ocean Dr.",
-         "City": "Half Moon Bay",
-         "CountrySubDivisionCode": "CA",
-         "PostalCode": "94213",
-         "Lat": "37.4300318",
-         "Long": "-122.4336537"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "146",
-         "Line1": "123 Sierra Way",
-         "Line2": "San Pablo, CA  87999"
-        },
-        "DueDate": "2026-11-21",
-        "TotalAmt": 0,
-        "ApplyTaxAfterDiscount": false,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet",
-        "Balance": 0
-       },
-       {
-        "AllowIPNPayment": false,
-        "AllowOnlinePayment": true,
-        "AllowOnlineCreditCardPayment": true,
-        "AllowOnlineACHPayment": true,
-        "AllowOnlinePayPalPayment": false,
-        "AllowOnlineAffirmPayment": false,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "164",
-        "SyncToken": "1",
-        "MetaData": {
-         "CreateTime": "2026-11-21T06:09:54-08:00",
-         "LastModifiedByRef": {
-          "value": "9341458749186934"
-         },
-         "LastUpdatedTime": "2026-11-21T06:09:55-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "QMS-H20",
-        "TxnDate": "2026-11-18",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "Voided - QMS-TEST-H20",
-        "LinkedTxn": [],
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Amount": 0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "2",
-            "name": "Hours"
-           },
-           "Qty": 0,
-           "ItemAccountRef": {
-            "value": "1",
-            "name": "Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 0
-        },
-        "CustomerRef": {
-         "value": "6",
-         "name": "Dylan Sollfrank"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "103",
-         "Line1": "123 Sierra Way",
-         "Line2": "San Pablo, CA  87999"
-        },
-        "DueDate": "2026-12-18",
-        "TotalAmt": 0,
-        "ApplyTaxAfterDiscount": false,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet",
-        "Balance": 0
-       },
-       {
-        "AllowIPNPayment": false,
-        "AllowOnlinePayment": true,
-        "AllowOnlineCreditCardPayment": true,
-        "AllowOnlineACHPayment": true,
-        "AllowOnlinePayPalPayment": false,
-        "AllowOnlineAffirmPayment": false,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "163",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:11:12-08:00",
-         "LastModifiedByRef": {
-          "value": "9341458749186934"
-         },
-         "LastUpdatedTime": "2026-11-21T05:11:12-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "QMS-H19",
-        "TxnDate": "2026-11-18",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H19",
-        "LinkedTxn": [],
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Amount": 100.0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "2",
-            "name": "Hours"
-           },
-           "UnitPrice": 25,
-           "Qty": 4,
-           "ItemAccountRef": {
-            "value": "1",
-            "name": "Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "2",
-          "LineNum": 2,
-          "Amount": -20.0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "2",
-            "name": "Hours"
-           },
-           "UnitPrice": 20,
-           "Qty": -1,
-           "ItemAccountRef": {
-            "value": "1",
-            "name": "Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 80.0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 0
-        },
-        "CustomerRef": {
-         "value": "6",
-         "name": "Dylan Sollfrank"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "102",
-         "Line1": "123 Sierra Way",
-         "Line2": "San Pablo, CA  87999"
-        },
-        "DueDate": "2026-12-18",
-        "TotalAmt": 80.0,
-        "ApplyTaxAfterDiscount": false,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet",
-        "Balance": 80.0
-       },
-       {
-        "AllowIPNPayment": false,
-        "AllowOnlinePayment": true,
-        "AllowOnlineCreditCardPayment": true,
-        "AllowOnlineACHPayment": true,
-        "AllowOnlinePayPalPayment": false,
-        "AllowOnlineAffirmPayment": false,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "146",
-        "SyncToken": "1",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:06-08:00",
-         "LastModifiedByRef": {
-          "value": "9341458749186934"
-         },
-         "LastUpdatedTime": "2026-11-21T05:10:09-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "QMS-H02",
-        "TxnDate": "2026-11-03",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H02",
-        "LinkedTxn": [
-         {
-          "TxnId": "148",
-          "TxnType": "Payment"
-         }
-        ],
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Amount": 100.0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "2",
-            "name": "Hours"
-           },
-           "UnitPrice": 25,
-           "Qty": 4,
-           "ItemAccountRef": {
-            "value": "1",
-            "name": "Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 100.0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 0
-        },
-        "CustomerRef": {
-         "value": "3",
-         "name": "Cool Cars"
-        },
-        "BillAddr": {
-         "Id": "4",
-         "Line1": "65 Ocean Dr.",
-         "City": "Half Moon Bay",
-         "CountrySubDivisionCode": "CA",
-         "PostalCode": "94213",
-         "Lat": "37.4300318",
-         "Long": "-122.4336537"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "97",
-         "Line1": "123 Sierra Way",
-         "Line2": "San Pablo, CA  87999"
-        },
-        "DueDate": "2026-12-03",
-        "TotalAmt": 100.0,
-        "ApplyTaxAfterDiscount": false,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet",
-        "Balance": 0
-       },
-       {
-        "AllowIPNPayment": false,
-        "AllowOnlinePayment": true,
-        "AllowOnlineCreditCardPayment": true,
-        "AllowOnlineACHPayment": true,
-        "AllowOnlinePayPalPayment": false,
-        "AllowOnlineAffirmPayment": false,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "145",
-        "SyncToken": "1",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:04-08:00",
-         "LastModifiedByRef": {
-          "value": "9341458749186934"
-         },
-         "LastUpdatedTime": "2026-11-21T05:10:09-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "QMS-H01",
-        "TxnDate": "2026-11-02",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H01",
-        "LinkedTxn": [
-         {
-          "TxnId": "148",
-          "TxnType": "Payment"
-         }
-        ],
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Amount": 25.5,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "11",
-            "name": "Pump"
-           },
-           "UnitPrice": 12.75,
-           "Qty": 2,
-           "ItemAccountRef": {
-            "value": "79",
-            "name": "Sales of Product Income"
-           },
-           "TaxCodeRef": {
-            "value": "TAX"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "2",
-          "LineNum": 2,
-          "Amount": 50.0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "6",
-            "name": "Gardening"
-           },
-           "UnitPrice": 50,
-           "Qty": 1,
-           "ItemAccountRef": {
-            "value": "45",
-            "name": "Landscaping Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 75.5,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
-         }
-        ],
-        "TxnTaxDetail": {
-         "TxnTaxCodeRef": {
-          "value": "2"
-         },
-         "TotalTax": 2.04,
-         "TaxLine": [
-          {
-           "Amount": 2.04,
-           "DetailType": "TaxLineDetail",
-           "TaxLineDetail": {
-            "TaxRateRef": {
-             "value": "3"
+          "PrivateNote": "QMS-TEST-H08",
+          "TxnStatus": "Pending",
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Amount": 60.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "2",
+              "name": "Hours"
+             },
+             "UnitPrice": 30,
+             "Qty": 2,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
             },
-            "PercentBased": true,
-            "TaxPercent": 8,
-            "NetAmountTaxable": 25.5
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 60.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
            }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 0
+          },
+          "CustomerRef": {
+           "value": "6",
+           "name": "Dylan Sollfrank"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "101",
+           "Line1": "123 Sierra Way",
+           "Line2": "San Pablo, CA  87999"
+          },
+          "TotalAmt": 60.0,
+          "ApplyTaxAfterDiscount": false,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet"
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 1
+       },
+       "bId": "0"
+      },
+      {
+       "QueryResponse": {
+        "PurchaseOrder": [
+         {
+          "EmailStatus": "NotSet",
+          "POStatus": "Open",
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "158",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:23-08:00",
+           "LastModifiedByRef": {
+            "value": "9341458749186934"
+           },
+           "LastUpdatedTime": "2026-11-21T05:10:23-08:00"
+          },
+          "CustomField": [],
+          "DocNumber": "QMS-H14",
+          "TxnDate": "2026-11-13",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H14",
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Amount": 50.0,
+            "DetailType": "ItemBasedExpenseLineDetail",
+            "ItemBasedExpenseLineDetail": {
+             "BillableStatus": "NotBillable",
+             "ItemRef": {
+              "value": "11",
+              "name": "Pump"
+             },
+             "UnitPrice": 10,
+             "Qty": 5,
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "VendorRef": {
+           "value": "41",
+           "name": "Hicks Hardware"
+          },
+          "APAccountRef": {
+           "value": "33",
+           "name": "Accounts Payable (A/P)"
+          },
+          "TotalAmt": 50.0
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 1,
+        "totalCount": 1
+       },
+       "bId": "1"
+      },
+      {
+       "QueryResponse": {
+        "Bill": [
+         {
+          "DueDate": "2026-12-10",
+          "VendorAddr": {
+           "Id": "37",
+           "Line1": "42 Main St.",
+           "City": "Middlefield",
+           "CountrySubDivisionCode": "CA",
+           "PostalCode": "94303",
+           "Lat": "37.445013",
+           "Long": "-122.1391443"
+          },
+          "Balance": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "153",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:17-08:00",
+           "LastModifiedByRef": {
+            "value": "9341458749186934"
+           },
+           "LastUpdatedTime": "2026-11-21T05:10:19-08:00"
+          },
+          "DocNumber": "QMS-H09",
+          "TxnDate": "2026-11-10",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H09",
+          "LinkedTxn": [
+           {
+            "TxnId": "155",
+            "TxnType": "BillPaymentCheck"
+           }
+          ],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Amount": 100.0,
+            "LinkedTxn": [],
+            "DetailType": "ItemBasedExpenseLineDetail",
+            "ItemBasedExpenseLineDetail": {
+             "BillableStatus": "NotBillable",
+             "ItemRef": {
+              "value": "11",
+              "name": "Pump"
+             },
+             "UnitPrice": 10,
+             "Qty": 10,
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "LineNum": 2,
+            "Description": "QMS-TEST office supplies",
+            "Amount": 20.0,
+            "LinkedTxn": [],
+            "DetailType": "AccountBasedExpenseLineDetail",
+            "AccountBasedExpenseLineDetail": {
+             "AccountRef": {
+              "value": "15",
+              "name": "Office Expenses"
+             },
+             "BillableStatus": "NotBillable",
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "VendorRef": {
+           "value": "41",
+           "name": "Hicks Hardware"
+          },
+          "APAccountRef": {
+           "value": "33",
+           "name": "Accounts Payable (A/P)"
+          },
+          "TotalAmt": 120.0
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 1,
+        "totalCount": 1
+       },
+       "bId": "2"
+      },
+      {
+       "QueryResponse": {
+        "VendorCredit": [
+         {
+          "VendorAddr": {
+           "Id": "37",
+           "Line1": "42 Main St.",
+           "City": "Middlefield",
+           "CountrySubDivisionCode": "CA",
+           "PostalCode": "94303",
+           "Lat": "37.445013",
+           "Long": "-122.1391443"
+          },
+          "Balance": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "154",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:18-08:00",
+           "LastUpdatedTime": "2026-11-21T05:10:19-08:00"
+          },
+          "DocNumber": "QMS-H10",
+          "TxnDate": "2026-11-11",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H10",
+          "LinkedTxn": [
+           {
+            "TxnId": "155",
+            "TxnType": "BillPayment"
+           }
+          ],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "QMS-TEST returned supplies",
+            "Amount": 5.0,
+            "DetailType": "AccountBasedExpenseLineDetail",
+            "AccountBasedExpenseLineDetail": {
+             "AccountRef": {
+              "value": "15",
+              "name": "Office Expenses"
+             },
+             "BillableStatus": "NotBillable",
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "VendorRef": {
+           "value": "41",
+           "name": "Hicks Hardware"
+          },
+          "APAccountRef": {
+           "value": "33",
+           "name": "Accounts Payable (A/P)"
+          },
+          "TotalAmt": 5.0
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 1,
+        "totalCount": 1
+       },
+       "bId": "3"
+      },
+      {
+       "QueryResponse": {
+        "Purchase": [
+         {
+          "AccountRef": {
+           "value": "35",
+           "name": "Checking"
+          },
+          "PaymentType": "Cash",
+          "TotalAmt": 15.0,
+          "PurchaseEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "TxnType",
+              "Value": "54"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          },
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "157",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:22-08:00",
+           "LastUpdatedTime": "2026-11-21T05:10:22-08:00"
+          },
+          "TxnDate": "2026-11-12",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H13",
+          "Line": [
+           {
+            "Id": "1",
+            "Description": "QMS-TEST cash purchase",
+            "Amount": 15.0,
+            "DetailType": "AccountBasedExpenseLineDetail",
+            "AccountBasedExpenseLineDetail": {
+             "AccountRef": {
+              "value": "15",
+              "name": "Office Expenses"
+             },
+             "BillableStatus": "NotBillable",
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ]
+         },
+         {
+          "AccountRef": {
+           "value": "41",
+           "name": "Mastercard"
+          },
+          "PaymentType": "CreditCard",
+          "EntityRef": {
+           "value": "33",
+           "name": "Chin's Gas and Oil",
+           "type": "Vendor"
+          },
+          "Credit": false,
+          "TotalAmt": 10.0,
+          "PurchaseEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "TxnType",
+              "Value": "54"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          },
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "156",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:20-08:00",
+           "LastUpdatedTime": "2026-11-21T05:10:20-08:00"
+          },
+          "DocNumber": "QMS-H12",
+          "TxnDate": "2026-11-12",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H12",
+          "Line": [
+           {
+            "Id": "1",
+            "Amount": 10.0,
+            "DetailType": "ItemBasedExpenseLineDetail",
+            "ItemBasedExpenseLineDetail": {
+             "BillableStatus": "NotBillable",
+             "ItemRef": {
+              "value": "11",
+              "name": "Pump"
+             },
+             "UnitPrice": 10,
+             "Qty": 1,
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ]
+         },
+         {
+          "AccountRef": {
+           "value": "41",
+           "name": "Mastercard"
+          },
+          "PaymentType": "CreditCard",
+          "Credit": false,
+          "TotalAmt": 34.0,
+          "PurchaseEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "TxnType",
+              "Value": "1"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          },
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "144",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-19T14:04:25-08:00",
+           "LastUpdatedTime": "2026-11-19T14:04:25-08:00"
+          },
+          "TxnDate": "2026-11-19",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "Line": [
+           {
+            "Id": "1",
+            "Amount": 34.0,
+            "DetailType": "AccountBasedExpenseLineDetail",
+            "AccountBasedExpenseLineDetail": {
+             "AccountRef": {
+              "value": "55",
+              "name": "Automobile"
+             },
+             "BillableStatus": "NotBillable",
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "AccountRef": {
+           "value": "41",
+           "name": "Mastercard"
+          },
+          "PaymentType": "CreditCard",
+          "EntityRef": {
+           "value": "57",
+           "name": "Squeaky Kleen Car Wash",
+           "type": "Vendor"
+          },
+          "Credit": false,
+          "TotalAmt": 19.99,
+          "PurchaseEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "TxnType",
+              "Value": "1"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          },
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "142",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-08T14:37:54-08:00",
+           "LastUpdatedTime": "2026-11-08T14:37:54-08:00"
+          },
+          "TxnDate": "2026-11-06",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "Line": [
+           {
+            "Id": "1",
+            "Amount": 19.99,
+            "DetailType": "AccountBasedExpenseLineDetail",
+            "AccountBasedExpenseLineDetail": {
+             "AccountRef": {
+              "value": "55",
+              "name": "Automobile"
+             },
+             "BillableStatus": "NotBillable",
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "AccountRef": {
+           "value": "41",
+           "name": "Mastercard"
+          },
+          "PaymentType": "CreditCard",
+          "Credit": true,
+          "TotalAmt": 900.0,
+          "PurchaseEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "TxnType",
+              "Value": "11"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          },
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "139",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-08T14:35:37-08:00",
+           "LastUpdatedTime": "2026-11-08T14:35:37-08:00"
+          },
+          "TxnDate": "2026-11-08",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "Monthly Payment",
+          "Line": [
+           {
+            "Id": "1",
+            "Amount": 900.0,
+            "DetailType": "AccountBasedExpenseLineDetail",
+            "AccountBasedExpenseLineDetail": {
+             "AccountRef": {
+              "value": "35",
+              "name": "Checking"
+             },
+             "BillableStatus": "NotBillable",
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ]
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 5
+       },
+       "bId": "4"
+      },
+      {
+       "QueryResponse": {
+        "Invoice": [
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": true,
+          "AllowOnlineCreditCardPayment": true,
+          "AllowOnlineACHPayment": true,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "145",
+          "SyncToken": "4",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:04-08:00",
+           "LastModifiedByRef": {
+            "value": "9341458749186934"
+           },
+           "LastUpdatedTime": "2026-11-21T16:20:52-08:00"
+          },
+          "CustomField": [],
+          "DocNumber": "QMS-H01",
+          "TxnDate": "2026-11-02",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H01",
+          "LinkedTxn": [
+           {
+            "TxnId": "148",
+            "TxnType": "Payment"
+           }
+          ],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Amount": 25.5,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "11",
+              "name": "Pump"
+             },
+             "UnitPrice": 12.75,
+             "Qty": 2,
+             "ItemAccountRef": {
+              "value": "79",
+              "name": "Sales of Product Income"
+             },
+             "TaxCodeRef": {
+              "value": "TAX"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "LineNum": 2,
+            "Amount": 50.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "6",
+              "name": "Gardening"
+             },
+             "UnitPrice": 50,
+             "Qty": 1,
+             "ItemAccountRef": {
+              "value": "45",
+              "name": "Landscaping Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 75.5,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TxnTaxCodeRef": {
+            "value": "2"
+           },
+           "TotalTax": 2.04,
+           "TaxLine": [
+            {
+             "Amount": 2.04,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "3"
+              },
+              "PercentBased": true,
+              "TaxPercent": 8,
+              "NetAmountTaxable": 25.5
+             }
+            }
+           ]
+          },
+          "CustomerRef": {
+           "value": "3",
+           "name": "Cool Cars"
+          },
+          "BillAddr": {
+           "Id": "4",
+           "Line1": "65 Ocean Dr.",
+           "City": "Half Moon Bay",
+           "CountrySubDivisionCode": "CA",
+           "PostalCode": "94213",
+           "Lat": "37.4300318",
+           "Long": "-122.4336537"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "96",
+           "Line1": "123 Sierra Way",
+           "Line2": "San Pablo, CA  87999"
+          },
+          "DueDate": "2026-12-02",
+          "TotalAmt": 77.54,
+          "ApplyTaxAfterDiscount": false,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": true,
+          "AllowOnlineCreditCardPayment": true,
+          "AllowOnlineACHPayment": true,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "417",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-11-21T12:59:50-08:00",
+           "LastModifiedByRef": {
+            "value": "9341458749186934"
+           },
+           "LastUpdatedTime": "2026-11-21T13:00:00-08:00"
+          },
+          "CustomField": [],
+          "DocNumber": "ACC-SINV-2026-00108",
+          "TxnDate": "2026-11-21",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "Voided - QMS-TEST-SCREEN",
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "Hours",
+            "Amount": 0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "2",
+              "name": "Hours"
+             },
+             "Qty": 0,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 0
+          },
+          "CustomerRef": {
+           "value": "3",
+           "name": "Cool Cars"
+          },
+          "BillAddr": {
+           "Id": "4",
+           "Line1": "65 Ocean Dr.",
+           "City": "Half Moon Bay",
+           "CountrySubDivisionCode": "CA",
+           "PostalCode": "94213",
+           "Lat": "37.4300318",
+           "Long": "-122.4336537"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "202",
+           "Line1": "123 Sierra Way",
+           "Line2": "San Pablo, CA  87999"
+          },
+          "DueDate": "2026-11-21",
+          "TotalAmt": 0,
+          "ApplyTaxAfterDiscount": false,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": true,
+          "AllowOnlineCreditCardPayment": true,
+          "AllowOnlineACHPayment": true,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "391",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-11-21T12:38:35-08:00",
+           "LastModifiedByRef": {
+            "value": "9341458749186934"
+           },
+           "LastUpdatedTime": "2026-11-21T12:38:44-08:00"
+          },
+          "CustomField": [],
+          "DocNumber": "ACC-SINV-2026-00107",
+          "TxnDate": "2026-11-21",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "Voided - QMS-TEST-SCREEN",
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "Hours",
+            "Amount": 0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "2",
+              "name": "Hours"
+             },
+             "Qty": 0,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 0
+          },
+          "CustomerRef": {
+           "value": "3",
+           "name": "Cool Cars"
+          },
+          "BillAddr": {
+           "Id": "4",
+           "Line1": "65 Ocean Dr.",
+           "City": "Half Moon Bay",
+           "CountrySubDivisionCode": "CA",
+           "PostalCode": "94213",
+           "Lat": "37.4300318",
+           "Long": "-122.4336537"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "192",
+           "Line1": "123 Sierra Way",
+           "Line2": "San Pablo, CA  87999"
+          },
+          "DueDate": "2026-11-21",
+          "TotalAmt": 0,
+          "ApplyTaxAfterDiscount": false,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": true,
+          "AllowOnlineCreditCardPayment": true,
+          "AllowOnlineACHPayment": true,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "365",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-11-21T12:09:02-08:00",
+           "LastModifiedByRef": {
+            "value": "9341458749186934"
+           },
+           "LastUpdatedTime": "2026-11-21T12:09:12-08:00"
+          },
+          "CustomField": [],
+          "DocNumber": "ACC-SINV-2026-00106",
+          "TxnDate": "2026-11-21",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "Voided - QMS-TEST-SCREEN",
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "Hours",
+            "Amount": 0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "2",
+              "name": "Hours"
+             },
+             "Qty": 0,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 0
+          },
+          "CustomerRef": {
+           "value": "3",
+           "name": "Cool Cars"
+          },
+          "BillAddr": {
+           "Id": "4",
+           "Line1": "65 Ocean Dr.",
+           "City": "Half Moon Bay",
+           "CountrySubDivisionCode": "CA",
+           "PostalCode": "94213",
+           "Lat": "37.4300318",
+           "Long": "-122.4336537"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "182",
+           "Line1": "123 Sierra Way",
+           "Line2": "San Pablo, CA  87999"
+          },
+          "DueDate": "2026-11-21",
+          "TotalAmt": 0,
+          "ApplyTaxAfterDiscount": false,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": true,
+          "AllowOnlineCreditCardPayment": true,
+          "AllowOnlineACHPayment": true,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "364",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-11-21T12:07:55-08:00",
+           "LastModifiedByRef": {
+            "value": "9341458749186934"
+           },
+           "LastUpdatedTime": "2026-11-21T12:08:07-08:00"
+          },
+          "CustomField": [],
+          "DocNumber": "ACC-SINV-2026-00105",
+          "TxnDate": "2026-11-21",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "Voided - QMS-TEST-SCREEN",
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "Hours",
+            "Amount": 0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "2",
+              "name": "Hours"
+             },
+             "Qty": 0,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 0
+          },
+          "CustomerRef": {
+           "value": "3",
+           "name": "Cool Cars"
+          },
+          "BillAddr": {
+           "Id": "4",
+           "Line1": "65 Ocean Dr.",
+           "City": "Half Moon Bay",
+           "CountrySubDivisionCode": "CA",
+           "PostalCode": "94213",
+           "Lat": "37.4300318",
+           "Long": "-122.4336537"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "181",
+           "Line1": "123 Sierra Way",
+           "Line2": "San Pablo, CA  87999"
+          },
+          "DueDate": "2026-11-21",
+          "TotalAmt": 0,
+          "ApplyTaxAfterDiscount": false,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": true,
+          "AllowOnlineCreditCardPayment": true,
+          "AllowOnlineACHPayment": true,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "278",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-11-21T11:21:24-08:00",
+           "LastModifiedByRef": {
+            "value": "9341458749186934"
+           },
+           "LastUpdatedTime": "2026-11-21T11:21:34-08:00"
+          },
+          "CustomField": [],
+          "DocNumber": "ACC-SINV-2026-00104",
+          "TxnDate": "2026-11-21",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "Voided - QMS-TEST-SCREEN",
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "Hours",
+            "Amount": 0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "2",
+              "name": "Hours"
+             },
+             "Qty": 0,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 0
+          },
+          "CustomerRef": {
+           "value": "3",
+           "name": "Cool Cars"
+          },
+          "BillAddr": {
+           "Id": "4",
+           "Line1": "65 Ocean Dr.",
+           "City": "Half Moon Bay",
+           "CountrySubDivisionCode": "CA",
+           "PostalCode": "94213",
+           "Lat": "37.4300318",
+           "Long": "-122.4336537"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "147",
+           "Line1": "123 Sierra Way",
+           "Line2": "San Pablo, CA  87999"
+          },
+          "DueDate": "2026-11-21",
+          "TotalAmt": 0,
+          "ApplyTaxAfterDiscount": false,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": true,
+          "AllowOnlineCreditCardPayment": true,
+          "AllowOnlineACHPayment": true,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "277",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-11-21T11:19:14-08:00",
+           "LastModifiedByRef": {
+            "value": "9341458749186934"
+           },
+           "LastUpdatedTime": "2026-11-21T11:20:45-08:00"
+          },
+          "CustomField": [],
+          "DocNumber": "ACC-SINV-2026-00103",
+          "TxnDate": "2026-11-21",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "Voided - QMS-TEST-SCREEN",
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "Hours",
+            "Amount": 0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "2",
+              "name": "Hours"
+             },
+             "Qty": 0,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 0
+          },
+          "CustomerRef": {
+           "value": "3",
+           "name": "Cool Cars"
+          },
+          "BillAddr": {
+           "Id": "4",
+           "Line1": "65 Ocean Dr.",
+           "City": "Half Moon Bay",
+           "CountrySubDivisionCode": "CA",
+           "PostalCode": "94213",
+           "Lat": "37.4300318",
+           "Long": "-122.4336537"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "146",
+           "Line1": "123 Sierra Way",
+           "Line2": "San Pablo, CA  87999"
+          },
+          "DueDate": "2026-11-21",
+          "TotalAmt": 0,
+          "ApplyTaxAfterDiscount": false,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": true,
+          "AllowOnlineCreditCardPayment": true,
+          "AllowOnlineACHPayment": true,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "164",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-11-21T06:09:54-08:00",
+           "LastModifiedByRef": {
+            "value": "9341458749186934"
+           },
+           "LastUpdatedTime": "2026-11-21T06:09:55-08:00"
+          },
+          "CustomField": [],
+          "DocNumber": "QMS-H20",
+          "TxnDate": "2026-11-18",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "Voided - QMS-TEST-H20",
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Amount": 0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "2",
+              "name": "Hours"
+             },
+             "Qty": 0,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 0
+          },
+          "CustomerRef": {
+           "value": "6",
+           "name": "Dylan Sollfrank"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "103",
+           "Line1": "123 Sierra Way",
+           "Line2": "San Pablo, CA  87999"
+          },
+          "DueDate": "2026-12-18",
+          "TotalAmt": 0,
+          "ApplyTaxAfterDiscount": false,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": true,
+          "AllowOnlineCreditCardPayment": true,
+          "AllowOnlineACHPayment": true,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "163",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:11:12-08:00",
+           "LastModifiedByRef": {
+            "value": "9341458749186934"
+           },
+           "LastUpdatedTime": "2026-11-21T05:11:12-08:00"
+          },
+          "CustomField": [],
+          "DocNumber": "QMS-H19",
+          "TxnDate": "2026-11-18",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H19",
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Amount": 100.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "2",
+              "name": "Hours"
+             },
+             "UnitPrice": 25,
+             "Qty": 4,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "LineNum": 2,
+            "Amount": -20.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "2",
+              "name": "Hours"
+             },
+             "UnitPrice": 20,
+             "Qty": -1,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 80.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 0
+          },
+          "CustomerRef": {
+           "value": "6",
+           "name": "Dylan Sollfrank"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "102",
+           "Line1": "123 Sierra Way",
+           "Line2": "San Pablo, CA  87999"
+          },
+          "DueDate": "2026-12-18",
+          "TotalAmt": 80.0,
+          "ApplyTaxAfterDiscount": false,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 80.0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": true,
+          "AllowOnlineCreditCardPayment": true,
+          "AllowOnlineACHPayment": true,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "146",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:06-08:00",
+           "LastModifiedByRef": {
+            "value": "9341458749186934"
+           },
+           "LastUpdatedTime": "2026-11-21T05:10:09-08:00"
+          },
+          "CustomField": [],
+          "DocNumber": "QMS-H02",
+          "TxnDate": "2026-11-03",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H02",
+          "LinkedTxn": [
+           {
+            "TxnId": "148",
+            "TxnType": "Payment"
+           }
+          ],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Amount": 100.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "2",
+              "name": "Hours"
+             },
+             "UnitPrice": 25,
+             "Qty": 4,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 100.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 0
+          },
+          "CustomerRef": {
+           "value": "3",
+           "name": "Cool Cars"
+          },
+          "BillAddr": {
+           "Id": "4",
+           "Line1": "65 Ocean Dr.",
+           "City": "Half Moon Bay",
+           "CountrySubDivisionCode": "CA",
+           "PostalCode": "94213",
+           "Lat": "37.4300318",
+           "Long": "-122.4336537"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "97",
+           "Line1": "123 Sierra Way",
+           "Line2": "San Pablo, CA  87999"
+          },
+          "DueDate": "2026-12-03",
+          "TotalAmt": 100.0,
+          "ApplyTaxAfterDiscount": false,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 0
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 10,
+        "totalCount": 10
+       },
+       "bId": "5"
+      },
+      {
+       "QueryResponse": {
+        "SalesReceipt": [
+         {
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "150",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:11-08:00",
+           "LastUpdatedTime": "2026-11-21T05:10:11-08:00"
+          },
+          "CustomField": [],
+          "DocNumber": "QMS-H06",
+          "TxnDate": "2026-11-07",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H06",
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Amount": 40.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "6",
+              "name": "Gardening"
+             },
+             "UnitPrice": 40,
+             "Qty": 1,
+             "ItemAccountRef": {
+              "value": "45",
+              "name": "Landscaping Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 40.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 0
+          },
+          "CustomerRef": {
+           "value": "6",
+           "name": "Dylan Sollfrank"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "99",
+           "Line1": "123 Sierra Way",
+           "Line2": "San Pablo, CA  87999"
+          },
+          "TotalAmt": 40.0,
+          "ApplyTaxAfterDiscount": false,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 0,
+          "DepositToAccountRef": {
+           "value": "35",
+           "name": "Checking"
           }
-         ]
-        },
-        "CustomerRef": {
-         "value": "3",
-         "name": "Cool Cars"
-        },
-        "BillAddr": {
-         "Id": "4",
-         "Line1": "65 Ocean Dr.",
-         "City": "Half Moon Bay",
-         "CountrySubDivisionCode": "CA",
-         "PostalCode": "94213",
-         "Lat": "37.4300318",
-         "Long": "-122.4336537"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "96",
-         "Line1": "123 Sierra Way",
-         "Line2": "San Pablo, CA  87999"
-        },
-        "DueDate": "2026-12-02",
-        "TotalAmt": 77.54,
-        "ApplyTaxAfterDiscount": false,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet",
-        "Balance": 0
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 10,
-      "totalCount": 10
-     },
-     "time": "2026-11-21T16:07:07.457-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
-    "query": {
-     "query": "select * from SalesReceipt where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b02322b-183f721935a8652e5c2ab715"
-    },
-    "body": {
-     "QueryResponse": {
-      "SalesReceipt": [
-       {
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "150",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:11-08:00",
-         "LastUpdatedTime": "2026-11-21T05:10:11-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "QMS-H06",
-        "TxnDate": "2026-11-07",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H06",
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Amount": 40.0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "6",
-            "name": "Gardening"
-           },
-           "UnitPrice": 40,
-           "Qty": 1,
-           "ItemAccountRef": {
-            "value": "45",
-            "name": "Landscaping Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 40.0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
          }
         ],
-        "TxnTaxDetail": {
-         "TotalTax": 0
-        },
-        "CustomerRef": {
-         "value": "6",
-         "name": "Dylan Sollfrank"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "99",
-         "Line1": "123 Sierra Way",
-         "Line2": "San Pablo, CA  87999"
-        },
-        "TotalAmt": 40.0,
-        "ApplyTaxAfterDiscount": false,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet",
-        "Balance": 0,
-        "DepositToAccountRef": {
-         "value": "35",
-         "name": "Checking"
-        }
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 1
-     },
-     "time": "2026-11-21T16:07:08.064-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
-    "query": {
-     "query": "select * from CreditMemo where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b02322c-5e9da4376214954506af7514"
-    },
-    "body": {
-     "QueryResponse": {
-      "CreditMemo": [
-       {
-        "RemainingCredit": 0,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "147",
-        "SyncToken": "1",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:08-08:00",
-         "LastUpdatedTime": "2026-11-21T05:10:09-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "QMS-H01",
-        "TxnDate": "2026-11-04",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H03",
-        "Line": [
+        "startPosition": 1,
+        "maxResults": 1
+       },
+       "bId": "6"
+      },
+      {
+       "QueryResponse": {
+        "CreditMemo": [
          {
-          "Id": "1",
-          "LineNum": 1,
-          "Amount": 30.0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "2",
-            "name": "Hours"
-           },
-           "UnitPrice": 30,
-           "Qty": 1,
-           "ItemAccountRef": {
-            "value": "1",
-            "name": "Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
+          "RemainingCredit": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "147",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:08-08:00",
+           "LastUpdatedTime": "2026-11-21T05:10:09-08:00"
           },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 30.0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
+          "CustomField": [],
+          "DocNumber": "QMS-H01",
+          "TxnDate": "2026-11-04",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H03",
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Amount": 30.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "2",
+              "name": "Hours"
+             },
+             "UnitPrice": 30,
+             "Qty": 1,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 30.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 0
+          },
+          "CustomerRef": {
+           "value": "3",
+           "name": "Cool Cars"
+          },
+          "BillAddr": {
+           "Id": "4",
+           "Line1": "65 Ocean Dr.",
+           "City": "Half Moon Bay",
+           "CountrySubDivisionCode": "CA",
+           "PostalCode": "94213",
+           "Lat": "37.4300318",
+           "Long": "-122.4336537"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "98",
+           "Line1": "123 Sierra Way",
+           "Line2": "San Pablo, CA  87999"
+          },
+          "TotalAmt": 30.0,
+          "ApplyTaxAfterDiscount": false,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 0
          }
         ],
-        "TxnTaxDetail": {
-         "TotalTax": 0
-        },
-        "CustomerRef": {
-         "value": "3",
-         "name": "Cool Cars"
-        },
-        "BillAddr": {
-         "Id": "4",
-         "Line1": "65 Ocean Dr.",
-         "City": "Half Moon Bay",
-         "CountrySubDivisionCode": "CA",
-         "PostalCode": "94213",
-         "Lat": "37.4300318",
-         "Long": "-122.4336537"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "98",
-         "Line1": "123 Sierra Way",
-         "Line2": "San Pablo, CA  87999"
-        },
-        "TotalAmt": 30.0,
-        "ApplyTaxAfterDiscount": false,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet",
-        "Balance": 0
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 1
-     },
-     "time": "2026-11-21T16:07:08.593-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
-    "query": {
-     "query": "select * from RefundReceipt where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b02322d-61b7699c1c860eb17737b321"
-    },
-    "body": {
-     "QueryResponse": {
-      "RefundReceipt": [
-       {
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "151",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:13-08:00",
-         "LastUpdatedTime": "2026-11-21T05:10:13-08:00"
-        },
-        "CustomField": [],
-        "DocNumber": "QMS-H07",
-        "TxnDate": "2026-11-08",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H07",
-        "Line": [
+        "startPosition": 1,
+        "maxResults": 1
+       },
+       "bId": "7"
+      },
+      {
+       "QueryResponse": {
+        "RefundReceipt": [
          {
-          "Id": "1",
-          "LineNum": 1,
-          "Amount": 10.0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "6",
-            "name": "Gardening"
-           },
-           "UnitPrice": 10,
-           "Qty": 1,
-           "ItemAccountRef": {
-            "value": "45",
-            "name": "Landscaping Services"
-           },
-           "TaxCodeRef": {
-            "value": "NON"
-           }
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "151",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:13-08:00",
+           "LastUpdatedTime": "2026-11-21T05:10:13-08:00"
           },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 10.0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
+          "CustomField": [],
+          "DocNumber": "QMS-H07",
+          "TxnDate": "2026-11-08",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H07",
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Amount": 10.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "6",
+              "name": "Gardening"
+             },
+             "UnitPrice": 10,
+             "Qty": 1,
+             "ItemAccountRef": {
+              "value": "45",
+              "name": "Landscaping Services"
+             },
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 10.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 0
+          },
+          "CustomerRef": {
+           "value": "6",
+           "name": "Dylan Sollfrank"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "100",
+           "Line1": "123 Sierra Way",
+           "Line2": "San Pablo, CA  87999"
+          },
+          "TotalAmt": 10.0,
+          "ApplyTaxAfterDiscount": false,
+          "PrintStatus": "NeedToPrint",
+          "Balance": 0,
+          "PaymentRefNum": "To Print",
+          "DepositToAccountRef": {
+           "value": "35",
+           "name": "Checking"
+          }
          }
         ],
-        "TxnTaxDetail": {
-         "TotalTax": 0
-        },
-        "CustomerRef": {
-         "value": "6",
-         "name": "Dylan Sollfrank"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "100",
-         "Line1": "123 Sierra Way",
-         "Line2": "San Pablo, CA  87999"
-        },
-        "TotalAmt": 10.0,
-        "ApplyTaxAfterDiscount": false,
-        "PrintStatus": "NeedToPrint",
-        "Balance": 0,
-        "PaymentRefNum": "To Print",
-        "DepositToAccountRef": {
-         "value": "35",
-         "name": "Checking"
-        }
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 1,
-      "totalCount": 1
-     },
-     "time": "2026-11-21T16:07:09.184-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
-    "query": {
-     "query": "select * from JournalEntry where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b02322d-253c8157149fbfbb6ae2f652"
-    },
-    "body": {
-     "QueryResponse": {
-      "JournalEntry": [
-       {
-        "Adjustment": false,
-        "TotalAmt": 0,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "159",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:24-08:00",
-         "LastUpdatedTime": "2026-11-21T05:10:24-08:00"
-        },
-        "DocNumber": "QMS-H15",
-        "TxnDate": "2026-11-14",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H15",
-        "Line": [
+        "startPosition": 1,
+        "maxResults": 1,
+        "totalCount": 1
+       },
+       "bId": "8"
+      },
+      {
+       "QueryResponse": {
+        "JournalEntry": [
          {
-          "Id": "0",
-          "Description": "QMS-TEST journal",
-          "Amount": 25.0,
-          "DetailType": "JournalEntryLineDetail",
-          "JournalEntryLineDetail": {
-           "PostingType": "Debit",
-           "AccountRef": {
-            "value": "15",
-            "name": "Office Expenses"
-           }
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "159",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:24-08:00",
+           "LastUpdatedTime": "2026-11-21T05:10:24-08:00"
           },
-          "CustomExtensions": []
-         },
+          "DocNumber": "QMS-H15",
+          "TxnDate": "2026-11-14",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H15",
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "QMS-TEST journal",
+            "Amount": 25.0,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "15",
+              "name": "Office Expenses"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "QMS-TEST journal",
+            "Amount": 25.0,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "35",
+              "name": "Checking"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 1,
+        "totalCount": 1
+       },
+       "bId": "9"
+      },
+      {
+       "QueryResponse": {
+        "Payment": [
          {
-          "Id": "1",
-          "Description": "QMS-TEST journal",
-          "Amount": 25.0,
-          "DetailType": "JournalEntryLineDetail",
-          "JournalEntryLineDetail": {
-           "PostingType": "Credit",
-           "AccountRef": {
+          "CustomerRef": {
+           "value": "3",
+           "name": "Cool Cars"
+          },
+          "DepositToAccountRef": {
+           "value": "4"
+          },
+          "PaymentRefNum": "QMS-H04",
+          "TotalAmt": 147.54,
+          "UnappliedAmt": 0,
+          "ProcessPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "148",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:09-08:00",
+           "LastUpdatedTime": "2026-11-21T05:10:09-08:00"
+          },
+          "TxnDate": "2026-11-05",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H04",
+          "LinkedTxn": [
+           {
+            "TxnId": "149",
+            "TxnType": "Deposit"
+           }
+          ],
+          "Line": [
+           {
+            "Amount": 77.54,
+            "LinkedTxn": [
+             {
+              "TxnId": "145",
+              "TxnType": "Invoice"
+             }
+            ],
+            "LineEx": {
+             "any": [
+              {
+               "name": "{http://schema.intuit.com/finance/v3}NameValue",
+               "declaredType": "com.intuit.schema.finance.v3.NameValue",
+               "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+               "value": {
+                "Name": "txnId",
+                "Value": "145"
+               },
+               "nil": false,
+               "globalScope": true,
+               "typeSubstituted": false
+              },
+              {
+               "name": "{http://schema.intuit.com/finance/v3}NameValue",
+               "declaredType": "com.intuit.schema.finance.v3.NameValue",
+               "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+               "value": {
+                "Name": "txnOpenBalance",
+                "Value": "77.54"
+               },
+               "nil": false,
+               "globalScope": true,
+               "typeSubstituted": false
+              },
+              {
+               "name": "{http://schema.intuit.com/finance/v3}NameValue",
+               "declaredType": "com.intuit.schema.finance.v3.NameValue",
+               "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+               "value": {
+                "Name": "txnReferenceNumber",
+                "Value": "QMS-H01"
+               },
+               "nil": false,
+               "globalScope": true,
+               "typeSubstituted": false
+              }
+             ]
+            }
+           },
+           {
+            "Amount": 100.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "146",
+              "TxnType": "Invoice"
+             }
+            ],
+            "LineEx": {
+             "any": [
+              {
+               "name": "{http://schema.intuit.com/finance/v3}NameValue",
+               "declaredType": "com.intuit.schema.finance.v3.NameValue",
+               "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+               "value": {
+                "Name": "txnId",
+                "Value": "146"
+               },
+               "nil": false,
+               "globalScope": true,
+               "typeSubstituted": false
+              },
+              {
+               "name": "{http://schema.intuit.com/finance/v3}NameValue",
+               "declaredType": "com.intuit.schema.finance.v3.NameValue",
+               "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+               "value": {
+                "Name": "txnOpenBalance",
+                "Value": "100.00"
+               },
+               "nil": false,
+               "globalScope": true,
+               "typeSubstituted": false
+              },
+              {
+               "name": "{http://schema.intuit.com/finance/v3}NameValue",
+               "declaredType": "com.intuit.schema.finance.v3.NameValue",
+               "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+               "value": {
+                "Name": "txnReferenceNumber",
+                "Value": "QMS-H02"
+               },
+               "nil": false,
+               "globalScope": true,
+               "typeSubstituted": false
+              }
+             ]
+            }
+           },
+           {
+            "Amount": 30.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "147",
+              "TxnType": "CreditMemo"
+             }
+            ],
+            "LineEx": {
+             "any": [
+              {
+               "name": "{http://schema.intuit.com/finance/v3}NameValue",
+               "declaredType": "com.intuit.schema.finance.v3.NameValue",
+               "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+               "value": {
+                "Name": "txnId",
+                "Value": "147"
+               },
+               "nil": false,
+               "globalScope": true,
+               "typeSubstituted": false
+              },
+              {
+               "name": "{http://schema.intuit.com/finance/v3}NameValue",
+               "declaredType": "com.intuit.schema.finance.v3.NameValue",
+               "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+               "value": {
+                "Name": "txnOpenBalance",
+                "Value": "30.00"
+               },
+               "nil": false,
+               "globalScope": true,
+               "typeSubstituted": false
+              },
+              {
+               "name": "{http://schema.intuit.com/finance/v3}NameValue",
+               "declaredType": "com.intuit.schema.finance.v3.NameValue",
+               "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+               "value": {
+                "Name": "txnReferenceNumber",
+                "Value": "QMS-H01"
+               },
+               "nil": false,
+               "globalScope": true,
+               "typeSubstituted": false
+              }
+             ]
+            }
+           }
+          ]
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 1
+       },
+       "bId": "10"
+      },
+      {
+       "QueryResponse": {
+        "BillPayment": [
+         {
+          "VendorRef": {
+           "value": "41",
+           "name": "Hicks Hardware"
+          },
+          "PayType": "Check",
+          "CheckPayment": {
+           "BankAccountRef": {
             "value": "35",
             "name": "Checking"
-           }
+           },
+           "PrintStatus": "NeedToPrint"
           },
-          "CustomExtensions": []
+          "TotalAmt": 115.0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "155",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:19-08:00",
+           "LastUpdatedTime": "2026-11-21T05:10:19-08:00"
+          },
+          "DocNumber": "QMS-H11",
+          "TxnDate": "2026-11-12",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H11",
+          "Line": [
+           {
+            "Amount": 120.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "153",
+              "TxnType": "Bill"
+             }
+            ]
+           },
+           {
+            "Amount": 5.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "154",
+              "TxnType": "VendorCredit"
+             }
+            ]
+           }
+          ]
          }
         ],
-        "TxnTaxDetail": {}
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 1,
-      "totalCount": 1
-     },
-     "time": "2026-11-21T16:07:09.770-08:00"
+        "startPosition": 1,
+        "maxResults": 1,
+        "totalCount": 1
+       },
+       "bId": "11"
+      },
+      {
+       "QueryResponse": {
+        "Transfer": [
+         {
+          "FromAccountRef": {
+           "value": "35",
+           "name": "Checking"
+          },
+          "ToAccountRef": {
+           "value": "36",
+           "name": "Savings"
+          },
+          "Amount": 50.0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "160",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:25-08:00",
+           "LastUpdatedTime": "2026-11-21T05:10:25-08:00"
+          },
+          "TxnDate": "2026-11-15",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H16"
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 1,
+        "totalCount": 1
+       },
+       "bId": "12"
+      },
+      {
+       "QueryResponse": {
+        "CreditCardPaymentTxn": [
+         {
+          "CreditCardAccountRef": {
+           "value": "41",
+           "name": "Mastercard"
+          },
+          "BankAccountRef": {
+           "value": "35",
+           "name": "Checking"
+          },
+          "Amount": 20.0,
+          "PrintStatus": "NotSet",
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "161",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:26-08:00",
+           "LastUpdatedTime": "2026-11-21T05:10:26-08:00"
+          },
+          "TxnDate": "2026-11-16",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          }
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 1,
+        "totalCount": 1
+       },
+       "bId": "13"
+      },
+      {
+       "QueryResponse": {
+        "Deposit": [
+         {
+          "DepositToAccountRef": {
+           "value": "35",
+           "name": "Checking"
+          },
+          "TotalAmt": 147.54,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "149",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T05:10:10-08:00",
+           "LastUpdatedTime": "2026-11-21T05:10:10-08:00"
+          },
+          "TxnDate": "2026-11-06",
+          "CurrencyRef": {
+           "value": "USD",
+           "name": "United States Dollar"
+          },
+          "PrivateNote": "QMS-TEST-H05",
+          "Line": [
+           {
+            "Description": "QMS-TEST-H04",
+            "Amount": 147.54,
+            "LinkedTxn": [
+             {
+              "TxnId": "148",
+              "TxnType": "Payment",
+              "TxnLineId": "0"
+             }
+            ],
+            "DepositLineDetail": {
+             "CheckNum": "QMS-H04"
+            }
+           }
+          ],
+          "TxnTaxDetail": {}
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 1,
+        "totalCount": 1
+       },
+       "bId": "14"
+      }
+     ],
+     "time": "2026-11-21T19:17:48.106-08:00"
     }
    }
   },
@@ -2033,7 +2298,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02322e-708bfff27b950bec0675b1f7"
+     "intuit_tid": "1-6b025edc-645057e8475cfe2b08098362"
     },
     "body": {
      "CDCResponse": [
@@ -2226,480 +2491,48 @@
            "MetaData": {
             "LastUpdatedTime": "2026-11-21T15:51:40-08:00"
            }
+          },
+          {
+           "domain": "QBO",
+           "status": "Deleted",
+           "Id": "606",
+           "MetaData": {
+            "LastUpdatedTime": "2026-11-21T16:08:05-08:00"
+           }
+          },
+          {
+           "domain": "QBO",
+           "status": "Deleted",
+           "Id": "633",
+           "MetaData": {
+            "LastUpdatedTime": "2026-11-21T18:47:58-08:00"
+           }
+          },
+          {
+           "domain": "QBO",
+           "status": "Deleted",
+           "Id": "659",
+           "MetaData": {
+            "LastUpdatedTime": "2026-11-21T18:56:42-08:00"
+           }
+          },
+          {
+           "domain": "QBO",
+           "status": "Deleted",
+           "Id": "685",
+           "MetaData": {
+            "LastUpdatedTime": "2026-11-21T19:09:28-08:00"
+           }
           }
          ],
          "startPosition": 1,
-         "maxResults": 20,
-         "totalCount": 20
+         "maxResults": 24,
+         "totalCount": 24
         }
        ]
       }
      ],
-     "time": "2026-11-21T16:07:10.354-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
-    "query": {
-     "query": "select * from Payment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b02322e-6213a8b6723fb2a11bda7ac3"
-    },
-    "body": {
-     "QueryResponse": {
-      "Payment": [
-       {
-        "CustomerRef": {
-         "value": "3",
-         "name": "Cool Cars"
-        },
-        "DepositToAccountRef": {
-         "value": "4"
-        },
-        "PaymentRefNum": "QMS-H04",
-        "TotalAmt": 147.54,
-        "UnappliedAmt": 0,
-        "ProcessPayment": false,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "148",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:09-08:00",
-         "LastUpdatedTime": "2026-11-21T05:10:09-08:00"
-        },
-        "TxnDate": "2026-11-05",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H04",
-        "LinkedTxn": [
-         {
-          "TxnId": "149",
-          "TxnType": "Deposit"
-         }
-        ],
-        "Line": [
-         {
-          "Amount": 77.54,
-          "LinkedTxn": [
-           {
-            "TxnId": "145",
-            "TxnType": "Invoice"
-           }
-          ],
-          "LineEx": {
-           "any": [
-            {
-             "name": "{http://schema.intuit.com/finance/v3}NameValue",
-             "declaredType": "com.intuit.schema.finance.v3.NameValue",
-             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-             "value": {
-              "Name": "txnId",
-              "Value": "145"
-             },
-             "nil": false,
-             "globalScope": true,
-             "typeSubstituted": false
-            },
-            {
-             "name": "{http://schema.intuit.com/finance/v3}NameValue",
-             "declaredType": "com.intuit.schema.finance.v3.NameValue",
-             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-             "value": {
-              "Name": "txnOpenBalance",
-              "Value": "77.54"
-             },
-             "nil": false,
-             "globalScope": true,
-             "typeSubstituted": false
-            },
-            {
-             "name": "{http://schema.intuit.com/finance/v3}NameValue",
-             "declaredType": "com.intuit.schema.finance.v3.NameValue",
-             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-             "value": {
-              "Name": "txnReferenceNumber",
-              "Value": "QMS-H01"
-             },
-             "nil": false,
-             "globalScope": true,
-             "typeSubstituted": false
-            }
-           ]
-          }
-         },
-         {
-          "Amount": 100.0,
-          "LinkedTxn": [
-           {
-            "TxnId": "146",
-            "TxnType": "Invoice"
-           }
-          ],
-          "LineEx": {
-           "any": [
-            {
-             "name": "{http://schema.intuit.com/finance/v3}NameValue",
-             "declaredType": "com.intuit.schema.finance.v3.NameValue",
-             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-             "value": {
-              "Name": "txnId",
-              "Value": "146"
-             },
-             "nil": false,
-             "globalScope": true,
-             "typeSubstituted": false
-            },
-            {
-             "name": "{http://schema.intuit.com/finance/v3}NameValue",
-             "declaredType": "com.intuit.schema.finance.v3.NameValue",
-             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-             "value": {
-              "Name": "txnOpenBalance",
-              "Value": "100.00"
-             },
-             "nil": false,
-             "globalScope": true,
-             "typeSubstituted": false
-            },
-            {
-             "name": "{http://schema.intuit.com/finance/v3}NameValue",
-             "declaredType": "com.intuit.schema.finance.v3.NameValue",
-             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-             "value": {
-              "Name": "txnReferenceNumber",
-              "Value": "QMS-H02"
-             },
-             "nil": false,
-             "globalScope": true,
-             "typeSubstituted": false
-            }
-           ]
-          }
-         },
-         {
-          "Amount": 30.0,
-          "LinkedTxn": [
-           {
-            "TxnId": "147",
-            "TxnType": "CreditMemo"
-           }
-          ],
-          "LineEx": {
-           "any": [
-            {
-             "name": "{http://schema.intuit.com/finance/v3}NameValue",
-             "declaredType": "com.intuit.schema.finance.v3.NameValue",
-             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-             "value": {
-              "Name": "txnId",
-              "Value": "147"
-             },
-             "nil": false,
-             "globalScope": true,
-             "typeSubstituted": false
-            },
-            {
-             "name": "{http://schema.intuit.com/finance/v3}NameValue",
-             "declaredType": "com.intuit.schema.finance.v3.NameValue",
-             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-             "value": {
-              "Name": "txnOpenBalance",
-              "Value": "30.00"
-             },
-             "nil": false,
-             "globalScope": true,
-             "typeSubstituted": false
-            },
-            {
-             "name": "{http://schema.intuit.com/finance/v3}NameValue",
-             "declaredType": "com.intuit.schema.finance.v3.NameValue",
-             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-             "value": {
-              "Name": "txnReferenceNumber",
-              "Value": "QMS-H01"
-             },
-             "nil": false,
-             "globalScope": true,
-             "typeSubstituted": false
-            }
-           ]
-          }
-         }
-        ]
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 1
-     },
-     "time": "2026-11-21T16:07:10.814-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
-    "query": {
-     "query": "select * from BillPayment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b02322f-7169b30f5c4caf3f409440c7"
-    },
-    "body": {
-     "QueryResponse": {
-      "BillPayment": [
-       {
-        "VendorRef": {
-         "value": "41",
-         "name": "Hicks Hardware"
-        },
-        "PayType": "Check",
-        "CheckPayment": {
-         "BankAccountRef": {
-          "value": "35",
-          "name": "Checking"
-         },
-         "PrintStatus": "NeedToPrint"
-        },
-        "TotalAmt": 115.0,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "155",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:19-08:00",
-         "LastUpdatedTime": "2026-11-21T05:10:19-08:00"
-        },
-        "DocNumber": "QMS-H11",
-        "TxnDate": "2026-11-12",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H11",
-        "Line": [
-         {
-          "Amount": 120.0,
-          "LinkedTxn": [
-           {
-            "TxnId": "153",
-            "TxnType": "Bill"
-           }
-          ]
-         },
-         {
-          "Amount": 5.0,
-          "LinkedTxn": [
-           {
-            "TxnId": "154",
-            "TxnType": "VendorCredit"
-           }
-          ]
-         }
-        ]
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 1,
-      "totalCount": 1
-     },
-     "time": "2026-11-21T16:07:11.277-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
-    "query": {
-     "query": "select * from Transfer where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json;charset=UTF-8",
-     "intuit_tid": "1-6b02322f-4d17ade56ac2349444398fe3"
-    },
-    "body": {
-     "QueryResponse": {
-      "Transfer": [
-       {
-        "FromAccountRef": {
-         "value": "35",
-         "name": "Checking"
-        },
-        "ToAccountRef": {
-         "value": "36",
-         "name": "Savings"
-        },
-        "Amount": 50.0,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "160",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:25-08:00",
-         "LastUpdatedTime": "2026-11-21T05:10:25-08:00"
-        },
-        "TxnDate": "2026-11-15",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H16"
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 1,
-      "totalCount": 1
-     },
-     "time": "2026-11-21T16:07:12.096-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
-    "query": {
-     "query": "select * from CreditCardPayment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b023230-172c116a2947f80313ebf685"
-    },
-    "body": {
-     "QueryResponse": {
-      "CreditCardPaymentTxn": [
-       {
-        "CreditCardAccountRef": {
-         "value": "41",
-         "name": "Mastercard"
-        },
-        "BankAccountRef": {
-         "value": "35",
-         "name": "Checking"
-        },
-        "Amount": 20.0,
-        "PrintStatus": "NotSet",
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "161",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:26-08:00",
-         "LastUpdatedTime": "2026-11-21T05:10:26-08:00"
-        },
-        "TxnDate": "2026-11-16",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        }
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 1,
-      "totalCount": 1
-     },
-     "time": "2026-11-21T16:07:12.518-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458749322711/query",
-    "query": {
-     "query": "select * from Deposit where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b023231-21329b5e59da061c05a09c72"
-    },
-    "body": {
-     "QueryResponse": {
-      "Deposit": [
-       {
-        "DepositToAccountRef": {
-         "value": "35",
-         "name": "Checking"
-        },
-        "TotalAmt": 147.54,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "149",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T05:10:10-08:00",
-         "LastUpdatedTime": "2026-11-21T05:10:10-08:00"
-        },
-        "TxnDate": "2026-11-06",
-        "CurrencyRef": {
-         "value": "USD",
-         "name": "United States Dollar"
-        },
-        "PrivateNote": "QMS-TEST-H05",
-        "Line": [
-         {
-          "Description": "QMS-TEST-H04",
-          "Amount": 147.54,
-          "LinkedTxn": [
-           {
-            "TxnId": "148",
-            "TxnType": "Payment",
-            "TxnLineId": "0"
-           }
-          ],
-          "DepositLineDetail": {
-           "CheckNum": "QMS-H04"
-          }
-         }
-        ],
-        "TxnTaxDetail": {}
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 1,
-      "totalCount": 1
-     },
-     "time": "2026-11-21T16:07:13.077-08:00"
+     "time": "2026-11-21T19:17:48.647-08:00"
     }
    }
   },
@@ -2720,11 +2553,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b023231-169e538244e7f6ed2fc92635"
+     "intuit_tid": "1-6b025edc-7250755731419fd564dbc133"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T16:07:13-08:00",
+      "Time": "2026-11-21T19:17:49-08:00",
       "ReportName": "TrialBalance",
       "ReportBasis": "Accrual",
       "StartPeriod": "2026-01-01",
@@ -3439,11 +3272,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b023232-029a3f57558e019b7918d0e8"
+     "intuit_tid": "1-6b025edd-3be0a5420b7f5b1331213e36"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T16:07:14-08:00",
+      "Time": "2026-11-21T19:17:49-08:00",
       "ReportName": "InventoryValuationSummary",
       "StartPeriod": "2026-11-21",
       "EndPeriod": "2026-11-21",
@@ -3633,11 +3466,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b023232-5c03c4bf582362135470043c"
+     "intuit_tid": "1-6b025ede-5557b9ea385eb0170c7315af"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T16:07:15-08:00",
+      "Time": "2026-11-21T19:17:50-08:00",
       "ReportName": "AgedReceivableDetail",
       "EndPeriod": "2026-11-21",
       "Currency": "USD",
@@ -4593,11 +4426,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b023233-4ad32bbb709849f515db149e"
+     "intuit_tid": "1-6b025ede-0e8925cb3824268032fd1a1f"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T16:07:15-08:00",
+      "Time": "2026-11-21T19:17:51-08:00",
       "ReportName": "AgedPayableDetail",
       "EndPeriod": "2026-11-21",
       "Currency": "USD",
@@ -5096,11 +4929,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b023234-7975ef585a3983fc10f45182"
+     "intuit_tid": "1-6b025edf-71c8821021f0bdd661bf5df6"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T16:07:16-08:00",
+      "Time": "2026-11-21T19:17:51-08:00",
       "ReportName": "GeneralLedger",
       "ReportBasis": "Accrual",
       "StartPeriod": "2026-11-01",

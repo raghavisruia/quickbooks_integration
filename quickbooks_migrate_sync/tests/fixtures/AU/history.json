@@ -2,7 +2,7 @@
  "scenario": "history",
  "region": "AU",
  "synthetic": false,
- "recorded_on": "2026-11-21 16:39:06",
+ "recorded_on": "2026-11-21 17:20:22",
  "interactions": [
   {
    "request": {
@@ -81,7 +81,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0255c5-7583395a77d4c1852909d6a4"
+     "intuit_tid": "1-6b025f71-0dbfbd3b6e4b6af509fa6127"
     },
     "body": {
      "BatchItemResponse": [
@@ -1712,7 +1712,7 @@
        "bId": "14"
       }
      ],
-     "time": "2026-11-21T18:39:02.285-08:00"
+     "time": "2026-11-21T19:20:18.357-08:00"
     }
    }
   },
@@ -1732,7 +1732,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0255c6-3aaef38645405e1d3d2a29b0"
+     "intuit_tid": "1-6b025f72-2d7d46ef31a1b7e4549d7381"
     },
     "body": {
      "CDCResponse": [
@@ -1742,7 +1742,7 @@
        ]
       }
      ],
-     "time": "2026-11-21T18:39:02.916-08:00"
+     "time": "2026-11-21T19:20:18.830-08:00"
     }
    }
   },
@@ -1763,11 +1763,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0255c7-33ab24eb77cbfed977027acb"
+     "intuit_tid": "1-6b025f73-5395309a14f740a21a5efe81"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T18:39:03-08:00",
+      "Time": "2026-11-21T19:20:19-08:00",
       "ReportName": "TrialBalance",
       "ReportBasis": "Accrual",
       "StartPeriod": "2026-01-01",
@@ -2244,11 +2244,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0255c7-4653f825561be5c163464434"
+     "intuit_tid": "1-6b025f73-1e17f36959ac75c541a777b4"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T18:39:04-08:00",
+      "Time": "2026-11-21T19:20:20-08:00",
       "ReportName": "InventoryValuationSummary",
       "StartPeriod": "2026-11-21",
       "EndPeriod": "2026-11-21",
@@ -2507,11 +2507,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0255c8-09b58ad3034469eb245174e0"
+     "intuit_tid": "1-6b025f74-0ec3674156edd6140b4ea1fe"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T18:39:04-08:00",
+      "Time": "2026-11-21T19:20:20-08:00",
       "ReportName": "AgedReceivableDetail",
       "EndPeriod": "2026-11-21",
       "Currency": "AUD",
@@ -3045,11 +3045,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0255c8-015b925d546f811f74ad8a4f"
+     "intuit_tid": "1-6b025f74-67176e1856d1a1e5327f539a"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T18:39:05-08:00",
+      "Time": "2026-11-21T19:20:21-08:00",
       "ReportName": "AgedPayableDetail",
       "EndPeriod": "2026-11-21",
       "Currency": "AUD",
@@ -3329,11 +3329,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0255c9-61e58c5e5e93af1747cd7344"
+     "intuit_tid": "1-6b025f75-5ff3aac100efef7d287053bd"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T18:39:05-08:00",
+      "Time": "2026-11-21T19:20:22-08:00",
       "ReportName": "GeneralLedger",
       "ReportBasis": "Accrual",
       "StartPeriod": "2026-11-01",

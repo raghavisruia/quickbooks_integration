@@ -14,19 +14,16 @@ from quickbooks_migrate_sync.engine.registry import (
 	registry,
 )
 from quickbooks_migrate_sync.setup.readiness import build_readiness, stock_tolerance
-from quickbooks_migrate_sync.tests.replay import load_fixture
+from quickbooks_migrate_sync.tests.replay import load_fixture, recorded_rows
 from quickbooks_migrate_sync.tests.utils import make_connection
 
 
 def recorded_masters() -> dict:
-	data = {}
-	for interaction in load_fixture("US", "masters")["interactions"]:
-		query = interaction["request"]["query"].get("query", "")
-		entity = query.split(" from ")[1].split(" ")[0]
-		data.setdefault(entity, []).extend(
-			(interaction["response"]["body"].get("QueryResponse") or {}).get(entity) or []
-		)
-	return data
+	"""The recorded master lists, from a plain or a batch answer (phase 10)."""
+	interactions = load_fixture("US", "masters")["interactions"]
+	return {
+		entity: recorded_rows(interactions, entity) for entity in ("Customer", "Vendor", "Employee", "Item")
+	}
 
 
 class TestWizardRules(IntegrationTestCase):
