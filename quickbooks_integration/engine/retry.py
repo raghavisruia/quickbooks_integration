@@ -82,7 +82,7 @@ def retry_push(row_name: str) -> str:
 	except Exception as e:
 		frappe.db.rollback(save_point="qbo_retry_push")
 		reason = f"{type(e).__name__}: {frappe.utils.strip_html(str(e))}"[:500]
-		frappe.db.set_value("QuickBooks Record Map", row.name, "reason", reason)
+		set_row(row.name, {"reason": reason})
 		frappe.log_error(
 			title=_("QuickBooks retry failed"),
 			reference_doctype="QuickBooks Record Map",
@@ -118,5 +118,11 @@ def retry_row(connection, row) -> str:
 		values = {"reason": reason}
 		if gone or not (isinstance(e, QuickBooksAPIError) and e.info.retryable):
 			values["retryable"] = 0
-		frappe.db.set_value("QuickBooks Record Map", row.name, values)
+		set_row(row.name, values)
 		return inbound.FAILED
+
+
+def set_row(name: str, values: dict) -> None:
+	"""Write through the document, so the open form gets the new reason (Phase 12, P12-S05)."""
+	if frappe.db.exists("QuickBooks Record Map", name):
+		frappe.get_doc("QuickBooks Record Map", name).db_set(values)

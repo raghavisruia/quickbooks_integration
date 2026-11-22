@@ -26,7 +26,7 @@ class QuickBooksSetupMigrateStep {
 	migrate_error() {
 		if (this.cur !== "migrate") return;
 		const $holder = this.$body.find(".qbs-migrate").empty();
-		$holder.append(frappe.ui.empty_state({ icon: "alert-circle", title: __("The step could not load"), description: __("Read the message, then try again."), actions: [{ label: __("Try again"), variant: "solid", onclick: () => this.render() }] }));
+		$holder.append(frappe.ui.empty_state({ icon: "circle-alert", title: __("The step could not load"), description: __("Read the message, then try again."), actions: [{ label: __("Try again"), variant: "solid", onclick: () => this.render() }] }));
 		this.set_gate(__("The step could not load. Try again."));
 	}
 

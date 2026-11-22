@@ -21,7 +21,7 @@ class QuickBooksSetupGoLiveStep {
 			.then((state) => this.paint_go_live($holder, state))
 			.catch(() => {
 				if (this.cur !== "go_live") return;
-				$holder.empty().append(frappe.ui.empty_state({ icon: "alert-circle", title: __("The step could not load"), description: __("Read the message, then try again."), actions: [{ label: __("Try again"), variant: "solid", onclick: () => this.render() }] }));
+				$holder.empty().append(frappe.ui.empty_state({ icon: "circle-alert", title: __("The step could not load"), description: __("Read the message, then try again."), actions: [{ label: __("Try again"), variant: "solid", onclick: () => this.render() }] }));
 				this.set_gate(__("The step could not load. Try again."));
 			});
 	}

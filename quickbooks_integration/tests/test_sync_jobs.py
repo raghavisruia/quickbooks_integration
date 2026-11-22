@@ -153,7 +153,8 @@ class TestSyncJobs(ReplayTestCase):
 		run = frappe.get_last_doc("QuickBooks Sync Run", filters={"connection": self.connection.name})
 		self.assertEqual((run.run_type, run.status), ("CDC Poll", "Failed"))
 		alerts = [a["title"] for a in monitor.summary(self.connection.name)["alerts"]]
-		self.assertTrue(any("last poll stopped" in a for a in alerts), alerts)
+		# Phase 12: the alert says "The last check of QuickBooks failed" (W8).
+		self.assertTrue(any("last check of QuickBooks failed" in a for a in alerts), alerts)
 
 	def test_a_retry_of_a_record_that_qbo_no_longer_has_is_not_retried(self):
 		"""Round 1 I3: a 404 on a retry stays on that row, which is then not retryable."""
@@ -217,10 +218,11 @@ class TestSyncJobs(ReplayTestCase):
 
 		with mock.patch(
 			"quickbooks_integration.api.budget.get_budget_state",
-			return_value={"ratio": 0.9, "budget": 100, "used": 90},
+			# Phase 12 (P12-S10): the alert shows above 90 %, so the test uses 95 %.
+			return_value={"ratio": 0.95, "budget": 100, "used": 95},
 		):
 			alerts = [a["title"] for a in monitor.summary(self.connection.name)["alerts"]]
-		self.assertTrue(any("90%" in a for a in alerts), alerts)
+		self.assertTrue(any("95%" in a for a in alerts), alerts)
 		run = poll.start_run(self.connection.name, 0, None)
 		before = (
 			len(frappe.db.after_commit._functions) if hasattr(frappe.db.after_commit, "_functions") else None

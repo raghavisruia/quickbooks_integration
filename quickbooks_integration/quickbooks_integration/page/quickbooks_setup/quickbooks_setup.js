@@ -237,7 +237,7 @@ class QuickBooksSetup {
 		this.chrome(false);
 		this.$body.empty().append(
 			frappe.ui.empty_state({
-				icon: "alert-circle",
+				icon: "circle-alert",
 				title: __("The setup could not load"),
 				description: __("Read the message, then try again."),
 				actions: [{ label: __("Try again"), variant: "solid", onclick: () => this.load() }],

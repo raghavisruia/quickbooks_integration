@@ -98,7 +98,7 @@ class TestPhase11GoLive(Phase11TestCase):
 			self.assertIn("frappe.ui.skeleton(", source, relative)
 			self.assertIn("frappe.ui.empty_state(", source, relative)
 			self.assertTrue(
-				"error_alert(" in source or 'icon: "alert-circle"' in source or 'theme: "red"' in source,
+				"error_alert(" in source or 'icon: "circle-alert"' in source or 'theme: "red"' in source,
 				relative,
 			)
 		# The Connect step reads the profile in a job: a skeleton, and the error of the last call.

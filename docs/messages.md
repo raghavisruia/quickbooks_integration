@@ -53,8 +53,10 @@ The app shows these messages when it refuses an action or stops a step. They are
 | **Migration Not Complete**: The migration is not complete, so finish the Move data step first. | You clicked **Activate** before the migration ended. | Wait until the Move data step shows **Books match** or **Books do not match**. |
 | **Migration Running**: The masters migration is running, so load the tax codes after it ends. Other forms: "A migration job is running, so wait for it to end." and "The masters migration is running already, so wait for it to end." | A migration job of the connection runs now. | Wait until the job ends. Then try again. |
 | **No Amounts**: The review item has no amounts, so it cannot post a Journal Entry. | The item has no amounts to post. | Use another action, for example **Link to an existing document**. |
+| **No Connection**: No QuickBooks company is set up yet. | You exported the QuickBooks Sync page before any QuickBooks company was set up. | Set up a company in **QuickBooks Setup** first. |
 | **No Custom Fields**: QuickBooks has legacy custom fields only on {0}, so select one of them. | The Field Map row uses a legacy custom field on an entity that has none. | Select Invoice, SalesReceipt, Estimate, CreditMemo, RefundReceipt, or PurchaseOrder. |
 | **No Matches**: No match result exists yet, so find the matches first. | You accepted pairs before a match search. | Click **Find matches**. |
+| **No Record**: The document has no QuickBooks record. | You used **Retry** on a document that QuickBooks Integration does not sync. | No action. The document does not go to QuickBooks. |
 | **Not a Conflict**: Only a Conflict item has this action. | You used **Keep QuickBooks** or **Keep ERPNext** on another item. | Use an action that the row shows. |
 | **Not A Secret**: {0} is not a secret field, so it cannot be read here. | Code asked to decrypt a field that is not a secret. | Give the message to the developer of the app. |
 | **Not a Transaction**: Only a transaction can be tried again. | You used **Try again** on a master, a budget, or a recurring template. | Use another action. |

@@ -1,5 +1,43 @@
-.qbs-monitor-alerts > * { margin-bottom: var(--margin-sm); }
-.qbs-monitor-cards { margin-bottom: var(--margin-md); }
-.qbs-monitor-tabs { margin-bottom: var(--margin-sm); }
+/* QuickBooks Sync: the layout around the Espresso components (alerts, stat cards, tab buttons,
+   badges, hover cards, empty states, skeletons) and the DataTable. */
 
-.qbs-monitor-pager { display: flex; gap: var(--margin-sm); align-items: center; justify-content: flex-end; }
+.qbs-sync { padding: 12px 15px 32px; display: flex; flex-direction: column; gap: 16px; }
+.qbs-sync-head { display: flex; align-items: center; gap: 8px; }
+.qbs-sync-checked { font-size: var(--text-sm); }
+.qbs-sync-alerts { display: flex; flex-direction: column; gap: 8px; }
+.qbs-sync-alerts:empty { display: none; }
+
+.qbs-sync-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding-top: 15px; }
+.qbs-sync-filter { width: 180px; }
+.qbs-sync-filter:first-child { width: 240px; }
+.qbs-sync-filter .form-group { margin-bottom: 0; }
+
+/* The four groups of the stat cards: a small heading over each group. A card of the open tab has
+   a darker border. The component explorer has no grouped strip (gap noted in the phase report). */
+.qbs-sync-cards { display: flex; gap: 16px; flex-wrap: wrap; }
+.qbs-sync-group { min-width: 160px; display: flex; flex-direction: column; gap: 8px; }
+.qbs-sync-group-label { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.qbs-sync-group .es-stat-card.is-active { border-color: var(--ink-gray-6, var(--text-muted)); }
+
+.qbs-sync-tabs .qbs-sync-tab-group { margin-left: 12px; position: relative; }
+.qbs-sync-tabs .qbs-sync-tab-group::before { content: ""; position: absolute; left: -7px; top: 20%; bottom: 20%; border-left: 1px solid var(--border-color); }
+.qbs-sync-tabs { border-bottom: 1px solid var(--border-color); }
+/* The number of each status card in its color, as in the summary strip of the reference. */
+.qbs-sync-card-failed .es-stat-card__value { color: var(--ink-red-6, var(--red-600)); }
+.qbs-sync-card-queued .es-stat-card__value { color: var(--ink-blue-6, var(--blue-600)); }
+.qbs-sync-card-synced .es-stat-card__value { color: var(--ink-green-6, var(--green-600)); }
+.qbs-sync-tab-count { margin-left: 6px; font-size: var(--text-xs); }
+
+.qbs-sync-status { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.qbs-sync-info { color: var(--text-muted); display: inline-flex; }
+.qbs-sync-card { display: flex; flex-direction: column; gap: 8px; max-width: 300px; font-size: var(--text-sm); }
+.qbs-sync-card-links { display: flex; gap: 16px; }
+.qbs-sync-card-links a { white-space: nowrap; }
+
+.qbs-sync-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.qbs-sync-foot-left, .qbs-sync-pager, .qbs-sync-foot-right { display: flex; align-items: center; gap: 8px; }
+
+@media (max-width: 768px) {
+	.qbs-sync-filter { width: 100%; }
+	.qbs-sync-group { flex-basis: 100% !important; }
+}

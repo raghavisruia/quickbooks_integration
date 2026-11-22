@@ -5,11 +5,27 @@ with the filters applied on the server, an Excel export of the filtered rows, th
 and the alerts (the budget, an old cursor). A bulk retry tries the failed rows again.
 """
 
+import re
+from urllib.parse import quote
+
 import frappe
 from frappe import _
 from frappe.utils import add_to_date, cint
 
 STATUSES = ("Queued", "Synced", "Failed", "In Review", "Conflict", "Excluded")
+# The tabs of the page (Phase 12, W8). A conflict needs the user's decision, as a review item does.
+TABS = {
+	"failed": ("Failed",),
+	"in_review": ("In Review", "Conflict"),
+	"queued": ("Queued",),
+	"synced": ("Synced",),
+	"excluded": ("Excluded",),
+}
+# The groups of the stat cards: All; Needs you; In progress; Done.
+GROUPS = {"needs_you": ("failed", "in_review"), "in_progress": ("queued",), "done": ("synced", "excluded")}
+DIRECTIONS = {"to_qb": "ERPNext", "from_qb": "QuickBooks"}
+PAGE_LENGTHS = (20, 50, 100)
+BUDGET_ALERT = 0.9
 FIELDS = [
 	"name",
 	"qbo_entity",
@@ -23,7 +39,7 @@ FIELDS = [
 	"retry_count",
 	"last_synced",
 ]
-PAGE_LENGTH = 50
+PAGE_LENGTH = PAGE_LENGTHS[0]
 
 
 def filters_of(
@@ -33,14 +49,27 @@ def filters_of(
 	origin: str | None = None,
 	from_date: str | None = None,
 	to_date: str | None = None,
+	tab: str | None = None,
+	record_type: str | None = None,
+	direction: str | None = None,
 ) -> dict:
+	"""The filters of the rows, on the server (P12-S08). `record_type` is a plain-word type of the page;
+	`direction` is "to_qb" or "from_qb"; `tab` is a key of TABS."""
+	from quickbooks_integration.engine.monitor_types import entities_of
+
 	filters = {"connection": connection}
 	if status and status != "All":
 		filters["status"] = status
+	if tab in TABS:
+		filters["status"] = ("in", TABS[tab])
 	if entity:
 		filters["qbo_entity"] = entity
+	elif record_type:
+		filters["qbo_entity"] = ("in", entities_of(record_type) or [""])
 	if origin:
 		filters["origin"] = origin
+	elif direction in DIRECTIONS:
+		filters["origin"] = DIRECTIONS[direction]
 	if from_date and to_date:
 		filters["last_synced"] = ("between", [from_date, f"{to_date} 23:59:59"])
 	elif from_date:
@@ -53,49 +82,28 @@ def filters_of(
 def summary(connection: str, **filters) -> dict:
 	"""The count of each tab under the same filters, the budget, and the alerts."""
 	from quickbooks_integration.api.budget import get_budget_state
-	from quickbooks_integration.engine.poll import SLOW_DOWN, STOP
 
-	base = {k: v for k, v in filters.items() if k != "status"}
-	counts = {"All": frappe.db.count("QuickBooks Record Map", filters_of(connection, **base))}
-	for status in STATUSES:
-		counts[status] = frappe.db.count(
-			"QuickBooks Record Map", filters_of(connection, status=status, **base)
-		)
+	base = {k: v for k, v in filters.items() if k not in ("status", "tab")}
+	# One grouped query for every status, not one COUNT for each (round 1 of phase 12).
+	grouped = frappe.get_all(
+		"QuickBooks Record Map",
+		filters=filters_of(connection, **base),
+		fields=["status", {"COUNT": "*", "as": "n"}],
+		group_by="status",
+	)
+	by_status = {row.status: row.n for row in grouped}
+	counts = {"All": sum(by_status.values()), **{status: by_status.get(status, 0) for status in STATUSES}}
+	# The tab counts and the four groups of the stat cards (P12-S06).
+	tabs = {"all": counts["All"], **{key: sum(counts[s] for s in TABS[key]) for key in TABS}}
+	groups = {"all": tabs["all"], **{group: sum(tabs[key] for key in keys) for group, keys in GROUPS.items()}}
 	doc = frappe.get_doc("QuickBooks Connection", connection)
 	budget = get_budget_state(doc)
-	alerts = []
-	if budget["budget"] and budget["ratio"] >= STOP:
-		alerts.append(
-			{
-				"theme": "red",
-				"title": _(
-					"The monthly call budget is used up, so polling stops until next month or a larger budget."
-				),
-			}
-		)
-	elif budget["budget"] and budget["ratio"] >= SLOW_DOWN:
-		alerts.append(
-			{
-				"theme": "yellow",
-				"title": _("90% of the monthly call budget is used, so the poll interval doubles."),
-			}
-		)
-	last_run = frappe.db.get_value(
-		"QuickBooks Sync Run",
-		{"connection": connection, "run_type": ("in", ("CDC Poll", "Full Pass"))},
-		["detail", "status", "error", "ended_at"],
-		order_by="creation desc",
-		as_dict=True,
-	)
-	if last_run:
-		for warning in frappe.parse_json(last_run.detail or "{}").get("warnings") or []:
-			alerts.append({"theme": "yellow", "title": warning})
-		if last_run.status == "Failed":
-			alerts.append({"theme": "red", "title": _("The last poll stopped: {0}").format(last_run.error)})
 	return {
 		"counts": counts,
+		"tabs": tabs,
+		"groups": groups,
 		"budget": budget,
-		"alerts": alerts,
+		"alerts": alerts_of(doc, budget),
 		"mode": doc.mode,
 		"paused": cint(doc.paused),
 		"last_poll": doc.last_successful_poll,
@@ -103,8 +111,55 @@ def summary(connection: str, **filters) -> dict:
 	}
 
 
-def rows(connection: str, start: int = 0, page_length: int = PAGE_LENGTH, **filters) -> dict:
-	"""One page of rows, filtered and paged on the server."""
+def alerts_of(doc, budget: dict) -> list[dict]:
+	"""An alert shows only when sync is paused, when the last poll failed, or when the call budget
+	is above 90 % (P12-S10)."""
+	alerts = []
+	if cint(doc.paused):
+		alerts.append({"key": "paused", "theme": "yellow", "title": _("Sync is paused.")})
+	last_run = frappe.db.get_value(
+		"QuickBooks Sync Run",
+		{"connection": doc.name, "run_type": ("in", ("CDC Poll", "Full Pass"))},
+		["status", "error"],
+		order_by="creation desc",
+		as_dict=True,
+	)
+	if last_run and last_run.status == "Failed":
+		alerts.append(
+			{
+				"key": "poll",
+				"theme": "red",
+				# A refused token needs a new sign-in: the alert offers Reconnect (W8).
+				# The state row holds the live status; the connection row keeps a copy (round 4).
+				"reconnect": (
+					frappe.db.get_value("QuickBooks Connection State", doc.name, "status") or doc.status
+				)
+				== "Reconnect Needed"
+				or "QuickBooksAuthError" in (last_run.error or ""),
+				# The stored error starts with its class name, which is not for the user.
+				"title": _("The last check of QuickBooks failed: {0}").format(
+					re.sub(r"^\w+(Error|Exception): ", "", last_run.error or "")
+				),
+			}
+		)
+	if budget["budget"] and budget["ratio"] > BUDGET_ALERT:
+		alerts.append(
+			{
+				"key": "budget",
+				"theme": "yellow",
+				"title": _(
+					"You used {0}% of this month's QuickBooks limit. ERPNext now checks QuickBooks less often."
+				).format(min(100, int(budget["ratio"] * 100))),
+			}
+		)
+	return alerts
+
+
+def rows(
+	connection: str, start: int = 0, page_length: int = PAGE_LENGTH, total: int | None = None, **filters
+) -> dict:
+	"""One page of rows, filtered and paged on the server. `total` comes from the grouped counts of the
+	summary when the caller has them (round 2 of phase 12)."""
 	conditions = filters_of(connection, **filters)
 	base = qbo_base(frappe.get_doc("QuickBooks Connection", connection))
 	data = frappe.get_all(
@@ -115,14 +170,21 @@ def rows(connection: str, start: int = 0, page_length: int = PAGE_LENGTH, **filt
 		start=cint(start),
 		page_length=min(cint(page_length) or PAGE_LENGTH, 500),
 	)
+	from quickbooks_integration.engine.monitor_types import add_amounts, add_labels, type_label
+
+	add_amounts(data)
+	add_labels(data)
 	for row in data:
 		row["qbo_url"] = qbo_url(base, row.qbo_entity, row.qbo_id)
+		row["type"] = type_label(row.qbo_entity)
 		# The calls that brought the record: a CDC read carries no document, so the log link uses
 		# the time around the last sync.
 		if row.last_synced:
 			row["log_from"] = str(add_to_date(row.last_synced, minutes=-60))
 			row["log_to"] = str(add_to_date(row.last_synced, minutes=1))
-	return {"rows": data, "total": frappe.db.count("QuickBooks Record Map", conditions)}
+	if total is None:
+		total = frappe.db.count("QuickBooks Record Map", conditions)
+	return {"rows": data, "total": total}
 
 
 def export(connection: str, **filters) -> bytes:
@@ -152,15 +214,15 @@ def export(connection: str, **filters) -> bytes:
 	return make_xlsx(table, _("QuickBooks Sync")).getvalue()
 
 
-def retry(connection: str, names: list[str], wait: bool = True) -> dict:
+def retry(connection: str, names: list[str]) -> dict:
 	"""Bulk retry of failed transactions: each row is read from QBO and mapped again, under the sync
 	lock of the connection, so a poll cannot post the same record at the same time."""
 	from quickbooks_integration.engine.poll import release_after_commit, take_sync_lock
 	from quickbooks_integration.engine.retry import retry_row
 
 	frappe.has_permission("QuickBooks Connection", "write", connection, throw=True)
-	# A web request (the form badge) waits a few seconds at most; the bulk job waits for a poll.
-	token = wait_for_lock(connection) if wait else wait_for_lock(connection, tries=3, pause=2)
+	# The retry runs as a job (the page and the form queue it), so it can wait for a poll.
+	token = wait_for_lock(connection)
 	if not token:
 		# A poll holds the lock for long: record that the retry did not run, so the user sees it.
 		frappe.get_doc("QuickBooks Connection", connection).add_comment(
@@ -207,9 +269,9 @@ LIST_PAGES = {"Account": "chartofaccounts", "Item": "items", "TaxCode": "salesta
 
 def qbo_url(base: str, entity: str, qbo_id: str) -> str:
 	if entity in QBO_PAGES:
-		return f"{base}/{QBO_PAGES[entity]}?txnId={qbo_id}"
+		return f"{base}/{QBO_PAGES[entity]}?txnId={quote(str(qbo_id))}"
 	if entity in PARTY_PAGES:
-		return f"{base}/{PARTY_PAGES[entity]}?nameId={qbo_id}"
+		return f"{base}/{PARTY_PAGES[entity]}?nameId={quote(str(qbo_id))}"
 	return f"{base}/{LIST_PAGES.get(entity, 'homepage')}"
 
 

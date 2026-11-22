@@ -20,6 +20,21 @@ class QuickBooksRecordMap(Document):
 		if self.document_type and not self.document_name:
 			self.document_type = None
 
+	def on_change(self):
+		"""A new status repaints the QuickBooks row of the open form (Phase 12, P12-S05). db_set,
+		insert, and save all run this method."""
+		if not (self.document_name or self.second_document_name) or frappe.flags.in_migrate:
+			return
+		if not (self.is_new() or self.has_value_changed("status") or self.has_value_changed("reason")):
+			return
+		# The migration writes thousands of rows with no open form: no event (round 1 of phase 12).
+		mode = frappe.get_cached_value("QuickBooks Connection", self.connection, "mode")
+		if mode in ("Not Started", "Migrate"):
+			return
+		from quickbooks_integration.api.document_sync import publish_update
+
+		publish_update(self)
+
 
 def on_doctype_update():
 	# A check-then-insert is a race. The unique indexes carry the uniqueness rules.
@@ -37,6 +52,10 @@ def on_doctype_update():
 		"QuickBooks Record Map", ["connection", "status", "last_synced"], "monitor_status_synced"
 	)
 	frappe.db.add_index("QuickBooks Record Map", ["connection", "last_synced"], "monitor_synced")
+	# The form row looks up the second document of a paired row (Phase 12).
+	frappe.db.add_index(
+		"QuickBooks Record Map", ["second_document_type", "second_document_name"], "second_document"
+	)
 	frappe.db.add_index(
 		"QuickBooks Record Map", ["connection", "origin", "last_synced"], "monitor_origin_synced"
 	)

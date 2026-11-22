@@ -104,10 +104,11 @@ class TestPhase10Perf(ReplayTestCase):
 		]
 		frappe.db.bulk_insert("QuickBooks Record Map", fields, values, chunk_size=5000)
 		started = time.monotonic()
-		page = get_monitor(connection.name)
+		# Phase 12: the page sizes are 20, 50, and 100 (W8). The test reads the largest page.
+		page = get_monitor(connection.name, page_length=100)
 		took = time.monotonic() - started
 		self.assertEqual(page["total"], ROWS)
-		self.assertEqual(len(page["rows"]), 50)
+		self.assertEqual(len(page["rows"]), 100)
 		self.assertLess(took, 1, f"the first page took {took:.2f} s")
 		started = time.monotonic()
 		get_monitor(connection.name, status="Failed", origin="ERPNext", entity="Bill")

@@ -34,8 +34,10 @@ def get_custom_fields() -> dict:
 			"fieldname": "qbo_section",
 			"fieldtype": "Section Break",
 			"label": "QuickBooks",
+			# Folded: the sidebar row shows the status (Phase 12, W10). An empty rule replaces the old
+			# one on the sites that have the field already (round 3).
 			"collapsible": 1,
-			"collapsible_depends_on": "eval:doc.qbo_sync_status",
+			"collapsible_depends_on": "",
 			"depends_on": "eval:doc.qbo_connection || doc.qbo_sync_status",
 		},
 		{
