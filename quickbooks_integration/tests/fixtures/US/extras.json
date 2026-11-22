@@ -1,0 +1,977 @@
+{
+ "scenario": "extras",
+ "region": "US",
+ "synthetic": false,
+ "recorded_on": "2026-11-21 18:28:40",
+ "interactions": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from Budget startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f6f-1c6a6429529ba3d916874c16"
+    },
+    "body": {
+     "QueryResponse": {
+      "Budget": [
+       {
+        "Name": "QMS-TEST Budget 2026",
+        "StartDate": "2026-01-01",
+        "EndDate": "2026-12-31",
+        "BudgetType": "ProfitAndLoss",
+        "BudgetEntryType": "Monthly",
+        "Active": true,
+        "BudgetDetail": [
+         {
+          "BudgetDate": "2026-01-01",
+          "Amount": 40.0,
+          "AccountRef": {
+           "value": "15",
+           "name": "Office Expenses"
+          }
+         },
+         {
+          "BudgetDate": "2026-02-01",
+          "Amount": 80.0,
+          "AccountRef": {
+           "value": "15",
+           "name": "Office Expenses"
+          }
+         },
+         {
+          "BudgetDate": "2026-03-01",
+          "Amount": 120.0,
+          "AccountRef": {
+           "value": "15",
+           "name": "Office Expenses"
+          }
+         },
+         {
+          "BudgetDate": "2026-04-01",
+          "Amount": 160.0,
+          "AccountRef": {
+           "value": "15",
+           "name": "Office Expenses"
+          }
+         },
+         {
+          "BudgetDate": "2026-05-01",
+          "Amount": 200.0,
+          "AccountRef": {
+           "value": "15",
+           "name": "Office Expenses"
+          }
+         },
+         {
+          "BudgetDate": "2026-06-01",
+          "Amount": 240.0,
+          "AccountRef": {
+           "value": "15",
+           "name": "Office Expenses"
+          }
+         },
+         {
+          "BudgetDate": "2026-07-01",
+          "Amount": 280.0,
+          "AccountRef": {
+           "value": "15",
+           "name": "Office Expenses"
+          }
+         },
+         {
+          "BudgetDate": "2026-08-01",
+          "Amount": 320.0,
+          "AccountRef": {
+           "value": "15",
+           "name": "Office Expenses"
+          }
+         },
+         {
+          "BudgetDate": "2026-09-01",
+          "Amount": 360.0,
+          "AccountRef": {
+           "value": "15",
+           "name": "Office Expenses"
+          }
+         },
+         {
+          "BudgetDate": "2026-10-01",
+          "Amount": 400.0,
+          "AccountRef": {
+           "value": "15",
+           "name": "Office Expenses"
+          }
+         },
+         {
+          "BudgetDate": "2026-11-01",
+          "Amount": 440.0,
+          "AccountRef": {
+           "value": "15",
+           "name": "Office Expenses"
+          }
+         },
+         {
+          "BudgetDate": "2026-12-01",
+          "Amount": 480.0,
+          "AccountRef": {
+           "value": "15",
+           "name": "Office Expenses"
+          }
+         },
+         {
+          "BudgetDate": "2026-01-01",
+          "Amount": 100.0,
+          "AccountRef": {
+           "value": "7",
+           "name": "Advertising"
+          }
+         },
+         {
+          "BudgetDate": "2026-02-01",
+          "Amount": 200.0,
+          "AccountRef": {
+           "value": "7",
+           "name": "Advertising"
+          }
+         },
+         {
+          "BudgetDate": "2026-03-01",
+          "Amount": 300.0,
+          "AccountRef": {
+           "value": "7",
+           "name": "Advertising"
+          }
+         },
+         {
+          "BudgetDate": "2026-04-01",
+          "Amount": 400.0,
+          "AccountRef": {
+           "value": "7",
+           "name": "Advertising"
+          }
+         },
+         {
+          "BudgetDate": "2026-05-01",
+          "Amount": 500.0,
+          "AccountRef": {
+           "value": "7",
+           "name": "Advertising"
+          }
+         },
+         {
+          "BudgetDate": "2026-06-01",
+          "Amount": 600.0,
+          "AccountRef": {
+           "value": "7",
+           "name": "Advertising"
+          }
+         },
+         {
+          "BudgetDate": "2026-07-01",
+          "Amount": 700.0,
+          "AccountRef": {
+           "value": "7",
+           "name": "Advertising"
+          }
+         },
+         {
+          "BudgetDate": "2026-08-01",
+          "Amount": 800.0,
+          "AccountRef": {
+           "value": "7",
+           "name": "Advertising"
+          }
+         },
+         {
+          "BudgetDate": "2026-09-01",
+          "Amount": 900.0,
+          "AccountRef": {
+           "value": "7",
+           "name": "Advertising"
+          }
+         },
+         {
+          "BudgetDate": "2026-10-01",
+          "Amount": 1000.0,
+          "AccountRef": {
+           "value": "7",
+           "name": "Advertising"
+          }
+         },
+         {
+          "BudgetDate": "2026-11-01",
+          "Amount": 1100.0,
+          "AccountRef": {
+           "value": "7",
+           "name": "Advertising"
+          }
+         },
+         {
+          "BudgetDate": "2026-12-01",
+          "Amount": 1200.0,
+          "AccountRef": {
+           "value": "7",
+           "name": "Advertising"
+          }
+         }
+        ],
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "1000000001",
+        "SyncToken": "1",
+        "MetaData": {
+         "CreateTime": "2026-11-21T16:20:44-08:00",
+         "LastUpdatedTime": "2026-11-21T16:20:44-08:00"
+        }
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 1
+     },
+     "time": "2026-11-21T20:28:31.599-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from RecurringTransaction startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f6f-17a61a8a7859c6fd1f7ce4a3"
+    },
+    "body": {
+     "QueryResponse": {
+      "RecurringTransaction": [
+       {
+        "Bill": {
+         "SalesTermRef": {
+          "value": "3"
+         },
+         "VendorAddr": {
+          "Id": "36",
+          "Line1": "P.O.Box 357",
+          "City": "South Orange",
+          "CountrySubDivisionCode": "NJ",
+          "PostalCode": "07079",
+          "Lat": "40.7489277",
+          "Long": "-74.2609903"
+         },
+         "Balance": 900.0,
+         "domain": "QBO",
+         "sparse": false,
+         "Id": "23",
+         "SyncToken": "0",
+         "MetaData": {
+          "CreateTime": "2026-10-22T15:31:18-07:00",
+          "LastModifiedByRef": {
+           "value": "9341458749186934"
+          },
+          "LastUpdatedTime": "2026-10-22T15:31:18-07:00"
+         },
+         "CurrencyRef": {
+          "value": "USD",
+          "name": "United States Dollar"
+         },
+         "LinkedTxn": [],
+         "Line": [
+          {
+           "Id": "1",
+           "LineNum": 1,
+           "Description": "Building Lease",
+           "Amount": 900.0,
+           "LinkedTxn": [],
+           "DetailType": "AccountBasedExpenseLineDetail",
+           "AccountBasedExpenseLineDetail": {
+            "AccountRef": {
+             "value": "17",
+             "name": "Rent or Lease"
+            },
+            "BillableStatus": "NotBillable",
+            "TaxCodeRef": {
+             "value": "NON"
+            }
+           },
+           "CustomExtensions": []
+          }
+         ],
+         "RecurDataRef": {
+          "value": "3"
+         },
+         "RecurringInfo": {
+          "Name": "Monthly Building Lease",
+          "RecurType": "Automated",
+          "Active": true,
+          "ScheduleInfo": {
+           "IntervalType": "Monthly",
+           "NumInterval": 1,
+           "DayOfMonth": 1,
+           "NextDate": "2026-11-09"
+          }
+         },
+         "VendorRef": {
+          "value": "40",
+          "name": "Hall Properties"
+         },
+         "APAccountRef": {
+          "value": "33",
+          "name": "Accounts Payable (A/P)"
+         },
+         "TotalAmt": 900.0
+        }
+       },
+       {
+        "Bill": {
+         "SalesTermRef": {
+          "value": "3"
+         },
+         "VendorAddr": {
+          "Id": "33",
+          "Line1": "10 Main St.",
+          "City": "Palo Alto",
+          "CountrySubDivisionCode": "CA",
+          "PostalCode": "94303",
+          "Lat": "37.445013",
+          "Long": "-122.1391443"
+         },
+         "Balance": 74.36,
+         "domain": "QBO",
+         "sparse": false,
+         "Id": "20",
+         "SyncToken": "0",
+         "MetaData": {
+          "CreateTime": "2026-10-22T15:27:25-07:00",
+          "LastModifiedByRef": {
+           "value": "9341458749186934"
+          },
+          "LastUpdatedTime": "2026-10-22T15:27:25-07:00"
+         },
+         "CurrencyRef": {
+          "value": "USD",
+          "name": "United States Dollar"
+         },
+         "LinkedTxn": [],
+         "Line": [
+          {
+           "Id": "1",
+           "LineNum": 1,
+           "Description": "Monthly Phone Bill",
+           "Amount": 74.36,
+           "LinkedTxn": [],
+           "DetailType": "AccountBasedExpenseLineDetail",
+           "AccountBasedExpenseLineDetail": {
+            "AccountRef": {
+             "value": "77",
+             "name": "Utilities:Telephone"
+            },
+            "BillableStatus": "NotBillable",
+            "TaxCodeRef": {
+             "value": "NON"
+            }
+           },
+           "CustomExtensions": []
+          }
+         ],
+         "RecurDataRef": {
+          "value": "2"
+         },
+         "RecurringInfo": {
+          "Name": "Telephone Bill",
+          "RecurType": "Automated",
+          "Active": true,
+          "ScheduleInfo": {
+           "IntervalType": "Monthly",
+           "NumInterval": 1,
+           "DayOfMonth": 1,
+           "NextDate": "2026-11-09"
+          }
+         },
+         "VendorRef": {
+          "value": "32",
+          "name": "Cal Telephone"
+         },
+         "APAccountRef": {
+          "value": "33",
+          "name": "Accounts Payable (A/P)"
+         },
+         "TotalAmt": 74.36
+        }
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 2
+     },
+     "time": "2026-11-21T20:28:31.997-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from Attachable startposition 1 maxresults 1000",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f70-3e0926844382436d43a44991"
+    },
+    "body": {
+     "QueryResponse": {
+      "Attachable": [
+       {
+        "FileName": "qms-test-note.txt",
+        "FileAccessUri": "/v3/company/9341458749322711/download/1000000001",
+        "TempDownloadUri": "https://financialdocument.platform.intuit.com/v2/no-user-cred/documents/98711c51-868f-489a-8463-5b2d17ba3917/sources/1",
+        "Size": 44,
+        "ContentType": "text/plain",
+        "documentId": "98711c51-868f-489a-8463-5b2d17ba3917",
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "1000000001",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T16:20:47-08:00",
+         "LastUpdatedTime": "2026-11-21T16:20:47-08:00"
+        },
+        "AttachableRef": [
+         {
+          "EntityRef": {
+           "value": "145",
+           "type": "Invoice"
+          },
+          "IncludeOnSend": false
+         }
+        ]
+       },
+       {
+        "FileName": "qms-test-pixel.png",
+        "FileAccessUri": "/v3/company/9341458749322711/download/1000000011",
+        "TempDownloadUri": "https://financialdocument.platform.intuit.com/v2/no-user-cred/documents/779eccc6-5b8e-41a4-9186-0ddeeaf86d41/sources/1",
+        "Size": 70,
+        "ContentType": "image/png",
+        "ThumbnailFileAccessUri": "/v3/company/9341458749322711/attachable-thumbnail/1000000011",
+        "ThumbnailTempDownloadUri": "https://financialdocument.platform.intuit.com/v2/no-user-cred/documents/779eccc6-5b8e-41a4-9186-0ddeeaf86d41/sources/1/thumbnails",
+        "documentId": "779eccc6-5b8e-41a4-9186-0ddeeaf86d41",
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "1000000011",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T16:20:49-08:00",
+         "LastUpdatedTime": "2026-11-21T16:20:49-08:00"
+        },
+        "AttachableRef": [
+         {
+          "EntityRef": {
+           "value": "145",
+           "type": "Invoice"
+          },
+          "IncludeOnSend": false
+         }
+        ]
+       },
+       {
+        "FileName": "qms-test-large.txt",
+        "FileAccessUri": "/v3/company/9341458749322711/download/1000000021",
+        "TempDownloadUri": "https://financialdocument.platform.intuit.com/v2/no-user-cred/documents/63a9c22f-25f3-49de-884a-d3ccd7f48a93/sources/1",
+        "Size": 1260000,
+        "ContentType": "text/plain",
+        "documentId": "63a9c22f-25f3-49de-884a-d3ccd7f48a93",
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "1000000021",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T16:20:52-08:00",
+         "LastUpdatedTime": "2026-11-21T16:20:52-08:00"
+        },
+        "AttachableRef": [
+         {
+          "EntityRef": {
+           "value": "145",
+           "type": "Invoice"
+          },
+          "IncludeOnSend": false
+         }
+        ]
+       }
+      ],
+      "startPosition": 1,
+      "maxResults": 3
+     },
+     "time": "2026-11-21T20:28:32.644-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v2/no-user-cred/documents/98711c51-868f-489a-8463-5b2d17ba3917/sources/1",
+    "query": {},
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "text/plain",
+     "intuit_tid": "1-6b026f72-3eda4b526c96fe56650b408c"
+    },
+    "body": "QMS-TEST attachment of the history invoice.\n"
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v2/no-user-cred/documents/779eccc6-5b8e-41a4-9186-0ddeeaf86d41/sources/1",
+    "query": {},
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "image/png",
+     "intuit_tid": "1-6b026f72-2dfeb98d70b106be3f4b5667"
+    },
+    "body": null,
+    "content_b64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "v3/company/9341458749322711/invoice",
+    "query": {
+     "minorversion": "75"
+    },
+    "body_hash": "0f8140aa74488c2d9b232fa92e3249760edab2fd63cffd49467118582956414a",
+    "body": {
+     "CustomerRef": {
+      "value": "3"
+     },
+     "TxnDate": "2026-12-12",
+     "DocNumber": "QMS-X01",
+     "PrivateNote": "QMS-TEST-X01",
+     "CustomField": [
+      {
+       "DefinitionId": "1",
+       "Type": "StringType",
+       "StringValue": "QMS-REF-1"
+      }
+     ],
+     "Line": [
+      {
+       "DetailType": "SalesItemLineDetail",
+       "Amount": 25,
+       "SalesItemLineDetail": {
+        "ItemRef": {
+         "value": "2"
+        },
+        "Qty": 1,
+        "UnitPrice": 25,
+        "TaxCodeRef": {
+         "value": "NON"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f72-3cb7bebd03463f5835abd46d"
+    },
+    "body": {
+     "Invoice": {
+      "AllowIPNPayment": false,
+      "AllowOnlinePayment": true,
+      "AllowOnlineCreditCardPayment": true,
+      "AllowOnlineACHPayment": true,
+      "AllowOnlinePayPalPayment": false,
+      "AllowOnlineAffirmPayment": false,
+      "domain": "QBO",
+      "sparse": false,
+      "Id": "749",
+      "SyncToken": "0",
+      "MetaData": {
+       "CreateTime": "2026-11-21T20:28:35-08:00",
+       "LastModifiedByRef": {
+        "value": "9341458749186934"
+       },
+       "LastUpdatedTime": "2026-11-21T20:28:35-08:00"
+      },
+      "CustomField": [
+       {
+        "DefinitionId": "1",
+        "Type": "StringType",
+        "StringValue": "QMS-REF-1"
+       }
+      ],
+      "DocNumber": "QMS-X01",
+      "TxnDate": "2026-12-12",
+      "CurrencyRef": {
+       "value": "USD",
+       "name": "United States Dollar"
+      },
+      "PrivateNote": "QMS-TEST-X01",
+      "LinkedTxn": [],
+      "Line": [
+       {
+        "Id": "1",
+        "LineNum": 1,
+        "Amount": 25.0,
+        "DetailType": "SalesItemLineDetail",
+        "SalesItemLineDetail": {
+         "ItemRef": {
+          "value": "2",
+          "name": "Hours"
+         },
+         "UnitPrice": 25,
+         "Qty": 1,
+         "ItemAccountRef": {
+          "value": "1",
+          "name": "Services"
+         },
+         "TaxCodeRef": {
+          "value": "NON"
+         }
+        },
+        "CustomExtensions": []
+       },
+       {
+        "Amount": 25.0,
+        "DetailType": "SubTotalLineDetail",
+        "SubTotalLineDetail": {}
+       }
+      ],
+      "TxnTaxDetail": {
+       "TotalTax": 0
+      },
+      "CustomerRef": {
+       "value": "3",
+       "name": "Cool Cars"
+      },
+      "BillAddr": {
+       "Id": "4",
+       "Line1": "65 Ocean Dr.",
+       "City": "Half Moon Bay",
+       "CountrySubDivisionCode": "CA",
+       "PostalCode": "94213",
+       "Lat": "37.4300318",
+       "Long": "-122.4336537"
+      },
+      "ShipFromAddr": {
+       "Id": "326",
+       "Line1": "123 Sierra Way",
+       "Line2": "San Pablo, CA  87999"
+      },
+      "DueDate": "2027-01-11",
+      "TotalAmt": 25.0,
+      "ApplyTaxAfterDiscount": false,
+      "PrintStatus": "NeedToPrint",
+      "EmailStatus": "NotSet",
+      "Balance": 25.0
+     },
+     "time": "2026-11-21T20:28:34.931-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/invoice/749",
+    "query": {
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f74-410303a15ea46f434545987f"
+    },
+    "body": {
+     "Invoice": {
+      "AllowIPNPayment": false,
+      "AllowOnlinePayment": true,
+      "AllowOnlineCreditCardPayment": true,
+      "AllowOnlineACHPayment": true,
+      "AllowOnlinePayPalPayment": false,
+      "AllowOnlineAffirmPayment": false,
+      "domain": "QBO",
+      "sparse": false,
+      "Id": "749",
+      "SyncToken": "0",
+      "MetaData": {
+       "CreateTime": "2026-11-21T20:28:35-08:00",
+       "LastModifiedByRef": {
+        "value": "9341458749186934"
+       },
+       "LastUpdatedTime": "2026-11-21T20:28:35-08:00"
+      },
+      "CustomField": [
+       {
+        "DefinitionId": "1",
+        "Type": "StringType",
+        "StringValue": "QMS-REF-1"
+       }
+      ],
+      "DocNumber": "QMS-X01",
+      "TxnDate": "2026-12-12",
+      "CurrencyRef": {
+       "value": "USD",
+       "name": "United States Dollar"
+      },
+      "PrivateNote": "QMS-TEST-X01",
+      "LinkedTxn": [],
+      "Line": [
+       {
+        "Id": "1",
+        "LineNum": 1,
+        "Amount": 25.0,
+        "DetailType": "SalesItemLineDetail",
+        "SalesItemLineDetail": {
+         "ItemRef": {
+          "value": "2",
+          "name": "Hours"
+         },
+         "UnitPrice": 25,
+         "Qty": 1,
+         "ItemAccountRef": {
+          "value": "1",
+          "name": "Services"
+         },
+         "TaxCodeRef": {
+          "value": "NON"
+         }
+        },
+        "CustomExtensions": []
+       },
+       {
+        "Amount": 25.0,
+        "DetailType": "SubTotalLineDetail",
+        "SubTotalLineDetail": {}
+       }
+      ],
+      "TxnTaxDetail": {
+       "TotalTax": 0
+      },
+      "CustomerRef": {
+       "value": "3",
+       "name": "Cool Cars"
+      },
+      "BillAddr": {
+       "Id": "4",
+       "Line1": "65 Ocean Dr.",
+       "City": "Half Moon Bay",
+       "CountrySubDivisionCode": "CA",
+       "PostalCode": "94213",
+       "Lat": "37.4300318",
+       "Long": "-122.4336537"
+      },
+      "ShipFromAddr": {
+       "Id": "326",
+       "Line1": "123 Sierra Way",
+       "Line2": "San Pablo, CA  87999"
+      },
+      "DueDate": "2027-01-11",
+      "TotalAmt": 25.0,
+      "ApplyTaxAfterDiscount": false,
+      "PrintStatus": "NeedToPrint",
+      "EmailStatus": "NotSet",
+      "Balance": 25.0
+     },
+     "time": "2026-11-21T20:28:36.290-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "v3/company/9341458749322711/upload",
+    "query": {
+     "minorversion": "75"
+    },
+    "body_hash": "01f4cb98a2982ae4d6e17ec40daf69b6c71b979f3cdba5f9f014e80311eb8dd3",
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f74-64a9d4cc734240bc6d842882"
+    },
+    "body": {
+     "AttachableResponse": [
+      {
+       "Attachable": {
+        "FileName": "qms-test-outbound.txt",
+        "FileAccessUri": "/v3/company/9341458749322711/download/1000000061",
+        "TempDownloadUri": "https://financialdocument.platform.intuit.com/v2/no-user-cred/documents/ef5f1c2f-8abe-4385-8852-817b8e4ca29b/sources/1",
+        "Size": 28,
+        "ContentType": "text/plain",
+        "documentId": "ef5f1c2f-8abe-4385-8852-817b8e4ca29b",
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "1000000061",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T20:28:38.000-08:00",
+         "LastUpdatedTime": "2026-11-21T20:28:38.000-08:00"
+        },
+        "AttachableRef": [
+         {
+          "EntityRef": {
+           "value": "749",
+           "type": "Invoice"
+          },
+          "IncludeOnSend": false
+         }
+        ]
+       }
+      }
+     ],
+     "time": "2026-11-21T20:28:36.932-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/attachable/1000000061",
+    "query": {
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f76-5c27e7357773335a3ba7ef08"
+    },
+    "body": {
+     "Attachable": {
+      "FileName": "qms-test-outbound.txt",
+      "FileAccessUri": "/v3/company/9341458749322711/download/1000000061",
+      "TempDownloadUri": "https://financialdocument.platform.intuit.com/v2/no-user-cred/documents/ef5f1c2f-8abe-4385-8852-817b8e4ca29b/sources/1",
+      "Size": 28,
+      "ContentType": "text/plain",
+      "documentId": "ef5f1c2f-8abe-4385-8852-817b8e4ca29b",
+      "domain": "QBO",
+      "sparse": false,
+      "Id": "1000000061",
+      "SyncToken": "0",
+      "MetaData": {
+       "CreateTime": "2026-11-21T20:28:38-08:00",
+       "LastUpdatedTime": "2026-11-21T20:28:38-08:00"
+      },
+      "AttachableRef": [
+       {
+        "EntityRef": {
+         "value": "749",
+         "type": "Invoice"
+        },
+        "IncludeOnSend": false
+       }
+      ]
+     },
+     "time": "2026-11-21T20:28:38.309-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "v3/company/9341458749322711/attachable",
+    "query": {
+     "operation": "delete",
+     "minorversion": "75"
+    },
+    "body_hash": "3f767305a5c0d0f2c097d4b719b9d2286792e8072147d2dd9d668dd078a134a3",
+    "body": {
+     "Id": "1000000061",
+     "SyncToken": "0"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f76-118d8c865eff21a84b4fd904"
+    },
+    "body": {
+     "Attachable": {
+      "domain": "QBO",
+      "status": "Deleted",
+      "sparse": false,
+      "Id": "1000000061"
+     },
+     "time": "2026-11-21T20:28:39.370-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "v3/company/9341458749322711/invoice",
+    "query": {
+     "operation": "delete",
+     "minorversion": "75"
+    },
+    "body_hash": "416774b6e192e64041b3d8b2a4d4e5b74e3f03fe46de7aa9c159f4eee3cf029c",
+    "body": {
+     "Id": "749",
+     "SyncToken": "0"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f77-27d75f5e3a6ccfbe0636021b"
+    },
+    "body": {
+     "Invoice": {
+      "domain": "QBO",
+      "status": "Deleted",
+      "Id": "749"
+     },
+     "time": "2026-11-21T20:28:39.756-08:00"
+    }
+   }
+  }
+ ]
+}

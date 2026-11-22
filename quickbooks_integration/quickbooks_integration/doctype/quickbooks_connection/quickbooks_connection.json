@@ -1,0 +1,628 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:QBC-{####}",
+ "creation": "2026-11-21 06:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "connection_tab",
+  "company",
+  "environment",
+  "auth_provider",
+  "conn_col_1",
+  "status",
+  "last_error",
+  "intuit_app_section",
+  "client_id",
+  "client_secret",
+  "conn_col_2",
+  "redirect_uri",
+  "webhook_verifier_token",
+  "tokens_section",
+  "realm_id",
+  "access_token",
+  "refresh_token",
+  "conn_col_3",
+  "access_token_expires_at",
+  "refresh_token_expires_at",
+  "connected_on",
+  "profile_tab",
+  "qbo_company_name",
+  "country",
+  "region_module",
+  "product_level",
+  "profile_col_1",
+  "home_currency",
+  "multi_currency_enabled",
+  "enabled_features",
+  "mode_tab",
+  "mode",
+  "paused",
+  "two_way_enabled_on",
+  "mode_col_1",
+  "cutover_date",
+  "history_start_date",
+  "opening_date",
+  "setup_section",
+  "setup_step",
+  "company_path",
+  "readiness_accepted",
+  "readiness_report",
+  "setup_complete",
+  "mode_col_2",
+  "migration_complete",
+  "reconciled",
+  "rules_tab",
+  "conflict_rule",
+  "edit_rule",
+  "poll_interval_minutes",
+  "rules_col_1",
+  "monthly_call_budget",
+  "batch_size",
+  "attachments_enabled",
+  "attachment_size_limit_mb",
+  "mapping_tab",
+  "default_warehouse",
+  "class_target",
+  "location_target",
+  "temporary_opening_account",
+  "mapping_col_1",
+  "stock_value_tolerance",
+  "default_item_group",
+  "default_customer_group",
+  "default_supplier_group",
+  "tax_codes_loaded_on",
+  "tax_tab",
+  "taxjar_keep_qbo_tax",
+  "taxjar_file_inbound",
+  "state_tab",
+  "cdc_cursor",
+  "last_successful_poll",
+  "state_col_1",
+  "calls_month",
+  "calls_used_this_month",
+  "last_reconciliation_result",
+  "last_reconciliation_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection_tab",
+   "fieldtype": "Tab Break",
+   "label": "Connection"
+  },
+  {
+   "description": "The ERPNext company of this connection. The Company step of QuickBooks Setup sets it.",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "no_copy": 1,
+   "options": "Company",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "default": "Sandbox",
+   "fieldname": "environment",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Environment",
+   "options": "Sandbox\nProduction",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "default": "Own App",
+   "description": "Own App: this site holds the Intuit client keys. A central OAuth service can be added later.",
+   "fieldname": "auth_provider",
+   "fieldtype": "Select",
+   "label": "Auth Provider",
+   "options": "Own App",
+   "reqd": 1
+  },
+  {
+   "fieldname": "conn_col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Not Connected",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Not Connected\nConnected\nReconnect Needed\nDisconnected",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last Error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "intuit_app_section",
+   "fieldtype": "Section Break",
+   "label": "Intuit App"
+  },
+  {
+   "fieldname": "client_id",
+   "fieldtype": "Data",
+   "label": "Client ID"
+  },
+  {
+   "fieldname": "client_secret",
+   "fieldtype": "Password",
+   "label": "Client Secret"
+  },
+  {
+   "fieldname": "conn_col_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Add this URI to the Intuit app before you connect.",
+   "fieldname": "redirect_uri",
+   "fieldtype": "Data",
+   "label": "Redirect URI",
+   "read_only": 1
+  },
+  {
+   "fieldname": "webhook_verifier_token",
+   "fieldtype": "Password",
+   "label": "Webhook Verifier Token"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "tokens_section",
+   "fieldtype": "Section Break",
+   "label": "Tokens"
+  },
+  {
+   "fieldname": "realm_id",
+   "fieldtype": "Data",
+   "label": "Realm ID",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "access_token",
+   "fieldtype": "Password",
+   "hidden": 1,
+   "label": "Access Token",
+   "read_only": 1
+  },
+  {
+   "fieldname": "refresh_token",
+   "fieldtype": "Password",
+   "hidden": 1,
+   "label": "Refresh Token",
+   "read_only": 1
+  },
+  {
+   "fieldname": "conn_col_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "access_token_expires_at",
+   "fieldtype": "Datetime",
+   "label": "Access Token Expires At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "refresh_token_expires_at",
+   "fieldtype": "Datetime",
+   "label": "Refresh Token Expires At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "connected_on",
+   "fieldtype": "Datetime",
+   "label": "Connected On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "profile_tab",
+   "fieldtype": "Tab Break",
+   "label": "Company Profile"
+  },
+  {
+   "fieldname": "qbo_company_name",
+   "fieldtype": "Data",
+   "label": "QuickBooks Company Name",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Data",
+   "label": "Country",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "Selected from the QuickBooks country. Change it to Generic for manual tax mapping.",
+   "fieldname": "region_module",
+   "fieldtype": "Select",
+   "label": "Region Module",
+   "no_copy": 1,
+   "options": "\nUS\nGB\nCA\nAU\nGeneric"
+  },
+  {
+   "fieldname": "product_level",
+   "fieldtype": "Data",
+   "label": "Product Level",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "profile_col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "home_currency",
+   "fieldtype": "Link",
+   "label": "Home Currency",
+   "no_copy": 1,
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "multi_currency_enabled",
+   "fieldtype": "Check",
+   "label": "Multi-Currency Enabled",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "enabled_features",
+   "fieldtype": "Small Text",
+   "label": "Enabled QuickBooks Features",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "mode_tab",
+   "fieldtype": "Tab Break",
+   "label": "Mode"
+  },
+  {
+   "default": "Not Started",
+   "fieldname": "mode",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Mode",
+   "options": "Not Started\nMigrate\nOne-way Sync\nTwo-way Sync"
+  },
+  {
+   "fieldname": "paused",
+   "fieldtype": "Check",
+   "label": "Paused"
+  },
+  {
+   "fieldname": "two_way_enabled_on",
+   "fieldtype": "Datetime",
+   "label": "Two-way Sync Enabled On",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Only documents made after this time go to QuickBooks."
+  },
+  {
+   "fieldname": "mode_col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cutover_date",
+   "fieldtype": "Date",
+   "label": "Cutover Date"
+  },
+  {
+   "fieldname": "history_start_date",
+   "fieldtype": "Date",
+   "label": "History Start Date"
+  },
+  {
+   "fieldname": "opening_date",
+   "fieldtype": "Date",
+   "label": "Opening Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "setup_section",
+   "fieldtype": "Section Break",
+   "label": "Setup"
+  },
+  {
+   "fieldname": "setup_step",
+   "fieldtype": "Data",
+   "label": "Setup Step",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company_path",
+   "fieldtype": "Select",
+   "label": "Company Path",
+   "no_copy": 1,
+   "options": "\nNew Company\nExisting Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "readiness_accepted",
+   "fieldtype": "Check",
+   "label": "Readiness Accepted",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "readiness_report",
+   "fieldtype": "JSON",
+   "hidden": 1,
+   "label": "Readiness Report",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "setup_complete",
+   "fieldtype": "Check",
+   "label": "Setup Complete",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mode_col_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "migration_complete",
+   "fieldtype": "Check",
+   "label": "Migration Complete",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "reconciled",
+   "fieldtype": "Check",
+   "label": "Reconciled",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "rules_tab",
+   "fieldtype": "Tab Break",
+   "label": "Sync Rules"
+  },
+  {
+   "default": "QuickBooks wins",
+   "fieldname": "conflict_rule",
+   "fieldtype": "Select",
+   "label": "Conflict Rule",
+   "options": "QuickBooks wins\nERPNext wins\nLatest change wins\nHold for manual review"
+  },
+  {
+   "default": "Cancel and amend",
+   "fieldname": "edit_rule",
+   "fieldtype": "Select",
+   "label": "Edit Rule",
+   "options": "Cancel and amend\nHold all edits for review"
+  },
+  {
+   "default": "5",
+   "fieldname": "poll_interval_minutes",
+   "fieldtype": "Int",
+   "label": "Poll Interval (Minutes)"
+  },
+  {
+   "fieldname": "rules_col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "400000",
+   "fieldname": "monthly_call_budget",
+   "fieldtype": "Int",
+   "label": "Monthly Call Budget"
+  },
+  {
+   "default": "30",
+   "description": "Operations in one QuickBooks batch request, 10 to 30.",
+   "fieldname": "batch_size",
+   "fieldtype": "Int",
+   "label": "Batch Size"
+  },
+  {
+   "default": "1",
+   "fieldname": "attachments_enabled",
+   "fieldtype": "Check",
+   "label": "Sync Attachments"
+  },
+  {
+   "default": "10",
+   "fieldname": "attachment_size_limit_mb",
+   "fieldtype": "Int",
+   "label": "Attachment Size Limit (MB)"
+  },
+  {
+   "fieldname": "mapping_tab",
+   "fieldtype": "Tab Break",
+   "label": "Mapping Defaults"
+  },
+  {
+   "fieldname": "default_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "default": "Cost Center",
+   "fieldname": "class_target",
+   "fieldtype": "Select",
+   "label": "Class Target",
+   "options": "Cost Center\nAccounting Dimension\nProject"
+  },
+  {
+   "default": "Accounting Dimension",
+   "fieldname": "location_target",
+   "fieldtype": "Select",
+   "label": "Location Target",
+   "options": "Accounting Dimension\nCost Center\nProject"
+  },
+  {
+   "fieldname": "temporary_opening_account",
+   "fieldtype": "Link",
+   "label": "Temporary Opening Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "mapping_col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stock_value_tolerance",
+   "fieldtype": "Currency",
+   "label": "Stock Value Tolerance",
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "default_item_group",
+   "fieldtype": "Link",
+   "label": "Default Item Group",
+   "options": "Item Group"
+  },
+  {
+   "fieldname": "default_customer_group",
+   "fieldtype": "Link",
+   "label": "Default Customer Group",
+   "options": "Customer Group"
+  },
+  {
+   "fieldname": "default_supplier_group",
+   "fieldtype": "Link",
+   "label": "Default Supplier Group",
+   "options": "Supplier Group"
+  },
+  {
+   "description": "The time the Mapping step last loaded the QuickBooks tax codes.",
+   "fieldname": "tax_codes_loaded_on",
+   "fieldtype": "Datetime",
+   "label": "Tax Codes Loaded On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_tab",
+   "fieldtype": "Tab Break",
+   "label": "Tax"
+  },
+  {
+   "default": "1",
+   "description": "With TaxJar active, an inbound document keeps the QuickBooks tax amount.",
+   "fieldname": "taxjar_keep_qbo_tax",
+   "fieldtype": "Check",
+   "label": "Keep QuickBooks Tax On Inbound Documents"
+  },
+  {
+   "default": "0",
+   "fieldname": "taxjar_file_inbound",
+   "fieldtype": "Check",
+   "label": "Send Inbound Documents To TaxJar For Filing"
+  },
+  {
+   "fieldname": "state_tab",
+   "fieldtype": "Tab Break",
+   "label": "State"
+  },
+  {
+   "fieldname": "cdc_cursor",
+   "fieldtype": "Datetime",
+   "label": "CDC Cursor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_successful_poll",
+   "fieldtype": "Datetime",
+   "label": "Last Successful Poll",
+   "read_only": 1
+  },
+  {
+   "fieldname": "state_col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "calls_month",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Calls Month",
+   "read_only": 1
+  },
+  {
+   "fieldname": "calls_used_this_month",
+   "fieldtype": "Int",
+   "label": "Calls Used This Month",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_reconciliation_result",
+   "fieldtype": "Select",
+   "label": "Last Reconciliation Result",
+   "options": "\nPASS\nFAIL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_reconciliation_on",
+   "fieldtype": "Datetime",
+   "label": "Last Reconciliation On",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-21 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QuickBooks Integration",
+ "name": "QuickBooks Connection",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "QuickBooks Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager"
+  }
+ ],
+ "search_fields": "company,realm_id,status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

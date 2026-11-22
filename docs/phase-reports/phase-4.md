@@ -63,7 +63,7 @@ The US sandbox has no unapplied payment, no open credit, no employee balance on 
 
 ## Gate output
 
-The last run of `python apps/quickbooks_migrate_sync/scripts/phase_gate.py 4 --save` (also in `docs/phase-reports/phase-4-gate.txt`):
+The last run of `python apps/quickbooks_integration/scripts/phase_gate.py 4 --save` (also in `docs/phase-reports/phase-4-gate.txt`):
 
 ```
 Phase gate for phase 4

@@ -70,7 +70,7 @@ The screen check made two invoices on the live connection (QuickBooks IDs 277 an
 
 ## Gate output
 
-The last run of `python apps/quickbooks_migrate_sync/scripts/phase_gate.py 7 --save` (also in `docs/phase-reports/phase-7-gate.txt`):
+The last run of `python apps/quickbooks_integration/scripts/phase_gate.py 7 --save` (also in `docs/phase-reports/phase-7-gate.txt`):
 
 ```
 Phase gate for phase 7

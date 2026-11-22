@@ -1,0 +1,4414 @@
+{
+ "scenario": "opening",
+ "region": "CA",
+ "synthetic": false,
+ "recorded_on": "2026-11-21 18:29:12",
+ "interactions": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458750020757/reports/AgedReceivableDetail",
+    "query": {
+     "report_date": "2026-10-31",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f95-26fe616f4f82717d57ca6958"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T20:29:09-08:00",
+      "ReportName": "AgedReceivableDetail",
+      "EndPeriod": "2026-10-31",
+      "Currency": "CAD",
+      "Option": [
+       {
+        "Name": "report_date",
+        "Value": "2026-10-31"
+       },
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "tx_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Transaction Type",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "txn_type"
+         }
+        ]
+       },
+       {
+        "ColTitle": "#",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "doc_num"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Customer",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "cust_name"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Due Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "due_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Amount",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_home_amount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Open Balance",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_home_open_bal"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Foreign Amount",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "foreign_amount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Foreign Open Balance",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "foreign_open_bal"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Currency",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "currency"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Exchange Rate",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "exch_rate"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "91 or more days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-01-27"
+            },
+            {
+             "value": "Payment",
+             "id": "149"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Lew Plumbing",
+             "id": "10"
+            },
+            {
+             "value": "2026-01-27"
+            },
+            {
+             "value": "-3738.61"
+            },
+            {
+             "value": "-454.83"
+            },
+            {
+             "value": "-3738.61"
+            },
+            {
+             "value": "-454.83"
+            },
+            {
+             "value": "CAD"
+            },
+            {
+             "value": "1.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-05-03"
+            },
+            {
+             "value": "Payment",
+             "id": "146"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Hazel Robinson",
+             "id": "12"
+            },
+            {
+             "value": "2026-05-03"
+            },
+            {
+             "value": "-9415.73"
+            },
+            {
+             "value": "-974.63"
+            },
+            {
+             "value": "-9415.73"
+            },
+            {
+             "value": "-974.63"
+            },
+            {
+             "value": "CAD"
+            },
+            {
+             "value": "1.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-04-24"
+            },
+            {
+             "value": "Invoice",
+             "id": "129"
+            },
+            {
+             "value": "1008"
+            },
+            {
+             "value": "Benjamin Yeung",
+             "id": "3"
+            },
+            {
+             "value": "2026-05-24"
+            },
+            {
+             "value": "904.00"
+            },
+            {
+             "value": "904.00"
+            },
+            {
+             "value": "904.00"
+            },
+            {
+             "value": "904.00"
+            },
+            {
+             "value": "CAD"
+            },
+            {
+             "value": "1.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-04-24"
+            },
+            {
+             "value": "Invoice",
+             "id": "130"
+            },
+            {
+             "value": "1009"
+            },
+            {
+             "value": "Benjamin Yeung",
+             "id": "3"
+            },
+            {
+             "value": "2026-05-24"
+            },
+            {
+             "value": "7345.00"
+            },
+            {
+             "value": "7345.00"
+            },
+            {
+             "value": "7345.00"
+            },
+            {
+             "value": "7345.00"
+            },
+            {
+             "value": "CAD"
+            },
+            {
+             "value": "1.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-05-24"
+            },
+            {
+             "value": "Invoice",
+             "id": "132"
+            },
+            {
+             "value": "1011"
+            },
+            {
+             "value": "Jordan Burgess",
+             "id": "16"
+            },
+            {
+             "value": "2026-06-23"
+            },
+            {
+             "value": "452.00"
+            },
+            {
+             "value": "452.00"
+            },
+            {
+             "value": "452.00"
+            },
+            {
+             "value": "452.00"
+            },
+            {
+             "value": "CAD"
+            },
+            {
+             "value": "1.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-05-24"
+            },
+            {
+             "value": "Invoice",
+             "id": "131"
+            },
+            {
+             "value": "1010"
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": "2026-06-23"
+            },
+            {
+             "value": "1695.00"
+            },
+            {
+             "value": "1695.00"
+            },
+            {
+             "value": "1695.00"
+            },
+            {
+             "value": "1695.00"
+            },
+            {
+             "value": "CAD"
+            },
+            {
+             "value": "1.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-06-07"
+            },
+            {
+             "value": "Invoice",
+             "id": "177"
+            },
+            {
+             "value": "1014"
+            },
+            {
+             "value": "Whitehead and Sons",
+             "id": "5"
+            },
+            {
+             "value": "2026-07-07"
+            },
+            {
+             "value": "3672.50"
+            },
+            {
+             "value": "3672.50"
+            },
+            {
+             "value": "3672.50"
+            },
+            {
+             "value": "3672.50"
+            },
+            {
+             "value": "CAD"
+            },
+            {
+             "value": "1.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 91 or more days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "914.16"
+          },
+          {
+           "value": "12639.04"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "61 - 90 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-07-09"
+            },
+            {
+             "value": "Invoice",
+             "id": "175"
+            },
+            {
+             "value": "1013"
+            },
+            {
+             "value": "Whitehead and Sons",
+             "id": "5"
+            },
+            {
+             "value": "2026-08-08"
+            },
+            {
+             "value": "1356.00"
+            },
+            {
+             "value": "1356.00"
+            },
+            {
+             "value": "1356.00"
+            },
+            {
+             "value": "1356.00"
+            },
+            {
+             "value": "CAD"
+            },
+            {
+             "value": "1.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-07-09"
+            },
+            {
+             "value": "Invoice",
+             "id": "180"
+            },
+            {
+             "value": "1016"
+            },
+            {
+             "value": "Anilkumar Pillai",
+             "id": "60"
+            },
+            {
+             "value": "2026-08-08"
+            },
+            {
+             "value": "4407.00"
+            },
+            {
+             "value": "4407.00"
+            },
+            {
+             "value": "4407.00"
+            },
+            {
+             "value": "4407.00"
+            },
+            {
+             "value": "CAD"
+            },
+            {
+             "value": "1.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 61 - 90 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "5763.00"
+          },
+          {
+           "value": "5763.00"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "1 - 30 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-09-27"
+            },
+            {
+             "value": "Invoice",
+             "id": "122"
+            },
+            {
+             "value": "1001"
+            },
+            {
+             "value": "Ecker Designs",
+             "id": "8"
+            },
+            {
+             "value": "2026-10-27"
+            },
+            {
+             "value": "14704.13"
+            },
+            {
+             "value": "14704.13"
+            },
+            {
+             "value": "14704.13"
+            },
+            {
+             "value": "14704.13"
+            },
+            {
+             "value": "CAD"
+            },
+            {
+             "value": "1.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 1 - 30 days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "14704.13"
+          },
+          {
+           "value": "14704.13"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-10-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "123"
+            },
+            {
+             "value": "1002"
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Holiday Party",
+             "id": "65"
+            },
+            {
+             "value": "2026-11-14"
+            },
+            {
+             "value": "10170.00"
+            },
+            {
+             "value": "10170.00"
+            },
+            {
+             "value": "10170.00"
+            },
+            {
+             "value": "10170.00"
+            },
+            {
+             "value": "CAD"
+            },
+            {
+             "value": "1.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "10170.00"
+          },
+          {
+           "value": "10170.00"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "31551.29"
+          },
+          {
+           "value": "43276.17"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458750020757/reports/AgedPayableDetail",
+    "query": {
+     "report_date": "2026-10-31",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f96-6b1e473a0e3661320ac7ffe6"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T20:29:10-08:00",
+      "ReportName": "AgedPayableDetail",
+      "EndPeriod": "2026-10-31",
+      "Currency": "CAD",
+      "Option": [
+       {
+        "Name": "report_date",
+        "Value": "2026-10-31"
+       },
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "tx_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Transaction Type",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "txn_type"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Num",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "doc_num"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Due Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "due_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Past Due",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "past_due"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Amount",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_neg_home_amount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Open Balance",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_neg_home_open_bal"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Vendor",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "vend_name"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "91 or more days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-04-24"
+            },
+            {
+             "value": "Bill",
+             "id": "97"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2026-05-08"
+            },
+            {
+             "value": "197"
+            },
+            {
+             "value": "508.51"
+            },
+            {
+             "value": "508.51"
+            },
+            {
+             "value": "Kristina Gibson",
+             "id": "38"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-05-02"
+            },
+            {
+             "value": "Bill",
+             "id": "98"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2026-05-08"
+            },
+            {
+             "value": "197"
+            },
+            {
+             "value": "226.00"
+            },
+            {
+             "value": "226.00"
+            },
+            {
+             "value": "Jennifer Hargreaves",
+             "id": "35"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for 91 or more days past due"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "734.51"
+          },
+          {
+           "value": "734.51"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "734.51"
+          },
+          {
+           "value": "734.51"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "path": "v3/company/9341458750020757/batch",
+    "query": {
+     "minorversion": "75"
+    },
+    "body_hash": "34cf0f30ef496752999794e06ba2e2a4123b12cb16b42490689fb32a2486afa7",
+    "body": {
+     "BatchItemRequest": [
+      {
+       "bId": "0",
+       "Query": "select * from Invoice where Id in ('129', '130', '132', '131', '177', '175', '180', '122', '123') startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "1",
+       "Query": "select * from Bill where Id in ('97', '98') startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "2",
+       "Query": "select * from JournalEntry where TxnDate <= '2026-10-31' startposition 1 maxresults 1000"
+      }
+     ]
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f96-643589c64b96d9c135809c5e"
+    },
+    "body": {
+     "BatchItemResponse": [
+      {
+       "QueryResponse": {
+        "Invoice": [
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": false,
+          "AllowOnlineCreditCardPayment": false,
+          "AllowOnlineACHPayment": false,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "180",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-07-09T09:08:02-07:00",
+           "LastModifiedByRef": {
+            "value": "9341458750046020"
+           },
+           "LastUpdatedTime": "2026-07-09T09:08:02-07:00"
+          },
+          "CustomField": [],
+          "DocNumber": "1016",
+          "TxnDate": "2026-07-09",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "Name Badges",
+            "Amount": 900.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "21",
+              "name": "General services:Badges:Name Badges"
+             },
+             "ClassRef": {
+              "value": "200200000000000016354",
+              "name": "South"
+             },
+             "UnitPrice": 3,
+             "Qty": 300,
+             "ItemAccountRef": {
+              "value": "67",
+              "name": "Sales of Product Income"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "LineNum": 2,
+            "Description": "Water bottles - generic",
+            "Amount": 3000.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "20",
+              "name": "General services:Water Bottles - Generic"
+             },
+             "ClassRef": {
+              "value": "200200000000000016354",
+              "name": "South"
+             },
+             "UnitPrice": 10,
+             "Qty": 300,
+             "ItemAccountRef": {
+              "value": "67",
+              "name": "Sales of Product Income"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 3900.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 507.0,
+           "TaxLine": [
+            {
+             "Amount": 507.0,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "12"
+              },
+              "PercentBased": true,
+              "TaxPercent": 13,
+              "NetAmountTaxable": 3900.0
+             }
+            }
+           ]
+          },
+          "CustomerRef": {
+           "value": "60",
+           "name": "Anilkumar Pillai"
+          },
+          "CustomerMemo": {
+           "value": "It's a pleasure doing business with you.  Remember, referrals are appreciated!"
+          },
+          "BillAddr": {
+           "Id": "50",
+           "Line1": "Studio 299",
+           "City": "Wimbledon",
+           "Country": "CA",
+           "PostalCode": "SW97 0BA",
+           "Lat": "36.778261",
+           "Long": "-119.4179324"
+          },
+          "FreeFormAddress": false,
+          "SalesTermRef": {
+           "value": "3"
+          },
+          "DueDate": "2026-08-08",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "TotalAmt": 4407.0,
+          "HomeTotalAmt": 4407.0,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 4407.0,
+          "HomeBalance": 4407.0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": false,
+          "AllowOnlineCreditCardPayment": false,
+          "AllowOnlineACHPayment": false,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "177",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-07-09T09:04:24-07:00",
+           "LastModifiedByRef": {
+            "value": "9341458750046020"
+           },
+           "LastUpdatedTime": "2026-07-09T09:04:24-07:00"
+          },
+          "CustomField": [],
+          "DocNumber": "1014",
+          "TxnDate": "2026-06-07",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "Name Badges",
+            "Amount": 750.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "21",
+              "name": "General services:Badges:Name Badges"
+             },
+             "ClassRef": {
+              "value": "200200000000000016353",
+              "name": "North"
+             },
+             "UnitPrice": 3,
+             "Qty": 250,
+             "ItemAccountRef": {
+              "value": "67",
+              "name": "Sales of Product Income"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "LineNum": 2,
+            "Description": "Water bottles - generic",
+            "Amount": 2500.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "20",
+              "name": "General services:Water Bottles - Generic"
+             },
+             "ClassRef": {
+              "value": "200200000000000016353",
+              "name": "North"
+             },
+             "UnitPrice": 10,
+             "Qty": 250,
+             "ItemAccountRef": {
+              "value": "67",
+              "name": "Sales of Product Income"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 3250.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 422.5,
+           "TaxLine": [
+            {
+             "Amount": 422.5,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "12"
+              },
+              "PercentBased": true,
+              "TaxPercent": 13,
+              "NetAmountTaxable": 3250.0
+             }
+            }
+           ]
+          },
+          "CustomerRef": {
+           "value": "5",
+           "name": "Whitehead and Sons"
+          },
+          "CustomerMemo": {
+           "value": "It's a pleasure doing business with you.  Remember, referrals are appreciated!"
+          },
+          "BillAddr": {
+           "Id": "6",
+           "Line1": "6 Cudmore Ln.",
+           "City": "Ottawa",
+           "CountrySubDivisionCode": "ON",
+           "PostalCode": "K2H 3J4",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "ShipAddr": {
+           "Id": "6",
+           "Line1": "6 Cudmore Ln.",
+           "City": "Ottawa",
+           "CountrySubDivisionCode": "ON",
+           "PostalCode": "K2H 3J4",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "FreeFormAddress": true,
+          "SalesTermRef": {
+           "value": "3"
+          },
+          "DueDate": "2026-07-07",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "TotalAmt": 3672.5,
+          "HomeTotalAmt": 3672.5,
+          "PrintStatus": "NotSet",
+          "EmailStatus": "NotSet",
+          "Balance": 3672.5,
+          "HomeBalance": 3672.5
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": false,
+          "AllowOnlineCreditCardPayment": false,
+          "AllowOnlineACHPayment": false,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "175",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-07-09T09:01:28-07:00",
+           "LastModifiedByRef": {
+            "value": "9341458750046020"
+           },
+           "LastUpdatedTime": "2026-07-09T09:01:28-07:00"
+          },
+          "CustomField": [],
+          "DocNumber": "1013",
+          "TxnDate": "2026-07-09",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "Monthly consulting agreement",
+            "Amount": 1200.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "1",
+              "name": "General services:Services"
+             },
+             "ClassRef": {
+              "value": "200200000000000016357",
+              "name": "Admin"
+             },
+             "UnitPrice": 150,
+             "Qty": 8,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 1200.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 156.0,
+           "TaxLine": [
+            {
+             "Amount": 156.0,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "12"
+              },
+              "PercentBased": true,
+              "TaxPercent": 13,
+              "NetAmountTaxable": 1200.0
+             }
+            }
+           ]
+          },
+          "CustomerRef": {
+           "value": "5",
+           "name": "Whitehead and Sons"
+          },
+          "CustomerMemo": {
+           "value": "It's a pleasure doing business with you.  Remember, referrals are appreciated!"
+          },
+          "BillAddr": {
+           "Id": "6",
+           "Line1": "6 Cudmore Ln.",
+           "City": "Ottawa",
+           "CountrySubDivisionCode": "ON",
+           "PostalCode": "K2H 3J4",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "ShipAddr": {
+           "Id": "6",
+           "Line1": "6 Cudmore Ln.",
+           "City": "Ottawa",
+           "CountrySubDivisionCode": "ON",
+           "PostalCode": "K2H 3J4",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "FreeFormAddress": true,
+          "SalesTermRef": {
+           "value": "3"
+          },
+          "DueDate": "2026-08-08",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "TotalAmt": 1356.0,
+          "HomeTotalAmt": 1356.0,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 1356.0,
+          "HomeBalance": 1356.0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": false,
+          "AllowOnlineCreditCardPayment": false,
+          "AllowOnlineACHPayment": false,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "122",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-06-07T01:19:30-07:00",
+           "LastModifiedByRef": {
+            "value": "9341458750046020"
+           },
+           "LastUpdatedTime": "2026-06-07T11:13:40-07:00"
+          },
+          "CustomField": [],
+          "DocNumber": "1001",
+          "TxnDate": "2026-09-27",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "LinkedTxn": [
+           {
+            "TxnId": "118",
+            "TxnType": "Estimate"
+           },
+           {
+            "TxnId": "152",
+            "TxnType": "Payment"
+           }
+          ],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "Holiday party - gold level",
+            "Amount": 2000.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "118",
+              "TxnType": "Estimate"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "8",
+              "name": "Holiday party:Gold party"
+             },
+             "UnitPrice": 2000,
+             "Qty": 1,
+             "ItemAccountRef": {
+              "value": "65",
+              "name": "Sales"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "LineNum": 2,
+            "Description": "Venue rental",
+            "Amount": 10000.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "118",
+              "TxnType": "Estimate"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "18",
+              "name": "General services:Venue Rental"
+             },
+             "UnitPrice": 10000,
+             "Qty": 1,
+             "ItemAccountRef": {
+              "value": "35",
+              "name": "Billable Expenses Income"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "3",
+            "LineNum": 3,
+            "Description": "promotional items -- misc engraved items",
+            "Amount": 1012.5,
+            "LinkedTxn": [
+             {
+              "TxnId": "118",
+              "TxnType": "Estimate"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "13",
+              "name": "Promotional items:Misc"
+             },
+             "UnitPrice": 13.5,
+             "Qty": 75,
+             "ItemAccountRef": {
+              "value": "35",
+              "name": "Billable Expenses Income"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 13012.5,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 1691.63,
+           "TaxLine": [
+            {
+             "Amount": 1691.63,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "12"
+              },
+              "PercentBased": true,
+              "TaxPercent": 13,
+              "NetAmountTaxable": 13012.5
+             }
+            }
+           ]
+          },
+          "CustomerRef": {
+           "value": "8",
+           "name": "Ecker Designs"
+          },
+          "CustomerMemo": {
+           "value": "It's a pleasure doing business with you.  Remember, referrals are appreciated!"
+          },
+          "BillAddr": {
+           "Id": "9",
+           "Line1": "8227 Dunant Road",
+           "City": "Halifax",
+           "CountrySubDivisionCode": "NS",
+           "PostalCode": "B1B 2B0",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "ShipAddr": {
+           "Id": "9",
+           "Line1": "8227 Dunant Road",
+           "City": "Halifax",
+           "CountrySubDivisionCode": "NS",
+           "PostalCode": "B1B 2B0",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "FreeFormAddress": true,
+          "SalesTermRef": {
+           "value": "3"
+          },
+          "DueDate": "2026-10-27",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "TotalAmt": 14704.13,
+          "HomeTotalAmt": 14704.13,
+          "PrintStatus": "NotSet",
+          "EmailStatus": "NotSet",
+          "Balance": 0,
+          "HomeBalance": 0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": false,
+          "AllowOnlineCreditCardPayment": false,
+          "AllowOnlineACHPayment": false,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "123",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-06-07T01:20:06-07:00",
+           "LastModifiedByRef": {
+            "value": "9341458750046020"
+           },
+           "LastUpdatedTime": "2026-06-07T11:13:21-07:00"
+          },
+          "CustomField": [],
+          "DocNumber": "1002",
+          "TxnDate": "2026-10-15",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "LinkedTxn": [
+           {
+            "TxnId": "119",
+            "TxnType": "Estimate"
+           },
+           {
+            "TxnId": "151",
+            "TxnType": "Payment"
+           }
+          ],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "Holiday party - platinum level",
+            "Amount": 3000.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "119",
+              "TxnType": "Estimate"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "9",
+              "name": "Holiday party:Platinum party"
+             },
+             "UnitPrice": 3000,
+             "Qty": 1,
+             "ItemAccountRef": {
+              "value": "65",
+              "name": "Sales"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "LineNum": 2,
+            "Description": "promotional items -- misc engraved items - Camelbak water bottles engraved",
+            "Amount": 1000.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "119",
+              "TxnType": "Estimate"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "13",
+              "name": "Promotional items:Misc"
+             },
+             "UnitPrice": 10,
+             "Qty": 100,
+             "ItemAccountRef": {
+              "value": "35",
+              "name": "Billable Expenses Income"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "3",
+            "LineNum": 3,
+            "Description": "Venue rental",
+            "Amount": 5000.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "119",
+              "TxnType": "Estimate"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "18",
+              "name": "General services:Venue Rental"
+             },
+             "UnitPrice": 5000,
+             "Qty": 1,
+             "ItemAccountRef": {
+              "value": "35",
+              "name": "Billable Expenses Income"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 9000.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 1170.0,
+           "TaxLine": [
+            {
+             "Amount": 1170.0,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "12"
+              },
+              "PercentBased": true,
+              "TaxPercent": 13,
+              "NetAmountTaxable": 9000.0
+             }
+            }
+           ]
+          },
+          "CustomerRef": {
+           "value": "65",
+           "name": "Oxon - Holiday Party"
+          },
+          "CustomerMemo": {
+           "value": "It's a pleasure doing business with you.  Remember, referrals are appreciated!"
+          },
+          "BillAddr": {
+           "Id": "61",
+           "Line1": "348 Worthington St. E.",
+           "City": "Toronto",
+           "CountrySubDivisionCode": "ON",
+           "PostalCode": "M4H 2H2",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "ShipAddr": {
+           "Id": "61",
+           "Line1": "348 Worthington St. E.",
+           "City": "Toronto",
+           "CountrySubDivisionCode": "ON",
+           "PostalCode": "M4H 2H2",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "FreeFormAddress": true,
+          "SalesTermRef": {
+           "value": "3"
+          },
+          "DueDate": "2026-11-14",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "TotalAmt": 10170.0,
+          "HomeTotalAmt": 10170.0,
+          "PrintStatus": "NotSet",
+          "EmailStatus": "NotSet",
+          "Balance": 0,
+          "HomeBalance": 0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": false,
+          "AllowOnlineCreditCardPayment": false,
+          "AllowOnlineACHPayment": false,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "132",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T01:34:09-07:00",
+           "LastModifiedByRef": {
+            "value": "9341458750046020"
+           },
+           "LastUpdatedTime": "2026-06-07T01:34:09-07:00"
+          },
+          "CustomField": [],
+          "DocNumber": "1011",
+          "TxnDate": "2026-05-24",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "consult on event options and considerations",
+            "Amount": 400.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "1",
+              "name": "General services:Services"
+             },
+             "UnitPrice": 200,
+             "Qty": 2,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 400.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 52.0,
+           "TaxLine": [
+            {
+             "Amount": 52.0,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "12"
+              },
+              "PercentBased": true,
+              "TaxPercent": 13,
+              "NetAmountTaxable": 400.0
+             }
+            }
+           ]
+          },
+          "CustomerRef": {
+           "value": "16",
+           "name": "Jordan Burgess"
+          },
+          "CustomerMemo": {
+           "value": "It's a pleasure doing business with you.  Remember, referrals are appreciated!"
+          },
+          "BillAddr": {
+           "Id": "16",
+           "Line1": "320 Croydon Ave.",
+           "City": "Ottawa",
+           "CountrySubDivisionCode": "ON",
+           "PostalCode": "K5J 6T5",
+           "Lat": "45.3656042",
+           "Long": "-75.7900427"
+          },
+          "FreeFormAddress": false,
+          "SalesTermRef": {
+           "value": "3"
+          },
+          "DueDate": "2026-06-23",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "TotalAmt": 452.0,
+          "HomeTotalAmt": 452.0,
+          "PrintStatus": "NotSet",
+          "EmailStatus": "NotSet",
+          "Balance": 452.0,
+          "HomeBalance": 452.0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": false,
+          "AllowOnlineCreditCardPayment": false,
+          "AllowOnlineACHPayment": false,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "131",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T01:33:36-07:00",
+           "LastModifiedByRef": {
+            "value": "9341458750046020"
+           },
+           "LastUpdatedTime": "2026-06-07T01:33:36-07:00"
+          },
+          "CustomField": [],
+          "DocNumber": "1010",
+          "TxnDate": "2026-05-24",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "Name Badges",
+            "Amount": 1500.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "21",
+              "name": "General services:Badges:Name Badges"
+             },
+             "UnitPrice": 3,
+             "Qty": 500,
+             "ItemAccountRef": {
+              "value": "67",
+              "name": "Sales of Product Income"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 1500.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 195.0,
+           "TaxLine": [
+            {
+             "Amount": 195.0,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "12"
+              },
+              "PercentBased": true,
+              "TaxPercent": 13,
+              "NetAmountTaxable": 1500.0
+             }
+            }
+           ]
+          },
+          "CustomerRef": {
+           "value": "1",
+           "name": "Adwin Ko"
+          },
+          "CustomerMemo": {
+           "value": "It's a pleasure doing business with you.  Remember, referrals are appreciated!"
+          },
+          "BillAddr": {
+           "Id": "2",
+           "Line1": "6412 av des Erables",
+           "City": "Vancouver",
+           "CountrySubDivisionCode": "BC",
+           "PostalCode": "V5M 5M5",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "FreeFormAddress": false,
+          "SalesTermRef": {
+           "value": "3"
+          },
+          "DueDate": "2026-06-23",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "TotalAmt": 1695.0,
+          "HomeTotalAmt": 1695.0,
+          "PrintStatus": "NotSet",
+          "EmailStatus": "NotSet",
+          "Balance": 1695.0,
+          "HomeBalance": 1695.0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": false,
+          "AllowOnlineCreditCardPayment": false,
+          "AllowOnlineACHPayment": false,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "130",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T01:33:07-07:00",
+           "LastModifiedByRef": {
+            "value": "9341458750046020"
+           },
+           "LastUpdatedTime": "2026-06-07T01:33:07-07:00"
+          },
+          "CustomField": [],
+          "DocNumber": "1009",
+          "TxnDate": "2026-04-24",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "Name Badges",
+            "Amount": 1500.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "21",
+              "name": "General services:Badges:Name Badges"
+             },
+             "UnitPrice": 3,
+             "Qty": 500,
+             "ItemAccountRef": {
+              "value": "67",
+              "name": "Sales of Product Income"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "LineNum": 2,
+            "Description": "Water bottles - generic",
+            "Amount": 5000.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "20",
+              "name": "General services:Water Bottles - Generic"
+             },
+             "UnitPrice": 10,
+             "Qty": 500,
+             "ItemAccountRef": {
+              "value": "67",
+              "name": "Sales of Product Income"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 6500.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 845.0,
+           "TaxLine": [
+            {
+             "Amount": 845.0,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "12"
+              },
+              "PercentBased": true,
+              "TaxPercent": 13,
+              "NetAmountTaxable": 6500.0
+             }
+            }
+           ]
+          },
+          "CustomerRef": {
+           "value": "3",
+           "name": "Benjamin Yeung"
+          },
+          "CustomerMemo": {
+           "value": "It's a pleasure doing business with you.  Remember, referrals are appreciated!"
+          },
+          "BillAddr": {
+           "Id": "4",
+           "Line1": "4895 King Edward Ave.",
+           "City": "Barrie",
+           "CountrySubDivisionCode": "ON",
+           "PostalCode": "M2H 4G4",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "FreeFormAddress": false,
+          "SalesTermRef": {
+           "value": "3"
+          },
+          "DueDate": "2026-05-24",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "TotalAmt": 7345.0,
+          "HomeTotalAmt": 7345.0,
+          "PrintStatus": "NotSet",
+          "EmailStatus": "NotSet",
+          "Balance": 7345.0,
+          "HomeBalance": 7345.0
+         },
+         {
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": false,
+          "AllowOnlineCreditCardPayment": false,
+          "AllowOnlineACHPayment": false,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "129",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-06-07T01:32:21-07:00",
+           "LastModifiedByRef": {
+            "value": "9341458750046020"
+           },
+           "LastUpdatedTime": "2026-06-07T01:32:31-07:00"
+          },
+          "CustomField": [],
+          "DocNumber": "1008",
+          "TxnDate": "2026-04-24",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "consulting for their upcoming event",
+            "Amount": 800.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "1",
+              "name": "General services:Services"
+             },
+             "UnitPrice": 200,
+             "Qty": 4,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 800.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 104.0,
+           "TaxLine": [
+            {
+             "Amount": 104.0,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "12"
+              },
+              "PercentBased": true,
+              "TaxPercent": 13,
+              "NetAmountTaxable": 800.0
+             }
+            }
+           ]
+          },
+          "CustomerRef": {
+           "value": "3",
+           "name": "Benjamin Yeung"
+          },
+          "CustomerMemo": {
+           "value": "It's a pleasure doing business with you.  Remember, referrals are appreciated!"
+          },
+          "BillAddr": {
+           "Id": "4",
+           "Line1": "4895 King Edward Ave.",
+           "City": "Barrie",
+           "CountrySubDivisionCode": "ON",
+           "PostalCode": "M2H 4G4",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "FreeFormAddress": false,
+          "SalesTermRef": {
+           "value": "3"
+          },
+          "DueDate": "2026-05-24",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "TotalAmt": 904.0,
+          "HomeTotalAmt": 904.0,
+          "PrintStatus": "NotSet",
+          "EmailStatus": "NotSet",
+          "Balance": 904.0,
+          "HomeBalance": 904.0
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 9,
+        "totalCount": 9
+       },
+       "bId": "0"
+      },
+      {
+       "QueryResponse": {
+        "Bill": [
+         {
+          "DueDate": "2026-05-08",
+          "VendorAddr": {
+           "Id": "32",
+           "Line1": "1308 Arbutus St.",
+           "City": "Regina",
+           "CountrySubDivisionCode": "SK",
+           "PostalCode": "S4T 2F2",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "Balance": 226.0,
+          "HomeBalance": 226.0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "98",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T00:10:14-07:00",
+           "LastModifiedByRef": {
+            "value": "9341458750046020"
+           },
+           "LastUpdatedTime": "2026-06-07T00:10:14-07:00"
+          },
+          "TxnDate": "2026-05-02",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Amount": 200.0,
+            "LinkedTxn": [],
+            "DetailType": "AccountBasedExpenseLineDetail",
+            "AccountBasedExpenseLineDetail": {
+             "AccountRef": {
+              "value": "91",
+              "name": "Janitorial Expense"
+             },
+             "BillableStatus": "NotBillable",
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 26.0,
+           "TaxLine": [
+            {
+             "Amount": 26.0,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "11"
+              },
+              "PercentBased": true,
+              "TaxPercent": 13,
+              "NetAmountTaxable": 200.0
+             }
+            }
+           ]
+          },
+          "VendorRef": {
+           "value": "35",
+           "name": "Jennifer Hargreaves"
+          },
+          "APAccountRef": {
+           "value": "31",
+           "name": "Accounts Payable"
+          },
+          "TotalAmt": 226.0,
+          "GlobalTaxCalculation": "TaxExcluded"
+         },
+         {
+          "DueDate": "2026-05-08",
+          "VendorAddr": {
+           "Id": "35",
+           "Line1": "304 Champlain Street",
+           "City": "Montreal",
+           "CountrySubDivisionCode": "QC",
+           "PostalCode": "H2G 4R0",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "Balance": 508.51,
+          "HomeBalance": 508.51,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "97",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T00:08:59-07:00",
+           "LastModifiedByRef": {
+            "value": "9341458750046020"
+           },
+           "LastUpdatedTime": "2026-06-07T00:08:59-07:00"
+          },
+          "TxnDate": "2026-04-24",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "promotional items -- misc engraved items",
+            "Amount": 262.5,
+            "LinkedTxn": [],
+            "DetailType": "ItemBasedExpenseLineDetail",
+            "ItemBasedExpenseLineDetail": {
+             "CustomerRef": {
+              "value": "7",
+              "name": "Clement's Cleaners"
+             },
+             "BillableStatus": "NotBillable",
+             "ItemRef": {
+              "value": "13",
+              "name": "Misc"
+             },
+             "UnitPrice": 3.5,
+             "Qty": 75,
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "LineNum": 2,
+            "Description": "Promotional items - engraved padfolios",
+            "Amount": 187.5,
+            "LinkedTxn": [],
+            "DetailType": "ItemBasedExpenseLineDetail",
+            "ItemBasedExpenseLineDetail": {
+             "CustomerRef": {
+              "value": "64",
+              "name": "Chadha's Consultants"
+             },
+             "BillableStatus": "NotBillable",
+             "ItemRef": {
+              "value": "12",
+              "name": "Pad folios"
+             },
+             "UnitPrice": 7.5,
+             "Qty": 25,
+             "TaxCodeRef": {
+              "value": "5"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 58.51,
+           "TaxLine": [
+            {
+             "Amount": 58.51,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "11"
+              },
+              "PercentBased": true,
+              "TaxPercent": 13,
+              "NetAmountTaxable": 450.0
+             }
+            }
+           ]
+          },
+          "VendorRef": {
+           "value": "38",
+           "name": "Kristina Gibson"
+          },
+          "APAccountRef": {
+           "value": "31",
+           "name": "Accounts Payable"
+          },
+          "TotalAmt": 508.51,
+          "GlobalTaxCalculation": "TaxExcluded"
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 2,
+        "totalCount": 2
+       },
+       "bId": "1"
+      },
+      {
+       "QueryResponse": {
+        "JournalEntry": [
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "161",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-07-06T15:13:50-07:00",
+           "LastUpdatedTime": "2026-07-06T15:13:50-07:00"
+          },
+          "TxnDate": "2026-07-06",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "PrivateNote": "Filed sales tax",
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "Filed sales tax",
+            "Amount": 340.69,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "86",
+              "name": "GST/HST Payable"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "Filed sales tax",
+            "Amount": 340.69,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "87",
+              "name": "GST/HST Suspense"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         },
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "159",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-07-06T15:13:10-07:00",
+           "LastUpdatedTime": "2026-07-06T15:13:10-07:00"
+          },
+          "TxnDate": "2026-07-06",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "PrivateNote": "Filed sales tax",
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "Filed sales tax",
+            "Amount": 1495.62,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "86",
+              "name": "GST/HST Payable"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "Filed sales tax",
+            "Amount": 1495.62,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "87",
+              "name": "GST/HST Suspense"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         },
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "158",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-07-06T15:11:43-07:00",
+           "LastUpdatedTime": "2026-07-06T15:11:43-07:00"
+          },
+          "DocNumber": "14",
+          "TxnDate": "2026-07-06",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "0",
+            "Amount": 3668.2,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "58",
+              "name": "Opening Balance Equity"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Amount": 3668.2,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "2",
+              "name": "Retained Earnings"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         },
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "157",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-14T00:19:10-07:00",
+           "LastUpdatedTime": "2026-06-14T00:19:10-07:00"
+          },
+          "DocNumber": "13",
+          "TxnDate": "2026-06-14",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "monthly depr",
+            "Amount": 12.5,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "monthly depr",
+            "Amount": 20.83,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "Description": "monthly depr",
+            "Amount": 33.33,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "33",
+              "name": "Accumulated Depreciation"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {},
+          "RecurDataRef": {
+           "value": "1"
+          }
+         },
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "156",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T13:55:27-07:00",
+           "LastUpdatedTime": "2026-06-07T13:55:27-07:00"
+          },
+          "DocNumber": "12",
+          "TxnDate": "2026-06-07",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "adjust inventory adjustments",
+            "Amount": 9436.24,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "88",
+              "name": "Inventory Shrinkage"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "adjust inventory adjustments",
+            "Amount": 9436.24,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "2",
+              "name": "Retained Earnings"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         },
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "145",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T11:03:22-07:00",
+           "LastUpdatedTime": "2026-06-07T11:03:22-07:00"
+          },
+          "DocNumber": "11",
+          "TxnDate": "2026-05-14",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "monthly depr",
+            "Amount": 12.5,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "monthly depr",
+            "Amount": 20.83,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "Description": "monthly depr",
+            "Amount": 33.33,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "33",
+              "name": "Accumulated Depreciation"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         },
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "144",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T11:02:50-07:00",
+           "LastUpdatedTime": "2026-06-07T11:02:50-07:00"
+          },
+          "DocNumber": "10",
+          "TxnDate": "2026-04-14",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "monthly depr",
+            "Amount": 12.5,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "monthly depr",
+            "Amount": 20.83,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "Description": "monthly depr",
+            "Amount": 33.33,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "33",
+              "name": "Accumulated Depreciation"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         },
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "143",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T11:02:09-07:00",
+           "LastUpdatedTime": "2026-06-07T11:02:09-07:00"
+          },
+          "DocNumber": "9",
+          "TxnDate": "2026-03-14",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "monthly depr",
+            "Amount": 12.5,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "monthly depr",
+            "Amount": 20.83,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "Description": "monthly depr",
+            "Amount": 33.33,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "33",
+              "name": "Accumulated Depreciation"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         },
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "142",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T11:01:21-07:00",
+           "LastUpdatedTime": "2026-06-07T11:01:21-07:00"
+          },
+          "DocNumber": "8",
+          "TxnDate": "2026-02-12",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "monthly depr",
+            "Amount": 12.5,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "monthly depr",
+            "Amount": 20.83,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "Description": "monthly depr",
+            "Amount": 33.33,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "33",
+              "name": "Accumulated Depreciation"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         },
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "141",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T11:00:51-07:00",
+           "LastUpdatedTime": "2026-06-07T11:00:51-07:00"
+          },
+          "DocNumber": "7",
+          "TxnDate": "2026-01-12",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "monthly depr",
+            "Amount": 12.5,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "monthly depr",
+            "Amount": 20.83,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "Description": "monthly depr",
+            "Amount": 33.33,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "33",
+              "name": "Accumulated Depreciation"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         },
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "140",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T11:00:19-07:00",
+           "LastUpdatedTime": "2026-06-07T11:00:19-07:00"
+          },
+          "DocNumber": "6",
+          "TxnDate": "2025-12-15",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "monthly depr",
+            "Amount": 12.5,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "monthly depr",
+            "Amount": 20.83,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "Description": "monthly depr",
+            "Amount": 33.33,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "33",
+              "name": "Accumulated Depreciation"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         },
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "138",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T10:59:03-07:00",
+           "LastUpdatedTime": "2026-06-07T10:59:03-07:00"
+          },
+          "DocNumber": "4",
+          "TxnDate": "2026-10-14",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "monthly depr",
+            "Amount": 12.5,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "monthly depr",
+            "Amount": 20.83,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "Description": "monthly depr",
+            "Amount": 33.33,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "33",
+              "name": "Accumulated Depreciation"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         },
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "137",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T10:57:57-07:00",
+           "LastUpdatedTime": "2026-06-07T10:57:57-07:00"
+          },
+          "DocNumber": "3",
+          "TxnDate": "2026-10-14",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "depr on office furniture",
+            "Amount": 12.5,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "depr on office equipment",
+            "Amount": 20.83,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "Description": "depr on office equipment & equipment",
+            "Amount": 33.33,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "33",
+              "name": "Accumulated Depreciation"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         },
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "136",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T10:56:35-07:00",
+           "LastUpdatedTime": "2026-06-07T10:56:35-07:00"
+          },
+          "DocNumber": "2",
+          "TxnDate": "2026-09-14",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "depreciation on office furniture",
+            "Amount": 12.5,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "depreciation on office equipment",
+            "Amount": 20.83,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "45",
+              "name": "Depreciation Expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "Description": "depreciation on office equipment and furniture",
+            "Amount": 33.33,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "33",
+              "name": "Accumulated Depreciation"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         },
+         {
+          "Adjustment": false,
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "135",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-06-07T10:46:00-07:00",
+           "LastUpdatedTime": "2026-06-07T10:46:00-07:00"
+          },
+          "DocNumber": "1",
+          "TxnDate": "2026-08-15",
+          "CurrencyRef": {
+           "value": "CAD",
+           "name": "Canadian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "0",
+            "Description": "Office Furniture -- desks, chairs, conference table",
+            "Amount": 1500.0,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "49",
+              "name": "Furniture and Equipment"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Description": "Computers and printer/scanner",
+            "Amount": 1250.0,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "49",
+              "name": "Furniture and Equipment"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "Description": "office furniture and Computers and printer/scanner",
+            "Amount": 2750.0,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "80",
+              "name": "Owner's Equity - Contributions"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 15,
+        "totalCount": 15
+       },
+       "bId": "2"
+      }
+     ],
+     "time": "2026-11-21T20:29:11.450-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458750020757/reports/TrialBalance",
+    "query": {
+     "start_date": "2026-01-01",
+     "end_date": "2026-10-31",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f97-1f21612b2f7ff1aa47fc8800"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T20:29:12-08:00",
+      "ReportName": "TrialBalance",
+      "ReportBasis": "Accrual",
+      "StartPeriod": "2026-01-01",
+      "EndPeriod": "2026-10-31",
+      "SummarizeColumnsBy": "Total",
+      "Currency": "CAD",
+      "Option": [
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "",
+        "ColType": "Account"
+       },
+       {
+        "ColTitle": "Debit",
+        "ColType": "Money"
+       },
+       {
+        "ColTitle": "Credit",
+        "ColType": "Money"
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "ColData": [
+         {
+          "value": "Chequing",
+          "id": "38"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "218.07"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Accounts Receivable",
+          "id": "32"
+         },
+         {
+          "value": "43276.17"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Inventory Asset",
+          "id": "85"
+         },
+         {
+          "value": "281.91"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Accumulated Depreciation",
+          "id": "33"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "333.30"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Furniture and Equipment",
+          "id": "49"
+         },
+         {
+          "value": "2750.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Accounts Payable",
+          "id": "31"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "734.51"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Accounts Payable (A/P) - HKD",
+          "id": "90"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "0.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Visa Credit Card",
+          "id": "79"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "2077.60"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "GST/HST Payable",
+          "id": "86"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "214.32"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "GST/HST Suspense",
+          "id": "87"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "1836.31"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Note Payable",
+          "id": "57"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "20101.86"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Opening Balance Equity",
+          "id": "58"
+         },
+         {
+          "value": "7500.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Owner's Equity - Contributions",
+          "id": "80"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "12750.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Owner's Equity - Draws",
+          "id": "81"
+         },
+         {
+          "value": "2000.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Retained Earnings",
+          "id": "2"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "21655.65"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Billable Expenses Income",
+          "id": "35"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "27622.75"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Markup",
+          "id": "29"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "2409.55"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Sales",
+          "id": "65"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "8500.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Sales of Product Income",
+          "id": "67"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "19050.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Services",
+          "id": "1"
+         },
+         {
+          "value": ""
+         },
+         {
+          "value": "3600.00"
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Cost of Goods Sold",
+          "id": "84"
+         },
+         {
+          "value": "9664.68"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Cost of Sales - billable expenses",
+          "id": "44"
+         },
+         {
+          "value": "36145.24"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Inventory Shrinkage",
+          "id": "88"
+         },
+         {
+          "value": "0.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Dues and Subscriptions",
+          "id": "6"
+         },
+         {
+          "value": "325.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Insurance Expense-General Liability Insurance",
+          "id": "51"
+         },
+         {
+          "value": "2250.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Interest expense",
+          "id": "89"
+         },
+         {
+          "value": "950.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Janitorial Expense",
+          "id": "91"
+         },
+         {
+          "value": "417.52"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Rent Expense",
+          "id": "64"
+         },
+         {
+          "value": "12500.00"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Utilities - Electric & Gas",
+          "id": "82"
+         },
+         {
+          "value": "2090.45"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Utilities - Water",
+          "id": "83"
+         },
+         {
+          "value": "634.62"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Depreciation Expense",
+          "id": "45"
+         },
+         {
+          "value": "299.97"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "ColData": [
+         {
+          "value": "Exchange Gain or Loss",
+          "id": "48"
+         },
+         {
+          "value": "18.36"
+         },
+         {
+          "value": ""
+         }
+        ]
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": "121103.92"
+          },
+          {
+           "value": "121103.92"
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458750020757/reports/InventoryValuationSummary",
+    "query": {
+     "start_date": "2026-10-31",
+     "end_date": "2026-10-31",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f98-5a317f1e7cf73a435e321bd8"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T20:29:12-08:00",
+      "ReportName": "InventoryValuationSummary",
+      "StartPeriod": "2026-10-31",
+      "EndPeriod": "2026-10-31",
+      "Currency": "CAD",
+      "Option": [
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "",
+        "ColType": "ProductsAndService"
+       },
+       {
+        "ColTitle": "SKU",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "Item/ItemSKU"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Qty",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "Quantity"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Asset Value",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "HomeAmount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Calc. Avg",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "AvgCost"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "General services"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "Header": {
+            "ColData": [
+             {
+              "value": "Badges"
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             }
+            ]
+           },
+           "Rows": {
+            "Row": [
+             {
+              "ColData": [
+               {
+                "value": "Name Badges - old",
+                "id": "11"
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": "0.00"
+               },
+               {
+                "value": ""
+               }
+              ],
+              "type": "Data"
+             }
+            ]
+           },
+           "Summary": {
+            "ColData": [
+             {
+              "value": "Total Badges"
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": "0.00"
+             },
+             {
+              "value": "0.00"
+             },
+             {
+              "value": "0.00"
+             }
+            ]
+           },
+           "type": "Section"
+          },
+          {
+           "ColData": [
+            {
+             "value": "Guest Book",
+             "id": "7"
+            },
+            {
+             "value": "GB-623"
+            },
+            {
+             "value": "20"
+            },
+            {
+             "value": "250.00"
+            },
+            {
+             "value": "12.50"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "Water Bottles - Generic",
+             "id": "20"
+            },
+            {
+             "value": "WB-1866"
+            },
+            {
+             "value": "0"
+            },
+            {
+             "value": "0.00"
+            },
+            {
+             "value": ""
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total General services"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "20"
+          },
+          {
+           "value": "250.00"
+          },
+          {
+           "value": "12.50"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Summary": {
+         "ColData": [
+          {
+           "value": "TOTAL"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "20"
+          },
+          {
+           "value": "250.00"
+          },
+          {
+           "value": "12.50"
+          }
+         ]
+        },
+        "type": "Section",
+        "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

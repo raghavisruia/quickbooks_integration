@@ -48,7 +48,7 @@ The US sandbox has no masked tax ID, no category, no bundle, no class, no locati
 
 ## Gate output
 
-Command: `python apps/quickbooks_migrate_sync/scripts/phase_gate.py 3 --save`
+Command: `python apps/quickbooks_integration/scripts/phase_gate.py 3 --save`
 
 ```
 Phase gate for phase 3

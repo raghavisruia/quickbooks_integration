@@ -7,7 +7,7 @@ method, the evidence, and the result. "Not verified" means no recorded response 
 
 | # | Fact | Status | Evidence |
 |---|---|---|---|
-| 1 | Redirect URI form that the sandbox accepts | Not verified | The redirect URI needs a browser consent step in the Intuit portal, which the loop cannot do (SPEC 14.1). The recorder uses refresh tokens from the OAuth playground and never needs the redirect. The app sends `http://quickbooks.localhost:8012/api/method/quickbooks_migrate_sync.api.oauth.callback`. The owner adds it to the Intuit app before the first browser connect. |
+| 1 | Redirect URI form that the sandbox accepts | Not verified | The redirect URI needs a browser consent step in the Intuit portal, which the loop cannot do (SPEC 14.1). The recorder uses refresh tokens from the OAuth playground and never needs the redirect. The app sends `http://quickbooks.localhost:8012/api/method/quickbooks_integration.api.oauth.callback`. The owner adds it to the Intuit app before the first browser connect. |
 | 2 | CDC counts as a metered call | Not verified | Phase 6 records CDC calls. Until then the app counts CDC as metered (SPEC 5.2). |
 | 3 | How a void shows in CDC for each entity | Not verified | Phase 6. |
 | 4 | Which entities support sparse update | Verified in part in phase 7 | A sparse update (`"sparse": true` with `Id` and `SyncToken`) worked on Invoice, SalesReceipt, Payment, BillPayment (the void), Customer, Vendor, and Item (`tests/fixtures/US/outbound.json`). The push sends a sparse update for each entity; the entities above are the recorded ones. An inactive Account refuses it (fault 2010). |

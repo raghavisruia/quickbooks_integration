@@ -1,6 +1,6 @@
-# QuickBooks Migrate Sync
+# QuickBooks Integration
 
-QuickBooks Migrate Sync moves a business from QuickBooks Online to ERPNext and keeps the two systems equal during the assessment period.
+QuickBooks Integration moves a business from QuickBooks Online to ERPNext and keeps the two systems equal during the assessment period.
 
 The app is for Frappe v16 with ERPNext. It connects one QuickBooks Online company (a realm) to one ERPNext Company. A site can have many connections.
 
@@ -32,7 +32,7 @@ You need a bench with Frappe v16 and ERPNext. The app needs Python 3.14 or later
 ```bash
 cd /path/to/your/bench
 bench get-app <repository-url> --branch develop
-bench --site your-site.example.com install-app quickbooks_migrate_sync
+bench --site your-site.example.com install-app quickbooks_integration
 bench --site your-site.example.com migrate
 ```
 
@@ -49,7 +49,7 @@ Each site uses its own Intuit developer app. The app keeps the client ID and the
 5. Copy the redirect URI that the Connect step shows. The URI has this form:
 
    ```text
-   https://your-site.example.com/api/method/quickbooks_migrate_sync.api.oauth.callback
+   https://your-site.example.com/api/method/quickbooks_integration.api.oauth.callback
    ```
 
 6. Add the redirect URI to the Intuit app. Intuit needs HTTPS for production. A sandbox app also accepts `http://localhost`.
@@ -61,7 +61,7 @@ The app finds each change with a poll. It does not need webhooks. A webhook only
 1. In the Intuit app, set the webhook endpoint to this URL:
 
    ```text
-   https://your-site.example.com/api/method/quickbooks_migrate_sync.api.webhooks.receive
+   https://your-site.example.com/api/method/quickbooks_integration.api.webhooks.receive
    ```
 
 2. Copy the verifier token that Intuit shows for the webhook.

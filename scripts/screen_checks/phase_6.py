@@ -2,7 +2,7 @@
 """Phase 6 screen check: Sync Now, the Sync Monitor, the Review page, and the form status badge.
 
 Usage (from the bench folder):
-  QMS_SCREEN_PASSWORD=... ./env/bin/python apps/quickbooks_migrate_sync/scripts/screen_checks/phase_6.py <connection>
+  QMS_SCREEN_PASSWORD=... ./env/bin/python apps/quickbooks_integration/scripts/screen_checks/phase_6.py <connection>
 
 The connection must be in One-way Sync with its cursor before the changes of
 tests/seed_changes.py. The poll runs for real against the sandbox, so a worker must run.

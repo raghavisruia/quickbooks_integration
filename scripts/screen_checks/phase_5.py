@@ -3,7 +3,7 @@
 imported documents, and the review item of an unsupported structure.
 
 Usage (from the bench folder):
-  QMS_SCREEN_PASSWORD=... ./env/bin/python apps/quickbooks_migrate_sync/scripts/screen_checks/phase_5.py <connection>
+  QMS_SCREEN_PASSWORD=... ./env/bin/python apps/quickbooks_integration/scripts/screen_checks/phase_5.py <connection>
 
 The connection must have its masters migrated, a history start date of 2026-11-01, and a cutover
 date of 2026-11-21. The jobs run for real against the sandbox, so a worker must run.

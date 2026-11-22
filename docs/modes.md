@@ -150,7 +150,7 @@ The migrated documents stay in ERPNext after a disconnect.
 A system administrator can run the reconciliation with bench. The command exits with a non-zero code when a check fails.
 
 ```bash
-bench --site your-site.example.com execute quickbooks_migrate_sync.reconcile.run.run --kwargs "{'connection': 'QBC-0001'}"
+bench --site your-site.example.com execute quickbooks_integration.reconcile.run.run --kwargs "{'connection': 'QBC-0001'}"
 ```
 
 Replace `QBC-0001` with the name of your connection.

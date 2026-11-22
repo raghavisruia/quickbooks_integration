@@ -46,7 +46,7 @@ The tests are in `tests/test_phase8_followup.py`.
 
 ## Gate output
 
-The last run of `python apps/quickbooks_migrate_sync/scripts/phase_gate.py 9 --save` (also in `docs/phase-reports/phase-9-gate.txt`):
+The last run of `python apps/quickbooks_integration/scripts/phase_gate.py 9 --save` (also in `docs/phase-reports/phase-9-gate.txt`):
 
 ```
 Phase gate for phase 9

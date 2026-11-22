@@ -2,7 +2,7 @@
 """Phase 4 screen check: the opening balances, the Reconcile step, and the Reconciliation report.
 
 Usage (from the bench folder):
-  QMS_SCREEN_PASSWORD=... ./env/bin/python apps/quickbooks_migrate_sync/scripts/screen_checks/phase_4.py <connection>
+  QMS_SCREEN_PASSWORD=... ./env/bin/python apps/quickbooks_integration/scripts/screen_checks/phase_4.py <connection>
 
 The connection must have passed check R1 in the Migrate step, with an opening date that the
 sandbox data covers. The jobs run for real against the sandbox, so a worker must run.

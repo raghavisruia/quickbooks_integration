@@ -1,6 +1,6 @@
-# QuickBooks Migrate Sync documentation
+# QuickBooks Integration documentation
 
-QuickBooks Migrate Sync moves a business from QuickBooks Online to ERPNext. It keeps the two systems equal until you stop QuickBooks Online.
+QuickBooks Integration moves a business from QuickBooks Online to ERPNext. It keeps the two systems equal until you stop QuickBooks Online.
 
 These pages are for the person who sets up the connection and runs the migration. That person has the role QuickBooks Manager or System Manager. An Accounts Manager can read the tracking pages and the reports, but cannot run an action.
 

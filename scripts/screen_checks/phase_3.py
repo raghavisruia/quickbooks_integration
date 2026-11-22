@@ -2,7 +2,7 @@
 """Phase 3 screen check: the tax mapping step and the Migrate step with live progress.
 
 Usage (from the bench folder):
-  QMS_SCREEN_PASSWORD=... ./env/bin/python apps/quickbooks_migrate_sync/scripts/screen_checks/phase_3.py <connection>
+  QMS_SCREEN_PASSWORD=... ./env/bin/python apps/quickbooks_integration/scripts/screen_checks/phase_3.py <connection>
 
 The connection must be connected to a sandbox and complete up to the Readiness step.
 The masters job runs for real against the sandbox, so a worker must run.

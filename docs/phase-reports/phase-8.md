@@ -46,7 +46,7 @@ Result: **PASS**. All four sandbox regions had a token, so no scenario is blocke
 
 ## Gate output
 
-The last run of `python apps/quickbooks_migrate_sync/scripts/phase_gate.py 8 --save` (also in `docs/phase-reports/phase-8-gate.txt`):
+The last run of `python apps/quickbooks_integration/scripts/phase_gate.py 8 --save` (also in `docs/phase-reports/phase-8-gate.txt`):
 
 ```
 Phase gate for phase 8

@@ -20,7 +20,7 @@ You need:
    ```bash
    cd /path/to/your/bench
    bench get-app <repository-url> --branch develop
-   bench --site your-site.example.com install-app quickbooks_migrate_sync
+   bench --site your-site.example.com install-app quickbooks_integration
    bench --site your-site.example.com migrate
    ```
 

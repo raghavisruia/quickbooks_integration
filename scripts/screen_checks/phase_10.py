@@ -3,7 +3,7 @@
 the Reconciliation report, and each one opens.
 
 Usage (from the bench folder):
-  QMS_SCREEN_PASSWORD=... ./env/bin/python apps/quickbooks_migrate_sync/scripts/screen_checks/phase_10.py <connection>
+  QMS_SCREEN_PASSWORD=... ./env/bin/python apps/quickbooks_integration/scripts/screen_checks/phase_10.py <connection>
 """
 
 import json

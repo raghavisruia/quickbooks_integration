@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:connection",
+ "creation": "2026-11-21 08:00:00.000000",
+ "description": "Shared state of a connection that background workers write through a side database connection: tokens, status, and the call counter. Read-only in the desk.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "connection",
+  "status",
+  "last_error",
+  "col_1",
+  "access_token_expires_at",
+  "refresh_token_expires_at",
+  "token_version",
+  "budget_section",
+  "calls_month",
+  "calls_used_this_month"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Connection",
+   "options": "QuickBooks Connection",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Not Connected\nConnected\nReconnect Needed\nDisconnected"
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Small Text",
+   "label": "Last Error"
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "access_token_expires_at",
+   "fieldtype": "Datetime",
+   "label": "Access Token Expires At"
+  },
+  {
+   "fieldname": "refresh_token_expires_at",
+   "fieldtype": "Datetime",
+   "label": "Refresh Token Expires At"
+  },
+  {
+   "description": "Adds one on each stored token set.",
+   "fieldname": "token_version",
+   "fieldtype": "Int",
+   "label": "Token Version"
+  },
+  {
+   "fieldname": "budget_section",
+   "fieldtype": "Section Break",
+   "label": "Call Budget"
+  },
+  {
+   "fieldname": "calls_month",
+   "fieldtype": "Data",
+   "label": "Calls Month"
+  },
+  {
+   "fieldname": "calls_used_this_month",
+   "fieldtype": "Int",
+   "label": "Calls Used This Month"
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-11-21 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QuickBooks Integration",
+ "name": "QuickBooks Connection State",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "QuickBooks Manager"
+  },
+  {
+   "read": 1,
+   "role": "Accounts Manager"
+  }
+ ],
+ "read_only": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

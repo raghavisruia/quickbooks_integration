@@ -1,0 +1,2289 @@
+{
+ "scenario": "cdc_recent",
+ "region": "CA",
+ "synthetic": false,
+ "recorded_on": "2026-11-21 18:29:20",
+ "interactions": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458750020757/cdc",
+    "query": {
+     "entities": "Account,Term,Class,Department,CustomerType,Employee,PaymentMethod,Customer,Vendor,Item,Estimate,PurchaseOrder,Bill,VendorCredit,Purchase,Invoice,SalesReceipt,CreditMemo,RefundReceipt,JournalEntry,InventoryAdjustment,Payment,BillPayment,Transfer,CreditCardPayment,Deposit",
+     "changedSince": "2026-11-20T18:29:17-10:00",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f9e-1d65cece40048660212ff850"
+    },
+    "body": {
+     "CDCResponse": [
+      {
+       "QueryResponse": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {
+         "Invoice": [
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "182",
+           "SyncToken": "0",
+           "MetaData": {
+            "CreateTime": "2026-11-21T13:58:14-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T13:58:14-08:00"
+           },
+           "CustomField": [],
+           "TxnDate": "2026-11-15",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "QMS-TEST-R1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 100.0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "UnitPrice": 100,
+              "Qty": 1,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 100.0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 13.0,
+            "TaxLine": [
+             {
+              "Amount": 13.0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 100.0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "63",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2026-12-15",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 113.0,
+           "HomeTotalAmt": 113.0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 113.0,
+           "HomeBalance": 113.0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "183",
+           "SyncToken": "0",
+           "MetaData": {
+            "CreateTime": "2026-11-21T13:58:15-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T13:58:15-08:00"
+           },
+           "CustomField": [],
+           "TxnDate": "2026-11-15",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "QMS-TEST-R2",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 100.0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "TaxInclusiveAmt": 113.0,
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "UnitPrice": 100,
+              "Qty": 1,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 100.0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 13.0,
+            "TaxLine": [
+             {
+              "Amount": 13.0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 100.0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "64",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2026-12-15",
+           "GlobalTaxCalculation": "TaxInclusive",
+           "TotalAmt": 113.0,
+           "HomeTotalAmt": 113.0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 113.0,
+           "HomeBalance": 113.0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "184",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T14:00:43-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T14:00:45-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-TEST-G1",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "65",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "185",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T14:26:56-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T14:26:58-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121122653",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "66",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "186",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T14:36:43-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T14:36:44-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121123640",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "67",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "187",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T15:12:34-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T15:12:35-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121131231",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "68",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "188",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T15:22:35-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T15:22:37-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121132232",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "69",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "189",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T15:43:40-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T15:43:42-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121134338",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "70",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "190",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T15:53:20-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T15:53:21-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121135317",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "71",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "191",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T16:09:52-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T16:09:53-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121140949",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "72",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "192",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T16:45:43-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T16:45:44-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121144540",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "73",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "193",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T17:04:07-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T17:04:08-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121150404",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "74",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "194",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T17:13:11-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T17:13:12-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121151308",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "75",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "195",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T17:24:25-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T17:24:26-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121152422",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "76",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "196",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T17:44:46-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T17:44:47-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121154443",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "77",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "197",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T18:20:07-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T18:20:08-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121162004",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "78",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "198",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T18:38:49-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T18:38:50-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121163846",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "79",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "199",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T18:49:26-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T18:49:27-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121164923",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "80",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "200",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T18:58:07-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T18:58:08-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121165804",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "81",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "201",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T19:10:54-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T19:10:55-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121171051",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "82",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "202",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T19:20:06-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750046020"
+            },
+            "LastUpdatedTime": "2026-11-21T19:20:07-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121172003",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "65",
+               "name": "Sales"
+              },
+              "TaxCodeRef": {
+               "value": "5"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "12"
+               },
+               "PercentBased": true,
+               "TaxPercent": 13,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "83",
+            "Line1": "5100 Spectrum Way",
+            "Line2": "Cooksville ON  L4W 5S2"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          }
+         ],
+         "startPosition": 1,
+         "maxResults": 21,
+         "totalCount": 21
+        },
+        {},
+        {
+         "Account": [
+          {
+           "Name": "GST/HST Payable",
+           "SubAccount": false,
+           "FullyQualifiedName": "GST/HST Payable",
+           "Active": true,
+           "Classification": "Liability",
+           "AccountType": "Other Current Liability",
+           "AccountSubType": "GlobalTaxPayable",
+           "CurrentBalance": -2.77,
+           "CurrentBalanceWithSubAccounts": -2.77,
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "86",
+           "SyncToken": "0",
+           "MetaData": {
+            "CreateTime": "2026-06-06T21:58:44-07:00",
+            "LastUpdatedTime": "2026-11-21T19:20:07-08:00"
+           }
+          },
+          {
+           "Name": "Accounts Receivable",
+           "SubAccount": false,
+           "FullyQualifiedName": "Accounts Receivable",
+           "Active": true,
+           "Classification": "Asset",
+           "AccountType": "Accounts Receivable",
+           "AccountSubType": "AccountsReceivable",
+           "CurrentBalance": 18628.04,
+           "CurrentBalanceWithSubAccounts": 18628.04,
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "32",
+           "SyncToken": "0",
+           "MetaData": {
+            "CreateTime": "2026-06-06T21:48:10-07:00",
+            "LastUpdatedTime": "2026-11-21T19:20:07-08:00"
+           }
+          }
+         ],
+         "startPosition": 1,
+         "maxResults": 2
+        },
+        {},
+        {},
+        {
+         "Customer": [
+          {
+           "Taxable": false,
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "6412 av des Erables",
+            "City": "Vancouver",
+            "CountrySubDivisionCode": "BC",
+            "PostalCode": "V5M 5M5",
+            "Lat": "INVALID",
+            "Long": "INVALID"
+           },
+           "Job": false,
+           "BillWithParent": false,
+           "Balance": 1921.0,
+           "BalanceWithJobs": 1921.0,
+           "CurrencyRef": {
+            "value": "CAD",
+            "name": "Canadian Dollar"
+           },
+           "PreferredDeliveryMethod": "None",
+           "IsProject": false,
+           "ClientEntityId": "0",
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "1",
+           "SyncToken": "0",
+           "MetaData": {
+            "CreateTime": "2026-06-06T22:35:12-07:00",
+            "LastUpdatedTime": "2026-11-21T19:20:07-08:00"
+           },
+           "GivenName": "Adwin",
+           "FamilyName": "Ko",
+           "FullyQualifiedName": "Adwin Ko",
+           "CompanyName": "Ko International Ltd",
+           "DisplayName": "Adwin Ko",
+           "PrintOnCheckName": "Adwin Ko",
+           "Active": true,
+           "V4IDPseudonym": "00209977c20a2c4de44582b00625baed6fc1f0",
+           "PrimaryPhone": {
+            "FreeFormNumber": "(555) 555-0100"
+           }
+          }
+         ],
+         "startPosition": 1,
+         "maxResults": 1
+        },
+        {}
+       ]
+      }
+     ],
+     "time": "2026-11-21T20:29:19.880-08:00"
+    }
+   }
+  }
+ ]
+}

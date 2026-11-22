@@ -36,7 +36,7 @@ Result: **PASS**. All four sandbox regions had a token, so no scenario is blocke
 
 ## Gate output
 
-Command: `python apps/quickbooks_migrate_sync/scripts/phase_gate.py 1 --save`
+Command: `python apps/quickbooks_integration/scripts/phase_gate.py 1 --save`
 
 ```
 Phase gate for phase 1
@@ -127,7 +127,7 @@ See `docs/api-notes.md`. Verified in part in this phase: fact 6, the text encodi
 - The sandbox cannot produce the 429, 5010, 6210, 6240, and 610 bodies on request, so these stay synthetic (SPEC 11.4).
 - `scripts/phase_gate.py` has 329 lines, over the 300-line target of rule 16 and under the 400-line gate limit.
 - The Connection form shows the Connect action only. Test Connection, Pause, Sync Now, and Disconnect come in phase 2 and later.
-- Coverage: 88% of the lines in the app modules (620 statements, 76 missed), measured with `bench run-tests --coverage` and `coverage report` over `quickbooks_migrate_sync/` without the tests. `tasks.py` and the settings validation got tests after this measurement.
+- Coverage: 88% of the lines in the app modules (620 statements, 76 missed), measured with `bench run-tests --coverage` and `coverage report` over `quickbooks_integration/` without the tests. `tasks.py` and the settings validation got tests after this measurement.
 
 ## Tools added to the bench environment
 

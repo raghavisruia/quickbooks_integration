@@ -1,5 +1,5 @@
 [project]
-name = "quickbooks_migrate_sync"
+name = "quickbooks_integration"
 authors = [
     { name = "Frappe Technologies", email = "developers@frappe.io"}
 ]

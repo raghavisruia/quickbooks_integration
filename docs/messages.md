@@ -1,6 +1,6 @@
 # Messages
 
-This page lists the messages of QuickBooks Migrate Sync, with the cause and the fix of each. A message dialog shows the title in bold. The message text follows the title.
+This page lists the messages of QuickBooks Integration, with the cause and the fix of each. A message dialog shows the title in bold. The message text follows the title.
 
 In the message text, `{0}` and `{1}` stand for a value, for example a document name.
 

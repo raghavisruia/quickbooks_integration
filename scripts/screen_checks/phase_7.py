@@ -3,7 +3,7 @@
 Invoice with the push to the sandbox, the form badge, and the outbound rows of the Sync Monitor.
 
 Usage (from the bench folder):
-  QMS_SCREEN_PASSWORD=... ./env/bin/python apps/quickbooks_migrate_sync/scripts/screen_checks/phase_7.py <connection>
+  QMS_SCREEN_PASSWORD=... ./env/bin/python apps/quickbooks_integration/scripts/screen_checks/phase_7.py <connection>
 
 The push runs for real against the US sandbox, so a worker must run. The invoice has the number of
 its ERPNext name and the marker "QMS-TEST-SCREEN" in its remarks; the cancel voids it in QuickBooks.

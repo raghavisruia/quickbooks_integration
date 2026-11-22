@@ -32,7 +32,7 @@ Result: **PASS**. All four sandbox regions had a token, so no scenario is blocke
 
 ## Gate output
 
-Command: `python apps/quickbooks_migrate_sync/scripts/phase_gate.py 2 --save`
+Command: `python apps/quickbooks_integration/scripts/phase_gate.py 2 --save`
 
 ```
 Phase gate for phase 2

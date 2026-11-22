@@ -1,0 +1,91 @@
+"""The cancel of an outbound document (D24, P7-S20): a void of the QBO record, or a delete where QBO
+has no void (recorded in phase 7)."""
+
+import json
+
+import frappe
+from frappe import _
+from frappe.utils import now_datetime
+
+from quickbooks_integration.engine.outbound import EXCLUDED, set_status
+
+VOID_PARAMS = {
+	"Invoice": {"operation": "void"},
+	"SalesReceipt": {"operation": "update", "include": "void"},
+	"Payment": {"operation": "update", "include": "void"},
+	"BillPayment": {"operation": "update", "include": "void"},
+}
+
+
+def cancel(connection, doc, row) -> str:
+	"""D24: a cancel voids the QBO record, or deletes it where QBO has no void (P7-S20)."""
+	close_outbound_items(doc)
+	if not row.qbo_id:
+		row.db_set({"pending_operation": None, "pending_fields": None})
+		set_status(
+			connection, doc, row, EXCLUDED, _("The document was cancelled before it went to QuickBooks.")
+		)
+		return EXCLUDED
+	from quickbooks_integration.engine.push import client_of
+
+	client = client_of(connection)
+	entity = row.qbo_entity
+	from quickbooks_integration.api.errors import KIND_NOT_FOUND, QuickBooksAPIError
+
+	try:
+		current = client.get(entity, row.qbo_id, reference=doc)[entity]
+	except QuickBooksAPIError as e:
+		if e.info.kind != KIND_NOT_FOUND:
+			raise
+		# QBO has no record any more: the cancel is done (phase 10 review).
+		row.db_set({"pending_operation": None, "pending_fields": None})
+		set_status(connection, doc, row, EXCLUDED, _("Deleted in QuickBooks."))
+		return EXCLUDED
+	stub = {"Id": row.qbo_id, "SyncToken": current["SyncToken"]}
+	if entity in VOID_PARAMS:
+		record = client.write(entity, {**stub, "sparse": True}, params=VOID_PARAMS[entity], reference=doc)[
+			entity
+		]
+		reason = _("The document was cancelled in ERPNext, so the QuickBooks record is void.")
+		version = {
+			"token": str(record.get("SyncToken")),
+			"time": (record.get("MetaData") or {}).get("LastUpdatedTime"),
+		}
+	else:
+		client.write(entity, stub, params={"operation": "delete"}, reference=doc)
+		reason = _("The document was cancelled in ERPNext, so the QuickBooks record is deleted.")
+		version = {"token": current["SyncToken"], "time": None}
+	row.db_set(
+		{
+			"last_written_version": json.dumps(version),
+			"qbo_sync_token": version["token"],
+			"pending_operation": None,
+			"pending_fields": None,
+		}
+	)
+	set_status(connection, doc, row, EXCLUDED, reason)
+	return EXCLUDED
+
+
+def close_outbound_items(doc, reason: str | None = None) -> None:
+	"""The document has nothing left to send (cancelled, or sent): its open outbound items close."""
+	for name in frappe.get_all(
+		"QuickBooks Review Item",
+		filters={
+			"document_type": doc.doctype,
+			"document_name": doc.name,
+			"status": "Open",
+			"direction": "Outbound",
+			"category": ("!=", "Conflict"),
+		},
+		pluck="name",
+	):
+		frappe.db.set_value(
+			"QuickBooks Review Item",
+			name,
+			{
+				"status": "Resolved",
+				"reason": reason or _("The document was cancelled in ERPNext."),
+				"resolved_on": now_datetime(),
+			},
+		)

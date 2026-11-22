@@ -8,7 +8,7 @@ repos:
     rev: v6.0.0
     hooks:
       - id: trailing-whitespace
-        files: "quickbooks_migrate_sync.*"
+        files: "quickbooks_integration.*"
         exclude: ".*json$|.*txt$|.*csv|.*md|.*svg"
       - id: check-merge-conflict
       - id: check-ast
@@ -38,11 +38,11 @@ repos:
         # Ignore any files that might contain jinja / bundles
         exclude: |
             (?x)^(
-                quickbooks_migrate_sync/public/dist/.*|
+                quickbooks_integration/public/dist/.*|
                 .*node_modules.*|
                 .*boilerplate.*|
-                quickbooks_migrate_sync/templates/includes/.*|
-                quickbooks_migrate_sync/public/js/lib/.*
+                quickbooks_integration/templates/includes/.*|
+                quickbooks_integration/public/js/lib/.*
             )$
 
 
@@ -55,12 +55,12 @@ repos:
         # Ignore any files that might contain jinja / bundles
         exclude: |
             (?x)^(
-                quickbooks_migrate_sync/public/dist/.*|
+                quickbooks_integration/public/dist/.*|
                 cypress/.*|
                 .*node_modules.*|
                 .*boilerplate.*|
-                quickbooks_migrate_sync/templates/includes/.*|
-                quickbooks_migrate_sync/public/js/lib/.*
+                quickbooks_integration/templates/includes/.*|
+                quickbooks_integration/public/js/lib/.*
             )$
 
 ci:

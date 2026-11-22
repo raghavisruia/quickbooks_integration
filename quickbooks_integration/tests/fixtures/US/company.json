@@ -1,0 +1,411 @@
+{
+ "scenario": "company",
+ "region": "US",
+ "synthetic": false,
+ "recorded_on": "2026-11-21 18:27:02",
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "path": "oauth2/v1/tokens/bearer",
+    "query": {},
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json;charset=UTF-8",
+     "intuit_tid": "1-6b026f13-320e098743155d6874064322"
+    },
+    "body": {
+     "x_refresh_token_expires_in": 8720020,
+     "refresh_token": "[REDACTED]",
+     "access_token": "[REDACTED]",
+     "token_type": "bearer",
+     "expires_in": 3600
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/companyinfo/9341458749322711",
+    "query": {
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f14-2e4f3757301361c128b5eb42"
+    },
+    "body": {
+     "CompanyInfo": {
+      "CompanyName": "Sandbox Company US 5ea4",
+      "LegalName": "Sandbox Company US 5ea4",
+      "CompanyAddr": {
+       "Id": "1",
+       "Line1": "123 Sierra Way",
+       "City": "San Pablo",
+       "CountrySubDivisionCode": "CA",
+       "PostalCode": "87999"
+      },
+      "CustomerCommunicationAddr": {
+       "Id": "1",
+       "Line1": "123 Sierra Way",
+       "City": "San Pablo",
+       "CountrySubDivisionCode": "CA",
+       "PostalCode": "87999"
+      },
+      "LegalAddr": {
+       "Id": "1",
+       "Line1": "123 Sierra Way",
+       "City": "San Pablo",
+       "CountrySubDivisionCode": "CA",
+       "PostalCode": "87999"
+      },
+      "CustomerCommunicationEmailAddr": {
+       "Address": "user@example.com"
+      },
+      "PrimaryPhone": {},
+      "CompanyStartDate": "2026-11-20",
+      "FiscalYearStartMonth": "January",
+      "Country": "US",
+      "Email": {
+       "Address": "user@example.com"
+      },
+      "WebAddr": {},
+      "SupportedLanguages": "en",
+      "DefaultTimeZone": "America/Los_Angeles",
+      "NameValue": [
+       {
+        "Name": "NonTracking",
+        "Value": "false"
+       },
+       {
+        "Name": "IsQbdtMigrated",
+        "Value": "false"
+       },
+       {
+        "Name": "CompanyType",
+        "Value": "Other"
+       },
+       {
+        "Name": "SubscriptionStatus",
+        "Value": "SUBSCRIBED"
+       },
+       {
+        "Name": "OfferingSku",
+        "Value": "QuickBooks Online Plus"
+       },
+       {
+        "Name": "PayrollFeature",
+        "Value": "false"
+       },
+       {
+        "Name": "AccountantFeature",
+        "Value": "false"
+       },
+       {
+        "Name": "ItemCategoriesFeature",
+        "Value": "true"
+       },
+       {
+        "Name": "AssignedTime",
+        "Value": "2026-11-20T14:00:15-08:00"
+       }
+      ],
+      "domain": "QBO",
+      "sparse": false,
+      "Id": "1",
+      "SyncToken": "9",
+      "MetaData": {
+       "CreateTime": "2026-11-20T14:00:15-08:00",
+       "LastUpdatedTime": "2026-11-20T16:13:27-08:00"
+      }
+     },
+     "time": "2026-11-21T20:27:01.262-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749322711/query",
+    "query": {
+     "query": "select * from Preferences",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b026f15-2dfe9cd142473eee22a437fa"
+    },
+    "body": {
+     "QueryResponse": {
+      "Preferences": [
+       {
+        "AccountingInfoPrefs": {
+         "UseAccountNumbers": false,
+         "TrackDepartments": false,
+         "ClassTrackingPerTxn": false,
+         "ClassTrackingPerTxnLine": false,
+         "FirstMonthOfFiscalYear": "January",
+         "TaxYearMonth": "January",
+         "TaxForm": "6",
+         "CustomerTerminology": "Customers"
+        },
+        "ProductAndServicesPrefs": {
+         "ForSales": true,
+         "ForPurchase": true,
+         "QuantityWithPriceAndRate": true,
+         "QuantityOnHand": true,
+         "RevenueRecognition": false,
+         "RevenueRecognitionFrequency": "MONTHLY"
+        },
+        "SalesFormsPrefs": {
+         "UsingProgressInvoicing": false,
+         "CustomField": [
+          {
+           "CustomField": [
+            {
+             "Name": "SalesFormsPrefs.UseSalesCustom3",
+             "Type": "BooleanType",
+             "BooleanValue": false
+            },
+            {
+             "Name": "SalesFormsPrefs.UseSalesCustom1",
+             "Type": "BooleanType",
+             "BooleanValue": false
+            },
+            {
+             "Name": "SalesFormsPrefs.UseSalesCustom2",
+             "Type": "BooleanType",
+             "BooleanValue": false
+            }
+           ]
+          }
+         ],
+         "CustomTxnNumbers": false,
+         "EmailCopyToCompany": false,
+         "AllowDeposit": false,
+         "AllowDiscount": true,
+         "DefaultDiscountAccount": "86",
+         "AllowEstimates": true,
+         "ETransactionEnabledStatus": "NotApplicable",
+         "ETransactionAttachPDF": false,
+         "ETransactionPaymentEnabled": false,
+         "IPNSupportEnabled": false,
+         "AllowServiceDate": false,
+         "AllowShipping": false,
+         "DefaultTerms": {
+          "value": "3"
+         },
+         "AutoApplyCredit": true,
+         "AutoApplyPayments": true,
+         "UsingPriceLevels": false,
+         "DefaultCustomerMessage": "Thank you for your business and have a great day!"
+        },
+        "EmailMessagesPrefs": {
+         "InvoiceMessage": {
+          "Subject": "Invoice from Craig's Design and Landscaping Services",
+          "Message": "Your invoice is attached.  Please remit payment at your earliest convenience.\nThank you for your business - we appreciate it very much.\n\nSincerely,\nCraig's Design and Landscaping Services"
+         },
+         "EstimateMessage": {
+          "Subject": "Estimate from Craig's Design and Landscaping Services",
+          "Message": "Please review the estimate below.  Feel free to contact us if you have any questions.\nWe look forward to working with you.\n\nSincerely,\nCraig's Design and Landscaping Services"
+         },
+         "SalesReceiptMessage": {
+          "Subject": "Sales Receipt from Craig's Design and Landscaping Services",
+          "Message": "Your sales receipt is attached.\nThank you for your business - we appreciate it very much.\n\nSincerely,\nCraig's Design and Landscaping Services"
+         },
+         "StatementMessage": {
+          "Subject": "Statement from Craig's Design and Landscaping Services",
+          "Message": "Your statement is attached.  Please remit payment at your earliest convenience.\nThank you for your business - we appreciate it very much.\n\nSincerely,\nCraig's Design and Landscaping Services"
+         }
+        },
+        "VendorAndPurchasesPrefs": {
+         "TrackingByCustomer": true,
+         "BillableExpenseTracking": true,
+         "POCustomField": [
+          {
+           "CustomField": [
+            {
+             "Name": "PurchasePrefs.UsePurchaseCustom1",
+             "Type": "BooleanType",
+             "BooleanValue": false
+            },
+            {
+             "Name": "PurchasePrefs.UsePurchaseCustom2",
+             "Type": "BooleanType",
+             "BooleanValue": false
+            },
+            {
+             "Name": "PurchasePrefs.UsePurchaseCustom3",
+             "Type": "BooleanType",
+             "BooleanValue": false
+            }
+           ]
+          }
+         ]
+        },
+        "TimeTrackingPrefs": {
+         "UseServices": true,
+         "DefaultTimeItem": {
+          "value": "2"
+         },
+         "BillCustomers": true,
+         "ShowBillRateToAll": false,
+         "WorkWeekStartDate": "Monday",
+         "MarkTimeEntriesBillable": true
+        },
+        "TaxPrefs": {
+         "UsingSalesTax": true,
+         "TaxGroupCodeRef": {
+          "value": "2"
+         }
+        },
+        "CurrencyPrefs": {
+         "MultiCurrencyEnabled": false,
+         "HomeCurrency": {
+          "value": "USD"
+         }
+        },
+        "ReportPrefs": {
+         "ReportBasis": "Accrual",
+         "CalcAgingReportFromTxnDate": false
+        },
+        "OtherPrefs": {
+         "NameValue": [
+          {
+           "Name": "SalesFormsPrefs.DefaultCustomerMessage",
+           "Value": "Thank you for your business and have a great day!"
+          },
+          {
+           "Name": "SalesFormsPrefs.DefaultItem",
+           "Value": "1"
+          },
+          {
+           "Name": "DTXCopyMemo",
+           "Value": "false"
+          },
+          {
+           "Name": "UncategorizedAssetAccountId",
+           "Value": "32"
+          },
+          {
+           "Name": "UncategorizedIncomeAccountId",
+           "Value": "30"
+          },
+          {
+           "Name": "UncategorizedExpenseAccountId",
+           "Value": "31"
+          },
+          {
+           "Name": "SFCEnabled",
+           "Value": "true"
+          },
+          {
+           "Name": "DataPartner",
+           "Value": "false"
+          },
+          {
+           "Name": "Vendor1099Enabled",
+           "Value": "true"
+          },
+          {
+           "Name": "TimeTrackingFeatureEnabled",
+           "Value": "true"
+          },
+          {
+           "Name": "FDPEnabled",
+           "Value": "false"
+          },
+          {
+           "Name": "isDTXOnStage",
+           "Value": "false"
+          },
+          {
+           "Name": "ProjectsEnabled",
+           "Value": "false"
+          },
+          {
+           "Name": "VendorAndPurchasesPrefs.UseCustomTxnNumbers",
+           "Value": "false"
+          },
+          {
+           "Name": "DateFormat",
+           "Value": "Month Date Year separated by a slash"
+          },
+          {
+           "Name": "DateFormatMnemonic",
+           "Value": "MMDDYYYY_SEP_SLASH"
+          },
+          {
+           "Name": "NumberFormat",
+           "Value": "US Number Format"
+          },
+          {
+           "Name": "NumberFormatMnemonic",
+           "Value": "US_NB"
+          },
+          {
+           "Name": "WarnDuplicateCheckNumber",
+           "Value": "true"
+          },
+          {
+           "Name": "WarnDuplicateBillNumber",
+           "Value": "false"
+          },
+          {
+           "Name": "WarnDuplicateJournalNumber",
+           "Value": "false"
+          },
+          {
+           "Name": "SignoutInactiveMinutes",
+           "Value": "60"
+          },
+          {
+           "Name": "AccountingInfoPrefs.ShowAccountNumbers",
+           "Value": "false"
+          },
+          {
+           "Name": "VendorAndPurchasesPrefs.PurchaseOrderEnabled",
+           "Value": "true"
+          },
+          {
+           "Name": "VendorAndPurchasesPrefs.MarkupOnBillableExpenseEnabled",
+           "Value": "false"
+          },
+          {
+           "Name": "SalesFormsPrefs.AllowGratuity",
+           "Value": "false"
+          }
+         ]
+        },
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "1",
+        "SyncToken": "3",
+        "MetaData": {
+         "CreateTime": "2026-11-20T14:00:15-08:00",
+         "LastUpdatedTime": "2026-11-20T16:13:29-08:00"
+        }
+       }
+      ],
+      "maxResults": 1
+     },
+     "time": "2026-11-21T20:27:01.937-08:00"
+    }
+   }
+  }
+ ]
+}

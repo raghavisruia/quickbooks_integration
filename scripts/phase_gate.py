@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Phase gate for quickbooks_migrate_sync (SPEC section 12).
+"""Phase gate for quickbooks_integration (SPEC section 12).
 
 Usage:
-  python apps/quickbooks_migrate_sync/scripts/phase_gate.py <N> [--skip-live] [--save]
+  python apps/quickbooks_integration/scripts/phase_gate.py <N> [--skip-live] [--save]
 
 Steps, in sequence: migrate, tests, scenario IDs, ruff, semgrep on changed files,
 convention audit, reconciliation (from phase 4), live check for each region with a token.
@@ -21,12 +21,12 @@ from pathlib import Path
 SCRIPTS_DIR = os.path.abspath(os.path.dirname(__file__))
 APP_ROOT = os.path.abspath(os.path.join(SCRIPTS_DIR, ".."))
 BENCH_ROOT = os.path.abspath(os.path.join(APP_ROOT, "..", ".."))
-APP = "quickbooks_migrate_sync"
+APP = "quickbooks_integration"
 SITE = "quickbooks.localhost"
 TAXJAR_SITE = "quickbooks-taxjar.localhost"
 SEMGREP_RULES = "/tmp/frappe-semgrep-rules"
 REGIONS = ("US", "GB", "CA", "AU")
-TAXJAR_TEST_MODULE = "quickbooks_migrate_sync.tests.test_taxjar"
+TAXJAR_TEST_MODULE = "quickbooks_integration.tests.test_taxjar"
 
 SCENARIO = re.compile(r"\bP(\d+)-S(\d{2})\b(?:\s+to\s+P\1-S(\d{2})\b)?")
 

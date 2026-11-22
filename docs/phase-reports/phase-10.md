@@ -48,7 +48,7 @@ A check of each "Follow-up" list of phases 2 to 8 against the next reports and t
 
 - `api/batch.py`: batch reads of up to 30 queries, with the paging and the fault of each operation.
 - Indexes of the record map for the Sync Monitor, and of the webhook events, with the patch `add_monitor_indexes`.
-- The uninstall removes the Property Setters of the app (module `Quickbooks Migrate Sync`).
+- The uninstall removes the Property Setters of the app (module `QuickBooks Integration`).
 - The daily token refresh of SPEC section 9 (`tasks.daily_token_refresh`).
 - The webhook sweep (each 15 minutes) and the daily cleanup of processed events.
 - The user documents in `docs/` and the README.
@@ -56,7 +56,7 @@ A check of each "Follow-up" list of phases 2 to 8 against the next reports and t
 
 ## Gate output
 
-The last run of `python apps/quickbooks_migrate_sync/scripts/phase_gate.py 10 --save` (also in `docs/phase-reports/phase-10-gate.txt`):
+The last run of `python apps/quickbooks_integration/scripts/phase_gate.py 10 --save` (also in `docs/phase-reports/phase-10-gate.txt`):
 
 ```
 Phase gate for phase 10

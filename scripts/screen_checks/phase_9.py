@@ -2,7 +2,7 @@
 """Phase 9 screen check: the Final Move step of QuickBooks Setup and the Review page summary.
 
 Usage (from the bench folder):
-  QMS_SCREEN_PASSWORD=... ./env/bin/python apps/quickbooks_migrate_sync/scripts/screen_checks/phase_9.py <connection>
+  QMS_SCREEN_PASSWORD=... ./env/bin/python apps/quickbooks_integration/scripts/screen_checks/phase_9.py <connection>
 
 The connection must be in a sync mode, with the "extras" step run on it
 (tests/extras_live.py), so it has disabled Auto Repeat records.
@@ -18,7 +18,7 @@ from playwright.sync_api import sync_playwright
 BASE = os.environ.get("QMS_SCREEN_BASE", "http://quickbooks.localhost:8012")
 OUT = Path(__file__).resolve().parents[2] / "docs" / "phase-reports" / "screens" / "phase-9"
 WIZARD = "frappe.pages['quickbooks-setup'].qbs"
-METHOD = "quickbooks_migrate_sync.quickbooks_migrate_sync.page.quickbooks_setup.quickbooks_setup"
+METHOD = "quickbooks_integration.quickbooks_integration.page.quickbooks_setup.quickbooks_setup"
 
 
 def disabled_count(page, connection: str) -> int:

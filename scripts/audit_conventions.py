@@ -9,7 +9,7 @@ Checks:
   5. Each dotted path in hooks.py resolves to a Python object.
 
 Run with the bench Python so that hooks resolve:
-  env/bin/python apps/quickbooks_migrate_sync/scripts/audit_conventions.py
+  env/bin/python apps/quickbooks_integration/scripts/audit_conventions.py
 """
 
 import ast
@@ -22,10 +22,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 APP_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-PACKAGE_DIR = os.path.join(APP_ROOT, "quickbooks_migrate_sync")
+PACKAGE_DIR = os.path.join(APP_ROOT, "quickbooks_integration")
 MAX_LINES = 400
 SKIP_DIRS = {"node_modules", "public", "__pycache__", ".git"}
-HOOK_PATH = re.compile(r"^quickbooks_migrate_sync(\.[A-Za-z_][A-Za-z0-9_]*)+$")
+HOOK_PATH = re.compile(r"^quickbooks_integration(\.[A-Za-z_][A-Za-z0-9_]*)+$")
 ASSET_SUFFIXES = (".js", ".css", ".json", ".html", ".scss", ".svg", ".png")
 
 
@@ -146,7 +146,7 @@ def audit_hooks(hooks_file: str) -> list[Finding]:
 			target = importlib.import_module(module_name)
 			getattr(target, attr)
 		except (ImportError, AttributeError) as e:
-			findings.append(Finding("quickbooks_migrate_sync/hooks.py", 1, f"{dotted} does not resolve: {e}"))
+			findings.append(Finding("quickbooks_integration/hooks.py", 1, f"{dotted} does not resolve: {e}"))
 	return findings
 
 

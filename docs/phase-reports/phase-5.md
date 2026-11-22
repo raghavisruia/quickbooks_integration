@@ -67,7 +67,7 @@ Also: `test_p5_a_line_class_maps_to_its_cost_center` (D26), `test_r6_a_second_hi
 
 ## Gate output
 
-The last run of `python apps/quickbooks_migrate_sync/scripts/phase_gate.py 5 --save` (also in `docs/phase-reports/phase-5-gate.txt`):
+The last run of `python apps/quickbooks_integration/scripts/phase_gate.py 5 --save` (also in `docs/phase-reports/phase-5-gate.txt`):
 
 ```
 Phase gate for phase 5

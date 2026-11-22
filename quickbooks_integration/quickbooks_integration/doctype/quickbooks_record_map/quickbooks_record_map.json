@@ -1,0 +1,215 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-11-21 06:30:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "connection",
+  "qbo_entity",
+  "qbo_id",
+  "qbo_sync_token",
+  "qbo_last_updated",
+  "rm_col_1",
+  "document_type",
+  "document_name",
+  "second_document_type",
+  "second_document_name",
+  "rm_status_section",
+  "origin",
+  "status",
+  "reason",
+  "retryable",
+  "retry_count",
+  "rm_col_2",
+  "last_synced",
+  "last_written_version",
+  "pending_operation",
+  "pending_fields",
+  "payload_hash"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Connection",
+   "options": "QuickBooks Connection",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "qbo_entity",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "QuickBooks Entity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "qbo_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "QuickBooks ID"
+  },
+  {
+   "fieldname": "qbo_sync_token",
+   "fieldtype": "Data",
+   "label": "QuickBooks Sync Token"
+  },
+  {
+   "fieldname": "qbo_last_updated",
+   "fieldtype": "Datetime",
+   "label": "QuickBooks Last Updated"
+  },
+  {
+   "fieldname": "rm_col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Document Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "document_name",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "Document Name",
+   "options": "document_type"
+  },
+  {
+   "fieldname": "second_document_type",
+   "fieldtype": "Link",
+   "label": "Second Document Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "second_document_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Second Document Name",
+   "options": "second_document_type"
+  },
+  {
+   "fieldname": "rm_status_section",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "origin",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Origin",
+   "options": "QuickBooks\nERPNext"
+  },
+  {
+   "default": "Queued",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Queued\nSynced\nFailed\nIn Review\nConflict\nExcluded",
+   "search_index": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason"
+  },
+  {
+   "fieldname": "retryable",
+   "fieldtype": "Check",
+   "label": "Retryable"
+  },
+  {
+   "fieldname": "retry_count",
+   "fieldtype": "Int",
+   "label": "Retry Count"
+  },
+  {
+   "fieldname": "rm_col_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_synced",
+   "fieldtype": "Datetime",
+   "label": "Last Synced"
+  },
+  {
+   "description": "The sync token and last updated time that this app wrote last.",
+   "fieldname": "last_written_version",
+   "fieldtype": "Data",
+   "label": "Last Written Version"
+  },
+  {
+   "fieldname": "pending_operation",
+   "fieldtype": "Select",
+   "label": "Pending Operation",
+   "options": "\ncreate\nupdate\ncancel",
+   "read_only": 1,
+   "description": "The outbound operation that waits to go to QuickBooks."
+  },
+  {
+   "fieldname": "pending_fields",
+   "fieldtype": "Small Text",
+   "label": "Pending Fields",
+   "read_only": 1,
+   "description": "The QuickBooks fields of a master that changed in ERPNext and wait to go."
+  },
+  {
+   "fieldname": "payload_hash",
+   "fieldtype": "Data",
+   "label": "Payload Hash"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-21 06:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "QuickBooks Integration",
+ "name": "QuickBooks Record Map",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "QuickBooks Manager",
+   "share": 1,
+   "write": 0
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "qbo_entity"
+}

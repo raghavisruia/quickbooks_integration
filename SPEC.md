@@ -1,10 +1,10 @@
-# QuickBooks Migrate Sync: Build Specification
+# QuickBooks Integration: Build Specification
 
 Version 1.0, 21 November 2026.
 
 This file is the single source of truth for the build. A coding agent executes it one phase at a time with the `/goal` command. Read sections 1 to 4 at the start of each phase. Then read the section of the phase.
 
-**Terms.** QBO is QuickBooks Online. A *realm* is one QBO company. A *connection* links one realm to one ERPNext Company. *Inbound* is QBO to ERPNext. *Outbound* is ERPNext to QBO. CDC is the QBO Change Data Capture endpoint. The *site* is `quickbooks.localhost`. The *app* is `quickbooks_migrate_sync`.
+**Terms.** QBO is QuickBooks Online. A *realm* is one QBO company. A *connection* links one realm to one ERPNext Company. *Inbound* is QBO to ERPNext. *Outbound* is ERPNext to QBO. CDC is the QBO Change Data Capture endpoint. The *site* is `quickbooks.localhost`. The *app* is `quickbooks_integration`.
 
 ---
 
@@ -131,7 +131,7 @@ These decisions come from the owner. They are final for version 1.
 | Item | Value |
 |---|---|
 | Bench | `/Users/raghav/launchpad/projects/benches/stable` |
-| App | `apps/quickbooks_migrate_sync`, branch `develop`, installed on the site |
+| App | `apps/quickbooks_integration`, branch `develop`, installed on the site |
 | Site | `quickbooks.localhost`, port 8012, MariaDB |
 | Versions | Frappe 16.60, ERPNext 16.60, Python 3.14 |
 | Second site | `quickbooks-taxjar.localhost`: Frappe, ERPNext, the app, and `taxjar_integration`. Use it only for the TaxJar scenarios. Tests are enabled. It has no sandbox keys, so use the replay transport there. Its site config has TaxJar keys for a live check: see "TaxJar keys on the second site" in section 13, phase 7. |
@@ -209,7 +209,7 @@ These rules come from the skills. The gate checks them.
 5. Run tests with:
    ```sh
    bench --site quickbooks.localhost set-config allow_tests true
-   bench --site quickbooks.localhost run-tests --app quickbooks_migrate_sync
+   bench --site quickbooks.localhost run-tests --app quickbooks_integration
    ```
 
 ---
@@ -370,7 +370,7 @@ For an ERPNext document type that has no QBO equivalent and no ledger effect, th
 ### 7.1 Folder layout
 
 ```
-quickbooks_migrate_sync/
+quickbooks_integration/
   api/            client.py  transport.py  oauth.py  errors.py  throttle.py
                   budget.py  query.py  cdc.py  reports.py  webhooks.py
   auth/           base.py  own_app.py            # auth provider interface (D36)
@@ -383,7 +383,7 @@ quickbooks_migrate_sync/
   integrations/   taxjar.py  payments.py         # payments.py is an empty interface
   reconcile/      run.py  counts.py  ledger.py  parties.py  stock.py
   setup/          install.py  custom_fields.py  roles.py
-  quickbooks_migrate_sync/
+  quickbooks_integration/
     doctype/  page/  report/  workspace/
   public/js/      form scripts and shared page helpers
   tests/          fixtures/<region>/  replay.py  record.py  test_*.py
@@ -542,7 +542,7 @@ Each job has a `job_id` that includes the connection name, so two polls for one 
 Command:
 
 ```sh
-bench --site quickbooks.localhost execute quickbooks_migrate_sync.reconcile.run.run --kwargs "{'connection': '<name>'}"
+bench --site quickbooks.localhost execute quickbooks_integration.reconcile.run.run --kwargs "{'connection': '<name>'}"
 ```
 
 The function returns a result dictionary and raises an error when any check fails, so the command exits with a non-zero code.
@@ -570,12 +570,12 @@ The function returns a result dictionary and raises an error when any check fail
 
 - `tests/record.py` runs a named scenario against a live sandbox and stores the responses in `tests/fixtures/<region>/<scenario>.json`.
 - The recorder removes tokens, the client secret, and the `Authorization` header. It replaces email addresses and phone numbers with placeholder values.
-- Command: `bench --site quickbooks.localhost execute quickbooks_migrate_sync.tests.record.run --kwargs "{'region': 'US', 'scenario': 'masters'}"`.
+- Command: `bench --site quickbooks.localhost execute quickbooks_integration.tests.record.run --kwargs "{'region': 'US', 'scenario': 'masters'}"`.
 - The recorder needs `qbo_sandbox_refresh_tokens` (H1). It writes the rotated refresh token back to the site config.
 
 ### 11.3 Live check
 
-- `bench --site quickbooks.localhost execute quickbooks_migrate_sync.tests.live.run --kwargs "{'region': 'US', 'phase': 3}"` runs the phase scenarios against the live sandbox.
+- `bench --site quickbooks.localhost execute quickbooks_integration.tests.live.run --kwargs "{'region': 'US', 'phase': 3}"` runs the phase scenarios against the live sandbox.
 - A live write test creates its own records with the prefix `QMS-TEST-` and removes them at the end.
 - The live check is part of the gate only when `qbo_sandbox_refresh_tokens` has a token for the region.
 
@@ -589,7 +589,7 @@ The recorder does not exist at the start of phase 1. The phase 1 tests use hand-
 
 A phase is complete when all of these are true.
 
-1. **Gate script.** `python apps/quickbooks_migrate_sync/scripts/phase_gate.py <N>` exits 0 and prints `PHASE <N> GATE: PASS`. The script runs, in this sequence:
+1. **Gate script.** `python apps/quickbooks_integration/scripts/phase_gate.py <N>` exits 0 and prints `PHASE <N> GATE: PASS`. The script runs, in this sequence:
    1. `bench --site quickbooks.localhost migrate` with no error.
    2. The full app test suite, with 0 failures and 0 errors.
    3. A check that each scenario ID of phases 1 to N is in a test.
@@ -624,10 +624,10 @@ The US region comes first in phases 2 to 7.
 **One command for the full unattended run:**
 
 ```
-/goal Build apps/quickbooks_migrate_sync to the end of Phase 10 of its SPEC.md. Obey section 1.
+/goal Build apps/quickbooks_integration to the end of Phase 10 of its SPEC.md. Obey section 1.
 Do the phases in sequence, 1 to 10, without a question to me. For each phase N, all five
 parts of the section 12 gate must be true before you start phase N+1.
-Done when: `python apps/quickbooks_migrate_sync/scripts/phase_gate.py 10` prints
+Done when: `python apps/quickbooks_integration/scripts/phase_gate.py 10` prints
 "PHASE 10 GATE: PASS", docs/phase-reports/ has phase-1.md to phase-10.md and each has the
 review verdict "Approve", and all work is committed on develop.
 Commit each time a phase gate passes. Do not ask before a commit. Do not push.
@@ -637,9 +637,9 @@ Stop after 500 turns.
 **Command for one phase** (use it to continue after a stop):
 
 ```
-/goal Complete Phase <N> of apps/quickbooks_migrate_sync/SPEC.md and obey section 1.
+/goal Complete Phase <N> of apps/quickbooks_integration/SPEC.md and obey section 1.
 Done when all five parts of the section 12 gate are true for phase <N>:
-`python apps/quickbooks_migrate_sync/scripts/phase_gate.py <N>` prints "PHASE <N> GATE: PASS",
+`python apps/quickbooks_integration/scripts/phase_gate.py <N>` prints "PHASE <N> GATE: PASS",
 docs/phase-reports/phase-<N>.md has the review verdict "Approve" and the screen check,
 and the work is committed on develop. Commit when the gate passes. Do not push.
 Stop after <turn limit> turns.

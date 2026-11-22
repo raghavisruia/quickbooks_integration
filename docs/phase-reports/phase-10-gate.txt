@@ -4,7 +4,7 @@ Phase gate for phase 10
 [PASS] 2b TaxJar site tests: 3 tests, 0 failures, 0 errors
 [PASS] 3 scenario IDs: 156 IDs
 [PASS] 4 ruff
-[PASS] 5 semgrep: 7 files, 0 findings
+[PASS] 5 semgrep: 10 files, 0 findings
 [PASS] 6 audit conventions: 
     audit_conventions: 0 finding(s)
 [PASS] 7 reconciliation: 

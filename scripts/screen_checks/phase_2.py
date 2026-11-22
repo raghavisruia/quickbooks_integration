@@ -7,7 +7,7 @@ owner found in the first phase 2 run.
 
 Usage (from the bench folder):
   QMS_SCREEN_USER=qms-manager@example.com QMS_SCREEN_PASSWORD=... \
-  ./env/bin/python apps/quickbooks_migrate_sync/scripts/screen_checks/phase_2.py <connection>
+  ./env/bin/python apps/quickbooks_integration/scripts/screen_checks/phase_2.py <connection>
 
 The connection must be connected to a sandbox. The password comes from the
 environment, so no secret is in the repository.
