@@ -244,6 +244,19 @@ def main() -> int:
 					timeout=60000,
 				)
 				shot(f"link-{label.lower().replace(' ', '-')}", 1500)
+				if label == "Review":
+					# The error, loading, and empty states of the Review page, drawn by its own code.
+					review = "document.querySelector('#page-quickbooks-review').qbs_review"
+					page.evaluate(f"() => {review}.show_error()")
+					shot("review-error", 500)
+					page.evaluate(
+						f"() => {review}.$list.html(frappe.ui.skeleton({{width: '100%', height: '200px'}}))"
+					)
+					shot("review-loading", 300)
+					page.evaluate(
+						f"() => {review}.render_rows({{rows: [], counts: {{All: 0}}, total: 0, can_act: true}})"
+					)
+					shot("review-empty", 500)
 			checks.append(("links", f"each of the {len(LINKS)} links opens its screen"))
 
 			# The workspace once a connection has a finished setup: no alert.

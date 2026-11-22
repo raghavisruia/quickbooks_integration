@@ -66,7 +66,22 @@ def callback(
 	error = re.sub(r"[^a-z_]", "", (error or "").lower())[:64]
 	realmId = realmId if (realmId or "").isdigit() else None
 	if error or not code:
-		connection.set_last_error(_("Intuit returned {0} instead of a code.").format(error or "no code"))
+		# Plain words, with no Intuit error code on the screen (UX round 7 of phase 13).
+		message = (
+			_("You did not allow ERPNext to use QuickBooks. Click Connect to QuickBooks, then click Connect.")
+			if error == "access_denied"
+			else _(
+				"QuickBooks did not finish the sign-in. Check the Client ID and the Client Secret, then click Connect to QuickBooks."
+			)
+		)
+		connection.set_last_error(message)
+		# The Intuit code stays in the Error Log for support (round 8 of phase 13). A refusal by the
+		# user is not a fault, so it gets no entry.
+		if error != "access_denied":
+			frappe.log_error(
+				title="QuickBooks sign-in did not finish",
+				message=f"Connection {connection.name}: Intuit returned {error or 'no code'}.",
+			)
 	else:
 		connected = _finish_connect(connection, code, realmId)
 	if connected:

@@ -74,7 +74,7 @@ SAMPLE_STATES = (
 	("connect-live-on", "$('.qbs-body input[data-fieldname=live_updates]').click();"),
 	(
 		"connect-error",
-		"w.state.connection = {...w.state.connection, status: 'Not Connected', last_error: 'QuickBooks returned access_denied instead of a code.'}; w.render();",
+		"w.state.connection = {...w.state.connection, status: 'Not Connected', last_error: 'You did not allow ERPNext to use QuickBooks. Click Connect to QuickBooks, then click Connect.'}; w.render();",
 	),
 	("summary-empty", "w.state.companies = []; w.cur = 'summary'; w.render();"),
 	("shell-loading", "w.render_loading();"),

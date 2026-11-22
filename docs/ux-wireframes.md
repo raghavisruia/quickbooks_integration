@@ -16,7 +16,7 @@ The owner approved these wireframes on 22 Nov 2026. SPEC section 13, phases 11 t
  │    https://site/api/method/quickbooks_integration…   [Copy] │
  ├─────────────────────────────────────────────────────────────┤
  │ 4  Choose the date you start in ERPNext                     │
- │    – Usually the first day after your last closed year      │
+ │    – Usually the last day of your last closed year          │
  └─────────────────────────────────────────────────────────────┘
                                                    [Continue]
 ```

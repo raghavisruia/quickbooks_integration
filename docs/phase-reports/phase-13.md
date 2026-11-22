@@ -1,6 +1,6 @@
 # Phase 13 report: sidebar, workspace, docs, and the final UX pass
 
-Result: **PASS**. The code review verdict is **Approve with follow-up** (round 6, on the workspace cards: 0 blockers, 3 issues; the limit of rounds has passed). All four sandbox regions had a token, so no scenario is blocked.
+Result: **PASS**. The code review verdict is **Approve with follow-up** (round 8: 0 blockers in the code review and in the UX review; the limit of rounds has passed). All four sandbox regions had a token, so no scenario is blocked.
 
 ## Follow-up items of phase 12
 
@@ -42,7 +42,7 @@ Phase gate for phase 13
 [PASS] 2b TaxJar site tests: 3 tests, 0 failures, 0 errors
 [PASS] 3 scenario IDs: 191 IDs
 [PASS] 4 ruff
-[PASS] 5 semgrep: 22 files, 0 findings
+[PASS] 5 semgrep: 29 files, 0 findings
 [PASS] 6 audit conventions: 
     audit_conventions: 0 finding(s)
 [PASS] 7 reconciliation: 
@@ -108,6 +108,21 @@ A fresh UX subagent compared every screen of phases 11 to 13 with section W and 
 | 1 | 2 blockers, 12 issues, 12 nits | B1: Move data showed an old failure ("NameError …", from a run of 21 Nov before a fix) next to "Books match". Now a failure from before the last chain start or the last finished check of the books does not show, and a fault in the code reads as one plain sentence. B2: the workspace cards have no box; see design choice 3. Issues fixed: the setup error state text; a gated step says why next to its button; the counts reason in plain words with the next step; the result explains the opening date; the editable Company step is captured; unfinished companies have an "In setup" badge; the API log list has no Add button. Left for the owner (below): the jargon of the Reconciliation report, the Review page, and the QuickBooks Settings form, which are screens of earlier phases outside the scope of section W. |
 | 2 | 0 blockers, 4 issues, 14 nits | Each screen of section W matches its wireframe and the reference look. Issues: the sample of the stopped migration had the old counts text (the sample now uses the real text); no capture of the error states of Map taxes and of the data check (now `state-taxes-error.png` and `state-migrate-check-failed.png`); no loading or error state of the document row (design choice 6). The nits are in the follow-up list. |
 
+### Rounds 7 and 8: the copy of the Reconciliation report and the Review page
+
+The copy rule forbids "R1 to R6" and "PASS/FAIL" on any screen. The closing UX review found them on two screens of earlier phases, so this phase fixed them. Each round had a fresh code reviewer and a fresh UX reviewer.
+
+- The Reconciliation report names each check in plain words ("Each account has the same balance"), shows "Match" or "Differs", names each record type in plain words, and shows record counts as whole numbers. The Check filter keeps the stored code as its value. The stored runs did not change.
+- The Review page names each category in plain words ("Changed after posting"), shows the record type in plain words, shows no field codes, and has an error state. Refresh is a plain button.
+- A Link to a QuickBooks connection shows the company name, not "QBC-0007".
+- The Connect step shows a plain sentence for an Intuit error. The Error Log keeps the Intuit code.
+- W1 now says "Usually the last day of your last closed year", as the screen and W3 do (UX round 7, blocker).
+
+| Round | Code review | UX review |
+|---|---|---|
+| 7 | 0 blockers, 2 issues, 6 nits: the category labels could not be extracted for translation; the counts lost their right alignment. Fixed, with nits 3, 5, 6, and 8. | 1 blocker, 6 issues, 13 nits: W1 and the screen did not agree (W1 fixed); a raw Intuit code; two cards of one check looked the same ("Today:" now comes first); the Review table was too wide; the Review page had no error state. Fixed. The other states go to the follow-up list. |
+| 8 | 0 blockers, 2 issues, 4 nits: the Intuit code was not kept anywhere (now in the Error Log); the error state of the Review page kept the old rows selectable (now cleared). Fixed, with nits 1 to 3. | 0 blockers, 5 issues, 13 nits. Verdict: **Approve with follow-up**. Issue 1 (tabs in the error state) is fixed by the code round 8 fix. The rest are in follow-up 6. |
+
 ### Closing UX review
 
 After the commit of phase 13, one more fresh UX subagent read all the screenshots of phases 11 to 13, section W, and the reference screenshots. It got the owner decisions, and no conclusion of the loop.
@@ -126,9 +141,9 @@ After the commit of phase 13, one more fresh UX subagent read all the screenshot
 | The gate passes with `--save` | `phase-11-gate.txt`, `phase-12-gate.txt`, `phase-13-gate.txt`: PASS. |
 | Rounds 1 and 2 read the whole phase; round 3 and later read only the last fix | Yes, in each phase. |
 | "Approve" is 0 blockers and 2 issues or fewer; after round 4 with 0 blockers, "Approve with follow-up"; a blocker always needs a fix and a new round | Round 4 of phases 11 and 13 had a blocker, so the rule asked for round 5. Round 5 had 0 blockers, so the verdict is "Approve with follow-up". Phase 12 ended at round 4. The rule sets no upper limit when a blocker comes late. |
-| A fresh UX subagent with the screenshots, section W, and the reference screenshots, with no conclusion of the loop | Yes, with one difference. The rule asks for a UX subagent in each round. Phase 13 ran 2 UX rounds and a closing UX review; phases 11 and 12 ran fewer UX rounds than code rounds. The final pass and the closing review read the screens of all three phases. |
+| A fresh UX subagent with the screenshots, section W, and the reference screenshots, with no conclusion of the loop | Not in every round. Phases 11 and 12, and rounds 1 to 6 of phase 13, had fewer UX rounds than code rounds. Rounds 7 and 8 of phase 13 each had a code reviewer and a UX reviewer. Those UX reviews, the final pass, and the closing review read the screens of all three phases, so each screen of phases 11 and 12 had a UX review on its final state. |
 | Only the components of the component explorer, plus make_control, Dialog, DataTable, and confirm; minimal CSS with a comment that names the gap | Yes. The workspace cards are a Custom HTML Block with a short style, and the comment names the gap. |
-| Copy in ASD-STE100, with no forbidden word | The setup, sync, sidebar, and workspace screens pass. The earlier screens of owner question 3 still have some. |
+| Copy in ASD-STE100, with no forbidden word | The Reconciliation report and the Review page had "R1 to R6" and "PASS"; rounds 7 and 8 removed them. UX round 8 found no forbidden word. The QuickBooks Settings form has some technical help text (follow-up 6). |
 | No token or password in a file; the screen password on the command line only | Yes. |
 | Put back each mode or flag that a check changed | Each check prints its "restore" line. |
 | Commit on `develop` at a gate pass; never push | Yes. `develop` has no push. |
@@ -166,9 +181,9 @@ None in this phase.
 
 ## Owner questions
 
-1. **W1 wording** (from phase 11): "Usually the last day of your last closed year".
+1. **W1 wording**: W1 now says "Usually the last day of your last closed year", as the screen and W3 do. Confirm this change of the wireframe.
 2. **Workspace cards** (design choice 3): the app now draws the boxed cards of W9 in its own block. The workspace editor cannot change them; the link cards of the record are not shown.
-3. **Jargon on screens of earlier phases** that the final UX pass found: the Reconciliation report (R1 to R6, PASS, QuickBooks entity names), the Review page (category names, field codes), and the QuickBooks Settings form ("Not Saved" on load, "API Log rows", "Call Budget"). These screens are outside section W.
+3. **Technical help text on the QuickBooks Settings form** ("API Log rows", "metered read calls"). The Reconciliation report and the Review page now use plain words (rounds 7 and 8).
 4. **A button to run the check of the books again** on the Move data step.
 5. **Mobile filters** behind one "Filters" button on the QuickBooks Sync page (a new component).
 6. **The convention audit and `deduplicate`** (from phase 12).
@@ -182,3 +197,4 @@ These are for the owner (SPEC 14.4), with the owner questions above.
 3. **Code (round 6, nits).** The workspace record keeps link cards that no block shows; the alert link has the shell in its address and the card links do not; the type name in the counts text is lower case, which is wrong for German.
 4. **The closing UX review.** The setup steps have card titles in two weights; the skeleton of the setup shell has overlapping bars; two retry buttons show on the error states of Map taxes and the data check; company names on the summary are grey; each status of the sync page has an (i) icon; an Accounts Manager has no screen check (the script and the test cover the link filter).
 5. **The QuickBooks section of the document form** stays at the top of the Details tab (folded). Moving it needs a change of the custom fields.
+6. **UX round 8.** The check name "A second run makes no new documents" reads like a test; "Company currency" in the counts; no screen for a company with no tax codes; no busy or error state after Activate on Go live; no loading, empty, or error capture of the Reconciliation report; the Review table and the bulk buttons; the step bar in edit mode; "opening date" and "Start date" for one date; the vague text of the setup error state; the sidebar names against the page titles.

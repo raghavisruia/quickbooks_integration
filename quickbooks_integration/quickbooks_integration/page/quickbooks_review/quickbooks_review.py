@@ -7,9 +7,11 @@ write on the connection (review_actions.check).
 import json
 
 import frappe
+from frappe import _
 
 from quickbooks_integration.engine import review_actions
 from quickbooks_integration.engine.field_map import unsynced_fields
+from quickbooks_integration.engine.monitor_types import type_label
 
 CATEGORIES = (
 	"Unsupported Structure",
@@ -45,16 +47,20 @@ def get_review(connection: str, category: str | None = None, start: int = 0) -> 
 	for name in CATEGORIES:
 		counts[name] = frappe.db.count("QuickBooks Review Item", {**base, "category": name})
 	filters = {**base, "category": category} if category and category != "All" else base
+	rows = frappe.get_all(
+		"QuickBooks Review Item",
+		filters=filters,
+		fields=FIELDS,
+		order_by="creation desc",
+		start=int(start or 0),
+		page_length=50,
+	)
+	for row in rows:
+		# The record type in plain words, not the QuickBooks entity name.
+		row["type_label"] = type_label(row.qbo_entity) if row.qbo_entity else _(row.document_type or "")
 	return {
 		"counts": counts,
-		"rows": frappe.get_all(
-			"QuickBooks Review Item",
-			filters=filters,
-			fields=FIELDS,
-			order_by="creation desc",
-			start=int(start or 0),
-			page_length=50,
-		),
+		"rows": rows,
 		"total": counts.get(category or "All", counts["All"]),
 		"can_act": bool(frappe.has_permission("QuickBooks Connection", "write", connection)),
 		"unsynced_fields": unsynced_fields(connection),

@@ -56,7 +56,7 @@ def ledger(ctx) -> dict:
 		# A QBO parent's own balance is on the ledger child of its group.
 		account = ledger_for(mapped, create=False) if mapped else None
 		seen.add(account)
-		label = account or mapped or _("QBO account {0} (not migrated)").format(qbo_id)
+		label = account or mapped or _("QuickBooks account {0} (not migrated)").format(qbo_id)
 		rows.append(account_row(ctx, label, account, balance, tolerance, review))
 	for account in migrated_accounts(ctx):
 		if account not in seen and account != ctx.temp_account:
@@ -182,7 +182,7 @@ def stock(ctx) -> dict:
 		item = ctx.mapped("Item", qbo_id)
 		in_review = review.get(qbo_id) or {}
 		total = totals.setdefault(
-			item or _("QBO item {0}").format(qbo_id),
+			item or _("QuickBooks item {0}").format(qbo_id),
 			{"item": item, "qty": 0, "value": 0, "review_qty": 0, "review_value": 0},
 		)
 		total["qty"] += qty

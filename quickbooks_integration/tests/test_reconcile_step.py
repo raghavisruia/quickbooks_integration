@@ -1,5 +1,7 @@
 """The Reconcile step and the QuickBooks Reconciliation report: P4-S10, P4-S13, P1-S13."""
 
+from unittest import mock
+
 import frappe
 from frappe.tests.classes.context_managers import set_user
 
@@ -8,6 +10,7 @@ from quickbooks_integration.quickbooks_integration.page.quickbooks_setup import 
 from quickbooks_integration.quickbooks_integration.report.quickbooks_reconciliation import (
 	quickbooks_reconciliation as report,
 )
+from quickbooks_integration.setup.books_result import check_labels
 from quickbooks_integration.tests.test_opening import OpeningTestCase
 from quickbooks_integration.tests.utils import READER_USER, ensure_user, make_connection
 
@@ -18,10 +21,30 @@ class TestReconcileStep(OpeningTestCase):
 		self.outcome()
 		_columns, data, _message, _chart, summary = report.execute({"connection": self.connection.name})
 		self.assertTrue(data)
-		self.assertEqual({s["label"] for s in summary}, {"R1", "R2", "R3", "R4", "R5", "R6"})
-		self.assertTrue(all(s["indicator"] == "Green" for s in summary))
+		# The screen names each check and result in plain words (closing UX review of phase 13).
+		labels = check_labels()
+		self.assertEqual({s["label"] for s in summary}, set(labels.values()))
+		self.assertTrue(all(s["indicator"] == "Green" and s["value"] == "Match" for s in summary))
+		self.assertEqual({r["result"] for r in data}, {"Match"})
+		r1 = [r for r in data if r["counts"]]
+		self.assertIn("Customer", {r["label"] for r in r1})
+		self.assertNotIn("CompanyCurrency", {r["label"] for r in r1})
 		only_r2 = report.execute({"connection": self.connection.name, "check": "R2"})[1]
-		self.assertEqual({r["check"] for r in only_r2}, {"R2"})
+		self.assertEqual({r["check"] for r in only_r2}, {labels["R2"]})
+		# A filter on a check also shows its "today" run, named in plain words.
+		self.assertEqual(report.check_label("R2 today"), f"Today: {labels['R2']}")
+		with mock.patch.object(
+			report,
+			"last_outcome",
+			return_value={
+				"checks": [
+					{"check": "R2 today", "result": "PASS", "rows": [{"label": "A", "ok": True}]},
+					{"check": "R3 today", "result": "PASS", "rows": [{"label": "B", "ok": True}]},
+				]
+			},
+		):
+			rows = report.execute({"connection": self.connection.name, "check": "R2"})[1]
+		self.assertEqual([r["check"] for r in rows], [f"Today: {labels['R2']}"])
 
 	def test_p4_s10_the_step_state_has_the_result_and_the_opening_runs(self):
 		"""P4-S10: the Reconcile step reads the last result and the opening runs."""

@@ -5,6 +5,19 @@
 
 const QBS_REVIEW_METHOD = "quickbooks_integration.quickbooks_integration.page.quickbooks_review.quickbooks_review";
 const QBS_REVIEW_TABS = ["All", "Unsupported Structure", "Tax Not Mapped", "Total Mismatch", "Conflict", "Edit Held", "Closed Period", "Missing Mapping", "Region Limit"];
+// The stored category, in plain words on the screen (closing UX review of phase 13).
+const QBS_CATEGORY_LABELS = {
+	All: __("All"),
+	"Unsupported Structure": __("Cannot copy as is"),
+	"Tax Not Mapped": __("Tax code not mapped"),
+	"Total Mismatch": __("Totals differ"),
+	Conflict: __("Changed on both sides"),
+	"Edit Held": __("Changed after posting"),
+	"Closed Period": __("Closed period"),
+	"Missing Mapping": __("Account not mapped"),
+	"Region Limit": __("Not supported in this country"),
+};
+const qbs_category_label = (category) => QBS_CATEGORY_LABELS[category] || __(category);
 const QBS_ACTIONS = {
 	journal: "Post as Journal Entry",
 	link: "Link to an existing document",
@@ -36,7 +49,8 @@ class QuickBooksReview {
 		this.$tabs = $('<div class="qbs-review-tabs"></div>').appendTo(page.main);
 		this.$list = $('<div class="qbs-review-list"></div>').appendTo(page.main);
 		this.$pager = $('<div class="qbs-review-pager"></div>').appendTo(page.main);
-		page.set_primary_action(__("Refresh"), () => this.refresh(), "refresh-cw");
+		// Refresh is not the main action of the page, so it is a plain button.
+		page.set_secondary_action(__("Refresh"), () => this.refresh(), "refresh-cw");
 		this.bulk = page.add_inner_button(__("Ignore selected"), () => this.bulk_ignore());
 		this.bulk_retry = page.add_inner_button(__("Try selected again"), () => this.run_bulk(QBS_ACTIONS.retry));
 	}
@@ -50,7 +64,13 @@ class QuickBooksReview {
 			return;
 		}
 		this.$list.html(frappe.ui.skeleton({ width: "100%", height: "200px" }));
-		const data = await frappe.xcall(`${QBS_REVIEW_METHOD}.get_review`, { connection, category: this.category, start: this.start });
+		let data;
+		try {
+			data = await frappe.xcall(`${QBS_REVIEW_METHOD}.get_review`, { connection, category: this.category, start: this.start });
+		} catch (e) {
+			console.error(e);
+			return this.show_error();
+		}
 		this.data = data;
 		// Rule 4.4.6: an action that the user cannot run stays visible, disabled, with the reason.
 		const reason = data.can_act ? "" : __("A QuickBooks Manager runs the actions.");
@@ -65,10 +85,10 @@ class QuickBooksReview {
 		this.$fields.empty();
 		if (!fields.length) return;
 		const esc = frappe.utils.escape_html;
-		const items = fields.map((f) => `<li>${esc(__(f.document_type))}: ${esc(__(f.label))} (${esc(f.fieldname)}), ${esc(__("not synced"))}</li>`).join("");
+		const items = fields.map((f) => `<li>${esc(__(f.document_type))}: ${esc(__(f.label))}</li>`).join("");
 		const $alert = frappe.ui.alert({
 			title: __("{0} custom fields are not synced", [fields.length]),
-			description: __("QuickBooks gets no value of these fields. Add a QuickBooks Field Map row to sync one."),
+			description: __("QuickBooks gets no value of these fields. To sync one, add a field map on the Field Maps list."),
 			theme: "yellow",
 		});
 		this.$fields.append($alert, $(`<ul class="qbs-review-field-list">${items}</ul>`));
@@ -81,7 +101,7 @@ class QuickBooksReview {
 				type: "underline",
 				value: this.category,
 				options: QBS_REVIEW_TABS.filter((c) => c === "All" || counts[c]).map((c) => ({
-					label: __(c),
+					label: qbs_category_label(c),
 					value: c,
 					suffix: () => $('<span class="text-muted"></span>').text(` ${counts[c] || 0}`),
 				})),
@@ -144,11 +164,11 @@ class QuickBooksReview {
 				})
 				.join(" ");
 		const columns = [
-			{ id: "category", name: __("Category"), width: 170, format: (value) => frappe.ui.badge.html({ label: __(value), theme: "orange" }) },
-			{ id: "qbo_id", name: __("QuickBooks"), width: 150, format: (value, row, column, d) => esc(value ? `${d.qbo_entity} ${value}` : `${__(d.document_type)} ${d.document_name}`) },
-			{ id: "summary", name: __("Summary"), width: 380, format: (value) => `<span title="${esc(value)}">${esc(value)}</span>` },
-			{ id: "qbo_total", name: __("QuickBooks Total"), width: 130, format: (value) => format_currency(value) },
-			{ id: "erpnext_total", name: __("ERPNext Total"), width: 120, format: (value) => (value ? format_currency(value) : "") },
+			{ id: "category", name: __("Category"), width: 160, format: (value) => frappe.ui.badge.html({ label: qbs_category_label(value), theme: "orange" }) },
+			{ id: "qbo_id", name: __("QuickBooks"), width: 130, format: (value, row, column, d) => esc(value ? `${d.type_label} ${value}` : `${__(d.document_type)} ${d.document_name}`) },
+			{ id: "summary", name: __("Summary"), width: 240, format: (value) => `<span title="${esc(value)}">${esc(value)}</span>` },
+			{ id: "qbo_total", name: __("QuickBooks Total"), width: 120, format: (value) => format_currency(value) },
+			{ id: "erpnext_total", name: __("ERPNext Total"), width: 110, format: (value) => (value ? format_currency(value) : "") },
 			{ id: "name", name: __("Actions"), width: 340, format: (value, row, column, d) => actions(value, d.category, d.direction, d.record_map) },
 		].map((c) => ({ editable: false, dropdown: false, sortable: false, ...c }));
 		const $host = $('<div class="qbs-review-table"></div>').appendTo(this.$list);
@@ -169,6 +189,25 @@ class QuickBooksReview {
 			this.run(row, action);
 		});
 		this.render_pager(data);
+	}
+
+	// The error state: the review items did not load (UX round 7 of phase 13).
+	show_error() {
+		// No old rows stay selectable: a bulk action needs rows that the user can see (round 8).
+		this.datatable = null;
+		this.data = null;
+		[this.bulk, this.bulk_retry].forEach(($b) => $b.prop("disabled", true));
+		this.$fields.empty();
+		this.$tabs.empty();
+		this.$pager.empty();
+		this.$list.html(
+			frappe.ui.empty_state({
+				icon: "circle-alert",
+				title: __("The review items did not load"),
+				description: __("Check the connection, then try again."),
+				actions: [{ label: __("Try again"), onclick: () => this.refresh() }],
+			})
+		);
 	}
 
 	checked() {

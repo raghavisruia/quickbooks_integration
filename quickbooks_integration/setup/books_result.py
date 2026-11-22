@@ -7,7 +7,8 @@ from frappe import _
 
 
 def check_labels() -> dict:
-	"""The reconciliation checks in plain words (no check codes on the screen)."""
+	"""The reconciliation checks in plain words (no check codes on the screen). The Check filter of the
+	QuickBooks Reconciliation report has the same names."""
 	return {
 		"R1": _("Each list has the same number of records"),
 		"R2": _("Each account has the same balance"),

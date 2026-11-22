@@ -1,5 +1,6 @@
 """OAuth connect and callback: P1-S01, P1-S02."""
 
+from unittest import mock
 from urllib.parse import parse_qs, urlsplit
 
 import frappe
@@ -88,6 +89,19 @@ class TestOAuth(ReplayTestCase):
 			frappe.db.get_value("QuickBooks Connection", connection.name, "status"), "Not Connected"
 		)
 		mirror = connection.mirror_values()
-		self.assertIn("access_denied", mirror["last_error"])
+		# Plain words, with no Intuit code (UX round 7 of phase 13).
+		self.assertEqual(
+			mirror["last_error"],
+			"You did not allow ERPNext to use QuickBooks. Click Connect to QuickBooks, then click Connect.",
+		)
 		self.assertEqual(mirror["status"], "Not Connected", "a new state row starts with the row status")
 		self.assertEqual(self.transport.count(), 0)
+		# Another Intuit error: a plain message on the screen, and the code in the Error Log (round 8).
+		state = parse_qs(urlsplit(connection.get_connect_url()).query)["state"][0]
+		with mock.patch.object(frappe, "log_error") as log_error:
+			oauth.callback(code=None, state=state, realmId=None, error="invalid_client")
+		self.assertEqual(
+			connection.mirror_values()["last_error"],
+			"QuickBooks did not finish the sign-in. Check the Client ID and the Client Secret, then click Connect to QuickBooks.",
+		)
+		self.assertIn("invalid_client", log_error.call_args.kwargs["message"])

@@ -580,7 +580,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-21 14:00:00.000000",
+ "modified": "2026-11-22 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "QuickBooks Integration",
  "name": "QuickBooks Connection",
@@ -621,8 +621,10 @@
   }
  ],
  "search_fields": "company,realm_id,status",
+ "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
+ "title_field": "company",
  "track_changes": 1
 }
