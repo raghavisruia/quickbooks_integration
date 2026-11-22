@@ -2,7 +2,7 @@
  "scenario": "company",
  "region": "US",
  "synthetic": false,
- "recorded_on": "2026-11-21 11:05:00",
+ "recorded_on": "2026-11-21 14:06:49",
  "interactions": [
   {
    "request": {
@@ -18,7 +18,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02077b-77200e44128b6c925aed0afd"
+     "intuit_tid": "1-6b023217-08a4fa5039a10804794df24d"
     },
     "body": {
      "CompanyInfo": {
@@ -105,7 +105,7 @@
        "LastUpdatedTime": "2026-11-20T16:13:27-08:00"
       }
      },
-     "time": "2026-11-21T13:04:59.754-08:00"
+     "time": "2026-11-21T16:06:48.297-08:00"
     }
    }
   },
@@ -124,7 +124,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02077c-72c17ee2682dd58046b4307d"
+     "intuit_tid": "1-6b023218-1764f31d1efa5e2e6b0e2f2b"
     },
     "body": {
      "QueryResponse": {
@@ -380,7 +380,7 @@
       ],
       "maxResults": 1
      },
-     "time": "2026-11-21T13:05:00.574-08:00"
+     "time": "2026-11-21T16:06:49.030-08:00"
     }
    }
   }

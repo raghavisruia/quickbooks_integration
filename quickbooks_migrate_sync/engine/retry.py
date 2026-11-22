@@ -52,8 +52,7 @@ def retry_connection(connection) -> int:
 def retry_push(row_name: str) -> str:
 	"""An outbound failure: send the document again (P7-S24). A cancelled document sends its void.
 	An error of this row stays on the row, so the rows after it still run (round 3 of phase 7)."""
-	from quickbooks_migrate_sync.engine.outbound import CANCEL, CREATE, UPDATE, handle
-	from quickbooks_migrate_sync.engine.push import push
+	from quickbooks_migrate_sync.engine.outbound import CANCEL, CREATE, UPDATE, handle, queue_job
 
 	row = frappe.get_doc("QuickBooks Record Map", row_name)
 	frappe.db.savepoint("qbo_retry_push")
@@ -62,12 +61,24 @@ def retry_push(row_name: str) -> str:
 			row.db_set({"retryable": 0, "reason": _("The document no longer exists in ERPNext.")})
 			return inbound.FAILED
 		if row.pending_operation:
-			return push(row.name, row.pending_operation, locked=True)
+			# The job runs in its own transaction, after the lock (phase 7 follow-up 2).
+			result = queue_job(
+				row.name,
+				row.pending_operation,
+				row.connection,
+				frappe.generate_hash(length=8),
+				now=True,
+				counted=True,
+			)
+			return result if isinstance(result, str) else "Queued"
 		# The hook failed before it queued anything: run its checks again (D23, SPEC 6.3), which
 		# queue the push (round 2 of phase 7).
 		doc = frappe.get_doc(row.document_type, row.document_name)
 		handle(doc, CANCEL if doc.docstatus == 2 else UPDATE if row.qbo_id else CREATE)
 		return frappe.db.get_value("QuickBooks Record Map", row.name, "status")
+	except frappe.QueryDeadlockError, frappe.QueryTimeoutError:
+		# The transaction is lost: the job must stop and run again (phase 7 follow-up 3).
+		raise
 	except Exception as e:
 		frappe.db.rollback(save_point="qbo_retry_push")
 		reason = f"{type(e).__name__}: {frappe.utils.strip_html(str(e))}"[:500]

@@ -58,7 +58,11 @@ def run(ctx) -> list[str]:
 		"cost_center": ctx.cost_center,
 		"items": items,
 	}
-	return [submit_new(doc, ctx.connection.name, QBO_KEY)]
+	name = submit_new(doc, ctx.connection.name, QBO_KEY)
+	from quickbooks_migrate_sync.migrate.opening_differences import report_stock_accounts
+
+	report_stock_accounts(ctx)
+	return [name]
 
 
 def to_review(ctx, qbo_id: str, item, qty: float, value: float, target: str, reason: str) -> None:

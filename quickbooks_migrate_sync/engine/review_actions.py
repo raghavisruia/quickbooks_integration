@@ -123,6 +123,15 @@ def post_journal(item, **_kwargs) -> dict:
 			_("Opening stock posts with a Stock Reconciliation, so enter it there and link it."),
 			title=_("Stock Item"),
 		)
+	if detail.get("ledger_difference"):
+		# A difference inside QBO (phase 8): a receivable line needs a party, and a stock account
+		# takes only stock documents, so the user posts it with the right document.
+		frappe.throw(
+			_(
+				"The difference is inside QuickBooks, so post it with a party or a stock document, then resolve this item; until then the checks subtract it."
+			),
+			title=_("Difference in QuickBooks"),
+		)
 	accounts = detail.get("accounts") or {}
 	opening = not accounts and detail.get("account") and flt(detail.get("amount"))
 	if opening:

@@ -14,8 +14,7 @@ no switch for one document. So while the inbound flow saves, submits, or cancels
 function back at the end. The change is for the whole process while it lasts: a web worker that
 runs threads (gthread) would let another request of that worker see it for that time. The inbound
 flow runs in jobs, which have one thread; a review action and the retry of the form badge run it
-in a request. The TaxJar app
-is never imported at module level (SPEC 4.3 rule 12).
+in a request. The TaxJar app is never imported at module level (SPEC 4.3 rule 12).
 """
 
 import dataclasses

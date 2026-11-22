@@ -2,7 +2,7 @@
  "scenario": "history",
  "region": "GB",
  "synthetic": false,
- "recorded_on": "2026-11-21 11:07:16",
+ "recorded_on": "2026-11-21 14:09:10",
  "interactions": [
   {
    "request": {
@@ -19,11 +19,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0207f9-4f2c6da45add5c1e1b4c65ef"
+     "intuit_tid": "1-6b02329a-7a4522400c38f2046a5f5408"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:07:05.411-08:00"
+     "time": "2026-11-21T16:08:58.561-08:00"
     }
    }
   },
@@ -42,11 +42,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0207f9-69c344d8740a090c09bd0698"
+     "intuit_tid": "1-6b02329b-049bc0396849a2ec53a4c0d2"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:07:05.960-08:00"
+     "time": "2026-11-21T16:08:59.166-08:00"
     }
    }
   },
@@ -65,11 +65,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0207fa-1cb0e901259f88f51bf863dc"
+     "intuit_tid": "1-6b02329b-0d763c9b17b1d68b4e597327"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:07:06.397-08:00"
+     "time": "2026-11-21T16:08:59.592-08:00"
     }
    }
   },
@@ -88,11 +88,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0207fa-1280da9411483e383e947d5a"
+     "intuit_tid": "1-6b02329b-13c1d0ee7424e07932dc441e"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:07:06.788-08:00"
+     "time": "2026-11-21T16:08:59.988-08:00"
     }
    }
   },
@@ -111,7 +111,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0207fb-3fd310134d1b6c7d1277a6dd"
+     "intuit_tid": "1-6b02329c-0bca5e1029812e5b59923494"
     },
     "body": {
      "QueryResponse": {
@@ -202,7 +202,7 @@
       "startPosition": 1,
       "maxResults": 1
      },
-     "time": "2026-11-21T13:07:07.218-08:00"
+     "time": "2026-11-21T16:09:00.486-08:00"
     }
    }
   },
@@ -221,11 +221,216 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0207fb-6242528f5e70bbb77e1be5b2"
+     "intuit_tid": "1-6b02329d-54b7523141fe23727e8103a9"
     },
     "body": {
      "QueryResponse": {
       "Invoice": [
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "184",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T13:58:08-08:00",
+         "LastModifiedByRef": {
+          "value": "9341458749310153"
+         },
+         "LastUpdatedTime": "2026-11-21T13:58:08-08:00"
+        },
+        "CustomField": [],
+        "TxnDate": "2026-11-15",
+        "CurrencyRef": {
+         "value": "GBP",
+         "name": "British Pound Sterling"
+        },
+        "ExchangeRate": 1,
+        "PrivateNote": "QMS-TEST-R2",
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 100.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "TaxInclusiveAmt": 120.0,
+           "ItemRef": {
+            "value": "5",
+            "name": "Employee events:Employee Training"
+           },
+           "UnitPrice": 100,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "44",
+            "name": "Sales"
+           },
+           "TaxCodeRef": {
+            "value": "3"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 100.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 20.0,
+         "TaxLine": [
+          {
+           "Amount": 20.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "4"
+            },
+            "PercentBased": true,
+            "TaxPercent": 20,
+            "NetAmountTaxable": 100.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "1",
+         "name": "Adwin Ko"
+        },
+        "BillAddr": {
+         "Id": "2",
+         "Line1": "Windsor",
+         "City": "Berks",
+         "PostalCode": "SL3 6BW.",
+         "Lat": "51.5080623",
+         "Long": "-0.5417373"
+        },
+        "FreeFormAddress": false,
+        "ShipFromAddr": {
+         "Id": "70",
+         "Line1": "2500 Garcia Ave",
+         "Line2": "SomeCity",
+         "Line3": "LO",
+         "Line4": "CR2 6XH"
+        },
+        "DueDate": "2026-12-15",
+        "GlobalTaxCalculation": "TaxInclusive",
+        "TotalAmt": 120.0,
+        "HomeTotalAmt": 120.0,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "Balance": 120.0,
+        "HomeBalance": 120.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "183",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T13:58:07-08:00",
+         "LastModifiedByRef": {
+          "value": "9341458749310153"
+         },
+         "LastUpdatedTime": "2026-11-21T13:58:07-08:00"
+        },
+        "CustomField": [],
+        "TxnDate": "2026-11-15",
+        "CurrencyRef": {
+         "value": "GBP",
+         "name": "British Pound Sterling"
+        },
+        "ExchangeRate": 1,
+        "PrivateNote": "QMS-TEST-R1",
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 100.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "5",
+            "name": "Employee events:Employee Training"
+           },
+           "UnitPrice": 100,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "44",
+            "name": "Sales"
+           },
+           "TaxCodeRef": {
+            "value": "3"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 100.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 20.0,
+         "TaxLine": [
+          {
+           "Amount": 20.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "4"
+            },
+            "PercentBased": true,
+            "TaxPercent": 20,
+            "NetAmountTaxable": 100.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "1",
+         "name": "Adwin Ko"
+        },
+        "BillAddr": {
+         "Id": "2",
+         "Line1": "Windsor",
+         "City": "Berks",
+         "PostalCode": "SL3 6BW.",
+         "Lat": "51.5080623",
+         "Long": "-0.5417373"
+        },
+        "FreeFormAddress": false,
+        "ShipFromAddr": {
+         "Id": "69",
+         "Line1": "2500 Garcia Ave",
+         "Line2": "SomeCity",
+         "Line3": "LO",
+         "Line4": "CR2 6XH"
+        },
+        "DueDate": "2026-12-15",
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 120.0,
+        "HomeTotalAmt": 120.0,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "Balance": 120.0,
+        "HomeBalance": 120.0
+       },
        {
         "AllowIPNPayment": false,
         "AllowOnlinePayment": false,
@@ -730,10 +935,10 @@
        }
       ],
       "startPosition": 1,
-      "maxResults": 1,
-      "totalCount": 1
+      "maxResults": 3,
+      "totalCount": 3
      },
-     "time": "2026-11-21T13:07:07.797-08:00"
+     "time": "2026-11-21T16:09:01.096-08:00"
     }
    }
   },
@@ -752,11 +957,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0207fc-737de71b4c0070ae75246b14"
+     "intuit_tid": "1-6b02329d-4df083937a9a71eb5a563b9a"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:07:08.424-08:00"
+     "time": "2026-11-21T16:09:01.661-08:00"
     }
    }
   },
@@ -775,11 +980,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0207fc-0ab81c913453edd5261197c9"
+     "intuit_tid": "1-6b02329e-355af69d2f1ddd8627ea5937"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:07:08.862-08:00"
+     "time": "2026-11-21T16:09:02.108-08:00"
     }
    }
   },
@@ -798,11 +1003,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0207fd-11b397b21b631ec26416c6aa"
+     "intuit_tid": "1-6b02329e-6d8760b56d252976393290f5"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:07:09.327-08:00"
+     "time": "2026-11-21T16:09:02.841-08:00"
     }
    }
   },
@@ -821,11 +1026,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0207fd-3c492cba57b181d9463b3dfb"
+     "intuit_tid": "1-6b02329f-6133ed1865f7886a1fd413c4"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:07:09.835-08:00"
+     "time": "2026-11-21T16:09:03.561-08:00"
     }
    }
   },
@@ -845,7 +1050,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0207fe-1fd5cecc033c8fdd2f00b7ac"
+     "intuit_tid": "1-6b0232a0-06b072c478ea45d6606c46d6"
     },
     "body": {
      "CDCResponse": [
@@ -855,7 +1060,7 @@
        ]
       }
      ],
-     "time": "2026-11-21T13:07:10.484-08:00"
+     "time": "2026-11-21T16:09:04.194-08:00"
     }
    }
   },
@@ -874,7 +1079,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0207fe-3c5268686ac2d28336409ca0"
+     "intuit_tid": "1-6b0232a0-677695ab211e654e3b4213ca"
     },
     "body": {
      "QueryResponse": {
@@ -1037,7 +1242,7 @@
       "startPosition": 1,
       "maxResults": 2
      },
-     "time": "2026-11-21T13:07:10.876-08:00"
+     "time": "2026-11-21T16:09:04.539-08:00"
     }
    }
   },
@@ -1056,11 +1261,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b0207ff-201bb18074e4521e15cbcd2e"
+     "intuit_tid": "1-6b0232a0-50dbc438051778d65c26bc86"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:07:11.473-08:00"
+     "time": "2026-11-21T16:09:05.005-08:00"
     }
    }
   },
@@ -1079,11 +1284,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json;charset=UTF-8",
-     "intuit_tid": "1-6b0207ff-123daa5c717b8e810db22086"
+     "intuit_tid": "1-6b0232a1-4e7c86482bea901b73877a04"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:07:12.076-08:00"
+     "time": "2026-11-21T16:09:05.832-08:00"
     }
    }
   },
@@ -1102,11 +1307,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020800-7c92638512a7ad8f03698654"
+     "intuit_tid": "1-6b0232a2-499701222273951a00aa7556"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:07:12.608-08:00"
+     "time": "2026-11-21T16:09:06.438-08:00"
     }
    }
   },
@@ -1125,11 +1330,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020801-10f1d34d76e5ad7516de939e"
+     "intuit_tid": "1-6b0232a2-53d3076b3465232b69cc9d40"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:07:13.120-08:00"
+     "time": "2026-11-21T16:09:06.937-08:00"
     }
    }
   },
@@ -1150,11 +1355,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020801-699697d7001630de307e9cb4"
+     "intuit_tid": "1-6b0232a3-284e43324935f557732db51f"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T13:07:13-08:00",
+      "Time": "2026-11-21T16:09:07-08:00",
       "ReportName": "TrialBalance",
       "ReportBasis": "Accrual",
       "StartPeriod": "2026-01-01",
@@ -1207,7 +1412,7 @@
           "id": "70"
          },
          {
-          "value": "3240.00"
+          "value": "3480.00"
          },
          {
           "value": ""
@@ -1322,7 +1527,7 @@
           "value": ""
          },
          {
-          "value": "1590.01"
+          "value": "1630.01"
          }
         ]
        },
@@ -1448,7 +1653,7 @@
           "value": ""
          },
          {
-          "value": "15244.91"
+          "value": "15444.91"
          }
         ]
        },
@@ -1641,10 +1846,10 @@
            "value": "TOTAL"
           },
           {
-           "value": "164377.77"
+           "value": "164617.77"
           },
           {
-           "value": "164377.77"
+           "value": "164617.77"
           }
          ]
         },
@@ -1673,11 +1878,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020802-1211610d7900aa0933218226"
+     "intuit_tid": "1-6b0232a3-64a0cb90012ffb267c80837f"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T13:07:14-08:00",
+      "Time": "2026-11-21T16:09:08-08:00",
       "ReportName": "InventoryValuationSummary",
       "StartPeriod": "2026-11-21",
       "EndPeriod": "2026-11-21",
@@ -1936,11 +2141,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020802-2ada1df928e7ece4633b4924"
+     "intuit_tid": "1-6b0232a4-74325c04214093ee0e2bc054"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T13:07:15-08:00",
+      "Time": "2026-11-21T16:09:08-08:00",
       "ReportName": "AgedReceivableDetail",
       "EndPeriod": "2026-11-21",
       "Currency": "GBP",
@@ -2233,6 +2438,133 @@
         "type": "Section"
        },
        {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "183"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": "",
+             "id": ""
+            },
+            {
+             "value": "2026-12-15"
+            },
+            {
+             "value": "120.00"
+            },
+            {
+             "value": "120.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "184"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": "",
+             "id": ""
+            },
+            {
+             "value": "2026-12-15"
+            },
+            {
+             "value": "120.00"
+            },
+            {
+             "value": "120.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "240.00"
+          },
+          {
+           "value": "240.00"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
         "Summary": {
          "ColData": [
           {
@@ -2254,10 +2586,10 @@
            "value": ""
           },
           {
-           "value": "33860.82"
+           "value": "34100.82"
           },
           {
-           "value": "33860.82"
+           "value": "34100.82"
           }
          ]
         },
@@ -2284,11 +2616,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020803-401540906fa06f930ab3a4d6"
+     "intuit_tid": "1-6b0232a5-5660af83688110af26ebfc39"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T13:07:15-08:00",
+      "Time": "2026-11-21T16:09:09-08:00",
       "ReportName": "AgedPayableDetail",
       "EndPeriod": "2026-11-21",
       "Currency": "GBP",
@@ -2712,6 +3044,3879 @@
         },
         "type": "Section",
         "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458749259448/reports/GeneralLedger",
+    "query": {
+     "start_date": "2026-11-01",
+     "end_date": "2026-11-21",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0232a5-2c18c77a1378cf8e36b9a37b"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T16:09:10-08:00",
+      "ReportName": "GeneralLedger",
+      "ReportBasis": "Accrual",
+      "StartPeriod": "2026-11-01",
+      "EndPeriod": "2026-11-21",
+      "Currency": "GBP",
+      "Option": [
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "tx_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Transaction Type",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "txn_type"
+         }
+        ]
+       },
+       {
+        "ColTitle": "No.",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "doc_num"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Name",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "name"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Memo/Description",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "memo"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Split",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "split_acc"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Amount",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_nat_home_amount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Balance",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "rbal_nat_home_amount"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Current",
+           "id": "81"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "41100.03"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Cheque",
+             "id": "139"
+            },
+            {
+             "value": "2036"
+            },
+            {
+             "value": "Bank of AnyCity",
+             "id": "53"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-Split-",
+             "id": ""
+            },
+            {
+             "value": "-471.78"
+            },
+            {
+             "value": "40628.25"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-09"
+            },
+            {
+             "value": "Payment",
+             "id": "105"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Lew Plumbing",
+             "id": "10"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "3970.20"
+            },
+            {
+             "value": "44598.45"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-19"
+            },
+            {
+             "value": "Payment",
+             "id": "71"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "9859.80"
+            },
+            {
+             "value": "54458.25"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "13358.22"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Debtors",
+           "id": "70"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "7210.20"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1003"
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-Split-",
+             "id": ""
+            },
+            {
+             "value": "9859.80"
+            },
+            {
+             "value": "17070.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-09"
+            },
+            {
+             "value": "Payment",
+             "id": "105"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Lew Plumbing",
+             "id": "10"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Current",
+             "id": "81"
+            },
+            {
+             "value": "-3970.20"
+            },
+            {
+             "value": "13099.80"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "184"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": "QMS-TEST-R2"
+            },
+            {
+             "value": "Sales",
+             "id": "44"
+            },
+            {
+             "value": "120.00"
+            },
+            {
+             "value": "13219.80"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "183"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": "QMS-TEST-R1"
+            },
+            {
+             "value": "Sales",
+             "id": "44"
+            },
+            {
+             "value": "120.00"
+            },
+            {
+             "value": "13339.80"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-19"
+            },
+            {
+             "value": "Payment",
+             "id": "71"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Current",
+             "id": "81"
+            },
+            {
+             "value": "-9859.80"
+            },
+            {
+             "value": "3480.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Debtors"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "-3730.20"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Debtors - USD",
+           "id": "80"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "30620.82"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Debtors - USD"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Stock Asset",
+           "id": "65"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "8411.93"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Stock Asset"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Accumulated Depreciation",
+           "id": "3"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-399.96"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Accumulated Depreciation"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Furniture and Equipment",
+           "id": "5"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2750.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Furniture and Equipment"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Creditors",
+           "id": "71"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "5670.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Creditors"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Visa Credit Card",
+           "id": "57"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2077.60"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Visa Credit Card"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "VAT Control",
+           "id": "53"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-53.29"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1003"
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "1643.30"
+            },
+            {
+             "value": "1590.01"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "183"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "20.00"
+            },
+            {
+             "value": "1610.01"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "184"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "20.00"
+            },
+            {
+             "value": "1630.01"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for VAT Control"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "1683.30"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Note Payable",
+           "id": "63"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "19725.08"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Cheque",
+             "id": "139"
+            },
+            {
+             "value": "2036"
+            },
+            {
+             "value": "Bank of AnyCity",
+             "id": "53"
+            },
+            {
+             "value": "principal"
+            },
+            {
+             "value": "Current",
+             "id": "81"
+            },
+            {
+             "value": "-376.78"
+            },
+            {
+             "value": "19348.30"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Note Payable"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "-376.78"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Opening Balance Equity",
+           "id": "55"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "29498.01"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Opening Balance Equity"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Owner's Equity"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "Header": {
+            "ColData": [
+             {
+              "value": "Owner's Equity - Contributions",
+              "id": "61"
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             }
+            ]
+           },
+           "Rows": {
+            "Row": [
+             {
+              "ColData": [
+               {
+                "value": "Beginning Balance"
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": "25500.00"
+               }
+              ],
+              "type": "Data"
+             }
+            ]
+           },
+           "Summary": {
+            "ColData": [
+             {
+              "value": "Total for Owner's Equity - Contributions"
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             }
+            ]
+           },
+           "type": "Section"
+          },
+          {
+           "Header": {
+            "ColData": [
+             {
+              "value": "Owner's Equity - Draws",
+              "id": "62"
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             }
+            ]
+           },
+           "Rows": {
+            "Row": [
+             {
+              "ColData": [
+               {
+                "value": "Beginning Balance"
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": "-1000.00"
+               }
+              ],
+              "type": "Data"
+             }
+            ]
+           },
+           "Summary": {
+            "ColData": [
+             {
+              "value": "Total for Owner's Equity - Draws"
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             }
+            ]
+           },
+           "type": "Section"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Owner's Equity"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Retained Earnings",
+           "id": "2"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-517.49"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Retained Earnings"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Billable Expenses Income",
+           "id": "68"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "42656.25"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1003"
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": "Venue Rental"
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "1000.00"
+            },
+            {
+             "value": "43656.25"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1003"
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": "Promotional items - engraved padfolios"
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "187.50"
+            },
+            {
+             "value": "43843.75"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1003"
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": "promotional items -- misc engraved items"
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "83.25"
+            },
+            {
+             "value": "43927.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1003"
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": "Catering -- food & beverage"
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "1062.50"
+            },
+            {
+             "value": "44989.50"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1003"
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": "Promotional items -- pens engraved"
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "100.00"
+            },
+            {
+             "value": "45089.50"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Billable Expenses Income"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "2433.25"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Markup",
+           "id": "72"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "8208.50"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1003"
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": "100% markup for Promotional items - engraved padfolios"
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "187.50"
+            },
+            {
+             "value": "8396.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1003"
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": "100% markup for promotional items -- misc engraved items"
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "83.25"
+            },
+            {
+             "value": "8479.25"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1003"
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": "100% markup for Promotional items -- pens engraved"
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "100.00"
+            },
+            {
+             "value": "8579.25"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1003"
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": "20% markup for Catering -- food & beverage"
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "212.50"
+            },
+            {
+             "value": "8791.75"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1003"
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": "20% markup for Venue Rental"
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "200.00"
+            },
+            {
+             "value": "8991.75"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Markup"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "783.25"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Sales",
+           "id": "44"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "10244.91"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Invoice",
+             "id": "70"
+            },
+            {
+             "value": "1003"
+            },
+            {
+             "value": "Oxon Insurance Agency:Oxon - Retreat 2014",
+             "id": "62"
+            },
+            {
+             "value": "Retreat - platinum level"
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "5000.00"
+            },
+            {
+             "value": "15244.91"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "183"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "100.00"
+            },
+            {
+             "value": "15344.91"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "184"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Debtors",
+             "id": "70"
+            },
+            {
+             "value": "100.00"
+            },
+            {
+             "value": "15444.91"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Sales"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "5200.00"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Sales of Product Income",
+           "id": "66"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "9747.45"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Sales of Product Income"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Services",
+           "id": "1"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "1200.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Services"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Cost of sales",
+           "id": "67"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "4875.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Cost of sales"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Cost of Sales - billable expenses",
+           "id": "69"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "34577.21"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Cost of Sales - billable expenses"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Depreciation Expense",
+           "id": "18"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "299.97"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Depreciation Expense"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Dues and Subscriptions",
+           "id": "19"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "650.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Dues and Subscriptions"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Insurance Expense-General Liability Insurance",
+           "id": "22"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "3500.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Insurance Expense-General Liability Insurance"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Interest expense",
+           "id": "28"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "1235.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-04"
+            },
+            {
+             "value": "Cheque",
+             "id": "139"
+            },
+            {
+             "value": "2036"
+            },
+            {
+             "value": "Bank of AnyCity",
+             "id": "53"
+            },
+            {
+             "value": "interest exp on loan"
+            },
+            {
+             "value": "Current",
+             "id": "81"
+            },
+            {
+             "value": "95.00"
+            },
+            {
+             "value": "1330.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Interest expense"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "95.00"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Janitorial Expense",
+           "id": "30"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "404.83"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Janitorial Expense"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Rent Expense",
+           "id": "41"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "15000.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Rent Expense"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Utilities"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "Header": {
+            "ColData": [
+             {
+              "value": "Utilities - Electric & Gas",
+              "id": "58"
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             }
+            ]
+           },
+           "Rows": {
+            "Row": [
+             {
+              "ColData": [
+               {
+                "value": "Beginning Balance"
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": "2080.99"
+               }
+              ],
+              "type": "Data"
+             }
+            ]
+           },
+           "Summary": {
+            "ColData": [
+             {
+              "value": "Total for Utilities - Electric & Gas"
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             }
+            ]
+           },
+           "type": "Section"
+          },
+          {
+           "Header": {
+            "ColData": [
+             {
+              "value": "Utilities - Water",
+              "id": "59"
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             }
+            ]
+           },
+           "Rows": {
+            "Row": [
+             {
+              "ColData": [
+               {
+                "value": "Beginning Balance"
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": ""
+               },
+               {
+                "value": "661.28"
+               }
+              ],
+              "type": "Data"
+             }
+            ]
+           },
+           "Summary": {
+            "ColData": [
+             {
+              "value": "Total for Utilities - Water"
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             },
+             {
+              "value": ""
+             }
+            ]
+           },
+           "type": "Section"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Utilities"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Exchange Gain or Loss",
+           "id": "52"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-20.28"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Exchange Gain or Loss"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
        }
       ]
      }

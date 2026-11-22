@@ -97,12 +97,87 @@ class TestOutboundRound3(OutboundTestCase):
 		self.assertEqual((row.pending_operation, row.pending_fields), ("update", None))
 
 	def test_an_excluded_master_stops_the_transaction(self):
-		"""Round 3 I7: a customer that the user kept out of QBO is not sent when an invoice needs it."""
+		"""Round 3 I7 and phase 7 follow-up 4: a customer that the user kept out of QBO ("Ignore with a
+		reason") stops an invoice that needs it; a customer that the system excluded (two-way sync
+		was off) goes first, as a new master does."""
+		kept_out = self.excluded_customer("QMS-TEST-Kept Out", ignored=True)
+		doc = self.sales_doc(customer=kept_out.name)
+		self.assertEqual(self.push_doc(self.submitted(doc)), "In Review")
+		self.assertFalse(self.realm.writes("Customer"))
+		system = self.excluded_customer("QMS-TEST-System Out", ignored=False)
+		other = self.sales_doc(customer=system.name)
+		self.assertEqual(self.push_doc(self.submitted(other)), "Synced")
+		self.assertEqual(row_of(self.connection.name, system).status, "Synced")
+
+	def excluded_customer(self, name: str, ignored: bool):
 		customer = frappe.get_doc(
-			{"doctype": "Customer", "customer_name": "QMS-TEST-Kept Out", "customer_type": "Company"}
+			{"doctype": "Customer", "customer_name": name, "customer_type": "Company"}
 		).insert()
 		row = row_of(self.connection.name, customer)
 		row.db_set({"status": "Excluded", "pending_operation": None})
-		doc = self.sales_doc(customer=customer.name)
-		self.assertEqual(self.push_doc(self.submitted(doc)), "In Review")
-		self.assertFalse(self.realm.writes("Customer"))
+		if ignored:
+			frappe.get_doc(
+				{
+					"doctype": "QuickBooks Review Item",
+					"connection": self.connection.name,
+					"direction": "Outbound",
+					"category": "Unsupported Structure",
+					"status": "Ignored",
+					"summary": "Kept out",
+					"document_type": "Customer",
+					"document_name": customer.name,
+					"record_map": row.name,
+				}
+			).insert()
+		return customer
+
+	def test_the_waiting_fields_clear_when_two_way_sync_is_off(self):
+		"""Phase 7 follow-up 9: with two-way sync off, the row is Excluded and nothing waits."""
+		doc = self.submitted(self.sales_doc())
+		self.connection.db_set("mode", "One-way Sync")
+		self.assertEqual(self.push_doc(doc), "Excluded")
+		self.assertIsNone(row_of(self.connection.name, doc).pending_operation)
+
+	def test_a_retry_of_a_deleted_document_is_not_retried_again(self):
+		"""Phase 7 follow-up 9: the document of a failed row was deleted; the row is not retried."""
+		doc = self.sales_doc().insert()
+		row = frappe.get_doc(
+			{
+				"doctype": "QuickBooks Record Map",
+				"connection": self.connection.name,
+				"qbo_entity": "Invoice",
+				"document_type": "Sales Invoice",
+				"document_name": doc.name,
+				"origin": "ERPNext",
+				"status": "Failed",
+				"retryable": 1,
+				"pending_operation": "create",
+			}
+		).insert()
+		frappe.db.delete("Sales Invoice", {"name": doc.name})
+		self.assertEqual(retry.retry_push(row.name), "Failed")
+		self.assertEqual(frappe.db.get_value("QuickBooks Record Map", row.name, "retryable"), 0)
+
+	def test_quickbooks_wins_maps_the_qbo_version_of_a_transaction(self):
+		"""Phase 7 follow-up 1: an update of an invoice meets a QBO edit; the rule keeps the QBO
+		version, and the push maps it at once (the poll may have skipped that change)."""
+		doc = self.submitted(self.sales_doc())
+		self.assertEqual(self.push_doc(doc), "Synced")
+		row = row_of(self.connection.name, doc)
+		self.realm.edit_in_qbo(
+			"Invoice", row.qbo_id, PrivateNote="Edited in QuickBooks", CustomerMemo={"value": "edited"}
+		)
+		row.db_set({"pending_operation": "update", "pending_fields": None})
+		status = self.push_doc(doc, "update")
+		row.reload()
+		self.assertEqual(status, "Synced", row.reason)
+		self.assertIsNone(row.pending_operation)
+		# The QBO version is not lost: the inbound flow amends the invoice, or holds the edit in
+		# review (D18), as it does for any QBO edit.
+		amended = frappe.db.get_value("Sales Invoice", doc.name, "docstatus") == 2
+		item = frappe.db.get_value(
+			"QuickBooks Review Item",
+			{"qbo_entity": "Invoice", "qbo_id": row.qbo_id, "status": "Open", "direction": "Inbound"},
+			"summary",
+		)
+		self.assertTrue(amended or item)

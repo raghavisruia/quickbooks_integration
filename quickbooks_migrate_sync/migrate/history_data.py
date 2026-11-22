@@ -38,6 +38,8 @@ CDC_DAYS = 29
 
 
 def read_history(client, opening_date: str, today: str, year_start: str) -> dict:
+	from quickbooks_migrate_sync.migrate.history_ledger import read_entries
+
 	records = {}
 	for entity in HISTORY_ENTITIES:
 		if entity in CDC_ENTITIES:
@@ -56,6 +58,8 @@ def read_history(client, opening_date: str, today: str, year_start: str) -> dict
 		"inventory": inventory_valuation(client, today),
 		"receivable": aging_detail(client, "AgedReceivableDetail", today),
 		"payable": aging_detail(client, "AgedPayableDetail", today),
+		# The entries that no API record carries (migrate/history_ledger.py, phase 8).
+		"ledger_entries": read_entries(client, opening_date, today),
 	}
 
 

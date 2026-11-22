@@ -244,13 +244,24 @@ def queue(connection, doc, row, operation: str, keys: list[str] | None = None) -
 			json.dumps(sorted(set(known) | set(keys))) if keys and not full_waits else None
 		)
 	row.db_set(pending)
-	frappe.enqueue(
+	queue_job(row.name, operation, connection.name, str(doc.modified))
+
+
+def queue_job(
+	row_name: str, operation: str, connection_name: str, key: str, now: bool = False, counted: bool = False
+):
+	"""Queue the push job of a row. The job runs in its own transaction, after the sync lock. `now`:
+	run it at once in tests (the retry and "Try again" of a review item)."""
+	return frappe.enqueue(
 		"quickbooks_migrate_sync.engine.push.push",
 		queue="short",
-		job_id=f"qbo-push::{row.name}::{operation}::{doc.modified}",
+		job_id=f"qbo-push::{row_name}::{operation}::{key}",
 		deduplicate=True,
 		enqueue_after_commit=True,
-		row_name=row.name,
+		now=now and bool(frappe.flags.in_test),
+		row_name=row_name,
 		operation=operation,
-		connection_name=connection.name,
+		connection_name=connection_name,
+		# The retry job counted this try: a lock miss gives it back (round 3 of phase 8).
+		counted=counted,
 	)

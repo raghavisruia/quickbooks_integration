@@ -41,37 +41,54 @@ from quickbooks_migrate_sync.mappers.outbound.refs import OutboundContext, Outbo
 class ConflictKept(Exception):
 	"""The conflict rule kept the QBO version, or holds the record for review: nothing is written."""
 
-	def __init__(self, side: str):
+	def __init__(self, side: str, entity: str | None = None, record: dict | None = None):
 		super().__init__(side)
-		self.side = side
+		self.side, self.entity, self.record = side, entity, record
 
 
-def push(row_name: str, operation: str, locked: bool = False, connection_name: str | None = None) -> str:
+def push(
+	row_name: str,
+	operation: str,
+	locked: bool = False,
+	connection_name: str | None = None,
+	counted: bool = False,
+) -> str:
 	"""Job: send one document. Return the status of its row. `locked`: the caller holds the sync
-	lock of the connection (the retry job). The lock comes before the first read of the job, and
-	the row and the document are read with a lock, so the job sees the work of a job that held the
-	lock before it (round 2 of phase 7)."""
+	lock of the connection. The lock comes before the first read of the job, and the map row is
+	read with a lock, so the job sees the work of a job that held the lock before it. The document
+	is read with no lock (round 3 of phase 7): a job runs in its own transaction, which starts
+	after the lock (phase 7 follow-up 2)."""
 	from quickbooks_migrate_sync.engine.monitor import wait_for_lock
 	from quickbooks_migrate_sync.engine.sync_lock import release_after_commit
 
 	connection_name = connection_name or frappe.db.get_value("QuickBooks Record Map", row_name, "connection")
 	token = None if locked else wait_for_lock(connection_name, tries=4, pause=5)
 	try:
-		return push_locked(row_name, operation, locked or bool(token))
+		return push_locked(row_name, operation, locked or bool(token), counted)
 	finally:
 		if token:
 			release_after_commit(connection_name, token)
 
 
-def push_locked(row_name: str, operation: str, has_lock: bool) -> str:
+def push_locked(row_name: str, operation: str, has_lock: bool, counted: bool = False) -> str:
 	row = frappe.get_doc("QuickBooks Record Map", row_name, for_update=True)
 	connection = frappe.get_doc("QuickBooks Connection", row.connection)
-	# The document is read with no lock: the job's snapshot starts after the sync lock, and a lock
-	# on it would make a payment or an edit of it wait for the QBO calls (round 3 of phase 7).
-	doc = frappe.get_doc(row.document_type, row.document_name)
 	if not row.pending_operation:
 		# Nothing waits: an earlier job sent it, or a rule ended it (round 3 of phase 7).
 		return row.status
+	if not frappe.db.exists(row.document_type, row.document_name):
+		row.db_set(
+			{
+				"status": FAILED,
+				"retryable": 0,
+				"pending_operation": None,
+				"pending_fields": None,
+				"reason": _("The document no longer exists in ERPNext."),
+			}
+		)
+		return FAILED
+	# No lock on the document: a payment or an edit of it must not wait for the QBO calls.
+	doc = frappe.get_doc(row.document_type, row.document_name)
 	operation = row.pending_operation
 	if connection.mode != TWO_WAY:
 		row.db_set({"pending_operation": None, "pending_fields": None})
@@ -96,6 +113,9 @@ def push_locked(row_name: str, operation: str, has_lock: bool) -> str:
 			_("A sync job of the connection ran, so the push runs again in 15 minutes."),
 			retryable=True,
 		)
+		# A lock miss is no try of the document: the retry job counted it, so take it back (phase 8).
+		if counted:
+			row.db_set("retry_count", max(cint(row.retry_count) - 1, 0))
 		return FAILED
 	if operation != CANCEL and doc.meta.is_submittable and doc.docstatus != 1:
 		# A cancel ran first (two workers): a cancelled document never goes as a new record.
@@ -129,7 +149,7 @@ def guarded(connection, doc, row, step, savepoint: bool):
 		rollback(savepoint)
 		open_review(connection, doc, row, e.category, e.summary, e.detail)
 	except ConflictKept as e:
-		kept(doc, row, e.side)
+		kept(doc, row, e.side, e.record)
 	except QuickBooksAPIError as e:
 		rollback(savepoint)
 		api_failure(connection, doc, row, e)
@@ -198,7 +218,7 @@ def write(connection, doc, row, entity: str, payload: dict) -> dict:
 	if record_map.material_hash(current) != row.payload_hash:
 		side = decide(connection, row, doc, current)
 		if side != ERPNEXT:
-			raise ConflictKept(side)
+			raise ConflictKept(side, entity, current)
 	payload = {**payload, "SyncToken": current["SyncToken"]}
 	return client.write(entity, payload, reference=doc)[entity]
 
@@ -228,10 +248,29 @@ def store(doc, row, entity: str, record: dict) -> None:
 		}
 	)
 	mark_form(doc, row.connection, SYNCED, None, str(record["Id"]))
+	from quickbooks_migrate_sync.engine.push_cancel import close_outbound_items
+
+	close_outbound_items(doc, _("The document went to QuickBooks."))
 	if doc.meta.has_field("qbo_doc_number") and record.get("DocNumber"):
 		frappe.db.set_value(
 			doc.doctype, doc.name, "qbo_doc_number", record["DocNumber"], update_modified=False
 		)
+
+
+def ignored(doc) -> bool:
+	"""The user kept the document out of QBO ("Ignore with a reason"); a system exclusion, such as
+	two-way sync off, does not stop a document that needs it (phase 7 follow-up 4)."""
+	return bool(
+		frappe.db.exists(
+			"QuickBooks Review Item",
+			{
+				"document_type": doc.doctype,
+				"document_name": doc.name,
+				"status": "Ignored",
+				"direction": "Outbound",
+			},
+		)
+	)
 
 
 def push_master(connection, doctype: str, name: str) -> str | None:
@@ -242,7 +281,7 @@ def push_master(connection, doctype: str, name: str) -> str | None:
 
 	doc = frappe.get_doc(doctype, name)
 	row = row_of(connection.name, doc)
-	if row and row.status == EXCLUDED:
+	if row and row.status == EXCLUDED and ignored(doc):
 		raise OutboundReview(
 			MISSING_MAPPING,
 			_("{0} {1} is kept out of QuickBooks, so the document cannot go.").format(_(doctype), name),

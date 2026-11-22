@@ -26,7 +26,15 @@ def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
 		# Keep the name that the first run gave.
 		values["supplier_name"] = frappe.db.get_value("Supplier", name, "supplier_name")
 	else:
-		name = shared_by_name(ctx, "Supplier", "supplier_name", record["DisplayName"])
+		# A shared supplier (D3) must use the currency of the record: ERPNext keeps one party account
+		# currency for each company, and two realms of two regions differ (phase 8).
+		name = shared_by_name(
+			ctx,
+			"Supplier",
+			"supplier_name",
+			record["DisplayName"],
+			{"default_currency": values["default_currency"]},
+		)
 		if not name and frappe.db.exists("Supplier", {"supplier_name": record["DisplayName"]}):
 			# Another record holds that supplier, for example the tax agency of the same name.
 			# Supplier names are document names here, so this vendor gets its own name.

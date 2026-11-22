@@ -58,31 +58,37 @@ def tax_lines(record: dict) -> list[dict]:
 
 
 def tax_rows(ctx, record: dict, side: str = "Sales") -> tuple[str | None, list[dict]]:
-	"""(template, tax rows) of a QBO transaction tax."""
+	"""(template, tax rows) of a QBO transaction tax. A US record has one code for the document; a
+	GB, CA, AU, or Generic record has a code on each line (SPEC 7.6), so its codes come from its
+	lines. Each code must be mapped (D21); the accounts of the rates come from those codes."""
 	lines = tax_lines(record)
 	if not lines:
 		return None, []
-	code = ref_value((record.get("TxnTaxDetail") or {}).get("TxnTaxCodeRef"))
-	tax_map = tax_map_of(ctx, code)
+	codes = record_codes(record)
 	field = TEMPLATES[side][0]
-	if not tax_map or tax_map.status != "Mapped" or not tax_map.get(field):
-		raise ReviewNeeded(
-			TAX_NOT_MAPPED,
-			_("The QuickBooks tax code {0} has no mapping, so map it in the Mapping step.").format(
-				(tax_map or {}).get("qbo_tax_code_name") or code
-			),
-			detail={"tax_code": code},
-		)
-	accounts = rate_accounts(tax_map, side)
+	maps = []
+	for code in codes:
+		tax_map = tax_map_of(ctx, code)
+		if not tax_map or tax_map.status != "Mapped":
+			raise ReviewNeeded(
+				TAX_NOT_MAPPED,
+				_("The QuickBooks tax code {0} has no mapping, so map it in the Mapping step.").format(
+					(tax_map or {}).get("qbo_tax_code_name") or code
+				),
+				detail={"tax_code": code},
+			)
+		maps.append(tax_map)
+	accounts = {}
+	for tax_map in maps:
+		accounts.update(rate_accounts(tax_map, side))
+	templates = {m.get(field) for m in maps if m.get(field)}
 	rows = []
 	for line in lines:
 		rate_id = ref_value((line.get("TaxLineDetail") or {}).get("TaxRateRef"))
 		if not accounts.get(rate_id):
 			raise ReviewNeeded(
 				TAX_NOT_MAPPED,
-				_("The QuickBooks tax rate {0} has no account in the template {1}.").format(
-					rate_id, tax_map.get(field)
-				),
+				_("The QuickBooks tax rate {0} has no account in the mapped tax codes.").format(rate_id),
 			)
 		rows.append(
 			{
@@ -94,13 +100,35 @@ def tax_rows(ctx, record: dict, side: str = "Sales") -> tuple[str | None, list[d
 				"cost_center": default_cost_center(ctx),
 			}
 		)
-	return tax_map.get(field), rows
+	return (templates.pop() if len(templates) == 1 else None), rows
+
+
+def record_codes(record: dict) -> list[str]:
+	"""The tax codes of a record: its document code (US), else the code of each line."""
+	code = ref_value((record.get("TxnTaxDetail") or {}).get("TxnTaxCodeRef"))
+	if code:
+		return [code]
+	found = []
+	lines = []
+	for line in record.get("Line") or []:
+		lines.append(line)
+		# A bundle line holds its lines in GroupLineDetail (round 2 of phase 8).
+		lines += (line.get("GroupLineDetail") or {}).get("Line") or []
+	for line in lines:
+		detail = line.get(line.get("DetailType") or "") or {}
+		value = ref_value(detail.get("TaxCodeRef"))
+		if value and value not in ("TAX", "NON") and value not in found:
+			found.append(value)
+	return found
 
 
 def review_tax(ctx, record: dict, side: str = "Sales") -> list[tuple[str, float]]:
 	"""(account, amount) of each tax line for a review item, also when the code is not mapped."""
-	tax_map = tax_map_of(ctx, ref_value((record.get("TxnTaxDetail") or {}).get("TxnTaxCodeRef")))
-	accounts = rate_accounts(tax_map, side) if tax_map else {}
+	accounts = {}
+	for code in record_codes(record):
+		tax_map = tax_map_of(ctx, code)
+		if tax_map:
+			accounts.update(rate_accounts(tax_map, side))
 	result = []
 	for line in tax_lines(record):
 		account = accounts.get(ref_value((line.get("TaxLineDetail") or {}).get("TaxRateRef")))

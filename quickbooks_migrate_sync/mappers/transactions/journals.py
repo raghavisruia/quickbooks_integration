@@ -71,7 +71,10 @@ def journal(
 	currency, _rate = currency_of(ctx, record)
 	if currency != ctx.currency:
 		raise ReviewNeeded(
-			UNSUPPORTED, _("A journal in {0} needs the multi-currency rules of phase 8.").format(currency)
+			UNSUPPORTED,
+			_("A journal in the second currency {0} has no ERPNext mapping, so post it by hand.").format(
+				currency
+			),
 		)
 	doc = {
 		"doctype": "Journal Entry",
@@ -165,6 +168,13 @@ def purchase_entry(ctx, record: dict):
 				record,
 			)
 		)
+	# The tax of the purchase (GST in AU and CA, phase 8): a debit on the tax account of each rate.
+	# A TaxInclusive record has net line amounts too (recorded in phase 8), so the rows balance.
+	from quickbooks_migrate_sync.mappers.transactions.tax import tax_rows
+
+	_template, taxes = tax_rows(ctx, record, "Purchase")
+	for tax in taxes:
+		rows.append(line(ctx, tax["account_head"], sign * flt(tax["tax_amount"]), record=record))
 	voucher = "Credit Card Entry" if record.get("PaymentType") == "CreditCard" else "Bank Entry"
 	return journal(ctx, record, rows, voucher)
 

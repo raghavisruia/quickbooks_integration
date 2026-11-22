@@ -78,6 +78,10 @@ def process(ctx, entity: str, record: dict, sync: bool = False, apply_held: bool
 	cancels and amends the document (D18), unless the edit rule holds all edits; a void cancels it
 	(D24). `apply_held` is the "Try again" of a held edit: it applies the edit in spite of the rule."""
 	row = record_map.find(ctx.connection.name, entity, record["Id"])
+	from quickbooks_migrate_sync.engine.region_limits import region_limit
+
+	if region_limit(ctx, entity, record, row):
+		return IN_REVIEW
 	if held(row, record) or (row and row.pending_operation):
 		# An ERPNext change of the record waits to go to QBO (a cancel, for example): the push sends
 		# it, and the poll does not post the QBO version over it (round 2 of phase 7).

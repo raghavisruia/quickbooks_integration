@@ -40,7 +40,9 @@ class OutboundContext:
 
 	@classmethod
 	def for_doc(cls, connection, doc, update: bool = False) -> "OutboundContext":
-		return cls(connection, doc, connection.region_module == "US", update)
+		from quickbooks_migrate_sync.regions.base import qbo_is_us
+
+		return cls(connection, doc, qbo_is_us(connection), update)
 
 	def ref(self, doctype: str, name: str | None, required: bool = True) -> dict | None:
 		"""{"value": qbo_id} of a linked document. A missing master goes to QBO first."""

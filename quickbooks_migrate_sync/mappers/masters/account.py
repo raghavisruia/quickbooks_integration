@@ -33,7 +33,8 @@ SUB_TYPES = {
 	"GlobalTaxPayable": "Tax",
 	"GlobalTaxSuspense": "Tax",
 	"AccumulatedDepreciation": "Accumulated Depreciation",
-	"Depreciation": "Depreciation",
+	# No "Depreciation" type: ERPNext allows a row on such an account only in a Depreciation
+	# Entry, so the opening entry and a QBO journal could not post (CA, phase 8).
 	"RetainedEarnings": "Equity",
 }
 # The company defaults that phase 4 and 5 post to, from the mapped QBO accounts (path 1).

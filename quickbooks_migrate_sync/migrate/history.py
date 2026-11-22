@@ -82,4 +82,9 @@ def run(ctx, max_records: int | None = None) -> list[str]:
 		ctx.counts[status] = ctx.counts.get(status, 0) + 1
 		if status == inbound.SYNCED:
 			made.append(f"{entity} {record['Id']}")
+	if not ctx.more:
+		# The records are in: the ledger entries that no record carries come last (phase 8).
+		from quickbooks_migrate_sync.migrate import history_ledger
+
+		history_ledger.run(ctx)
 	return made

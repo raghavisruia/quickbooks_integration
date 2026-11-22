@@ -2,7 +2,7 @@
  "scenario": "cdc_recent",
  "region": "AU",
  "synthetic": false,
- "recorded_on": "2026-11-21 11:08:19",
+ "recorded_on": "2026-11-21 14:10:25",
  "interactions": [
   {
    "request": {
@@ -10,7 +10,7 @@
     "path": "v3/company/9341458750020793/cdc",
     "query": {
      "entities": "Account,Term,Class,Department,CustomerType,Employee,PaymentMethod,Customer,Vendor,Item,Estimate,PurchaseOrder,Bill,VendorCredit,Purchase,Invoice,SalesReceipt,CreditMemo,RefundReceipt,JournalEntry,InventoryAdjustment,Payment,BillPayment,Transfer,CreditCardPayment,Deposit",
-     "changedSince": "2026-11-20T11:08:17-10:00",
+     "changedSince": "2026-11-20T14:10:22-10:00",
      "minorversion": "75"
     },
     "body_hash": null,
@@ -20,7 +20,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020842-1695c9d63e113a3d4772efc1"
+     "intuit_tid": "1-6b0232ef-513c84ee46cfb56077d32652"
     },
     "body": {
      "CDCResponse": [
@@ -45,7 +45,923 @@
         {},
         {},
         {},
-        {},
+        {
+         "Invoice": [
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "196",
+           "SyncToken": "0",
+           "MetaData": {
+            "CreateTime": "2026-11-21T13:58:20-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750068025"
+            },
+            "LastUpdatedTime": "2026-11-21T13:58:20-08:00"
+           },
+           "CustomField": [],
+           "TxnDate": "2026-11-15",
+           "CurrencyRef": {
+            "value": "AUD",
+            "name": "Australian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "QMS-TEST-R1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 100.0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "UnitPrice": 100,
+              "Qty": 1,
+              "ItemAccountRef": {
+               "value": "1",
+               "name": "Services"
+              },
+              "TaxCodeRef": {
+               "value": "10"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 100.0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 10.0,
+            "TaxLine": [
+             {
+              "Amount": 10.0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "20"
+               },
+               "PercentBased": true,
+               "TaxPercent": 10,
+               "NetAmountTaxable": 100.0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "25 Stone Drive",
+            "City": "Sydney",
+            "CountrySubDivisionCode": "NSW",
+            "PostalCode": "2001",
+            "Lat": "-33.737492",
+            "Long": "151.195909"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "57",
+            "Line1": "2500 Garcia Ave",
+            "Line2": "Sydney NSW  2050"
+           },
+           "DueDate": "2026-12-15",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 110.0,
+           "HomeTotalAmt": 110.0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 110.0,
+           "HomeBalance": 110.0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "197",
+           "SyncToken": "0",
+           "MetaData": {
+            "CreateTime": "2026-11-21T13:58:22-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750068025"
+            },
+            "LastUpdatedTime": "2026-11-21T13:58:22-08:00"
+           },
+           "CustomField": [],
+           "TxnDate": "2026-11-15",
+           "CurrencyRef": {
+            "value": "AUD",
+            "name": "Australian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "QMS-TEST-R2",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 100.0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "TaxInclusiveAmt": 110.0,
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "UnitPrice": 100,
+              "Qty": 1,
+              "ItemAccountRef": {
+               "value": "1",
+               "name": "Services"
+              },
+              "TaxCodeRef": {
+               "value": "10"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 100.0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 10.0,
+            "TaxLine": [
+             {
+              "Amount": 10.0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "20"
+               },
+               "PercentBased": true,
+               "TaxPercent": 10,
+               "NetAmountTaxable": 100.0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "25 Stone Drive",
+            "City": "Sydney",
+            "CountrySubDivisionCode": "NSW",
+            "PostalCode": "2001",
+            "Lat": "-33.737492",
+            "Long": "151.195909"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "58",
+            "Line1": "2500 Garcia Ave",
+            "Line2": "Sydney NSW  2050"
+           },
+           "DueDate": "2026-12-15",
+           "GlobalTaxCalculation": "TaxInclusive",
+           "TotalAmt": 110.0,
+           "HomeTotalAmt": 110.0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 110.0,
+           "HomeBalance": 110.0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "198",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T14:00:48-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750068025"
+            },
+            "LastUpdatedTime": "2026-11-21T14:00:49-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-TEST-G1",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "AUD",
+            "name": "Australian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "1",
+               "name": "Services"
+              },
+              "TaxCodeRef": {
+               "value": "10"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "20"
+               },
+               "PercentBased": true,
+               "TaxPercent": 10,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "25 Stone Drive",
+            "City": "Sydney",
+            "CountrySubDivisionCode": "NSW",
+            "PostalCode": "2001",
+            "Lat": "-33.737492",
+            "Long": "151.195909"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "59",
+            "Line1": "2500 Garcia Ave",
+            "Line2": "Sydney NSW  2050"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "199",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T14:27:30-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750068025"
+            },
+            "LastUpdatedTime": "2026-11-21T14:27:31-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121122727",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "AUD",
+            "name": "Australian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "1",
+               "name": "Services"
+              },
+              "TaxCodeRef": {
+               "value": "10"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "20"
+               },
+               "PercentBased": true,
+               "TaxPercent": 10,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "25 Stone Drive",
+            "City": "Sydney",
+            "CountrySubDivisionCode": "NSW",
+            "PostalCode": "2001",
+            "Lat": "-33.737492",
+            "Long": "151.195909"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "60",
+            "Line1": "2500 Garcia Ave",
+            "Line2": "Sydney NSW  2050"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "200",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T14:37:17-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750068025"
+            },
+            "LastUpdatedTime": "2026-11-21T14:37:19-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121123715",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "AUD",
+            "name": "Australian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "1",
+               "name": "Services"
+              },
+              "TaxCodeRef": {
+               "value": "10"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "20"
+               },
+               "PercentBased": true,
+               "TaxPercent": 10,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "25 Stone Drive",
+            "City": "Sydney",
+            "CountrySubDivisionCode": "NSW",
+            "PostalCode": "2001",
+            "Lat": "-33.737492",
+            "Long": "151.195909"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "61",
+            "Line1": "2500 Garcia Ave",
+            "Line2": "Sydney NSW  2050"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "201",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T15:13:11-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750068025"
+            },
+            "LastUpdatedTime": "2026-11-21T15:13:12-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121131308",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "AUD",
+            "name": "Australian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "1",
+               "name": "Services"
+              },
+              "TaxCodeRef": {
+               "value": "10"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "20"
+               },
+               "PercentBased": true,
+               "TaxPercent": 10,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "25 Stone Drive",
+            "City": "Sydney",
+            "CountrySubDivisionCode": "NSW",
+            "PostalCode": "2001",
+            "Lat": "-33.737492",
+            "Long": "151.195909"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "62",
+            "Line1": "2500 Garcia Ave",
+            "Line2": "Sydney NSW  2050"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "202",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T15:23:11-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750068025"
+            },
+            "LastUpdatedTime": "2026-11-21T15:23:12-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121132308",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "AUD",
+            "name": "Australian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "1",
+               "name": "Services"
+              },
+              "TaxCodeRef": {
+               "value": "10"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "20"
+               },
+               "PercentBased": true,
+               "TaxPercent": 10,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "25 Stone Drive",
+            "City": "Sydney",
+            "CountrySubDivisionCode": "NSW",
+            "PostalCode": "2001",
+            "Lat": "-33.737492",
+            "Long": "151.195909"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "63",
+            "Line1": "2500 Garcia Ave",
+            "Line2": "Sydney NSW  2050"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "203",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T15:44:15-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750068025"
+            },
+            "LastUpdatedTime": "2026-11-21T15:44:16-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121134412",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "AUD",
+            "name": "Australian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "1",
+               "name": "Services"
+              },
+              "TaxCodeRef": {
+               "value": "10"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "20"
+               },
+               "PercentBased": true,
+               "TaxPercent": 10,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "25 Stone Drive",
+            "City": "Sydney",
+            "CountrySubDivisionCode": "NSW",
+            "PostalCode": "2001",
+            "Lat": "-33.737492",
+            "Long": "151.195909"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "64",
+            "Line1": "2500 Garcia Ave",
+            "Line2": "Sydney NSW  2050"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          },
+          {
+           "AllowIPNPayment": false,
+           "AllowOnlinePayment": false,
+           "AllowOnlineCreditCardPayment": false,
+           "AllowOnlineACHPayment": false,
+           "AllowOnlinePayPalPayment": false,
+           "AllowOnlineAffirmPayment": false,
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "204",
+           "SyncToken": "1",
+           "MetaData": {
+            "CreateTime": "2026-11-21T15:53:55-08:00",
+            "LastModifiedByRef": {
+             "value": "9341458750068025"
+            },
+            "LastUpdatedTime": "2026-11-21T15:53:56-08:00"
+           },
+           "CustomField": [],
+           "DocNumber": "QMS-G1121135352",
+           "TxnDate": "2026-12-10",
+           "CurrencyRef": {
+            "value": "AUD",
+            "name": "Australian Dollar"
+           },
+           "ExchangeRate": 1,
+           "PrivateNote": "Voided - QMS-TEST-G1",
+           "LinkedTxn": [],
+           "Line": [
+            {
+             "Id": "1",
+             "LineNum": 1,
+             "Amount": 0,
+             "DetailType": "SalesItemLineDetail",
+             "SalesItemLineDetail": {
+              "ItemRef": {
+               "value": "5",
+               "name": "Employee events:Employee Training"
+              },
+              "Qty": 0,
+              "ItemAccountRef": {
+               "value": "1",
+               "name": "Services"
+              },
+              "TaxCodeRef": {
+               "value": "10"
+              }
+             },
+             "CustomExtensions": []
+            },
+            {
+             "Amount": 0,
+             "DetailType": "SubTotalLineDetail",
+             "SubTotalLineDetail": {}
+            }
+           ],
+           "TxnTaxDetail": {
+            "TotalTax": 0,
+            "TaxLine": [
+             {
+              "Amount": 0,
+              "DetailType": "TaxLineDetail",
+              "TaxLineDetail": {
+               "TaxRateRef": {
+                "value": "20"
+               },
+               "PercentBased": true,
+               "TaxPercent": 10,
+               "NetAmountTaxable": 0
+              }
+             }
+            ]
+           },
+           "CustomerRef": {
+            "value": "1",
+            "name": "Adwin Ko"
+           },
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "25 Stone Drive",
+            "City": "Sydney",
+            "CountrySubDivisionCode": "NSW",
+            "PostalCode": "2001",
+            "Lat": "-33.737492",
+            "Long": "151.195909"
+           },
+           "FreeFormAddress": false,
+           "ShipFromAddr": {
+            "Id": "65",
+            "Line1": "2500 Garcia Ave",
+            "Line2": "Sydney NSW  2050"
+           },
+           "DueDate": "2027-01-09",
+           "GlobalTaxCalculation": "TaxExcluded",
+           "TotalAmt": 0,
+           "HomeTotalAmt": 0,
+           "PrintStatus": "NeedToPrint",
+           "EmailStatus": "NotSet",
+           "Balance": 0,
+           "HomeBalance": 0
+          }
+         ],
+         "startPosition": 1,
+         "maxResults": 9,
+         "totalCount": 9
+        },
         {},
         {
          "Account": [
@@ -71,19 +987,109 @@
             "CreateTime": "2026-11-21T11:28:51-08:00",
             "LastUpdatedTime": "2026-11-21T11:28:51-08:00"
            }
+          },
+          {
+           "Name": "Accounts Receivable (A/R)",
+           "SubAccount": false,
+           "FullyQualifiedName": "Accounts Receivable (A/R)",
+           "Active": true,
+           "Classification": "Asset",
+           "AccountType": "Accounts Receivable",
+           "AccountSubType": "AccountsReceivable",
+           "CurrentBalance": 25695.0,
+           "CurrentBalanceWithSubAccounts": 25695.0,
+           "CurrencyRef": {
+            "value": "AUD",
+            "name": "Australian Dollar"
+           },
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "95",
+           "SyncToken": "0",
+           "MetaData": {
+            "CreateTime": "2026-04-17T04:51:27-07:00",
+            "LastUpdatedTime": "2026-11-21T15:53:56-08:00"
+           }
+          },
+          {
+           "Name": "BAS Liabilities Payable",
+           "SubAccount": false,
+           "FullyQualifiedName": "BAS Liabilities Payable",
+           "Active": true,
+           "Classification": "Liability",
+           "AccountType": "Other Current Liability",
+           "AccountSubType": "GlobalTaxPayable",
+           "CurrentBalance": -832.43,
+           "CurrentBalanceWithSubAccounts": -832.43,
+           "CurrencyRef": {
+            "value": "AUD",
+            "name": "Australian Dollar"
+           },
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "71",
+           "SyncToken": "0",
+           "MetaData": {
+            "CreateTime": "2026-03-19T20:52:52-07:00",
+            "LastUpdatedTime": "2026-11-21T15:53:56-08:00"
+           }
+          }
+         ],
+         "startPosition": 1,
+         "maxResults": 3
+        },
+        {},
+        {},
+        {
+         "Customer": [
+          {
+           "Taxable": false,
+           "BillAddr": {
+            "Id": "2",
+            "Line1": "25 Stone Drive",
+            "City": "Sydney",
+            "CountrySubDivisionCode": "NSW",
+            "PostalCode": "2001",
+            "Lat": "-33.737492",
+            "Long": "151.195909"
+           },
+           "Job": false,
+           "BillWithParent": false,
+           "Balance": 1870.0,
+           "BalanceWithJobs": 1870.0,
+           "CurrencyRef": {
+            "value": "AUD",
+            "name": "Australian Dollar"
+           },
+           "PreferredDeliveryMethod": "None",
+           "IsProject": false,
+           "ClientEntityId": "0",
+           "domain": "QBO",
+           "sparse": false,
+           "Id": "1",
+           "SyncToken": "0",
+           "MetaData": {
+            "CreateTime": "2026-03-19T21:02:17-07:00",
+            "LastUpdatedTime": "2026-11-21T15:53:56-08:00"
+           },
+           "GivenName": "Adwin",
+           "FamilyName": "Ko",
+           "FullyQualifiedName": "Adwin Ko",
+           "CompanyName": "Ko International Ltd",
+           "DisplayName": "Adwin Ko",
+           "PrintOnCheckName": "Adwin Ko",
+           "Active": true,
+           "V4IDPseudonym": "002099192dbe05efcd40b3b01c2e471c08f834"
           }
          ],
          "startPosition": 1,
          "maxResults": 1
         },
-        {},
-        {},
-        {},
         {}
        ]
       }
      ],
-     "time": "2026-11-21T13:08:18.939-08:00"
+     "time": "2026-11-21T16:10:24.898-08:00"
     }
    }
   }

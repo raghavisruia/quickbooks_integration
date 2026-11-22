@@ -32,8 +32,14 @@ def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
 		"qbo_parent_customer": ctx.require("Customer", record.get("ParentRef")),
 		"disabled": 0 if active(record) else 1,
 	}
+	# A shared customer (D3) must use the currency of the record: ERPNext keeps one party
+	# account currency for each company, and two realms of two regions differ (phase 8).
 	name = ctx.lookup("Customer", record["Id"]) or shared_by_name(
-		ctx, "Customer", "customer_name", record["DisplayName"]
+		ctx,
+		"Customer",
+		"customer_name",
+		record["DisplayName"],
+		{"default_currency": values["default_currency"]},
 	)
 	if held_elsewhere(ctx, "Customer", name):
 		# A shared party (D3) keeps what the first realm gave it.

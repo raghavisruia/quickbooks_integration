@@ -53,7 +53,7 @@ def sales_lines(ctx, doc, tax_code: str | None = None) -> list[dict]:
 			"ItemRef": ctx.ref("Item", row.item_code),
 			"Qty": abs(flt(row.qty)),
 			"UnitPrice": round(flt(row.rate), 7),
-			"TaxCodeRef": {"value": line_tax_code(ctx, taxed, tax_code)},
+			"TaxCodeRef": {"value": line_tax_code(ctx, row, taxed, tax_code)},
 			**class_of(ctx, row),
 		}
 		lines.append(
@@ -67,13 +67,15 @@ def sales_lines(ctx, doc, tax_code: str | None = None) -> list[dict]:
 	return lines
 
 
-def line_tax_code(ctx, taxed: bool, tax_code: str | None) -> str:
+def line_tax_code(ctx, row, taxed: bool, tax_code: str | None) -> str:
 	if ctx.us:
 		return "TAX" if taxed else "NON"
-	return tax_code or "NON"
+	from quickbooks_migrate_sync.mappers.outbound.region_tax import line_code
+
+	return line_code(ctx, row, tax_code, taxed)
 
 
-def expense_lines(ctx, doc) -> list[dict]:
+def expense_lines(ctx, doc, tax_code: str | None = None) -> list[dict]:
 	"""A stock item row is an item line, so QBO moves the stock. Another row is an account line on
 	the expense account of the row, so QBO posts to the same account as ERPNext."""
 	check_items(doc)
@@ -97,6 +99,11 @@ def expense_lines(ctx, doc) -> list[dict]:
 				},
 			}
 		)
+	if not ctx.us:
+		# Outside the US each expense line has its real tax code (round 1 of phase 8).
+		for row, line in zip(doc.items, lines, strict=True):
+			detail = line.get(ACCOUNT_EXPENSE) or line.get(ITEM_EXPENSE)
+			detail["TaxCodeRef"] = {"value": line_tax_code(ctx, row, bool(doc.get("taxes")), tax_code)}
 	return lines
 
 
@@ -140,9 +147,15 @@ def check_income_account(ctx, row) -> None:
 def tax_override(ctx, doc, side: str) -> tuple[dict, str | None]:
 	"""(the fields of the override, the QBO tax code). No tax rows: no override. A tax with no QBO
 	mapping holds the document in review (D21, P7-S22)."""
-	taxes = [row for row in doc.get("taxes") or [] if money(row.tax_amount)]
+	# Each tax row, also a row of 0: a zero-rated or exempt template keeps its own code, which goes
+	# on the VAT or GST return (round 3 of phase 8).
+	taxes = list(doc.get("taxes") or [])
+	if ctx.us:
+		# The US code is TAX or NON, so a row of 0 carries nothing (SPEC 5.5).
+		taxes = [row for row in taxes if money(row.tax_amount)]
 	if not taxes:
-		return {}, None
+		# Outside the US QBO needs GlobalTaxCalculation; a document with no tax has none (SPEC 5.5).
+		return ({} if ctx.us else {"GlobalTaxCalculation": "NotApplicable"}), None
 	if any(row.get("included_in_print_rate") for row in taxes):
 		# The row amounts already hold the tax: QBO would add it a second time (round 2).
 		raise OutboundReview(
@@ -151,7 +164,7 @@ def tax_override(ctx, doc, side: str) -> tuple[dict, str | None]:
 		)
 	for row in taxes:
 		# A shipping or other charge row is not a tax: QBO would post it to sales tax payable.
-		if not is_tax_account(row.account_head):
+		if money(row.tax_amount) and not is_tax_account(row.account_head):
 			raise OutboundReview(
 				UNSUPPORTED,
 				_(
@@ -170,7 +183,7 @@ def tax_override(ctx, doc, side: str) -> tuple[dict, str | None]:
 	detail = {"TxnTaxCodeRef": {"value": tax_map.qbo_tax_code_id}, "TotalTax": total}
 	if ctx.us:
 		return {"TxnTaxDetail": detail}, tax_map.qbo_tax_code_id
-	detail["TaxLine"] = rate_lines(tax_map, taxes, side)
+	detail["TaxLine"] = rate_lines(tax_map, taxes, side, doc)
 	return {"TxnTaxDetail": detail, "GlobalTaxCalculation": "TaxExcluded"}, tax_map.qbo_tax_code_id
 
 
@@ -180,7 +193,7 @@ def is_tax_account(account: str) -> bool:
 
 def tax_map_of(ctx, doc, side: str):
 	"""The Mapped tax map row of the document's tax template, else of the account of its one row."""
-	fields = ["name", "qbo_tax_code_id", "qbo_rates", "tax_account"]
+	fields = ["name", "qbo_tax_code_id", "qbo_rates", "tax_account", "sales_template", "purchase_template"]
 	base = {"connection": ctx.connection.name, "status": "Mapped"}
 	template = doc.get("taxes_and_charges")
 	if template:
@@ -189,7 +202,7 @@ def tax_map_of(ctx, doc, side: str):
 		)
 		if found:
 			return found
-	heads = {row.account_head for row in doc.taxes if money(row.tax_amount)}
+	heads = {row.account_head for row in doc.taxes}
 	if len(heads) == 1:
 		return frappe.db.get_value(
 			"QuickBooks Tax Map", {**base, "tax_account": heads.pop()}, fields, as_dict=True
@@ -197,21 +210,13 @@ def tax_map_of(ctx, doc, side: str):
 	return None
 
 
-def rate_lines(tax_map, taxes, side: str) -> list[dict]:
-	"""Each tax line of the code (SPEC 5.5): the QBO rate of each tax row's account."""
-	rates = {
-		r.get("account"): r for r in frappe.parse_json(tax_map.qbo_rates or "[]") if r.get("side") == side
-	}
+def rate_lines(tax_map, taxes, side: str, doc) -> list[dict]:
+	"""Each tax line of the code (SPEC 5.5), with the QBO rate of each tax row (region_tax.rate_of)."""
+	from quickbooks_migrate_sync.mappers.outbound.region_tax import rate_of
+
+	field = "sales_template" if side == "Sales" else "purchase_template"
 	lines = []
-	for row in taxes:
-		rate = rates.get(row.account_head)
-		if not rate:
-			raise OutboundReview(
-				TAX_NOT_MAPPED,
-				_("The tax account {0} has no QuickBooks tax rate, so map it in the Mapping step.").format(
-					row.account_head
-				),
-			)
+	for row, rate in zip(taxes, rate_of(tax_map, taxes, side, field, doc), strict=True):
 		lines.append(
 			{
 				"Amount": abs(money(row.tax_amount)),
@@ -220,9 +225,7 @@ def rate_lines(tax_map, taxes, side: str) -> list[dict]:
 					"TaxRateRef": {"value": rate["id"]},
 					"PercentBased": True,
 					"TaxPercent": flt(rate.get("rate") or row.rate),
-					"NetAmountTaxable": abs(
-						money(row.get("net_amount") or row.get("total") - row.tax_amount)
-					),
+					"NetAmountTaxable": abs(money(doc.net_total)),
 				},
 			}
 		)

@@ -58,6 +58,9 @@ class QuickBooksTaxMap(Document):
 			self.status = "Mapped"
 
 	def templates_complete(self) -> bool:
+		if (self.qbo_rates or "").strip() == "[]":
+			# A code with no QBO rate (an adjustment code, phase 8) posts no tax: no template.
+			return True
 		sides = {"Sales": ("sales_template",), "Purchase": ("purchase_template",)}.get(
 			self.tax_type, ("sales_template", "purchase_template")
 		)

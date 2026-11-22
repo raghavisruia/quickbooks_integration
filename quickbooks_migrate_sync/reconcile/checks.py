@@ -218,7 +218,13 @@ def opening_account(ctx) -> dict:
 	"""R5: the temporary opening account has a zero balance after all steps."""
 	balance = get_balance_on(ctx.temp_account, ctx.opening_date, company=ctx.company)
 	# A party amount in review never posted, so its other side is missing here.
-	in_review = -sum(flt(item.get("amount")) for item in open_amounts(ctx.connection.name))
+	in_review = 0
+	for item in open_amounts(ctx.connection.name):
+		if item.get("accounts"):
+			# An item with amounts on each account (the stock ledger difference, phase 8).
+			in_review += flt(item["accounts"].get(ctx.temp_account))
+		else:
+			in_review -= flt(item.get("amount"))
 	# The stock value may differ from the trial balance within the tolerance (D14). That
 	# difference stays in the temporary opening account.
 	tolerance = flt(ctx.connection.stock_value_tolerance)

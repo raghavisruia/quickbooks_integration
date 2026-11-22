@@ -26,7 +26,6 @@ def purchase_lines(ctx, doc) -> tuple[list[dict], dict]:
 				"The document has a discount, and the QuickBooks discount account is not known, so post it by hand."
 			),
 		)
-	lines = expense_lines(ctx, doc)
 	if any(row.get("included_in_print_rate") for row in doc.get("taxes") or []):
 		# The row amounts already hold the tax: it would go two times (round 3 of phase 7).
 		raise OutboundReview(
@@ -34,8 +33,9 @@ def purchase_lines(ctx, doc) -> tuple[list[dict], dict]:
 			_("The tax is included in the item rates, so post the document in QuickBooks by hand."),
 		)
 	if not ctx.us:
-		tax, _code = tax_override(ctx, doc, "Purchase")
-		return lines, tax
+		tax, code = tax_override(ctx, doc, "Purchase")
+		return expense_lines(ctx, doc, code), tax
+	lines = expense_lines(ctx, doc)
 	for row in doc.get("taxes") or []:
 		if not money(row.tax_amount):
 			continue

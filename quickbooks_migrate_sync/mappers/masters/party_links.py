@@ -31,6 +31,9 @@ def sync_addresses(ctx, record: dict, doctype: str, party: str) -> None:
 
 def sync_contact(ctx, record: dict, doctype: str, party: str) -> None:
 	email = (record.get("PrimaryEmailAddr") or {}).get("Address")
+	if email and not frappe.utils.validate_email_address(email.strip()):
+		# QBO keeps any text there (a "`" in the CA sandbox, phase 8); ERPNext refuses it.
+		email = None
 	phone = (record.get("PrimaryPhone") or {}).get("FreeFormNumber")
 	mobile = (record.get("Mobile") or {}).get("FreeFormNumber")
 	if not (email or phone or mobile):

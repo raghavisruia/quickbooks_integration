@@ -55,7 +55,13 @@ def run(ctx, max_records: int | None = None) -> list[str]:
 				return made
 			handled += 1
 			made += post_row(ctx, row, key, party_entity, party_type, sign)
-	return made + employees(ctx)
+	made += employees(ctx)
+	# The invoices, bills, and party rows are posted: a part of a receivable or payable balance
+	# that no row holds is reported (phase 8).
+	from quickbooks_migrate_sync.migrate.opening_differences import report_party_accounts
+
+	report_party_accounts(ctx)
+	return made
 
 
 def party_rows(ctx, side: str) -> list[tuple[str, dict]]:

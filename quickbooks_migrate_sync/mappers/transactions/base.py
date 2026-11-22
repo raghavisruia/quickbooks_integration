@@ -152,6 +152,15 @@ def item_row(ctx, record: dict, line: dict, account_field: str, sign: int) -> di
 			UNSUPPORTED, _("A line has a negative quantity, which an ERPNext invoice cannot hold.")
 		)
 	amount = money(line.get("Amount"))
+	if not detail.get("ItemRef"):
+		# A billable expense markup line has an account and no item (recorded in GB, phase 8).
+		return account_row(
+			ctx,
+			record,
+			{**line, ACCOUNT_EXPENSE: {"AccountRef": detail.get("ItemAccountRef")}},
+			account_field,
+			sign,
+		)
 	item = ctx.require("Item", detail.get("ItemRef"))
 	row = {
 		"item_code": item,

@@ -57,8 +57,8 @@ def cancel(connection, doc, row) -> str:
 	return EXCLUDED
 
 
-def close_outbound_items(doc) -> None:
-	"""A cancelled document has nothing left to send: its open outbound items close."""
+def close_outbound_items(doc, reason: str | None = None) -> None:
+	"""The document has nothing left to send (cancelled, or sent): its open outbound items close."""
 	for name in frappe.get_all(
 		"QuickBooks Review Item",
 		filters={
@@ -66,6 +66,7 @@ def close_outbound_items(doc) -> None:
 			"document_name": doc.name,
 			"status": "Open",
 			"direction": "Outbound",
+			"category": ("!=", "Conflict"),
 		},
 		pluck="name",
 	):
@@ -74,7 +75,7 @@ def close_outbound_items(doc) -> None:
 			name,
 			{
 				"status": "Resolved",
-				"reason": _("The document was cancelled in ERPNext."),
+				"reason": reason or _("The document was cancelled in ERPNext."),
 				"resolved_on": now_datetime(),
 			},
 		)

@@ -1,8 +1,9 @@
 """Tax templates from a QBO tax code (SPEC 7.6, D35).
 
-The US module builds a sales template (and a purchase template when the code has purchase
-rates) with one row for each rate. The other regions come in phase 8, so their codes stay
-"Needs Mapping" and the user maps them in the Mapping step.
+A region module that builds templates (US, GB, CA, AU) builds a sales template (and a purchase
+template when the code has purchase rates) with one row for each rate: a CA code with two rates
+gets two rows. A code with no rate (zero-rated or exempt) is mapped with no template, because it
+posts no tax. The Generic module builds nothing: the user maps each code in the Mapping step.
 """
 
 import frappe
@@ -14,14 +15,14 @@ SIDES = (
 	("SalesTaxRateList", "Sales Taxes and Charges Template", "sales_template"),
 	("PurchaseTaxRateList", "Purchase Taxes and Charges Template", "purchase_template"),
 )
-TEMPLATE_REGIONS = ("US",)
 
 
 def build_templates(ctx, tax_map, code: dict) -> bool:
 	"""Build the templates and mark the row Mapped. Return False when the module cannot map it."""
 	from quickbooks_migrate_sync.mappers.masters.tax import rate_account
+	from quickbooks_migrate_sync.regions.base import region_of
 
-	if ctx.connection.region_module not in TEMPLATE_REGIONS:
+	if not region_of(ctx.connection).builds_templates:
 		return False
 	rates = {r["Id"]: r for r in ctx.data.get("TaxRate", [])}
 	built, accounts = {}, {}
@@ -46,7 +47,8 @@ def build_templates(ctx, tax_map, code: dict) -> bool:
 				}
 			)
 		built[field] = template(ctx, doctype, code["Name"], rows)
-	if not built:
+	has_rates = any((code.get(key) or {}).get("TaxRateDetail") for key, _doctype, _field in SIDES)
+	if not built and has_rates:
 		return False
 	tax_map.update(built)
 	# The account of each rate, so an imported tax line posts where QBO posts it (phase 5).

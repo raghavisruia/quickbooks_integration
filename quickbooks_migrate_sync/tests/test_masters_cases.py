@@ -98,12 +98,14 @@ class TestMastersCases(MastersTestCase):
 		self.assertEqual(frappe.db.get_value("Cost Center", east.name, "parent_cost_center"), top.name)
 
 	def test_p3_s07_a_code_the_module_cannot_map_goes_to_the_mapping_step(self):
-		"""P3-S07: a tax code with no rates stays Needs Mapping. It is not an error."""
+		"""P3-S07: a tax code that the module cannot map (its rate has no account) stays Needs
+		Mapping. It is not an error. (Phase 8: a code with no rate posts no tax, so the module maps
+		it with no template; the test uses a rate with no account.)"""
 		code = {
 			**META,
 			"Id": "QMS-EXEMPT",
 			"Name": "QMS-TEST Exempt",
-			"SalesTaxRateList": {"TaxRateDetail": []},
+			"SalesTaxRateList": {"TaxRateDetail": [{"TaxRateRef": {"value": "QMS-NO-SUCH-RATE"}}]},
 		}
 		outcome = inbound_tax_code(self.ctx(), code, [])
 		self.assertEqual(frappe.db.get_value("QuickBooks Tax Map", outcome.name, "status"), "Needs Mapping")

@@ -37,29 +37,23 @@ def is_outbound(item) -> bool:
 
 
 def try_again(item, token: str | None = None) -> dict:
-	"""Send the document again, under the sync lock. When it goes, the item closes."""
-	from quickbooks_migrate_sync.engine.outbound import CANCEL, CREATE, UPDATE
-	from quickbooks_migrate_sync.engine.poll import release_after_commit, take_sync_lock
-	from quickbooks_migrate_sync.engine.push import push
+	"""Queue the push of the document again: the job runs in its own transaction, under the sync
+	lock (phase 7 follow-up 2). When the document goes, the push closes the item."""
+	from quickbooks_migrate_sync.engine.outbound import CANCEL, CREATE, UPDATE, queue_job
 	from quickbooks_migrate_sync.engine.review_actions import TRY_AGAIN, close
 
-	row = frappe.get_doc("QuickBooks Record Map", item.record_map)
+	row = frappe.get_doc("QuickBooks Record Map", item.record_map, for_update=True)
 	docstatus = frappe.db.get_value(row.document_type, row.document_name, "docstatus")
 	operation = row.pending_operation or (CANCEL if docstatus == 2 else UPDATE if row.qbo_id else CREATE)
-	held = token or take_sync_lock(item.connection)
-	if not held:
-		frappe.throw(
-			_("A sync job of the connection runs now, so try again in a minute."), title=_("Sync Running")
-		)
 	# A job sends only an operation that waits (round 3 of phase 7).
 	row.db_set("pending_operation", operation)
-	try:
-		status = push(row.name, operation, locked=True)
-	finally:
-		if not token:
-			release_after_commit(item.connection, held)
+	result = queue_job(row.name, operation, item.connection, frappe.generate_hash(length=8), now=True)
+	status = result if isinstance(result, str) else "Queued"
 	item.add_comment("Comment", _("Try again by {0}: {1}").format(frappe.session.user, _(status)))
-	if status in ("Synced", "Excluded"):
+	if (
+		status in ("Synced", "Excluded")
+		and frappe.db.get_value("QuickBooks Review Item", item.name, "status") == "Open"
+	):
 		close(item, TRY_AGAIN)
 	return {"result": status}
 

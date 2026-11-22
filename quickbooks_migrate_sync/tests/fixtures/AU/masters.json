@@ -2,7 +2,7 @@
  "scenario": "masters",
  "region": "AU",
  "synthetic": false,
- "recorded_on": "2026-11-21 11:08:00",
+ "recorded_on": "2026-11-21 14:10:04",
  "interactions": [
   {
    "request": {
@@ -19,7 +19,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020828-1981f00324acc63b2ece2715"
+     "intuit_tid": "1-6b0232d5-24412388144335ca7c9130d1"
     },
     "body": {
      "QueryResponse": {
@@ -78,8 +78,8 @@
         "Classification": "Asset",
         "AccountType": "Accounts Receivable",
         "AccountSubType": "AccountsReceivable",
-        "CurrentBalance": 25475.0,
-        "CurrentBalanceWithSubAccounts": 25475.0,
+        "CurrentBalance": 25695.0,
+        "CurrentBalanceWithSubAccounts": 25695.0,
         "CurrencyRef": {
          "value": "AUD",
          "name": "Australian Dollar"
@@ -90,7 +90,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-04-17T04:51:27-07:00",
-         "LastUpdatedTime": "2026-07-05T07:41:49-07:00"
+         "LastUpdatedTime": "2026-11-21T15:53:56-08:00"
         }
        },
        {
@@ -354,8 +354,8 @@
         "Classification": "Liability",
         "AccountType": "Other Current Liability",
         "AccountSubType": "GlobalTaxPayable",
-        "CurrentBalance": -812.43,
-        "CurrentBalanceWithSubAccounts": -812.43,
+        "CurrentBalance": -832.43,
+        "CurrentBalanceWithSubAccounts": -832.43,
         "CurrencyRef": {
          "value": "AUD",
          "name": "Australian Dollar"
@@ -366,7 +366,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-03-19T20:52:52-07:00",
-         "LastUpdatedTime": "2026-07-11T07:39:04-07:00"
+         "LastUpdatedTime": "2026-11-21T15:53:56-08:00"
         }
        },
        {
@@ -2518,7 +2518,7 @@
       "startPosition": 1,
       "maxResults": 108
      },
-     "time": "2026-11-21T13:07:52.775-08:00"
+     "time": "2026-11-21T16:09:57.244-08:00"
     }
    }
   },
@@ -2537,7 +2537,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020829-7220a7c43e0abf881d2da8ad"
+     "intuit_tid": "1-6b0232d5-571a93a4044275f01520589a"
     },
     "body": {
      "QueryResponse": {
@@ -2563,7 +2563,7 @@
       "maxResults": 1,
       "totalCount": 1
      },
-     "time": "2026-11-21T13:07:53.258-08:00"
+     "time": "2026-11-21T16:09:57.695-08:00"
     }
    }
   },
@@ -2582,7 +2582,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020829-64138cf711d3dd0110ad821a"
+     "intuit_tid": "1-6b0232d6-03213d084586542e578d7294"
     },
     "body": {
      "QueryResponse": {
@@ -3109,7 +3109,7 @@
       "maxResults": 20,
       "totalCount": 20
      },
-     "time": "2026-11-21T13:07:53.723-08:00"
+     "time": "2026-11-21T16:09:58.239-08:00"
     }
    }
   },
@@ -3128,7 +3128,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02082a-146981e17573479f70555ead"
+     "intuit_tid": "1-6b0232d6-2e23304032cbb6c3461f56ce"
     },
     "body": {
      "QueryResponse": {
@@ -3417,7 +3417,7 @@
       "maxResults": 9,
       "totalCount": 9
      },
-     "time": "2026-11-21T13:07:54.285-08:00"
+     "time": "2026-11-21T16:09:58.769-08:00"
     }
    }
   },
@@ -3436,7 +3436,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02082a-50e95ac9763399f5732185d1"
+     "intuit_tid": "1-6b0232d7-1dd893e440ec4056593d8a73"
     },
     "body": {
      "QueryResponse": {
@@ -3517,7 +3517,7 @@
       "startPosition": 1,
       "maxResults": 4
      },
-     "time": "2026-11-21T13:07:55.077-08:00"
+     "time": "2026-11-21T16:09:59.282-08:00"
     }
    }
   },
@@ -3536,7 +3536,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02082b-1b1bfc2e0953ace30ee40bd1"
+     "intuit_tid": "1-6b0232d7-0b70f8835e87f64053079bbc"
     },
     "body": {
      "QueryResponse": {
@@ -3609,7 +3609,7 @@
       "startPosition": 1,
       "maxResults": 4
      },
-     "time": "2026-11-21T13:07:55.453-08:00"
+     "time": "2026-11-21T16:09:59.657-08:00"
     }
    }
   },
@@ -3628,7 +3628,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02082b-1777447d798312d145dc803c"
+     "intuit_tid": "1-6b0232d7-2ec518f80b639dc3310d18ed"
     },
     "body": {
      "QueryResponse": {
@@ -3708,7 +3708,7 @@
       "maxResults": 5,
       "totalCount": 5
      },
-     "time": "2026-11-21T13:07:55.927-08:00"
+     "time": "2026-11-21T16:10:00.007-08:00"
     }
    }
   },
@@ -3727,11 +3727,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02082c-168ca2cd2e9566ee24ec5918"
+     "intuit_tid": "1-6b0232d8-7912d5cf00694249463a0a1b"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:07:56.600-08:00"
+     "time": "2026-11-21T16:10:00.677-08:00"
     }
    }
   },
@@ -3750,11 +3750,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02082d-5745021e0432f87e48af5e54"
+     "intuit_tid": "1-6b0232d9-6748806b6a5073a6540ef974"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:07:57.205-08:00"
+     "time": "2026-11-21T16:10:01.281-08:00"
     }
    }
   },
@@ -3773,7 +3773,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02082d-684a90441456faf71201d1c3"
+     "intuit_tid": "1-6b0232d9-57626ea22e3208bf48cfffd1"
     },
     "body": {
      "QueryResponse": {
@@ -3791,8 +3791,8 @@
         },
         "Job": false,
         "BillWithParent": false,
-        "Balance": 1650.0,
-        "BalanceWithJobs": 1650.0,
+        "Balance": 1870.0,
+        "BalanceWithJobs": 1870.0,
         "CurrencyRef": {
          "value": "AUD",
          "name": "Australian Dollar"
@@ -3805,7 +3805,7 @@
         "SyncToken": "0",
         "MetaData": {
          "CreateTime": "2026-03-19T21:02:17-07:00",
-         "LastUpdatedTime": "2026-04-17T14:36:42-07:00"
+         "LastUpdatedTime": "2026-11-21T15:53:56-08:00"
         },
         "GivenName": "Adwin",
         "FamilyName": "Ko",
@@ -4799,7 +4799,7 @@
       "startPosition": 1,
       "maxResults": 27
      },
-     "time": "2026-11-21T13:07:57.944-08:00"
+     "time": "2026-11-21T16:10:02.091-08:00"
     }
    }
   },
@@ -4818,7 +4818,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02082e-7354b934062cf2574b3b661a"
+     "intuit_tid": "1-6b0232da-10ecf33879dfdd4f0a66643d"
     },
     "body": {
      "QueryResponse": {
@@ -5973,7 +5973,7 @@
       "startPosition": 1,
       "maxResults": 39
      },
-     "time": "2026-11-21T13:07:58.378-08:00"
+     "time": "2026-11-21T16:10:02.469-08:00"
     }
    }
   },
@@ -5992,7 +5992,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json;charset=UTF-8",
-     "intuit_tid": "1-6b02082e-5f3dde470ff100f12101ec45"
+     "intuit_tid": "1-6b0232da-15fe97de6b5729f7494b6c2a"
     },
     "body": {
      "QueryResponse": {
@@ -6052,7 +6052,7 @@
       "startPosition": 1,
       "maxResults": 3
      },
-     "time": "2026-11-21T13:07:59.181-08:00"
+     "time": "2026-11-21T16:10:03.245-08:00"
     }
    }
   },
@@ -6071,7 +6071,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02082f-3290d4b206248c0e39f9a2a0"
+     "intuit_tid": "1-6b0232db-3ee6234e5e5a3a662f8cfb1c"
     },
     "body": {
      "QueryResponse": {
@@ -6991,7 +6991,7 @@
       "startPosition": 1,
       "maxResults": 25
      },
-     "time": "2026-11-21T13:07:59.691-08:00"
+     "time": "2026-11-21T16:10:03.896-08:00"
     }
    }
   },
@@ -7010,7 +7010,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020830-784ba7fa571cb9e8146e04db"
+     "intuit_tid": "1-6b0232dc-54738f4f37b855bb3a5acc9c"
     },
     "body": {
      "QueryResponse": {
@@ -7068,7 +7068,7 @@
       "maxResults": 3,
       "totalCount": 3
      },
-     "time": "2026-11-21T13:08:00.282-08:00"
+     "time": "2026-11-21T16:10:04.520-08:00"
     }
    }
   }

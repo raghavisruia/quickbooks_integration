@@ -123,6 +123,13 @@ def run_two_way(client, context):
 	run_all(client, context)
 
 
+def run_outbound_region(client, context):
+	"""The live write check of phase 8 outside the US (tests/outbound_region_scenario.py)."""
+	from quickbooks_migrate_sync.tests.outbound_region_scenario import run_all
+
+	run_all(client, context)
+
+
 SCENARIOS = {
 	"company_info": [read_company_info],
 	"company": [read_company_info, read_preferences],
@@ -134,4 +141,5 @@ SCENARIOS = {
 	"cdc_recent": [read_recent_changes],
 	"outbound": [run_outbound],
 	"two_way": [run_two_way],
+	"outbound_region": [run_outbound_region],
 }

@@ -2,7 +2,7 @@
  "scenario": "history",
  "region": "AU",
  "synthetic": false,
- "recorded_on": "2026-11-21 11:08:17",
+ "recorded_on": "2026-11-21 14:10:22",
  "interactions": [
   {
    "request": {
@@ -19,11 +19,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020837-2e90739e6f0ca9ee7d7cca0a"
+     "intuit_tid": "1-6b0232e3-53ba121a347f05356cec57c6"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:08:07.107-08:00"
+     "time": "2026-11-21T16:10:11.959-08:00"
     }
    }
   },
@@ -42,11 +42,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020837-6b647999182680c815179895"
+     "intuit_tid": "1-6b0232e4-11bf8f20643132041e35fc1d"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:08:07.524-08:00"
+     "time": "2026-11-21T16:10:12.390-08:00"
     }
    }
   },
@@ -65,11 +65,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020837-01047d3b73f85aa00052cc84"
+     "intuit_tid": "1-6b0232e4-4ef41dcc35acb0d10fadbcd6"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:08:08.046-08:00"
+     "time": "2026-11-21T16:10:12.885-08:00"
     }
    }
   },
@@ -88,11 +88,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020838-2c64e4e64ea26a682887b006"
+     "intuit_tid": "1-6b0232e5-5352b11b55ed13b02ea686cd"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:08:08.449-08:00"
+     "time": "2026-11-21T16:10:13.348-08:00"
     }
    }
   },
@@ -111,7 +111,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020838-71db046b1f595e4a7a43e0e8"
+     "intuit_tid": "1-6b0232e5-6d709a0a3510542f6e0c187a"
     },
     "body": {
      "QueryResponse": {
@@ -941,7 +941,7 @@
       "startPosition": 1,
       "maxResults": 8
      },
-     "time": "2026-11-21T13:08:08.865-08:00"
+     "time": "2026-11-21T16:10:13.774-08:00"
     }
    }
   },
@@ -960,11 +960,214 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020839-346a003b26681c8b35527827"
+     "intuit_tid": "1-6b0232e6-469587391b71a6fe06725c3c"
     },
     "body": {
      "QueryResponse": {
       "Invoice": [
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "197",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T13:58:22-08:00",
+         "LastModifiedByRef": {
+          "value": "9341458750068025"
+         },
+         "LastUpdatedTime": "2026-11-21T13:58:22-08:00"
+        },
+        "CustomField": [],
+        "TxnDate": "2026-11-15",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "PrivateNote": "QMS-TEST-R2",
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 100.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "TaxInclusiveAmt": 110.0,
+           "ItemRef": {
+            "value": "5",
+            "name": "Employee events:Employee Training"
+           },
+           "UnitPrice": 100,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "1",
+            "name": "Services"
+           },
+           "TaxCodeRef": {
+            "value": "10"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 100.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 10.0,
+         "TaxLine": [
+          {
+           "Amount": 10.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "20"
+            },
+            "PercentBased": true,
+            "TaxPercent": 10,
+            "NetAmountTaxable": 100.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "1",
+         "name": "Adwin Ko"
+        },
+        "BillAddr": {
+         "Id": "2",
+         "Line1": "25 Stone Drive",
+         "City": "Sydney",
+         "CountrySubDivisionCode": "NSW",
+         "PostalCode": "2001",
+         "Lat": "-33.737492",
+         "Long": "151.195909"
+        },
+        "FreeFormAddress": false,
+        "ShipFromAddr": {
+         "Id": "58",
+         "Line1": "2500 Garcia Ave",
+         "Line2": "Sydney NSW  2050"
+        },
+        "DueDate": "2026-12-15",
+        "GlobalTaxCalculation": "TaxInclusive",
+        "TotalAmt": 110.0,
+        "HomeTotalAmt": 110.0,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "Balance": 110.0,
+        "HomeBalance": 110.0
+       },
+       {
+        "AllowIPNPayment": false,
+        "AllowOnlinePayment": false,
+        "AllowOnlineCreditCardPayment": false,
+        "AllowOnlineACHPayment": false,
+        "AllowOnlinePayPalPayment": false,
+        "AllowOnlineAffirmPayment": false,
+        "domain": "QBO",
+        "sparse": false,
+        "Id": "196",
+        "SyncToken": "0",
+        "MetaData": {
+         "CreateTime": "2026-11-21T13:58:20-08:00",
+         "LastModifiedByRef": {
+          "value": "9341458750068025"
+         },
+         "LastUpdatedTime": "2026-11-21T13:58:20-08:00"
+        },
+        "CustomField": [],
+        "TxnDate": "2026-11-15",
+        "CurrencyRef": {
+         "value": "AUD",
+         "name": "Australian Dollar"
+        },
+        "ExchangeRate": 1,
+        "PrivateNote": "QMS-TEST-R1",
+        "LinkedTxn": [],
+        "Line": [
+         {
+          "Id": "1",
+          "LineNum": 1,
+          "Amount": 100.0,
+          "DetailType": "SalesItemLineDetail",
+          "SalesItemLineDetail": {
+           "ItemRef": {
+            "value": "5",
+            "name": "Employee events:Employee Training"
+           },
+           "UnitPrice": 100,
+           "Qty": 1,
+           "ItemAccountRef": {
+            "value": "1",
+            "name": "Services"
+           },
+           "TaxCodeRef": {
+            "value": "10"
+           }
+          },
+          "CustomExtensions": []
+         },
+         {
+          "Amount": 100.0,
+          "DetailType": "SubTotalLineDetail",
+          "SubTotalLineDetail": {}
+         }
+        ],
+        "TxnTaxDetail": {
+         "TotalTax": 10.0,
+         "TaxLine": [
+          {
+           "Amount": 10.0,
+           "DetailType": "TaxLineDetail",
+           "TaxLineDetail": {
+            "TaxRateRef": {
+             "value": "20"
+            },
+            "PercentBased": true,
+            "TaxPercent": 10,
+            "NetAmountTaxable": 100.0
+           }
+          }
+         ]
+        },
+        "CustomerRef": {
+         "value": "1",
+         "name": "Adwin Ko"
+        },
+        "BillAddr": {
+         "Id": "2",
+         "Line1": "25 Stone Drive",
+         "City": "Sydney",
+         "CountrySubDivisionCode": "NSW",
+         "PostalCode": "2001",
+         "Lat": "-33.737492",
+         "Long": "151.195909"
+        },
+        "FreeFormAddress": false,
+        "ShipFromAddr": {
+         "Id": "57",
+         "Line1": "2500 Garcia Ave",
+         "Line2": "Sydney NSW  2050"
+        },
+        "DueDate": "2026-12-15",
+        "GlobalTaxCalculation": "TaxExcluded",
+        "TotalAmt": 110.0,
+        "HomeTotalAmt": 110.0,
+        "PrintStatus": "NeedToPrint",
+        "EmailStatus": "NotSet",
+        "Balance": 110.0,
+        "HomeBalance": 110.0
+       },
        {
         "AllowIPNPayment": false,
         "AllowOnlinePayment": false,
@@ -1442,10 +1645,10 @@
        }
       ],
       "startPosition": 1,
-      "maxResults": 1,
-      "totalCount": 1
+      "maxResults": 3,
+      "totalCount": 3
      },
-     "time": "2026-11-21T13:08:09.612-08:00"
+     "time": "2026-11-21T16:10:14.532-08:00"
     }
    }
   },
@@ -1464,11 +1667,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02083a-06ccd70b67a55ff12574056c"
+     "intuit_tid": "1-6b0232e7-6fea874d04bd11ea23d872b6"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:08:10.252-08:00"
+     "time": "2026-11-21T16:10:15.138-08:00"
     }
    }
   },
@@ -1487,11 +1690,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02083a-1be3c962341a1a9a095eaafa"
+     "intuit_tid": "1-6b0232e7-65f74b7d0fab5e75359de069"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:08:10.749-08:00"
+     "time": "2026-11-21T16:10:15.584-08:00"
     }
    }
   },
@@ -1510,11 +1713,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02083b-52d9cfb319ff04fe622fe03f"
+     "intuit_tid": "1-6b0232e7-56c6eedc23246e6b50b2e93b"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:08:11.167-08:00"
+     "time": "2026-11-21T16:10:16.009-08:00"
     }
    }
   },
@@ -1533,7 +1736,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02083b-33ca11c0400cdff4108ce6c8"
+     "intuit_tid": "1-6b0232e8-090ca9b7491ae8d97ff1b175"
     },
     "body": {
      "QueryResponse": {
@@ -1593,7 +1796,7 @@
       "maxResults": 1,
       "totalCount": 1
      },
-     "time": "2026-11-21T13:08:11.600-08:00"
+     "time": "2026-11-21T16:10:16.526-08:00"
     }
    }
   },
@@ -1613,7 +1816,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02083b-74de76a137c7400d1e897fd5"
+     "intuit_tid": "1-6b0232e8-50e2233754abfff067bb1eef"
     },
     "body": {
      "CDCResponse": [
@@ -1623,7 +1826,7 @@
        ]
       }
      ],
-     "time": "2026-11-21T13:08:12.110-08:00"
+     "time": "2026-11-21T16:10:17.103-08:00"
     }
    }
   },
@@ -1642,11 +1845,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02083c-6f5997e74f18b8281a3c3788"
+     "intuit_tid": "1-6b0232e9-0f825485690e046b190557ae"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:08:12.499-08:00"
+     "time": "2026-11-21T16:10:17.446-08:00"
     }
    }
   },
@@ -1665,11 +1868,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02083c-32486fd503ec515429526740"
+     "intuit_tid": "1-6b0232e9-1e9e83f653a5d1ef3cee83e2"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:08:12.922-08:00"
+     "time": "2026-11-21T16:10:17.862-08:00"
     }
    }
   },
@@ -1688,11 +1891,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json;charset=UTF-8",
-     "intuit_tid": "1-6b02083d-6e75d5872631e5303b20558e"
+     "intuit_tid": "1-6b0232ea-0460f3b21beab97e0d6e9e7a"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:08:13.794-08:00"
+     "time": "2026-11-21T16:10:18.489-08:00"
     }
    }
   },
@@ -1711,11 +1914,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02083e-16dd8e4268ca09016c915713"
+     "intuit_tid": "1-6b0232ea-1f1301135d49335439845fcc"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:08:14.181-08:00"
+     "time": "2026-11-21T16:10:18.935-08:00"
     }
    }
   },
@@ -1734,11 +1937,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02083e-4026b6bd1769b3302724e2c7"
+     "intuit_tid": "1-6b0232eb-676fb08e6eadb25a176d368d"
     },
     "body": {
      "QueryResponse": {},
-     "time": "2026-11-21T13:08:14.603-08:00"
+     "time": "2026-11-21T16:10:19.358-08:00"
     }
    }
   },
@@ -1759,11 +1962,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02083e-785f777a3692552a693f6b70"
+     "intuit_tid": "1-6b0232eb-443a67870d2e05147cd94852"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T13:08:15-08:00",
+      "Time": "2026-11-21T16:10:20-08:00",
       "ReportName": "TrialBalance",
       "ReportBasis": "Accrual",
       "StartPeriod": "2026-01-01",
@@ -1830,7 +2033,7 @@
           "id": "95"
          },
          {
-          "value": "25475.00"
+          "value": "25695.00"
          },
          {
           "value": ""
@@ -1931,7 +2134,7 @@
           "value": ""
          },
          {
-          "value": "812.43"
+          "value": "832.43"
          }
         ]
        },
@@ -2071,7 +2274,7 @@
           "value": ""
          },
          {
-          "value": "12136.36"
+          "value": "12336.36"
          }
         ]
        },
@@ -2208,10 +2411,10 @@
            "value": "TOTAL"
           },
           {
-           "value": "118515.51"
+           "value": "118735.51"
           },
           {
-           "value": "118515.51"
+           "value": "118735.51"
           }
          ]
         },
@@ -2240,11 +2443,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02083f-1dd25cfe59d4d6c513a7da14"
+     "intuit_tid": "1-6b0232ec-01641c2c473076ce47f742f8"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T13:08:15-08:00",
+      "Time": "2026-11-21T16:10:20-08:00",
       "ReportName": "InventoryValuationSummary",
       "StartPeriod": "2026-11-21",
       "EndPeriod": "2026-11-21",
@@ -2503,11 +2706,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020840-5e19a56d38f777a576d4c40e"
+     "intuit_tid": "1-6b0232ed-4501d9663d30b53043b68222"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T13:08:16-08:00",
+      "Time": "2026-11-21T16:10:21-08:00",
       "ReportName": "AgedReceivableDetail",
       "EndPeriod": "2026-11-21",
       "Currency": "AUD",
@@ -2880,6 +3083,119 @@
         "type": "Section"
        },
        {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "196"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": "2026-12-15"
+            },
+            {
+             "value": "110.00"
+            },
+            {
+             "value": "110.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "197"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": "2026-12-15"
+            },
+            {
+             "value": "110.00"
+            },
+            {
+             "value": "110.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Current"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "220.00"
+          },
+          {
+           "value": "220.00"
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
         "Summary": {
          "ColData": [
           {
@@ -2898,10 +3214,10 @@
            "value": ""
           },
           {
-           "value": "25475.00"
+           "value": "25695.00"
           },
           {
-           "value": "25475.00"
+           "value": "25695.00"
           }
          ]
         },
@@ -2928,11 +3244,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b020840-5f98e557417f146b54a649dd"
+     "intuit_tid": "1-6b0232ed-51c3338143026d5466abf438"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T13:08:17-08:00",
+      "Time": "2026-11-21T16:10:21-08:00",
       "ReportName": "AgedPayableDetail",
       "EndPeriod": "2026-11-21",
       "Currency": "AUD",
@@ -3189,6 +3505,4207 @@
         },
         "type": "Section",
         "group": "GrandTotal"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "path": "v3/company/9341458750020793/reports/GeneralLedger",
+    "query": {
+     "start_date": "2026-11-01",
+     "end_date": "2026-11-21",
+     "accounting_method": "Accrual",
+     "minorversion": "75"
+    },
+    "body_hash": null,
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json",
+     "intuit_tid": "1-6b0232ee-4c6c6a8d519abcce7a66437c"
+    },
+    "body": {
+     "Header": {
+      "Time": "2026-11-21T16:10:22-08:00",
+      "ReportName": "GeneralLedger",
+      "ReportBasis": "Accrual",
+      "StartPeriod": "2026-11-01",
+      "EndPeriod": "2026-11-21",
+      "Currency": "AUD",
+      "Option": [
+       {
+        "Name": "NoReportData",
+        "Value": "false"
+       }
+      ]
+     },
+     "Columns": {
+      "Column": [
+       {
+        "ColTitle": "Date",
+        "ColType": "Date",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "tx_date"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Transaction Type",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "txn_type"
+         }
+        ]
+       },
+       {
+        "ColTitle": "No.",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "doc_num"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Name",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "name"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Memo/Description",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "memo"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Split",
+        "ColType": "String",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "split_acc"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Amount",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "subt_nat_home_amount"
+         }
+        ]
+       },
+       {
+        "ColTitle": "Balance",
+        "ColType": "Money",
+        "MetaData": [
+         {
+          "Name": "ColKey",
+          "Value": "rbal_nat_home_amount"
+         }
+        ]
+       }
+      ]
+     },
+     "Rows": {
+      "Row": [
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Cash and cash equivalents",
+           "id": "13"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "55186.98"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-06"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "69"
+            },
+            {
+             "value": "2037"
+            },
+            {
+             "value": "Kristina Gibson",
+             "id": "40"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-Split-",
+             "id": ""
+            },
+            {
+             "value": "-815.65"
+            },
+            {
+             "value": "54371.33"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-10"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "74"
+            },
+            {
+             "value": "2039"
+            },
+            {
+             "value": "Town Electric & Gas Service",
+             "id": "57"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-Split-",
+             "id": ""
+            },
+            {
+             "value": "-274.14"
+            },
+            {
+             "value": "54097.19"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-10"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "73"
+            },
+            {
+             "value": "2038"
+            },
+            {
+             "value": "Mark Howard",
+             "id": "44"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-Split-",
+             "id": ""
+            },
+            {
+             "value": "-1375.00"
+            },
+            {
+             "value": "52722.19"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-10"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "75"
+            },
+            {
+             "value": "2040"
+            },
+            {
+             "value": "City Water Co",
+             "id": "31"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-Split-",
+             "id": ""
+            },
+            {
+             "value": "-89.97"
+            },
+            {
+             "value": "52632.22"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-13"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "78"
+            },
+            {
+             "value": "2042"
+            },
+            {
+             "value": "Garcia's Event Space",
+             "id": "43"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-Split-",
+             "id": ""
+            },
+            {
+             "value": "-1100.00"
+            },
+            {
+             "value": "51532.22"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-13"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "76"
+            },
+            {
+             "value": "2041"
+            },
+            {
+             "value": "Jacque Hudspeth",
+             "id": "35"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-Split-",
+             "id": ""
+            },
+            {
+             "value": "-4125.00"
+            },
+            {
+             "value": "47407.22"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "80"
+            },
+            {
+             "value": "2043"
+            },
+            {
+             "value": "Bank of AnyCity",
+             "id": "25"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-Split-",
+             "id": ""
+            },
+            {
+             "value": "-471.76"
+            },
+            {
+             "value": "46935.46"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "81"
+            },
+            {
+             "value": "2044"
+            },
+            {
+             "value": "Cass Hayden",
+             "id": "29"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-Split-",
+             "id": ""
+            },
+            {
+             "value": "-825.00"
+            },
+            {
+             "value": "46110.46"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Cash and cash equivalents"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "-9076.52"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Westpac - EveryBusiness",
+           "id": "105"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-1375.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Westpac - EveryBusiness"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Accounts Receivable (A/R)",
+           "id": "95"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "19434.35"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "196"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": "QMS-TEST-R1"
+            },
+            {
+             "value": "Services",
+             "id": "1"
+            },
+            {
+             "value": "110.00"
+            },
+            {
+             "value": "19544.35"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "197"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": "QMS-TEST-R2"
+            },
+            {
+             "value": "Services",
+             "id": "1"
+            },
+            {
+             "value": "110.00"
+            },
+            {
+             "value": "19654.35"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Invoice",
+             "id": "123"
+            },
+            {
+             "value": "1004"
+            },
+            {
+             "value": "Cathy Quon",
+             "id": "5"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-Split-",
+             "id": ""
+            },
+            {
+             "value": "6040.65"
+            },
+            {
+             "value": "25695.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Accounts Receivable (A/R)"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "6260.65"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Inventory Asset",
+           "id": "87"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "7725.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Inventory Asset"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Accumulated depreciation on property, plant and equipment",
+           "id": "6"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-366.63"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-06"
+            },
+            {
+             "value": "Journal Entry",
+             "id": "12"
+            },
+            {
+             "value": "7"
+            },
+            {
+             "value": "",
+             "id": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-Split-",
+             "id": ""
+            },
+            {
+             "value": "-33.33"
+            },
+            {
+             "value": "-399.96"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Accumulated depreciation on property, plant and equipment"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "-33.33"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Furniture and Equipment",
+           "id": "78"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "2750.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Furniture and Equipment"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Accounts Payable (A/P)",
+           "id": "92"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "433.15"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Accounts Payable (A/P)"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Visa Credit Card",
+           "id": "86"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "3370.60"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Visa Credit Card"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "BAS Liabilities Payable",
+           "id": "71"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "1045.53"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-06"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "69"
+            },
+            {
+             "value": "2037"
+            },
+            {
+             "value": "Kristina Gibson",
+             "id": "40"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "-74.15"
+            },
+            {
+             "value": "971.38"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-10"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "74"
+            },
+            {
+             "value": "2039"
+            },
+            {
+             "value": "Town Electric & Gas Service",
+             "id": "57"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "-24.92"
+            },
+            {
+             "value": "946.46"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-10"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "75"
+            },
+            {
+             "value": "2040"
+            },
+            {
+             "value": "City Water Co",
+             "id": "31"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "-8.18"
+            },
+            {
+             "value": "938.28"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-10"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "73"
+            },
+            {
+             "value": "2038"
+            },
+            {
+             "value": "Mark Howard",
+             "id": "44"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "-125.00"
+            },
+            {
+             "value": "813.28"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-13"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "76"
+            },
+            {
+             "value": "2041"
+            },
+            {
+             "value": "Jacque Hudspeth",
+             "id": "35"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "-375.00"
+            },
+            {
+             "value": "438.28"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-13"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "78"
+            },
+            {
+             "value": "2042"
+            },
+            {
+             "value": "Garcia's Event Space",
+             "id": "43"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "-100.00"
+            },
+            {
+             "value": "338.28"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "197"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": "10.00"
+            },
+            {
+             "value": "348.28"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "196"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": "10.00"
+            },
+            {
+             "value": "358.28"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Invoice",
+             "id": "123"
+            },
+            {
+             "value": "1004"
+            },
+            {
+             "value": "Cathy Quon",
+             "id": "5"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": "549.15"
+            },
+            {
+             "value": "907.43"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "81"
+            },
+            {
+             "value": "2044"
+            },
+            {
+             "value": "Cass Hayden",
+             "id": "29"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "-75.00"
+            },
+            {
+             "value": "832.43"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for BAS Liabilities Payable"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "-213.10"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "BAS Suspense",
+           "id": "72"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-740.83"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for BAS Suspense"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Note Payable",
+           "id": "79"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "45478.88"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "80"
+            },
+            {
+             "value": "2043"
+            },
+            {
+             "value": "Bank of AnyCity",
+             "id": "25"
+            },
+            {
+             "value": "principal"
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "-376.76"
+            },
+            {
+             "value": "45102.12"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Note Payable"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "-376.76"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Opening Balance Equity",
+           "id": "90"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "8918.20"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Opening Balance Equity"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Owner's Contribution",
+           "id": "97"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "10000.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Owner's Contribution"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Owner's Drawings",
+           "id": "96"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-2000.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Owner's Drawings"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Share capital",
+           "id": "57"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "12750.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Share capital"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Retained Earnings",
+           "id": "2"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-11427.99"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Retained Earnings"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Billable Expenses Income",
+           "id": "75"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "16943.18"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Invoice",
+             "id": "123"
+            },
+            {
+             "value": "1004"
+            },
+            {
+             "value": "Cathy Quon",
+             "id": "5"
+            },
+            {
+             "value": "Promotional items -- pens engraved"
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": "200.00"
+            },
+            {
+             "value": "17143.18"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Invoice",
+             "id": "123"
+            },
+            {
+             "value": "1004"
+            },
+            {
+             "value": "Cathy Quon",
+             "id": "5"
+            },
+            {
+             "value": "Promotional items - engraved padfolios"
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": "375.00"
+            },
+            {
+             "value": "17518.18"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Invoice",
+             "id": "123"
+            },
+            {
+             "value": "1004"
+            },
+            {
+             "value": "Cathy Quon",
+             "id": "5"
+            },
+            {
+             "value": "promotional items -- misc engraved items"
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": "166.50"
+            },
+            {
+             "value": "17684.68"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Invoice",
+             "id": "123"
+            },
+            {
+             "value": "1004"
+            },
+            {
+             "value": "Cathy Quon",
+             "id": "5"
+            },
+            {
+             "value": "Catering -- food & beverage"
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": "3750.00"
+            },
+            {
+             "value": "21434.68"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Invoice",
+             "id": "123"
+            },
+            {
+             "value": "1004"
+            },
+            {
+             "value": "Cathy Quon",
+             "id": "5"
+            },
+            {
+             "value": "Venue Rental"
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": "1000.00"
+            },
+            {
+             "value": "22434.68"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Billable Expenses Income"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "5491.50"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Markup",
+           "id": "68"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "780.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Invoice",
+             "id": "123"
+            },
+            {
+             "value": "1004"
+            },
+            {
+             "value": "Cathy Quon",
+             "id": "5"
+            },
+            {
+             "value": "100% markup for promotional items -- misc engraved items"
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": ".00"
+            },
+            {
+             "value": "780.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Invoice",
+             "id": "123"
+            },
+            {
+             "value": "1004"
+            },
+            {
+             "value": "Cathy Quon",
+             "id": "5"
+            },
+            {
+             "value": "100% markup for Catering -- food & beverage"
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": ".00"
+            },
+            {
+             "value": "780.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Invoice",
+             "id": "123"
+            },
+            {
+             "value": "1004"
+            },
+            {
+             "value": "Cathy Quon",
+             "id": "5"
+            },
+            {
+             "value": "100% markup for Venue Rental"
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": ".00"
+            },
+            {
+             "value": "780.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Invoice",
+             "id": "123"
+            },
+            {
+             "value": "1004"
+            },
+            {
+             "value": "Cathy Quon",
+             "id": "5"
+            },
+            {
+             "value": "100% markup for Promotional items - engraved padfolios"
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": ".00"
+            },
+            {
+             "value": "780.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Invoice",
+             "id": "123"
+            },
+            {
+             "value": "1004"
+            },
+            {
+             "value": "Cathy Quon",
+             "id": "5"
+            },
+            {
+             "value": "100% markup for Promotional items -- pens engraved"
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": ".00"
+            },
+            {
+             "value": "780.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Markup"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ".00"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Services",
+           "id": "1"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "12136.36"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "197"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": "100.00"
+            },
+            {
+             "value": "12236.36"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Invoice",
+             "id": "196"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Adwin Ko",
+             "id": "1"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "Accounts Receivable (A/R)",
+             "id": "95"
+            },
+            {
+             "value": "100.00"
+            },
+            {
+             "value": "12336.36"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Services"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "200.00"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Cost of Sales - billable expenses",
+           "id": "76"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "5188.01"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-06"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "69"
+            },
+            {
+             "value": "2037"
+            },
+            {
+             "value": "Kristina Gibson",
+             "id": "40"
+            },
+            {
+             "value": "Promotional items -- pens engraved"
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "200.00"
+            },
+            {
+             "value": "5388.01"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-06"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "69"
+            },
+            {
+             "value": "2037"
+            },
+            {
+             "value": "Kristina Gibson",
+             "id": "40"
+            },
+            {
+             "value": "Promotional items - engraved padfolios"
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "375.00"
+            },
+            {
+             "value": "5763.01"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-06"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "69"
+            },
+            {
+             "value": "2037"
+            },
+            {
+             "value": "Kristina Gibson",
+             "id": "40"
+            },
+            {
+             "value": "promotional items -- misc engraved items"
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "166.50"
+            },
+            {
+             "value": "5929.51"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-13"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "76"
+            },
+            {
+             "value": "2041"
+            },
+            {
+             "value": "Jacque Hudspeth",
+             "id": "35"
+            },
+            {
+             "value": "Catering -- food & beverage"
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "3750.00"
+            },
+            {
+             "value": "9679.51"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-13"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "78"
+            },
+            {
+             "value": "2042"
+            },
+            {
+             "value": "Garcia's Event Space",
+             "id": "43"
+            },
+            {
+             "value": "Venue Rental"
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "1000.00"
+            },
+            {
+             "value": "10679.51"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Cost of Sales - billable expenses"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "5491.50"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Amortisation (and depreciation) expense",
+           "id": "8"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "166.65"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-06"
+            },
+            {
+             "value": "Journal Entry",
+             "id": "12"
+            },
+            {
+             "value": "7"
+            },
+            {
+             "value": "",
+             "id": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-Split-",
+             "id": ""
+            },
+            {
+             "value": "33.33"
+            },
+            {
+             "value": "199.98"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Amortisation (and depreciation) expense"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "33.33"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Insurance - General",
+           "id": "27"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "750.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-20"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "81"
+            },
+            {
+             "value": "2044"
+            },
+            {
+             "value": "Cass Hayden",
+             "id": "29"
+            },
+            {
+             "value": "Insurance - General Liability"
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "750.00"
+            },
+            {
+             "value": "1500.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Insurance - General"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "750.00"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Interest expense",
+           "id": "30"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "380.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-15"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "80"
+            },
+            {
+             "value": "2043"
+            },
+            {
+             "value": "Bank of AnyCity",
+             "id": "25"
+            },
+            {
+             "value": "interest exp on loan"
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "95.00"
+            },
+            {
+             "value": "475.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Interest expense"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "95.00"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Rent or lease payments",
+           "id": "52"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "6250.00"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-10"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "73"
+            },
+            {
+             "value": "2038"
+            },
+            {
+             "value": "Mark Howard",
+             "id": "44"
+            },
+            {
+             "value": "Monthly office rent"
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "1250.00"
+            },
+            {
+             "value": "7500.00"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Rent or lease payments"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "1250.00"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Shipping and delivery expense",
+           "id": "58"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "133.18"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Shipping and delivery expense"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Utilities - Electric & Gas",
+           "id": "83"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "933.52"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-10"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "74"
+            },
+            {
+             "value": "2039"
+            },
+            {
+             "value": "Town Electric & Gas Service",
+             "id": "57"
+            },
+            {
+             "value": "Monthly electric / gas bill"
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "249.22"
+            },
+            {
+             "value": "1182.74"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Utilities - Electric & Gas"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "249.22"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Utilities - Water",
+           "id": "84"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "534.03"
+            }
+           ],
+           "type": "Data"
+          },
+          {
+           "ColData": [
+            {
+             "value": "2026-11-10"
+            },
+            {
+             "value": "Cheque Expense",
+             "id": "75"
+            },
+            {
+             "value": "2040"
+            },
+            {
+             "value": "City Water Co",
+             "id": "31"
+            },
+            {
+             "value": "monthly water"
+            },
+            {
+             "value": "Cash and cash equivalents",
+             "id": "13"
+            },
+            {
+             "value": "81.79"
+            },
+            {
+             "value": "615.82"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Utilities - Water"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": "81.79"
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
+       },
+       {
+        "Header": {
+         "ColData": [
+          {
+           "value": "Exchange Gain or Loss",
+           "id": "70"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "Rows": {
+         "Row": [
+          {
+           "ColData": [
+            {
+             "value": "Beginning Balance"
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": ""
+            },
+            {
+             "value": "-3.01"
+            }
+           ],
+           "type": "Data"
+          }
+         ]
+        },
+        "Summary": {
+         "ColData": [
+          {
+           "value": "Total for Exchange Gain or Loss"
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          },
+          {
+           "value": ""
+          }
+         ]
+        },
+        "type": "Section"
        }
       ]
      }

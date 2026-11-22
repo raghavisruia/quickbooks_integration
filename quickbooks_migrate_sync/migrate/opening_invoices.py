@@ -8,6 +8,8 @@ date decides the total: a balance line adds the tax, and a discount reduces a pa
 A record that cannot post goes to review with its amount (D19).
 """
 
+from contextlib import contextmanager
+
 import frappe
 from frappe import _
 from frappe.utils import flt
@@ -43,9 +45,31 @@ KINDS = {
 ITEM_DETAILS = ("SalesItemLineDetail", "ItemBasedExpenseLineDetail")
 
 
+@contextmanager
+def round_off_for_opening(company: str):
+	"""An open invoice in a second currency can have a cent of difference after the exchange rate.
+	ERPNext posts that cent of an opening entry only to the company account "Round Off for
+	Opening". While the step runs, an empty field takes the company's round-off account; then it is
+	empty again (round 1 of phase 8)."""
+	empty = not frappe.db.get_value("Company", company, "round_off_for_opening")
+	account = frappe.db.get_value("Company", company, "round_off_account")
+	if empty and account:
+		frappe.db.set_value("Company", company, "round_off_for_opening", account)
+	try:
+		yield
+	finally:
+		if empty and account:
+			frappe.db.set_value("Company", company, "round_off_for_opening", None)
+
+
 def run(ctx, kind: str, max_records: int | None = None) -> list[str]:
 	"""Post the open invoices or bills. With `max_records`, stop after that many records were
 	handled (posted or sent to review) and set `ctx.more`, so the chain queues the next slice."""
+	with round_off_for_opening(ctx.company):
+		return post_all(ctx, kind, max_records)
+
+
+def post_all(ctx, kind: str, max_records: int | None = None) -> list[str]:
 	aging_key, aging_type, entity, doctype, party_entity, party_type = KINDS[kind][:6]
 	sign = 1 if aging_key == "receivable" else -1
 	records = {r["Id"]: r for r in ctx.data[kind]}
@@ -93,8 +117,13 @@ def post(ctx, record: dict, row: dict, kind: tuple) -> str:
 	"""Insert the draft, set the total to the open balance from ERPNext's own totals, then submit."""
 	doctype, party_entity, party_field, account_field = kind[3], kind[4], kind[6], kind[7]
 	currency = (record.get("CurrencyRef") or {}).get("value") or ctx.currency
-	_home, balance, rate = amounts(ctx, row, currency, flt(record.get("ExchangeRate")))
+	home, balance, rate = amounts(ctx, row, currency, flt(record.get("ExchangeRate")))
 	values = header(ctx, record, row, doctype, party_entity, party_field, currency, rate)
+	if currency != ctx.currency:
+		# A balance in a second currency (phase 8, GB) posts on the party account of that currency.
+		# The rows keep their lines (D10); the cent that the exchange rate leaves goes to the round
+		# off account of the company (round_off_for_opening).
+		values.update(party_account_of(ctx, doctype, currency))
 	doc = frappe.get_doc(values | {"items": lines(ctx, record, account_field)})
 	if not doc.items:
 		doc.append("items", balance_line(ctx, account_field, balance))
@@ -112,11 +141,50 @@ def post(ctx, record: dict, row: dict, kind: tuple) -> str:
 	elif difference < 0:
 		doc.apply_discount_on = "Grand Total"
 		doc.discount_amount = -difference
+	if currency != ctx.currency:
+		doc.calculate_taxes_and_totals()
+		fit_rate(doc, home)
 	with inbound(doc):
-		if difference:
+		if difference or currency != ctx.currency:
 			doc.save()
 		doc.submit()
 	return doc.name
+
+
+def fit_rate(doc, home: float) -> None:
+	"""ERPNext sums the rounded base amount of each row, so the base total can miss the QBO home
+	amount by a cent. A rate within a few millionths of a percent of the QBO rate makes the rows sum
+	to the home amount exactly (round 1 of phase 8, D10 keeps the lines)."""
+	# The net amount of each row: a part-paid invoice has a discount (round 2 of phase 8).
+	amounts = [flt(row.net_amount) for row in doc.items]
+	start = flt(doc.conversion_rate, 9)
+	for step in range(0, 4000):
+		for rate in (start + step * 1e-9, start - step * 1e-9):
+			rate = flt(rate, 9)
+			if money(sum(money(a * rate) for a in amounts)) == money(home):
+				doc.conversion_rate = doc.plc_conversion_rate = rate
+				return
+	# No msgprint: the loop of the step sends the invoice to review (round 3 of phase 8).
+	raise frappe.ValidationError(
+		_(
+			"No exchange rate gives the QuickBooks home amount {0} on the rows, so post the invoice by hand."
+		).format(home)
+	)
+
+
+def party_account_of(ctx, doctype: str, currency: str) -> dict:
+	"""The A/R (or A/P) account that QBO keeps for this currency, from the mapped QBO accounts. With
+	none, the invoice uses the company default account, which ERPNext accepts for any currency; R2
+	shows a difference on that account (round 1 of phase 8)."""
+	from quickbooks_migrate_sync.migrate.opening_differences import accounts_of_type
+
+	field, account_type = (
+		("credit_to", "Payable") if doctype == "Purchase Invoice" else ("debit_to", "Receivable")
+	)
+	for _qbo_id, account in accounts_of_type(ctx, account_type):
+		if frappe.get_cached_value("Account", account, "account_currency") == currency:
+			return {field: account}
+	return {}
 
 
 def header(
@@ -179,6 +247,21 @@ def line_row(ctx, line: dict, account_field: str) -> dict:
 	detail = line.get(line["DetailType"]) or {}
 	qty = flt(detail.get("Qty")) or 1
 	amount = flt(line.get("Amount"))
+	if not detail.get("ItemRef"):
+		# A billable expense markup line has an account and no item (recorded in GB, phase 8).
+		name = (
+			line.get("Description") or _("QuickBooks line {0}").format(line.get("LineNum") or line.get("Id"))
+		)[:140]
+		return {
+			"item_name": name,
+			"description": name,
+			"qty": 1,
+			"rate": amount,
+			"uom": "Nos",
+			"conversion_factor": 1,
+			account_field: ctx.temp_account,
+			"cost_center": ctx.cost_center,
+		}
 	item = ctx.require("Item", (detail.get("ItemRef") or {}).get("value"))
 	rate = flt(detail.get("UnitPrice")) or money(amount / qty)
 	description = line.get("Description") or item

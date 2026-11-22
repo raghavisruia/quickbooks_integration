@@ -28,8 +28,9 @@ ACCOUNT_LINE_ITEM = "QuickBooks Account Line"
 
 
 def account_line_item() -> str:
-	"""ERPNext needs an item code on a purchase invoice line. A QBO account line has none, so it
-	uses this one non-stock item, with the line's own expense account."""
+	"""ERPNext needs an item code on an invoice line. A QBO account line has none, so it uses this
+	one non-stock item, with the line's own account. A sales line with no item (a markup line,
+	phase 8) uses it too, so the item is a sales and a purchase item."""
 	if not frappe.db.exists("Item", ACCOUNT_LINE_ITEM):
 		doc = frappe.get_doc(
 			{
@@ -40,11 +41,13 @@ def account_line_item() -> str:
 				or frappe.db.get_value("Item Group", {"is_group": 0}),
 				"stock_uom": "Nos",
 				"is_stock_item": 0,
-				"is_sales_item": 0,
+				"is_sales_item": 1,
 				"is_purchase_item": 1,
 				"include_item_in_manufacturing": 0,
 			}
 		)
 		mark_inbound(doc)
 		doc.insert()
+	elif not frappe.db.get_value("Item", ACCOUNT_LINE_ITEM, "is_sales_item"):
+		frappe.db.set_value("Item", ACCOUNT_LINE_ITEM, "is_sales_item", 1)
 	return ACCOUNT_LINE_ITEM

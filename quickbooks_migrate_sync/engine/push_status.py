@@ -132,14 +132,23 @@ def open_review(connection, doc, row, category: str, summary: str, detail=None, 
 	return item.name
 
 
-def kept(doc, row, side: str) -> None:
-	"""A stale token that the conflict rule decided for QBO, or holds: nothing waits to go any more,
-	so the poll maps the QBO version (round 3 of phase 7). A held conflict keeps its Conflict row."""
+def kept(doc, row, side: str, record: dict | None = None) -> None:
+	"""A stale token that the conflict rule decided for QBO, or holds: nothing waits to go any more.
+	For QBO, the version that the push read is mapped now: the poll may have skipped that change
+	while the update waited (phase 7 follow-up 1). A held conflict keeps its Conflict row."""
 	from quickbooks_migrate_sync.engine.conflict import QUICKBOOKS
 
 	row.db_set({"pending_operation": None, "pending_fields": None})
 	if side != QUICKBOOKS:
 		return
-	reason = _("QuickBooks wins: the QuickBooks version stays, and the next poll brings it.")
+	if record:
+		from quickbooks_migrate_sync.engine.conflict_actions import keep_quickbooks
+
+		keep_quickbooks(row, record)
+		row.reload()
+		if row.status != SYNCED:
+			# The mapping put the record in review or failed it: the row shows that.
+			return
+	reason = _("QuickBooks wins: the QuickBooks version stays.")
 	row.db_set({"status": SYNCED, "reason": reason, "retryable": 0, "last_synced": now_datetime()})
 	mark_form(doc, row.connection, SYNCED, reason)
