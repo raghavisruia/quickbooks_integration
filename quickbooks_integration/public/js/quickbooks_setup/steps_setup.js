@@ -1,158 +1,276 @@
-// QuickBooks Setup: the steps Connect, Company, and Dates and Mode. Loaded through page_js.
+// QuickBooks Setup: the steps "Before you start", "Connect", and "Company" (wireframes W1 to W3).
+// Loaded through page_js.
+
+const INTUIT_SIGN_UP = "https://developer.intuit.com/app/developer/homepage";
+const INTUIT_APPS = "https://developer.intuit.com/app/developer/dashboard";
 
 class QuickBooksSetupFirstSteps {
-	// ------------------------------------------------------------ 1 connect
+	// ------------------------------------------------------------ W1 Before you start
+
+	render_start() {
+		const uri = this.state.redirect_uri || "";
+		const icon = frappe.utils.icon("external-link", "xs");
+		// The numbered checklist: minimal CSS. The component explorer has no numbered
+		// list of link cards (gap noted in the phase 11 report).
+		const $list = $(`
+			<ol class="qbs-check">
+				<li><a class="qbs-check-link" href="${INTUIT_SIGN_UP}" target="_blank" rel="noopener noreferrer">
+					<span class="qbs-check-num">1</span>
+					<span class="qbs-check-text">${__("Create an Intuit developer account")}${icon}</span></a></li>
+				<li><a class="qbs-check-link" href="${INTUIT_APPS}" target="_blank" rel="noopener noreferrer">
+					<span class="qbs-check-num">2</span>
+					<span class="qbs-check-text">${__("Create an app and copy its Client ID and Client Secret")}${icon}</span></a></li>
+				<li><div class="qbs-check-link">
+					<span class="qbs-check-num">3</span>
+					<span class="qbs-check-text">${__("Add this redirect URI to the app")}
+						<span class="qbs-uri-row"><code class="qbs-uri"></code><span class="qbs-uri-copy"></span></span>
+					</span></div></li>
+				<li><div class="qbs-check-link">
+					<span class="qbs-check-num">4</span>
+					<span class="qbs-check-text">${__("Choose the date you start in ERPNext")}
+						<ul class="qbs-check-sub"><li>${__("Usually the last day of your last closed year")}</li></ul>
+					</span></div></li>
+			</ol>
+		`).appendTo(this.$body);
+		$list.find(".qbs-uri").text(uri || __("The site has no host name yet."));
+		if (uri) {
+			$list.find(".qbs-uri-copy").append(
+				frappe.ui.button({
+					label: __("Copy"),
+					icon: "copy",
+					variant: "outline",
+					size: "sm",
+					onclick: () => frappe.utils.copy_to_clipboard(uri),
+				})
+			);
+		}
+		this.save_step = () => {
+			this.cur = "connect";
+			this.render();
+			return null;
+		};
+	}
+
+	// ------------------------------------------------------------ W2 Connect
 
 	render_connect() {
 		const doc = this.doc();
-		this.note(this.$body, __("Enter the keys of your Intuit developer app. Add the redirect URI to the app, then connect."));
-		const $mode = this.card(null);
-		$mode.addClass("qbs-row");
-		$mode.append(`<label class="control-label">${__("Environment")}</label>`);
-		const env = frappe.ui
-			.tab_buttons({
-				label: __("Environment"),
-				options: ["Sandbox", "Production"].map((v) => ({ label: __(v), value: v, disabled: !!doc.name && doc.environment !== v, title: doc.name ? __("The environment is fixed after the first save.") : undefined })),
-				value: doc.environment || "Sandbox",
-			})
-			.appendTo($mode)
-			.data("es-tab-buttons");
+		// A new render starts the wait for the profile again, and drops the old status block.
+		this.profile_tries = 0;
+		this.$connected = null;
+		const connected = doc.status === "Connected";
 
-		const status = doc.status || __("Not Connected");
-		const $badge = doc.name ? frappe.ui.badge({ label: __(status), theme: { Connected: "green", "Reconnect Needed": "red" }[doc.status] || "gray" }) : null;
-		if (doc.last_error) {
-			this.$body.append(frappe.ui.alert({ title: __("The last QuickBooks call failed"), description: doc.last_error, theme: "red" }));
-		}
-		const $app = this.card(__("Intuit App"), $badge);
-		const cid = this.control($app, { fieldtype: "Data", label: __("Client ID"), fieldname: "client_id", reqd: 1 }, doc.client_id);
+		const $env = this.card(null);
+		const $env_input = this.setting_row($env, __("Environment"), null, true);
+		const env = this.toggle_buttons(
+			$env_input,
+			["Sandbox", "Production"].map((v) => ({
+				label: __(v),
+				value: v,
+				disabled: !!doc.name && doc.environment !== v,
+				title: doc.name ? __("The environment stays the same after the first save.") : undefined,
+			})),
+			doc.environment || "Sandbox"
+		);
+
+		const $app = this.card(null);
+		const $keys = $('<div class="qbs-grid"></div>').appendTo($app);
+		const cid = this.control($keys, { fieldtype: "Data", label: __("Client ID"), fieldname: "client_id", reqd: 1 }, doc.client_id);
 		const hint = doc.secret_hints && doc.secret_hints.client_secret;
-		const secret = this.control($app, { fieldtype: "Password", label: __("Client Secret"), fieldname: "client_secret", reqd: !hint, description: hint ? __("The stored value ends with {0}. Leave it empty to keep it.", [hint.slice(-4)]) : "" });
-		const verifier = this.control($app, { fieldtype: "Password", label: __("Webhook Verifier Token"), fieldname: "webhook_verifier_token", description: __("Optional. Webhooks need it.") });
-		if (doc.redirect_uri) this.note($app, __("Redirect URI: {0}", [doc.redirect_uri]));
-		const $actions = $('<div class="qbs-actions"></div>').appendTo($app);
-		const $result = $('<div class="qbs-result"></div>').appendTo($app);
-		const saved_first = doc.name ? undefined : __("Save the keys first.");
-		$actions.append(frappe.ui.button({ label: __("Test connection"), variant: "outline", disabled: !doc.name, tooltip: saved_first, onclick: () => this.test_connection(values(), $result) }));
-		$actions.append(frappe.ui.button({ label: doc.status === "Connected" ? __("Reconnect to QuickBooks") : __("Connect to QuickBooks"), variant: "outline", disabled: !doc.name, tooltip: saved_first, onclick: () => this.connect(values(), doc) }));
-
-		const values = () => ({
-			connection: doc.name || null,
-			environment: env.get_value(),
-			client_id: cid.get_value(),
-			client_secret: secret.get_value(),
-			webhook_verifier_token: verifier.get_value(),
+		const secret = this.control($keys, {
+			fieldtype: "Password",
+			label: __("Client Secret"),
+			fieldname: "client_secret",
+			reqd: !hint,
+			description: hint ? __("The saved secret ends with {0}. Keep the field empty to keep it.", [hint.slice(-4)]) : "",
 		});
+		const keys = () => ({ connection: doc.name || null, environment: env.get_value(), client_id: cid.get_value(), client_secret: secret.get_value() });
+		$('<div class="qbs-actions"></div>')
+			.append(
+				frappe.ui.button({
+					label: connected ? __("Connect again") : __("Connect to QuickBooks"),
+					icon_right: "external-link",
+					variant: "outline",
+					onclick: () => this.connect(keys()),
+				})
+			)
+			.appendTo($app);
+		this.render_connected($app, doc);
+
+		const $live = this.card(null);
+		const live = this.control($live, {
+			fieldtype: "Switch",
+			fieldname: "live_updates",
+			label: __("Live updates from QuickBooks"),
+			description: __("QuickBooks tells ERPNext about changes at once."),
+		});
+		const $token = $('<div class="qbs-sub"></div>').appendTo($live);
+		const token_hint = doc.secret_hints && doc.secret_hints.webhook_verifier_token;
+		const verifier = this.control($token, {
+			fieldtype: "Password",
+			fieldname: "webhook_verifier_token",
+			label: __("Webhook verifier token"),
+			description: token_hint ? __("The saved token ends with {0}. Keep the field empty to keep it.", [token_hint.slice(-4)]) : __("Copy it from the Webhooks page of your Intuit app."),
+		});
+		live.set_value(token_hint ? 1 : 0);
+		const show_token = () => $token.toggle(!!live.get_value());
+		live.df.change = show_token;
+		$token.toggle(!!token_hint);
+
+		if (!connected) this.set_gate(__("Connect to QuickBooks first."));
+		else if (!doc.home_currency) this.set_gate(__("Wait until ERPNext reads your QuickBooks company."));
 		this.save_step = () =>
-			this.call("save_connect", values()).then((r) => {
+			this.call("save_connect", { ...keys(), webhook_verifier_token: verifier.get_value(), live_updates: live.get_value() ? 1 : 0 }).then((r) => {
 				this.connection = r.connection;
-				if (doc.status === "Connected") return "company";
-				frappe.ui.toast({ message: __("Keys saved. Use Connect to QuickBooks to give consent.") });
-				return "connect";
+				frappe.ui.toast({ message: __("Connection saved") });
+				return "company";
 			});
 	}
 
-	test_connection(values, $result) {
-		return this.call("test_connection", { connection: values.connection, client_id: values.client_id, client_secret: values.client_secret }).then((res) => {
-			if (res.marked) {
-				// The refusal marked the connection, so the steps lock again. The message stays.
-				return this.load("connect").then(() => frappe.msgprint({ title: __("Connection Test Failed"), message: res.message, indicator: "red" }));
-			}
-			$result.empty().append(frappe.ui.alert({ title: res.message, theme: res.ok ? "green" : "red" }));
-		}).catch(() => {});
+	// After the return from Intuit: "Connected", then the company name, country, and currency.
+	render_connected($app, doc) {
+		const $status = $('<div class="qbs-connected"></div>').appendTo($app);
+		// Only the waiting branch keeps a reference for the refresh (round 3).
+		this.$connected = null;
+		// A connected company with an old error shows as connected (round 1 of phase 11).
+		if (doc.last_error && !(doc.status === "Connected" && doc.home_currency)) {
+			const retry = doc.status === "Connected" ? () => this.read_profile_again() : null;
+			this.error_alert($status, __("QuickBooks did not connect"), doc.last_error, retry);
+			return;
+		}
+		if (doc.status === "Reconnect Needed") {
+			$status.append(frappe.ui.alert({ title: __("Connect again to give ERPNext access to QuickBooks."), theme: "yellow" }));
+			return;
+		}
+		if (doc.status !== "Connected") return;
+		$status.append(frappe.ui.badge({ label: __("Connected"), theme: "green", icon: "check" }));
+		if (doc.home_currency) {
+			const parts = [doc.qbo_company_name, doc.country_name || doc.country, doc.home_currency].filter(Boolean);
+			$('<span class="qbs-connected-text"></span>').text(parts.join(" · ")).appendTo($status);
+			return;
+		}
+		// The profile read runs in a short job after the return. Its event, or a poll, reads the
+		// state again; only this block changes, so typed keys stay.
+		$status.append(frappe.ui.skeleton({ width: "240px", height: "14px" }));
+		$('<span class="qbs-connected-text text-muted"></span>').text(__("Reading your QuickBooks company…")).appendTo($status);
+		this.$connected = $status;
+		this.profile_tries = (this.profile_tries || 0) + 1;
+		if (this.profile_tries <= 24) this.poll(() => this.refresh_connect(), 5000);
+		else this.error_alert($status.empty(), __("ERPNext could not read your QuickBooks company"), __("Try again."), () => this.read_profile_again());
 	}
 
-	// Intuit uses the saved keys, so keys typed on the screen are saved first.
-	connect(values, doc) {
-		const changed = values.client_id !== (doc.client_id || "") || values.client_secret || values.webhook_verifier_token;
-		const save = changed ? this.call("save_connect", values) : Promise.resolve();
-		return save
-			.then(() => this.call("connect_url", { connection: this.connection }))
-			.then((url) => {
-				if (url) window.location.href = url;
+	refresh_connect() {
+		return this.read_state()
+			.then((state) => {
+				if (this.cur !== "connect" || !this.$connected) return;
+				this.state = { ...state, companies: this.state.companies };
+				const doc = this.doc();
+				const $app = this.$connected.parent();
+				this.$connected.remove();
+				this.render_connected($app, doc);
+				if (doc.home_currency || doc.last_error) {
+					this.profile_tries = 0;
+					this.set_gate(doc.home_currency ? null : __("Read your QuickBooks company first."));
+				}
 			})
 			.catch(() => {});
 	}
 
-	// ------------------------------------------------------------ 2 company
+	read_profile_again() {
+		this.profile_tries = 0;
+		return this.call("read_profile", { connection: this.connection })
+			.then(() => this.load("connect"))
+			.catch(() => this.load("connect"));
+	}
+
+	// Intuit uses the saved keys, so the server saves the keys on the screen first.
+	connect(keys) {
+		if (!keys.client_id) {
+			frappe.show_alert({ message: __("Enter the Client ID first."), indicator: "orange" });
+			return;
+		}
+		return this.call("connect_url", keys)
+			.then((r) => {
+				this.connection = r.connection;
+				if (r.url) window.location.href = r.url;
+			})
+			.catch(() => {});
+	}
+
+	// ------------------------------------------------------------ W3 Company
 
 	render_company() {
 		const doc = this.doc();
-		const read = () => this.call("read_profile", { connection: this.connection }).then(() => {
-			frappe.ui.toast({ message: __("Company profile read") });
-			// A late answer does not pull the user back from a later step.
-			return this.cur === "company" && this.load("company");
-		}).catch(() => this.cur === "company" && this.load("company")); // A refused token locks the later steps again.
-		const $read = frappe.ui.button({ label: doc.home_currency ? __("Read again") : __("Read QuickBooks company"), variant: "outline", onclick: read });
-		const $profile = this.card(__("QuickBooks company"), $read);
-		if (!doc.home_currency) {
-			$profile.append(frappe.ui.empty_state({ icon: "building", title: __("The QuickBooks company is not read yet"), actions: [{ label: __("Read QuickBooks company"), variant: "solid", onclick: read }] }));
-			this.set_gate(__("Read the QuickBooks company first."));
-		} else {
+		if (doc.migration_started) return this.render_company_fixed(doc);
+		const $company = this.card(null);
+		const $path_input = this.setting_row($company, __("ERPNext company"), null, true);
+		const path = this.toggle_buttons(
+			$path_input,
 			[
-				[__("Name"), doc.qbo_company_name],
-				[__("Country"), doc.country],
-				[__("Region module"), doc.region_module],
-				[__("Product"), doc.product_level],
-				[__("Currency"), doc.home_currency],
-				[__("Multi-currency"), doc.multi_currency_enabled ? __("On") : __("Off")],
-			].forEach(([k, v]) => $profile.append(`<div class="qbs-kv"><span>${k}</span><span>${frappe.utils.escape_html(v || "—")}</span></div>`));
-		}
-
-		const $company = this.card(__("ERPNext company"));
-		const $row = $('<div class="qbs-row"></div>').appendTo($company);
-		$row.append(`<label class="control-label">${__("Company path")}</label>`);
-		const path = frappe.ui
-			.tab_buttons({
-				label: __("Company path"),
-				options: [
-					{ label: __("New company"), value: "New Company" },
-					{ label: __("Existing company"), value: "Existing Company" },
-				],
-				value: doc.company_path || "New Company",
-				on_change: () => show_path_fields(),
-			})
-			.appendTo($row)
-			.data("es-tab-buttons");
-		const name = this.control($company, { fieldtype: "Data", label: __("New company name"), fieldname: "company_name", description: __("The setup creates this company with the QuickBooks country and currency.") }, doc.company || doc.qbo_company_name);
-		const existing = this.control($company, { fieldtype: "Link", label: __("Existing company"), fieldname: "company", options: "Company", description: __("The currency of the company must be the QuickBooks currency.") }, doc.company);
-		// Each path shows only its own company field.
+				{ label: __("Create new"), value: "New Company" },
+				{ label: __("Use existing"), value: "Existing Company" },
+			],
+			doc.company_path || "New Company",
+			() => show_path_fields()
+		);
+		const name = this.control($company, { fieldtype: "Data", label: __("Company name"), fieldname: "company_name", description: __("ERPNext makes this company with the QuickBooks country and currency.") }, doc.company || doc.qbo_company_name);
+		const existing = this.control($company, { fieldtype: "Link", label: __("Company"), fieldname: "company", options: "Company", description: __("The company must use the QuickBooks currency.") }, doc.company);
 		const show_path_fields = () => {
 			const is_new = path.get_value() !== "Existing Company";
 			name.$wrapper.toggle(is_new);
 			existing.$wrapper.toggle(!is_new);
 		};
 		show_path_fields();
+
+		const $dates = this.card(null);
+		const $start_input = this.setting_row($dates, __("Start date in ERPNext"), __("ERPNext takes your balances on this date."), true, __("The QuickBooks balances on this date become the opening balances in ERPNext."));
+		const start = this.control($start_input, { fieldtype: "Date", fieldname: "cutover_date" }, doc.cutover_date || this.state.default_cutover_date, true);
+		const $older = $('<div class="qbs-sub-row"></div>').appendTo($dates);
+		const older = this.control($older, {
+			fieldtype: "Switch",
+			fieldname: "bring_older",
+			label: __("Bring older transactions"),
+			description: __("Also copy invoices and bills from before the start date."),
+		});
+		const $from = $('<div class="qbs-sub"></div>').appendTo($dates);
+		const $from_input = this.setting_row($from, __("From"), null);
+		const from = this.control($from_input, { fieldtype: "Date", fieldname: "history_start_date" }, doc.history_start_date, true);
+		older.set_value(doc.history_start_date ? 1 : 0);
+		older.df.change = () => $from.toggle(!!older.get_value());
+		$from.toggle(!!doc.history_start_date);
+
 		this.save_step = () =>
-			this.call("save_company", { connection: this.connection, path: path.get_value(), company: existing.get_value(), company_name: name.get_value() }).then(() => {
+			this.call("save_company", {
+				connection: this.connection,
+				path: path.get_value(),
+				company: existing.get_value(),
+				company_name: name.get_value(),
+				cutover_date: start.get_value(),
+				// "Bring older transactions" off clears the history start date (P11-S05).
+				history_start_date: older.get_value() ? from.get_value() : null,
+			}).then(() => {
 				frappe.ui.toast({ message: __("Company saved") });
-				return "dates";
-			});
-	}
-
-	// ------------------------------------------------------------ 3 dates
-
-	render_dates() {
-		const doc = this.doc();
-		const $dates = this.card(__("Dates"));
-		const cutover = this.control($dates, { fieldtype: "Date", label: __("Cutover date"), fieldname: "cutover_date", reqd: 1, description: __("Default: the last day of the last closed fiscal year.") }, doc.cutover_date || this.state.default_cutover_date);
-		const history = this.control($dates, { fieldtype: "Date", label: __("History start date"), fieldname: "history_start_date", description: __("Optional. Transactions from this date come in as real documents.") }, doc.history_start_date);
-		const $opening = $('<div class="qbs-kv"></div>').appendTo($dates);
-		const show_opening = () => {
-			const h = history.get_value();
-			const opening = h ? frappe.datetime.add_days(h, -1) : cutover.get_value();
-			$opening.html(`<span>${__("Opening date")}</span><span>${opening ? frappe.datetime.str_to_user(opening) : __("Not set")}</span>`);
-		};
-		cutover.df.change = history.df.change = show_opening;
-		show_opening();
-		const $mode = this.card(__("Mode"));
-		$mode.append(`<div class="qbs-kv"><span>${__("Current mode")}</span><span>${frappe.utils.escape_html(__(doc.mode || "Not Started"))}</span></div>`);
-		this.note($mode, __("Saving the dates sets the mode to Migrate. A sync mode opens after the migration is complete and reconciled."));
-		this.save_step = () =>
-			this.call("save_dates", { connection: this.connection, cutover_date: cutover.get_value(), history_start_date: history.get_value() }).then((r) => {
-				frappe.ui.toast({ message: __("Opening date is {0}", [frappe.datetime.str_to_user(r.opening_date)]) });
-				return "readiness";
+				return "taxes";
 			});
 	}
 }
+
+// After the migration starts, the company and the dates stay fixed: the step shows them.
+QuickBooksSetupFirstSteps.prototype.render_company_fixed = function (doc) {
+	const $card = this.card(null);
+	const rows = [
+		[__("ERPNext company"), doc.company],
+		[__("Start date in ERPNext"), doc.cutover_date ? frappe.datetime.str_to_user(doc.cutover_date) : ""],
+		[__("Older transactions from"), doc.history_start_date ? frappe.datetime.str_to_user(doc.history_start_date) : __("Not selected")],
+	];
+	rows.forEach(([label, value]) => {
+		const $row = $('<div class="qbs-kv"><span></span><span></span></div>').appendTo($card);
+		$row.find("span").first().text(label);
+		$row.find("span").last().text(value || "");
+	});
+	this.note($card, __("The company and the dates stay the same after the migration starts."));
+	this.set_next_label(__("Continue"));
+	this.save_step = () => "taxes";
+};
 
 qbs_add_steps(QuickBooksSetupFirstSteps);

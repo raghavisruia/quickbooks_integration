@@ -12,7 +12,8 @@ from quickbooks_integration.migrate.masters import OPEN_STATUSES, read_data, run
 from quickbooks_integration.migrate.match import MATCHERS, find_pairs
 from quickbooks_integration.reconcile.counts import check_counts
 
-PROGRESS_EVENT = "qbo_migrate_progress"
+# The setup page listens to this one event for each job of its steps (Phase 11).
+PROGRESS_EVENT = "qbo_setup_progress"
 # Records in one job. The framework commits at the end of each job, so a slice is the unit
 # that a crash can lose. The next slice is a new job.
 SLICE = 200
@@ -38,13 +39,18 @@ def lock_key(connection_name: str) -> str:
 	return f"qbo_masters_lock:{connection_name}"
 
 
-def queue_masters(connection, slice_no: int = 0, user: str | None = None, chain: str | None = None) -> dict:
-	"""Queue one slice. Slice 0 starts a chain and takes the lock of the connection (SPEC 9)."""
+def queue_masters(
+	connection,
+	slice_no: int = 0,
+	user: str | None = None,
+	chain: str | None = None,
+	then_opening: bool = False,
+) -> dict:
+	"""Queue one slice. Slice 0 starts a chain and takes the lock of the connection (SPEC 9).
+	With `then_opening`, a PASS of the counts check at the end queues the opening (Phase 11)."""
 	if not slice_no:
 		chain = frappe.generate_hash(length=12)
-		take_lock(
-			connection.name, chain, _("The masters migration is running already, so wait for it to end.")
-		)
+		take_lock(connection.name, chain, _("The migration is running, so wait for it to end."))
 	else:
 		# Refresh only this chain's lock. A newer chain that took an expired lock keeps it.
 		if frappe.cache.get_value(lock_key(connection.name)) not in (None, chain):
@@ -61,12 +67,17 @@ def queue_masters(connection, slice_no: int = 0, user: str | None = None, chain:
 		slice_no=slice_no,
 		chain=chain,
 		user=user or frappe.session.user,
+		then_opening=then_opening,
 	)
 	return {"queued": True}
 
 
 def masters_job(
-	connection_name: str, slice_no: int = 0, user: str | None = None, chain: str | None = None
+	connection_name: str,
+	slice_no: int = 0,
+	user: str | None = None,
+	chain: str | None = None,
+	then_opening: bool = False,
 ) -> None:
 	"""Worker: map one slice of the masters. The lists are read once and kept in the cache.
 
@@ -75,7 +86,7 @@ def masters_job(
 	1020 in its savepoint, and the next run tries it again.
 	"""
 	try:
-		map_slice(connection_name, slice_no, user, chain)
+		map_slice(connection_name, slice_no, user, chain, then_opening)
 	except Exception as e:
 		# The open runs fail with the reason, so the page stops waiting and shows it.
 		frappe.db.rollback()
@@ -83,13 +94,13 @@ def masters_job(
 		release_after_commit(connection_name, user)
 
 
-def release_after_commit(connection_name: str, user: str | None) -> None:
+def release_after_commit(connection_name: str, user: str | None, step: str = "migrate") -> None:
 	"""Free the lock and tell the page only after the job's writes are committed, so the page
 	never reads "not running" before the result or the failure exists."""
 
 	def release():
 		frappe.cache.delete_value(lock_key(connection_name))
-		publish(connection_name, user, None)
+		publish(connection_name, user, None, step)
 
 	frappe.db.after_commit.add(release)
 
@@ -118,7 +129,9 @@ def fail_runs(connection_name: str, step: str, error: Exception) -> None:
 	)
 
 
-def map_slice(connection_name: str, slice_no: int, user: str | None, chain: str | None) -> None:
+def map_slice(
+	connection_name: str, slice_no: int, user: str | None, chain: str | None, then_opening: bool = False
+) -> None:
 	from quickbooks_integration.api.client import QuickBooksClient
 
 	connection = frappe.get_doc("QuickBooks Connection", connection_name)
@@ -131,11 +144,26 @@ def map_slice(connection_name: str, slice_no: int, user: str | None, chain: str 
 	for run in runs:
 		publish(connection_name, user, run)
 	if runs and runs[-1].status == "Running":
-		queue_masters(connection, slice_no + 1, user, chain)
+		queue_masters(connection, slice_no + 1, user, chain, then_opening)
 		return
-	store_result(connection_name, "R1", check_counts(connection_name, data))
+	r1 = check_counts(connection_name, data)
+	store_result(connection_name, "R1", r1)
 	frappe.cache.delete_value(key)
-	release_after_commit(connection_name, user)
+	after_masters(connection, r1, user, chain, then_opening)
+
+
+def after_masters(connection, r1: dict, user: str | None, chain: str | None, then_opening: bool) -> None:
+	"""The end of the masters chain. In the chain of "Start migration", a PASS of the counts check
+	queues the opening; it keeps the lock of this chain, so no other job starts between the two
+	(P11-S10). A FAIL stops the chain: the R1 rows hold the reason, and "Resume" starts again."""
+	if then_opening and r1["result"] == "PASS":
+		from quickbooks_integration.migrate.opening_jobs import queue
+
+		queue(connection, "opening_job", "opening", chain=chain, user=user)
+		# After the commit, so the page reads the stored result.
+		frappe.db.after_commit.add(lambda: publish(connection.name, user, None))
+		return
+	release_after_commit(connection.name, user)
 
 
 def queue_match(connection) -> dict:
@@ -194,11 +222,11 @@ def latest_result(connection_name: str, step: str) -> dict | None:
 	return json.loads(detail) if detail else None
 
 
-def publish(connection_name: str, user: str | None, run) -> None:
-	"""Tell the Migrate step to read the state again. `run` is None when a job ends."""
-	message = {"connection": connection_name, "done": run is None}
+def publish(connection_name: str, user: str | None, run, step: str = "migrate") -> None:
+	"""Tell the setup step to read the state again. `run` is None when a job ends."""
+	message = {"connection": connection_name, "done": run is None, "step": step}
 	if run:
-		message.update({"step": run.step, "cursor": run.cursor, "read": run.records_read})
+		message.update({"run": run.step, "cursor": run.cursor, "read": run.records_read})
 	frappe.publish_realtime(PROGRESS_EVENT, message, user=user)
 
 
@@ -219,6 +247,7 @@ JOB_STEPS = (
 	"opening:parties",
 	"opening:stock",
 	"opening:history",
+	"opening:extras",
 	"reconcile",
 )
 
@@ -260,7 +289,8 @@ def queue_tax_codes(connection) -> dict:
 		"quickbooks_integration.migrate.jobs.tax_job",
 		queue="long",
 		timeout=JOB_TIMEOUT,
-		job_id=f"qbo-tax::{connection.name}",
+		# The lock stops a second load; a new id keeps a job that is still ending from swallowing it.
+		job_id=f"qbo-tax::{connection.name}::{frappe.generate_hash(length=8)}",
 		deduplicate=True,
 		enqueue_after_commit=True,
 		connection_name=connection.name,
@@ -279,4 +309,4 @@ def tax_job(connection_name: str, user: str | None = None) -> None:
 	except Exception as e:
 		frappe.db.rollback()
 		fail_runs(connection_name, "tax", e)
-	release_after_commit(connection_name, user)
+	release_after_commit(connection_name, user, "taxes")

@@ -35,7 +35,7 @@ class TestGenericRegion(IntegrationTestCase):
 		connection.reload()
 		code = frappe.get_doc("QuickBooks Tax Map", {"connection": connection.name, "qbo_tax_code_id": "3"})
 		self.assertEqual(code.status, "Needs Mapping")
-		self.assertFalse(wizard.step_status(connection)["mapping"])
+		self.assertFalse(wizard.step_status(connection)["taxes"])
 		account = frappe.db.get_value(
 			"Account", {"company": connection.company, "account_type": "Tax", "is_group": 0}
 		)

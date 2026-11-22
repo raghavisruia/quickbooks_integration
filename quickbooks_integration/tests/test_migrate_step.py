@@ -40,10 +40,13 @@ class TestMigrateStep(ReplayTestCase):
 		connection = make_connection("9800000000000054")
 		ensure_user(READER_USER, ["Accounts Manager"])
 		with set_user(READER_USER):
-			self.assertIn("masters", page.get_migrate_state(connection.name))
+			# Phase 11: the Move data step gives a checklist, and one method starts the chain.
+			self.assertIn("checklist", page.get_migrate_state(connection.name))
 			for call in (
-				lambda: page.migrate_masters(connection.name),
+				lambda: page.start_migration(connection.name),
+				lambda: page.run_readiness(connection.name),
 				lambda: page.find_matches(connection.name),
+				lambda: page.accept_matches(connection.name, "[]"),
 			):
 				with self.assertRaises(frappe.PermissionError):
 					call()

@@ -154,6 +154,32 @@ class TestExtras(HistoryTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			enable(self.connection, ["QMS-NOT-OURS"])
 
+	def test_p11_s14_go_live_shows_the_recurring_documents_and_activate_enables_the_selected(self):
+		"""P11-S14: the Go live step lists the recurring documents only when templates exist, and
+		"Activate" enables the selected ones and marks the setup complete."""
+		from quickbooks_integration.setup.go_live import go_live_state, save_go_live
+
+		frappe.db.savepoint("qms_go_live")
+		self.addCleanup(frappe.db.rollback, save_point="qms_go_live")
+		self.enterContext(freeze_time("2026-11-05"))
+		self.connection.db_set({"migration_complete": 1, "reconciled": 1})
+		connection = frappe.get_doc("QuickBooks Connection", self.connection.name)
+		rows = go_live_state(connection)["auto_repeats"]
+		self.assertEqual(len(rows), 2)
+		# A draft with no title shows its party name, not its document name (UX round 1).
+		first = rows[0]
+		frappe.db.set_value(first.reference_doctype, first.reference_document, "title", "")
+		party = frappe.db.get_value(first.reference_doctype, first.reference_document, "supplier_name")
+		self.assertTrue(party)
+		shown = next(r for r in go_live_state(connection)["auto_repeats"] if r.name == first.name)
+		self.assertEqual(shown.title, party)
+		result = save_go_live(connection, 0, None, {}, [rows[0].name])
+		self.assertEqual(result["enabled"], 1)
+		self.assertEqual(frappe.db.get_value("Auto Repeat", rows[0].name, "disabled"), 0)
+		self.assertEqual(frappe.db.get_value("Auto Repeat", rows[1].name, "disabled"), 1)
+		self.assertEqual(frappe.db.get_value("QuickBooks Connection", connection.name, "setup_complete"), 1)
+		self.assertEqual(len(go_live_state(connection)["auto_repeats"]), 1)
+
 	def test_p9_s04_an_attachment_comes_in_as_a_file_and_a_large_one_is_skipped(self):
 		"""P9-S04 (D30): each QBO attachment of the history invoice QMS-H01 becomes a private File on
 		its Sales Invoice with the same bytes. The file of 1.2 MB is over the limit of 1 MB, so its

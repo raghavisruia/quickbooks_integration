@@ -47,20 +47,25 @@ def refuse_during_sync(connection) -> None:
 		)
 
 
-def queue_masters(connection) -> dict:
+def queue_masters(connection, then_opening: bool = False) -> dict:
 	from quickbooks_integration.setup.wizard import step_status
 
 	refuse_during_sync(connection)
 	status = step_status(connection)
-	if not all(status.get(step) for step in ("company", "dates", "readiness", "mapping")):
+	if (
+		not all(status.get(step) for step in ("connect", "company", "taxes"))
+		or not connection.readiness_accepted
+	):
 		frappe.throw(
-			_("The earlier steps are not complete, so finish the steps up to Mapping first."),
+			_("The earlier steps are not complete, so finish the steps up to Map taxes first."),
 			title=_("Setup Not Complete"),
 		)
 	if connection.company_path == PATH_EXISTING and not jobs.latest_result(connection.name, "match-accepted"):
-		# Path 2 links existing records only through accepted pairs (P3-S08).
+		# An existing company links its records only through accepted pairs (P3-S08).
 		frappe.throw(
-			_("Path 2 needs the match decision first, so find the matches and accept the pairs you want."),
-			title=_("Match Not Accepted"),
+			_(
+				"Some QuickBooks records match records in ERPNext, so review the pairs before you start the migration."
+			),
+			title=_("Review the Matching Records"),
 		)
-	return jobs.queue_masters(connection)
+	return jobs.queue_masters(connection, then_opening=then_opening)

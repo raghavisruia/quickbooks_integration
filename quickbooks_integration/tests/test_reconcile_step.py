@@ -42,10 +42,12 @@ class TestReconcileStep(OpeningTestCase):
 		"""P1-S13: a reader sees the Reconcile step and cannot start the opening or the reconciliation."""
 		ensure_user(READER_USER, ["Accounts Manager"])
 		with set_user(READER_USER):
-			self.assertIn("reconciliation", page.get_reconcile_state(self.connection.name))
+			# Phase 11: the result of the check shows on the Move data step, and the chain starts
+			# the opening and the check.
+			self.assertIn("result", page.get_migrate_state(self.connection.name))
 			for call in (
-				lambda: page.migrate_opening(self.connection.name),
-				lambda: page.run_reconciliation(self.connection.name),
+				lambda: page.start_migration(self.connection.name),
+				lambda: page.save_go_live(self.connection.name, 0),
 			):
 				with self.assertRaises(frappe.PermissionError):
 					call()

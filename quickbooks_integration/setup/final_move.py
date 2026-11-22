@@ -49,10 +49,13 @@ def final_state(connection) -> dict:
 			continue
 		meta = frappe.get_meta(doctype)
 		total = next((f for f in ("grand_total", "total_debit") if meta.has_field(f)), None)
-		fields = ["name"] + [f for f in ("title", total) if f and (f == total or meta.has_field(f))]
+		# The party name stands in for a missing title, so the Go live step shows a name, not an ID.
+		party = next((f for f in ("supplier_name", "customer_name") if meta.has_field(f)), None)
+		fields = ["name"] + [f for f in ("title", party, total) if f and (f == total or meta.has_field(f))]
 		docs = [row.reference_document for row in rows if row.reference_doctype == doctype]
 		for found in frappe.get_list(doctype, filters={"name": ("in", docs)}, fields=fields):
-			details[(doctype, found.name)] = (found.get("title"), found.get(total) if total else None)
+			title = found.get("title") or (found.get(party) if party else None)
+			details[(doctype, found.name)] = (title, found.get(total) if total else None)
 	shown = []
 	for row in rows:
 		title, amount = details.get((row.reference_doctype, row.reference_document), (None, None))

@@ -25,10 +25,11 @@ class TestSetupPage(ReplayTestCase):
 			self.assertNotIn(secret, doc)
 		self.assertEqual(state["current_step"], "company")
 		self.assertEqual(state["connections"][0]["name"], state["connections"][0]["name"])
-		# Phase 3 opens Migrate and phase 4 opens Reconcile. The later steps stay locked.
-		self.assertNotIn("migrate", state["locked_steps"])
-		self.assertNotIn("reconcile", state["locked_steps"])
-		self.assertIn("sync_mode", state["locked_steps"])
+		# Phase 11: no step is locked for a later version; the six steps come from the server.
+		self.assertNotIn("locked_steps", state)
+		self.assertEqual(
+			[s["key"] for s in state["steps"]], ["start", "connect", "company", "taxes", "migrate", "go_live"]
+		)
 
 	def test_p1_s13_reader_can_read_the_state_and_cannot_run_a_write_step(self):
 		"""P1-S13: a user with only Accounts Manager reads the wizard state and cannot save a step."""
@@ -38,10 +39,12 @@ class TestSetupPage(ReplayTestCase):
 			state = page.get_setup_state(connection.name)
 			self.assertEqual(state["connection"]["name"], connection.name)
 			for call in (
-				lambda: page.save_dates(connection.name, "2025-12-31"),
+				lambda: page.save_company(connection.name, "New Company", cutover_date="2025-12-31"),
 				lambda: page.save_connect(connection.name, "Sandbox", "x", None, None),
-				lambda: page.accept_readiness(connection.name, 0),
-				lambda: page.save_mapping(connection.name, "{}", "[]"),
+				lambda: page.start_migration(connection.name),
+				lambda: page.save_taxes(connection.name, "{}", "[]"),
+				lambda: page.open_taxes(connection.name),
+				lambda: page.save_go_live(connection.name, 0),
 				lambda: page.connect_url(connection.name),
 				lambda: page.read_profile(connection.name),
 				lambda: page.run_readiness(connection.name),
@@ -85,7 +88,7 @@ class TestSetupPage(ReplayTestCase):
 		row.flags.qbo_tax_sync = True  # stands in for a row of the tax code load
 		row.insert()
 		with self.assertRaises(frappe.ValidationError):
-			page.save_mapping(mine.name, "{}", frappe.as_json([{"name": row.name, "status": "Ignored"}]))
+			page.save_taxes(mine.name, "{}", frappe.as_json([{"name": row.name, "status": "Ignored"}]))
 		self.assertEqual(frappe.db.get_value("QuickBooks Tax Map", row.name, "status"), "Needs Mapping")
 
 	def test_p2_s06_mapping_step_gets_the_temporary_opening_account_of_the_company(self):

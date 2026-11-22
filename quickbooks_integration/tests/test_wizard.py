@@ -177,13 +177,15 @@ class TestWizard(WizardTestCase):
 		wizard.read_profile(connection)
 		existing = self.usd_company
 		wizard.save_company(connection, "Existing Company", existing, None, None)
-		self.assertEqual(wizard.setup_state(connection.name)["current_step"], "dates")
+		# Phase 11: the Company step holds the start date too, so it stays open without one.
+		self.assertEqual(wizard.setup_state(connection.name)["current_step"], "company")
 		wizard.save_dates(connection, "2025-12-31", None)
 		wizard.save_dates(connection, "2025-12-31", None)
-		self.assertEqual(wizard.setup_state(connection.name)["current_step"], "readiness")
+		# Phase 11: the readiness check moved into the Move data step, after Map taxes.
+		self.assertEqual(wizard.setup_state(connection.name)["current_step"], "taxes")
 		wizard.run_readiness(connection)
 		wizard.accept_readiness(connection, 5)
-		self.assertEqual(wizard.setup_state(connection.name)["current_step"], "mapping")
+		self.assertEqual(wizard.setup_state(connection.name)["current_step"], "taxes")
 		rows = wizard.load_tax_codes(connection)
 		rows_again = wizard.load_tax_codes(connection)
 		self.assertEqual(
@@ -214,12 +216,12 @@ class TestWizard(WizardTestCase):
 			frappe.db.get_value("QuickBooks Tax Map", rows[0]["name"], "status"), "Needs Mapping"
 		)
 		self.assertFalse(
-			wizard.setup_state(connection.name)["step_status"]["mapping"],
+			wizard.setup_state(connection.name)["step_status"]["taxes"],
 			"an unmapped code keeps the step open",
 		)
 		wizard.save_mapping(connection, {}, [{"name": rows[0]["name"], "status": "Ignored"}])
 		state = wizard.setup_state(connection.name)
-		self.assertTrue(state["step_status"]["mapping"])
+		self.assertTrue(state["step_status"]["taxes"])
 		self.assertEqual(state["current_step"], "migrate")
 		self.assertNotIn("client_secret", state["connection"])
 		self.assertEqual(state["connection"]["secret_hints"]["client_secret"], "****WXYZ")

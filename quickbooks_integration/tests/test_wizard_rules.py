@@ -185,11 +185,14 @@ class TestWizardRules(IntegrationTestCase):
 				source += fh.read()
 		self.assertIn("frappe.ui.skeleton(", source)
 		self.assertGreaterEqual(source.count("frappe.ui.empty_state("), 4)
+		# Phase 11: six steps and a summary replace the nine steps.
 		for step in (
+			"render_start",
 			"render_connect",
 			"render_company",
-			"render_dates",
-			"render_readiness",
-			"render_mapping",
+			"render_taxes",
+			"render_migrate",
+			"render_go_live",
+			"render_summary",
 		):
 			self.assertIn(step, source)

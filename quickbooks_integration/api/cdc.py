@@ -7,7 +7,7 @@ in it. It looks back 30 days at most: an older cursor reads with queries by
 """
 
 import zoneinfo
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from frappe.utils import add_days, get_datetime, get_system_timezone, now_datetime
 
@@ -44,15 +44,27 @@ def read_changes(client, entities: list[str], since: str) -> tuple[dict, str]:
 				# read (round 3). A query gives no deletes, so a CDC read after that time adds them.
 				queried, _now = read_by_query(client, [entity], entity_since, inclusive=True)
 				changes[entity].extend(queried.get(entity) or [])
-				later_rows, _count = rows_of(client.cdc([entity], one_second_after(entity_since)), [entity])
-				changes[entity].extend(
-					r for r in later_rows.get(entity) or [] if r.get("status") == "Deleted"
-				)
+				changes[entity].extend(read_deletes(client, entity, one_second_after(entity_since)))
 				break
 			if more_count < CDC_MAX_OBJECTS:
 				break
 			entity_since = after
 	return dedupe(changes), server_time
+
+
+def read_deletes(client, entity: str, since: str) -> list[dict]:
+	"""The deletes of one entity from a time on, page by page: a full answer is read again from its
+	newest change time (phase 10 follow-up 1). A full page with one time cannot move on, so the
+	read stops there; that needs more than 1,000 changes of one entity in one second."""
+	deletes = []
+	while True:
+		page, count = rows_of(client.cdc([entity], since), [entity])
+		rows = page.get(entity) or []
+		deletes.extend(r for r in rows if r.get("status") == "Deleted")
+		after = newest(rows)
+		if count < CDC_MAX_OBJECTS or not after or aware(after) <= aware(since):
+			return deletes
+		since = after
 
 
 def rows_of(response: dict, entities: list[str]) -> tuple[dict, int]:
@@ -86,8 +98,6 @@ def later(current: str | None, value: str | None) -> str | None:
 
 
 def one_second_after(value: str) -> str:
-	from datetime import timedelta
-
 	return (aware(value) + timedelta(seconds=1)).isoformat()
 
 

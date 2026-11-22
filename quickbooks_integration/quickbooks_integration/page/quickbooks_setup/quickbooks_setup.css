@@ -1,4 +1,4 @@
-/* QuickBooks Setup: the layout of the TaxJar Integration setup page.
+/* QuickBooks Setup: the layout of the guided setup page.
    One step at a time in plain page flow. The progress bar is the Espresso Progress
    component (intervals form). The step captions under it are this page's own
    navigation. Buttons, badges, alerts, empty states, and skeletons are Espresso
@@ -13,7 +13,10 @@
 }
 .qbs-wizard .hide { display: none !important; }
 
-.qbs-head { padding: 24px 0 8px; }
+.qbs-head { padding: 24px 0 28px; }
+.qbs-crumb { margin: -12px 0 12px -8px; display: flex; align-items: center; gap: 8px; }
+.qbs-crumb-name { font-size: var(--text-sm); color: var(--text-muted); }
+.qbs-crumb-name::before { content: "/"; margin-right: 8px; }
 .qbs-rail { margin-bottom: 14px; }
 .qbs-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
 .qbs-steps li { flex: 1 1 0; min-width: 0; }
@@ -29,8 +32,9 @@
 .qbs-step-btn:not(:disabled):hover { color: var(--ink-gray-8, var(--text-color)); }
 
 .qbs-title { margin: 24px 0 0; font-size: 24px; font-weight: 700; }
+.qbs-lede { margin: 6px 0 24px; font-size: var(--text-base); color: var(--text-muted); }
 .qbs-body { padding: 16px 0 28px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
-.qbs-foot { display: flex; align-items: center; gap: 10px; padding: 18px 0; border-top: 1px solid var(--border-color); }
+.qbs-foot { display: flex; align-items: center; gap: 10px; padding: 18px 0; }
 .qbs-grow { flex: 1; }
 /* Looks disabled but stays a real button, so a click can say what is missing. */
 .qbs-wizard .es-button.qbs-next-gated,
@@ -51,11 +55,6 @@
 .qbs-card-b.qbs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 16px; }
 .qbs-card-b.qbs-grid > .qbs-span { grid-column: 1 / -1; }
 
-/* A label on the left, a control on the right. */
-.qbs-row { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; }
-.qbs-row label.control-label { font-weight: 600; font-size: var(--text-base); color: var(--ink-gray-7); margin: 0; }
-.qbs-row .qbs-fieldnote { margin: 2px 0 0; font-size: var(--text-sm); }
-.qbs-row-input { width: 180px; flex: none; }
 
 .qbs-fieldnote { margin: 0; font-size: var(--text-base); color: var(--text-muted); }
 .qbs-actions { display: flex; gap: var(--padding-sm); align-items: center; flex-wrap: wrap; }
@@ -63,29 +62,112 @@
 
 .qbs-kv {
 	display: flex; justify-content: space-between; gap: 12px;
-	padding: 8px 0; font-size: var(--text-sm); border-bottom: 1px solid var(--border-color);
+	padding: 4px 0; font-size: var(--text-base);
 }
 .qbs-kv:last-child { border-bottom: 0; }
-.qbs-kv > span:first-child { color: var(--text-muted); font-weight: 600; }
-.qbs-kv > span:last-child { font-weight: 600; }
+.qbs-kv > span:first-child { color: var(--text-muted); font-weight: var(--font-weight-regular, 400); }
+.qbs-kv > span:last-child { font-weight: var(--font-weight-regular, 400); }
 
-.qbs-tax-row {
-	display: grid; grid-template-columns: 2fr 2fr 2fr 1fr; gap: 12px; align-items: end;
-	padding-top: 12px;
+/* The setting row: the label and the description on the left, the control on the right.
+   The component explorer has no such row. */
+.qbs-setting { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.qbs-setting-text b { font-size: var(--text-base); font-weight: 600; }
+.qbs-setting-text p { margin: 2px 0 0; font-size: var(--text-sm); color: var(--text-muted); }
+.qbs-setting-input { flex: none; min-width: 180px; max-width: 320px; width: 280px; display: flex; justify-content: flex-end; }
+.qbs-setting-input > div { width: 100%; }
+.qbs-setting-input > .es-tab-buttons { width: auto; }
+.qbs-reqd { color: var(--text-danger, var(--red-500)); }
+.qbs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 16px; }
+.qbs-sub { border-top: 1px solid var(--border-color); padding-top: 12px; display: flex; flex-direction: column; gap: 12px; }
+.qbs-sub-row { border-top: 1px solid var(--border-color); padding-top: 12px; }
+.qbs-more-toggle { margin-left: -8px; }
+.qbs-more { display: flex; flex-direction: column; gap: 12px; }
+
+/* The numbered checklist of the first step. The component explorer has no numbered list. */
+.qbs-check { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.qbs-check > li { border: 1px solid var(--border-color); border-radius: var(--radius-lg, 12px); overflow: hidden; }
+.qbs-check-link { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; color: inherit; text-decoration: none; }
+a.qbs-check-link:hover { background: var(--control-bg); text-decoration: none; }
+.qbs-check-num {
+	flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--control-bg);
+	display: grid; place-items: center; font-size: 11px; font-weight: 700;
 }
+.qbs-check-text { flex: 1; min-width: 0; font-size: var(--text-base); color: var(--text-color); }
+.qbs-check-text .icon { margin-left: 6px; color: var(--text-muted); vertical-align: -2px; }
+.qbs-check-sub { list-style: none; margin: 6px 0 0; padding: 0; }
+.qbs-check-sub li { font-size: var(--text-sm); color: var(--text-muted); padding-left: 14px; position: relative; }
+.qbs-check-sub li::before { content: "–"; position: absolute; left: 0; }
+.qbs-uri-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.qbs-uri { font-size: var(--text-sm); word-break: break-all; }
+
+.qbs-connected { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.qbs-connected:empty { display: none; }
+.qbs-connected-text { font-size: var(--text-base); }
+
+/* Taxes: the code, its template, and its state on one line. */
+.qbs-tax-row { display: grid; grid-template-columns: 1.2fr 2fr auto; gap: 12px; align-items: center; padding: 8px 0; }
 .qbs-tax-row + .qbs-tax-row { border-top: 1px solid var(--border-color); }
-.qbs-tax-name { display: flex; flex-direction: column; gap: 4px; align-self: center; }
-.qbs-tax-name .es-badge { align-self: flex-start; }
+.qbs-tax-name { font-weight: 600; font-size: var(--text-base); }
+.qbs-tax-selects { display: flex; flex-direction: column; gap: 8px; }
+.qbs-tax-badge { min-width: 80px; text-align: right; }
 
-.qbs-skeleton { display: flex; flex-direction: column; gap: 12px; padding: 32px 0; }
-
+/* Move data */
 .qbs-migrate { display: flex; flex-direction: column; gap: 20px; }
-.qbs-migrate-row { display: grid; grid-template-columns: 140px 1fr auto auto; gap: 12px; align-items: center; }
-.qbs-migrate-counts { font-size: var(--text-sm); }
+.qbs-checked { display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); }
+.qbs-ready-row { display: flex; align-items: center; gap: 10px; font-size: var(--text-base); }
+.qbs-ready-text { flex: 1; }
+.qbs-notes { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-sm); color: var(--text-muted); }
+.qbs-notes-card { display: flex; flex-direction: column; gap: 10px; max-width: 360px; }
+.qbs-note b { font-size: var(--text-sm); }
+.qbs-note p { margin: 2px 0 0; font-size: var(--text-sm); color: var(--text-muted); }
+.qbs-names { margin: 0; padding-left: 18px; max-height: 360px; overflow: auto; }
+.qbs-list-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: var(--text-base); }
+.qbs-list-label { flex: 1; }
+.qbs-list-row.is-waiting, .qbs-list-row.is-skipped { color: var(--text-muted); }
+.qbs-list-row.is-done .qbs-list-icon { --icon-stroke: var(--ink-green-7, var(--green-600)); }
+.qbs-list-row.is-failed .qbs-list-icon { --icon-stroke: var(--ink-red-7, var(--red-600)); }
+.qbs-list-row.is-running .qbs-list-icon .icon { animation: qbs-spin 1.2s linear infinite; }
+@keyframes qbs-spin { to { transform: rotate(360deg); } }
+.qbs-result-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.qbs-result-text { font-size: var(--text-base); }
+.qbs-check-results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: var(--text-sm); }
+.qbs-check-results li { display: flex; align-items: center; justify-content: flex-start; gap: 6px; text-align: left; }
+.qbs-check-results li > span { flex: 1; }
+.qbs-check-results .is-ok { --icon-stroke: var(--ink-green-7, var(--green-600)); }
+.qbs-check-results .is-bad { --icon-stroke: var(--ink-red-7, var(--red-600)); }
+.qbs-review-text { font-size: var(--text-base); }
+
+.qbs-go-live { display: flex; flex-direction: column; gap: 20px; }
+
+/* Summary: a tick, the headline, and the one action on a single row, then a card for each company. */
+.qbs-done { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 24px 0 8px; }
+.qbs-done-tick {
+	flex: none; width: 32px; height: 32px; border-radius: 50%;
+	display: inline-flex; align-items: center; justify-content: center;
+	background: var(--surface-green-2, var(--green-100)); --icon-stroke: var(--ink-green-7, var(--green-600));
+}
+.qbs-done-title { margin: 0; min-width: 0; font-size: 24px; font-weight: 700; }
+/* The list of companies: one row each, the name and one muted line, the state on the right. */
+.qbs-card-b.qbs-co-list { padding: 0 20px; gap: 0; }
+.qbs-co-row { display: flex; align-items: center; gap: 16px; padding: 14px 0; }
+.qbs-co-row + .qbs-co-row { border-top: 1px solid var(--border-color); }
+.qbs-co-text { flex: 1; min-width: 0; }
+.qbs-co-name { font-size: var(--text-md); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qbs-co-meta { margin-top: 2px; font-size: var(--text-sm); color: var(--text-muted); }
+.qbs-co-side { flex: none; display: flex; align-items: center; gap: 12px; }
+.qbs-co-review { font-size: var(--text-sm); }
+.qbs-info { display: inline-flex; margin-left: 6px; color: var(--text-muted); vertical-align: -1px; cursor: help; }
+.qbs-kv-value { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; text-align: right; }
 
 @media (max-width: 768px) {
-	.qbs-migrate-row { grid-template-columns: 1fr; }
+	/* Only the caption of the current step shows on a small screen. */
+	.qbs-steps li:not(:has(.active)) { visibility: hidden; }
+	.qbs-steps li:has(.active) { flex: 6 1 0; }
+	.qbs-co-row { flex-wrap: wrap; }
+	.qbs-wizard { padding: 0 16px; }
 	.qbs-tax-row { grid-template-columns: 1fr; }
-	.qbs-row { flex-direction: column; align-items: flex-start; }
+	.qbs-tax-badge { text-align: left; }
+	.qbs-setting { flex-direction: column; align-items: flex-start; gap: 8px; }
+	.qbs-setting-input { width: 100%; }
 	.qbs-step-btn { font-size: 11px; }
 }

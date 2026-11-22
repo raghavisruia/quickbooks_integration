@@ -40,7 +40,9 @@ def undeposited_account(ctx) -> str:
 	return name
 
 
-def invoice_account(refs: list[tuple[str, str, float]]) -> str | None:
+def invoice_account(
+	refs: list[tuple[str, str, float]], party_type: str | None = None, party: str | None = None
+) -> str | None:
 	"""The A/R or A/P account of the invoices that a payment pays. An invoice posts to the account of
 	its QBO reference (party_account.py), so its payment must use that account too. Invoices on two
 	accounts cannot share one payment (phase 10 review)."""
@@ -52,13 +54,14 @@ def invoice_account(refs: list[tuple[str, str, float]]) -> str | None:
 	}
 	if accounts:
 		# A journal that the payment pays has its own party account; it must be the same (round 3).
+		# The line of the payment party gives it, not the first party line (phase 10 follow-up 3).
+		line = {"party_type": party_type, "party": party} if party else {"party_type": ("is", "set")}
 		accounts |= {
-			frappe.db.get_value(
-				"Journal Entry Account", {"parent": name, "party_type": ("is", "set")}, "account"
-			)
+			frappe.db.get_value("Journal Entry Account", {"parent": name, **line}, "account")
 			for doctype, name, _amount in refs
 			if doctype == "Journal Entry"
 		}
+		accounts.discard(None)
 	if len(accounts) > 1:
 		raise ReviewNeeded(
 			UNSUPPORTED, _("The payment pays invoices on two A/R or A/P accounts, so post it by hand.")
@@ -81,7 +84,9 @@ def payment_entry(
 	from erpnext.accounts.party import get_party_account
 
 	bank = ledger_account(ctx, qbo_account_id) if qbo_account_id else undeposited_account(ctx)
-	party_account = invoice_account(refs) or get_party_account(party_type, party, ctx.company)
+	party_account = invoice_account(refs, party_type, party) or get_party_account(
+		party_type, party, ctx.company
+	)
 	currency, rate = currency_of(ctx, record)
 	if currency != ctx.currency:
 		raise ReviewNeeded(

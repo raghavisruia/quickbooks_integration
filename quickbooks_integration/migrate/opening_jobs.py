@@ -20,7 +20,13 @@ from quickbooks_integration.migrate.masters import OPEN_STATUSES
 
 
 def queue(
-	connection, method: str, holder: str, step: int = 0, part: int = 0, chain: str | None = None
+	connection,
+	method: str,
+	holder: str,
+	step: int = 0,
+	part: int = 0,
+	chain: str | None = None,
+	user: str | None = None,
 ) -> dict:
 	"""Queue one job of the chain. The first job takes the lock of the connection with a new chain
 	id. Each later job refreshes the lock only while it still holds the chain id (SPEC 9)."""
@@ -41,7 +47,7 @@ def queue(
 		step=step,
 		part=part,
 		chain=chain,
-		user=frappe.session.user,
+		user=user or frappe.session.user,
 	)
 	return {"queued": True}
 
@@ -84,7 +90,8 @@ def queue_opening(connection) -> dict:
 	r1 = latest_result(connection.name, "R1")
 	if not r1 or r1.get("result") != "PASS":
 		frappe.throw(
-			_("Check R1 has not passed, so migrate the masters first."), title=_("Masters Not Complete")
+			_("The customers, suppliers, and items are not all in ERPNext yet, so move them first."),
+			title=_("Records Not Moved"),
 		)
 	return queue(connection, "opening_job", "opening")
 
@@ -92,7 +99,7 @@ def queue_opening(connection) -> dict:
 def queue_reconciliation(connection) -> dict:
 	if not connection.migration_complete:
 		frappe.throw(
-			_("The opening balances are not migrated yet, so run that step first."),
+			_("The opening balances are not in ERPNext yet, so move them first."),
 			title=_("Migration Not Complete"),
 		)
 	return queue(connection, "reconcile_job", "reconcile")
@@ -120,10 +127,10 @@ def opening_job(
 			frappe.cache.set_value(key, data, expires_in_sec=6 * 3600)
 		_run, more = run_step(connection, data, STEP_NAMES[step], SLICE)
 		if more:
-			queue(connection, "opening_job", "opening", step, part + 1, chain)
+			queue(connection, "opening_job", "opening", step, part + 1, chain, user)
 			return
 		if step + 1 < len(STEP_NAMES):
-			queue(connection, "opening_job", "opening", step + 1, 0, chain)
+			queue(connection, "opening_job", "opening", step + 1, 0, chain, user)
 			return
 		frappe.cache.delete_value(key)
 		cursor = data.get("read_at")

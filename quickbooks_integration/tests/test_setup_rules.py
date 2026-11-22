@@ -140,7 +140,8 @@ class TestSetupRules(ReplayTestCase):
 		connection.reload()
 		self.assertEqual(connection.realm_id, "9800000000000027")
 		self.assertIn("9800000000000099", connection.mirror_values()["last_error"])
-		self.assertIn("/desk/quickbooks-setup?connection=", frappe.local.response.get("location"))
+		# Phase 11: the callback opens the setup page in the QuickBooks sidebar.
+		self.assertIn("/desk/quickbooks/quickbooks-setup?connection=", frappe.local.response.get("location"))
 		self.assertTrue(frappe.local.response.get("location").endswith("&step=connect"))
 
 	def test_p2_s09_legacy_fields_exist_only_on_six_entities_with_three_ids(self):

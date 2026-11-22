@@ -48,8 +48,8 @@ page_js = {
 		"public/js/quickbooks_setup/steps_setup.js",
 		"public/js/quickbooks_setup/steps_mapping.js",
 		"public/js/quickbooks_setup/steps_migrate.js",
-		"public/js/quickbooks_setup/steps_reconcile.js",
-		"public/js/quickbooks_setup/steps_final.js",
+		"public/js/quickbooks_setup/steps_go_live.js",
+		"public/js/quickbooks_setup/steps_summary.js",
 	]
 }
 

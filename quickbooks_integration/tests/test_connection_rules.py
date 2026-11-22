@@ -99,9 +99,9 @@ class TestConnectionRules(ReplayTestCase):
 		"""P2-S06: a loaded list with no tax codes completes the Mapping step. A list not loaded does not."""
 		connection = make_connection("9800000000000004")
 		connection.db_set({"company": COMPANY, "temporary_opening_account": self.account})
-		self.assertFalse(wizard.step_status(connection)["mapping"])
+		self.assertFalse(wizard.step_status(connection)["taxes"])
 		connection.db_set("tax_codes_loaded_on", frappe.utils.now_datetime())
-		self.assertTrue(wizard.step_status(connection)["mapping"])
+		self.assertTrue(wizard.step_status(connection)["taxes"])
 
 	def test_p2_s04_path_two_needs_the_profile_first(self):
 		"""P2-S04: path 2 refuses a company before the QuickBooks currency is known."""

@@ -14,6 +14,8 @@ from quickbooks_integration.api.transport import TransportError
 from quickbooks_integration.auth.base import get_provider
 
 STATE_CACHE_PREFIX = "qbo_oauth_state"
+# The setup page in the QuickBooks sidebar (Phase 11).
+SETUP_ROUTE = "/desk/quickbooks/quickbooks-setup"
 
 
 def start_connect(connection, return_to: str | None = None) -> str:
@@ -67,12 +69,17 @@ def callback(
 		connection.set_last_error(_("Intuit returned {0} instead of a code.").format(error or "no code"))
 	else:
 		connected = _finish_connect(connection, code, realmId)
+	if connected:
+		from quickbooks_integration.setup.wizard import queue_profile
+
+		# The profile read calls QuickBooks, so it runs in a short job, not in the redirect (P11-S03).
+		queue_profile(connection)
 	# A GET does not commit on its own. The tokens must survive this request.
 	frappe.local.flags.commit = True
 	frappe.local.response["type"] = "redirect"
 	frappe.local.response["location"] = (
-		# A failed attempt opens the Connect step, where the wizard shows the reason.
-		f"/desk/quickbooks-setup?connection={quote(connection.name)}" + ("" if connected else "&step=connect")
+		# Both answers open the Connect step: it shows "Connected" or the reason of the failure.
+		f"{SETUP_ROUTE}?connection={quote(connection.name)}&step=connect"
 		if entry.get("return_to") == "setup"
 		else f"/desk/quickbooks-connection/{quote(connection.name)}"
 	)

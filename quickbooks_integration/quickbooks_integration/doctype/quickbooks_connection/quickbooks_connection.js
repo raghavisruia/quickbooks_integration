@@ -22,7 +22,7 @@ frappe.ui.form.on("QuickBooks Connection", {
 	},
 
 	show_intro(frm) {
-		const route = frm.is_new() ? "/desk/quickbooks-setup" : `/desk/quickbooks-setup?connection=${encodeURIComponent(frm.doc.name)}`;
+		const route = frm.is_new() ? "/desk/quickbooks/quickbooks-setup" : `/desk/quickbooks/quickbooks-setup?connection=${encodeURIComponent(frm.doc.name)}`;
 		const wizard = `<a href="${route}">${__("QuickBooks Setup")}</a>`;
 		if (frm.is_new()) {
 			frm.set_intro(__("The guided setup at {0} walks through connect, company, dates, readiness, and mapping.", [wizard]), "blue");

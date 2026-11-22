@@ -19,7 +19,7 @@ NAME_FIELDS = {"Customer": "customer_name", "Supplier": "supplier_name", "Employ
 CHECK_FAILED = "check_failed"
 
 
-def readiness_job(connection_name: str) -> None:
+def readiness_job(connection_name: str, user: str | None = None) -> None:
 	"""Worker: read the QuickBooks lists, then store the report. A failure stores one item.
 
 	The reads can take minutes. MariaDB here refuses an update to a row that changed after the
@@ -35,6 +35,14 @@ def readiness_job(connection_name: str) -> None:
 	except Exception:
 		frappe.db.rollback()
 		record_failure(connection_name)
+	from quickbooks_integration.setup.migration import READINESS_FLAG, publish_progress
+
+	# The page reads the report only after it is committed (Phase 11).
+	def done():
+		frappe.cache.delete_value(READINESS_FLAG.format(connection_name))
+		publish_progress(connection_name, "migrate", user)
+
+	frappe.db.after_commit.add(done)
 
 
 def record_failure(connection_name: str) -> None:
@@ -64,9 +72,14 @@ def run_readiness_check(connection, client) -> list[dict]:
 	return store_report(connection, read_lists(client))
 
 
+CHECKED_KEY = "qbo_readiness_checked:{0}"
+
+
 def store_report(connection, data: dict) -> list[dict]:
 	items = build_readiness(connection, data)
 	connection.db_set({"readiness_report": json.dumps(items), "readiness_accepted": 0})
+	# The time of the check, for "Checked {time}" on the Move data step (Phase 11).
+	frappe.db.set_default(CHECKED_KEY.format(connection.name), str(frappe.utils.now_datetime()))
 	return items
 
 
