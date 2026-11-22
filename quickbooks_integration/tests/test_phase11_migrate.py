@@ -44,7 +44,7 @@ class TestPhase11Migrate(Phase11TestCase):
 		view = page.get_migrate_state(connection.name)
 		self.assertEqual(
 			view["failure"],
-			"Item: 11 of 12 are in ERPNext. Fix the failed records on the QuickBooks Sync page, then click Resume.",
+			"11 of 12 item records are in ERPNext. Fix the failed records on the QuickBooks Sync page, then click Resume.",
 		)
 		self.assertEqual(statuses(view)["masters"], "failed")
 		with mock.patch(

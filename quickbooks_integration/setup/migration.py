@@ -264,7 +264,10 @@ def counts_failure(r1: dict | None) -> str | None:
 
 	# Plain words, and what to do (final UX pass of phase 13).
 	parts = [
-		_("{0}: {1} of {2} are in ERPNext").format(type_label(row["entity"]), row["erpnext"], row["qbo"])
+		# "29 of 30 customer records are in ERPNext" (closing UX review of phase 13).
+		_("{0} of {1} {2} records are in ERPNext").format(
+			row["erpnext"], row["qbo"], type_label(row["entity"]).lower()
+		)
 		for row in rows[:5]
 	]
 	# The full check of the books is not on the screen yet at this point (round 4 of phase 13).

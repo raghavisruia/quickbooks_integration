@@ -61,7 +61,8 @@ class TestPhase10Install(ReplayTestCase):
 			self.assertTrue(frappe.db.exists("Custom HTML Block", "QuickBooks Guided Setup Alert"))
 			install.before_uninstall()
 			self.assertFalse(custom_fields_exist())
-			# Phase 13: the uninstall removes the alert block of the workspace.
+			# Phase 13: the uninstall removes the blocks of the workspace.
+			self.assertFalse(frappe.db.exists("Custom HTML Block", "QuickBooks Workspace Cards"))
 			self.assertFalse(frappe.db.exists("Custom HTML Block", "QuickBooks Guided Setup Alert"))
 			for role in ROLES:
 				self.assertFalse(frappe.db.exists("Role", role))

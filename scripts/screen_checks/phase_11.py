@@ -53,7 +53,7 @@ SAMPLE_STATES = (
 	),
 	(
 		"migrate-failed",
-		"w.paint_migrate({...%s, failure:'Customer: 29 of 30 are in ERPNext. Fix the failed records on the QuickBooks Sync page, then click Resume.'});"
+		"w.paint_migrate({...%s, failure:'29 of 30 customer records are in ERPNext. Fix the failed records on the QuickBooks Sync page, then click Resume.'});"
 		% (VIEW % (CHECKLIST % ("failed", "waiting"))),
 	),
 	(
@@ -72,6 +72,10 @@ SAMPLE_STATES = (
 		% (VIEW % (CHECKLIST % ("waiting", "waiting"))),
 	),
 	("connect-live-on", "$('.qbs-body input[data-fieldname=live_updates]').click();"),
+	(
+		"connect-error",
+		"w.state.connection = {...w.state.connection, status: 'Not Connected', last_error: 'QuickBooks returned access_denied instead of a code.'}; w.render();",
+	),
 	("summary-empty", "w.state.companies = []; w.cur = 'summary'; w.render();"),
 	("shell-loading", "w.render_loading();"),
 	("shell-error", "w.render_error();"),

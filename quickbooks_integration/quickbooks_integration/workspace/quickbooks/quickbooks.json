@@ -1,11 +1,15 @@
 {
  "charts": [],
- "content": "[{\"id\": \"qbo_guided_setup_alert\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"QuickBooks Guided Setup Alert\", \"col\": 12}}, {\"id\": \"card_sync\", \"type\": \"card\", \"data\": {\"card_name\": \"Sync\", \"col\": 4}}, {\"id\": \"card_reports\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"card_other\", \"type\": \"card\", \"data\": {\"card_name\": \"Other\", \"col\": 4}}]",
+ "content": "[{\"id\": \"qbo_guided_setup_alert\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"QuickBooks Guided Setup Alert\", \"col\": 12}}, {\"id\": \"qbo_workspace_cards\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"QuickBooks Workspace Cards\", \"col\": 12}}]",
  "creation": "2026-11-21 09:00:00.000000",
  "custom_blocks": [
   {
    "custom_block_name": "QuickBooks Guided Setup Alert",
    "label": "QuickBooks Guided Setup Alert"
+  },
+  {
+   "custom_block_name": "QuickBooks Workspace Cards",
+   "label": "QuickBooks Workspace Cards"
   }
  ],
  "docstatus": 0,
@@ -102,7 +106,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-11-22 15:00:00.000000",
+ "modified": "2026-11-22 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "QuickBooks Integration",
  "name": "QuickBooks",

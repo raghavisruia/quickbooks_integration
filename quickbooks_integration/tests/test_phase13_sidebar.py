@@ -82,9 +82,26 @@ class TestPhase13Sidebar(IntegrationTestCase):
 			(first["type"], first["data"]["custom_block_name"], first["data"]["col"]),
 			("custom_block", workspace.ALERT_BLOCK, 12),
 		)
-		self.assertEqual(
-			[c["data"]["card_name"] for c in json.loads(ws.content)[1:]], ["Sync", "Reports", "Other"]
-		)
+		# The boxed cards of W9 are the second block; this Frappe build draws link cards with no box.
+		second = json.loads(ws.content)[1]["data"]["custom_block_name"]
+		self.assertEqual(second, workspace.CARDS_BLOCK)
+		cards = frappe.get_doc("Custom HTML Block", workspace.CARDS_BLOCK)
+		for title in (
+			"Sync",
+			"Reports",
+			"Other",
+			"QuickBooks Sync",
+			"Review",
+			"Reconciliation",
+			"Field Maps",
+		):
+			self.assertIn(f">{title}<", cards.html)
+		self.assertIn("frappe.set_route", cards.script)
+		# Round 6: a doctype link carries its doctype, and the script removes it when the user cannot
+		# read it; each label goes through __().
+		self.assertIn('data-doctype="QuickBooks Settings"', cards.html)
+		self.assertIn("frappe.model.can_read(link.dataset.doctype)", cards.script)
+		self.assertIn("__(node.dataset.label)", cards.script)
 		block = frappe.get_doc("Custom HTML Block", workspace.ALERT_BLOCK)
 		self.assertIn("Set up QuickBooks Integration", block.html)
 		self.assertIn("Go to guided setup", block.html)
@@ -133,7 +150,9 @@ class TestPhase13Sidebar(IntegrationTestCase):
 					"child": child,
 				}
 			).db_insert()
-		frappe.db.delete("Custom HTML Block", {"name": workspace.ALERT_BLOCK})
+		frappe.db.delete(
+			"Custom HTML Block", {"name": ("in", [workspace.ALERT_BLOCK, workspace.CARDS_BLOCK])}
+		)
 		frappe.db.delete("Workspace Custom Block", {"parent": workspace.WORKSPACE})
 		tracking = json.dumps(
 			[{"id": "card_tracking", "type": "card", "data": {"card_name": "Tracking", "col": 4}}]
@@ -150,15 +169,44 @@ class TestPhase13Sidebar(IntegrationTestCase):
 		update_sidebar_and_workspace.execute()
 		self.assertEqual([(r.type, r.label) for r in sidebar_rows()], W9)
 		self.assertTrue(frappe.db.exists("Custom HTML Block", workspace.ALERT_BLOCK))
+		self.assertTrue(frappe.db.exists("Custom HTML Block", workspace.CARDS_BLOCK))
 		ws = frappe.get_doc("Workspace", workspace.WORKSPACE)
 		self.assertEqual(json.loads(ws.content)[0]["data"]["custom_block_name"], workspace.ALERT_BLOCK)
 		content = ws.content
 		update_sidebar_and_workspace.execute()
 		ws = frappe.get_doc("Workspace", workspace.WORKSPACE)
 		self.assertEqual(ws.content, content)
-		self.assertEqual(sum(1 for b in json.loads(ws.content) if b["type"] == "custom_block"), 1)
+		self.assertEqual(sum(1 for b in json.loads(ws.content) if b["type"] == "custom_block"), 2)
+		self.assertEqual(sum(1 for r in ws.custom_blocks if r.custom_block_name == workspace.CARDS_BLOCK), 1)
 		self.assertEqual(sum(1 for r in ws.custom_blocks if r.custom_block_name == workspace.ALERT_BLOCK), 1)
 		self.assertEqual([(r.type, r.label) for r in sidebar_rows()], W9)
+
+	def test_p13_s04_b_splice_puts_the_blocks_first_and_removes_the_old_cards(self):
+		"""P13-S04: content with the old link cards and the alert in the wrong place gets the alert first,
+		the cards block second, and no old cards; a second run changes nothing (round 6)."""
+		ws = frappe.get_doc("Workspace", workspace.WORKSPACE)
+		ws.set("custom_blocks", [])
+		other = {"id": "x_header", "type": "header", "data": {"text": "Notes", "col": 12}}
+		old = [
+			{"id": f"card_{n}", "type": "card", "data": {"card_name": n, "col": 4}}
+			for n in ("Sync", "Reports", "Other")
+		]
+		alert = {
+			"id": "a",
+			"type": "custom_block",
+			"data": {"custom_block_name": workspace.ALERT_BLOCK, "col": 6},
+		}
+		ws.content = json.dumps([*old, other, alert])
+		self.assertTrue(workspace.splice_alert(ws))
+		content = json.loads(ws.content)
+		names = [b["data"].get("custom_block_name") for b in content[:2]]
+		self.assertEqual(names, [workspace.ALERT_BLOCK, workspace.CARDS_BLOCK])
+		self.assertEqual(content[2:], [other])
+		self.assertEqual(
+			sorted(r.custom_block_name for r in ws.custom_blocks),
+			sorted([workspace.ALERT_BLOCK, workspace.CARDS_BLOCK]),
+		)
+		self.assertFalse(workspace.splice_alert(ws))
 
 	def test_p13_s05_the_docs_name_each_wizard_step_as_the_ui_does(self):
 		"""P13-S05: docs/setup-wizard.md has a heading for each step, with the caption that the page

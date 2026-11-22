@@ -126,6 +126,15 @@ def main() -> int:
 			]
 			assert state["labels"] == expected, state["labels"]
 			assert "Other" not in state["open"], state
+			cards = page.evaluate(
+				"""() => [...document.querySelectorAll('*')].filter((el) => el.shadowRoot).reduce((n, el) => n + el.shadowRoot.querySelectorAll('.qbo-card').length, 0)"""
+			)
+			assert cards == 3, f"the workspace has {cards} boxed cards, not 3"
+			links = page.evaluate(
+				"""() => [...document.querySelectorAll('*')].filter((el) => el.shadowRoot).reduce((n, el) => n + el.shadowRoot.querySelectorAll('a.qbo-link').length, 0)"""
+			)
+			# A QuickBooks Manager can read each linked doctype, so the script removes no link.
+			assert links == 6, f"the cards have {links} links, not 6"
 			alert_shown = alert_visible(page)
 			assert alert_shown, "the setup alert does not show"
 			shot("workspace-with-alert", 1000)

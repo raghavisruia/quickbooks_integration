@@ -1,6 +1,6 @@
 # Phase 13 report: sidebar, workspace, docs, and the final UX pass
 
-Result: **PASS**. The code review verdict is **Approve with follow-up** (round 5: 0 blockers, 3 issues; the limit of rounds has passed). All four sandbox regions had a token, so no scenario is blocked.
+Result: **PASS**. The code review verdict is **Approve with follow-up** (round 6, on the workspace cards: 0 blockers, 3 issues; the limit of rounds has passed). All four sandbox regions had a token, so no scenario is blocked.
 
 ## Follow-up items of phase 12
 
@@ -38,7 +38,7 @@ Result: **PASS**. The code review verdict is **Approve with follow-up** (round 5
 ```
 Phase gate for phase 13
 [PASS] 1 migrate
-[PASS] 2 tests: 498 tests, 0 failures, 0 errors
+[PASS] 2 tests: 499 tests, 0 failures, 0 errors
 [PASS] 2b TaxJar site tests: 3 tests, 0 failures, 0 errors
 [PASS] 3 scenario IDs: 191 IDs
 [PASS] 4 ruff
@@ -91,6 +91,14 @@ No review round read these changes (SPEC 12). The tests, the screen check, and t
 - `migrate/steps.py` imports `plain_failure` from `setup/failures.py`; `tax_failure` calls `jobs.last_failure`.
 - A failed counts check with no rows also says what to do.
 
+### Round 6: the workspace cards
+
+The closing UX review (below) found a wireframe blocker in the workspace, so the cards changed after round 5. A fresh reviewer read only that change.
+
+| Round | Result | Main findings and fixes |
+|---|---|---|
+| 6 | 0 blockers, 3 issues, 5 nits | The verdict stays **Approve with follow-up**. Issues: an Accounts Manager saw a QuickBooks Settings link that they cannot open (the script now removes a link to a doctype that the user cannot read); the labels were not translated (they now go through `__()`); no test of `splice_alert` with the old cards (now `test_p13_s04_b_…`). Fixed after the round, with nits 5 and 7. |
+
 ## Final UX pass
 
 A fresh UX subagent compared every screen of phases 11 to 13 with section W and the reference screenshots.
@@ -100,11 +108,37 @@ A fresh UX subagent compared every screen of phases 11 to 13 with section W and 
 | 1 | 2 blockers, 12 issues, 12 nits | B1: Move data showed an old failure ("NameError …", from a run of 21 Nov before a fix) next to "Books match". Now a failure from before the last chain start or the last finished check of the books does not show, and a fault in the code reads as one plain sentence. B2: the workspace cards have no box; see design choice 3. Issues fixed: the setup error state text; a gated step says why next to its button; the counts reason in plain words with the next step; the result explains the opening date; the editable Company step is captured; unfinished companies have an "In setup" badge; the API log list has no Add button. Left for the owner (below): the jargon of the Reconciliation report, the Review page, and the QuickBooks Settings form, which are screens of earlier phases outside the scope of section W. |
 | 2 | 0 blockers, 4 issues, 14 nits | Each screen of section W matches its wireframe and the reference look. Issues: the sample of the stopped migration had the old counts text (the sample now uses the real text); no capture of the error states of Map taxes and of the data check (now `state-taxes-error.png` and `state-migrate-check-failed.png`); no loading or error state of the document row (design choice 6). The nits are in the follow-up list. |
 
+### Closing UX review
+
+After the commit of phase 13, one more fresh UX subagent read all the screenshots of phases 11 to 13, section W, and the reference screenshots. It got the owner decisions, and no conclusion of the loop.
+
+| Result | Main findings and fixes |
+|---|---|
+| 1 blocker, 7 issues, 13 nits | B1: the workspace cards had no box and no ↗ arrows, and W9 shows both. A wireframe blocker needs a fix, so design choice 3 changes: a Custom HTML Block "QuickBooks Workspace Cards" draws the three boxed cards of W9 (`setup/workspace.py`), and the screen check asserts 3 cards and 6 links. I3: the counts reason now reads "29 of 30 customer records are in ERPNext". I5: the Connect step has an error capture (`state-connect-error.png`). The jargon of the Reconciliation report and the Review page (I1, I2, I7) stays owner question 3. I4 is follow-up 5. I6 follows the owner decision on the Companies card. The nits join follow-up 1. |
+
+## Loop rules: how the run followed them
+
+| Rule (plan, "Loop rules for phases 11 to 13", and SPEC 12.1) | What the run did |
+|---|---|
+| Before the loop: commit the rename; add Phases 11 to 13 and the loop rules to the SPEC; save section W; record the section 8 override | Commits `b657400` and `63cae11`; `docs/ux-wireframes.md`; SPEC section 8 "Override (22 Nov 2026)"; SPEC 12.1. |
+| Fix the follow-ups of the last report first | Each report starts with "Follow-up items of phase N-1". |
+| Scenario tests P<N>-Sxx and a screen check per phase | `test_phase11_*`, `test_phase12_*`, `test_phase13_sidebar.py`; `scripts/screen_checks/phase_11.py` to `phase_13.py`. The gate counts 191 scenario IDs. |
+| The gate passes with `--save` | `phase-11-gate.txt`, `phase-12-gate.txt`, `phase-13-gate.txt`: PASS. |
+| Rounds 1 and 2 read the whole phase; round 3 and later read only the last fix | Yes, in each phase. |
+| "Approve" is 0 blockers and 2 issues or fewer; after round 4 with 0 blockers, "Approve with follow-up"; a blocker always needs a fix and a new round | Round 4 of phases 11 and 13 had a blocker, so the rule asked for round 5. Round 5 had 0 blockers, so the verdict is "Approve with follow-up". Phase 12 ended at round 4. The rule sets no upper limit when a blocker comes late. |
+| A fresh UX subagent with the screenshots, section W, and the reference screenshots, with no conclusion of the loop | Yes, with one difference. The rule asks for a UX subagent in each round. Phase 13 ran 2 UX rounds and a closing UX review; phases 11 and 12 ran fewer UX rounds than code rounds. The final pass and the closing review read the screens of all three phases. |
+| Only the components of the component explorer, plus make_control, Dialog, DataTable, and confirm; minimal CSS with a comment that names the gap | Yes. The workspace cards are a Custom HTML Block with a short style, and the comment names the gap. |
+| Copy in ASD-STE100, with no forbidden word | The setup, sync, sidebar, and workspace screens pass. The earlier screens of owner question 3 still have some. |
+| No token or password in a file; the screen password on the command line only | Yes. |
+| Put back each mode or flag that a check changed | Each check prints its "restore" line. |
+| Commit on `develop` at a gate pass; never push | Yes. `develop` has no push. |
+| The owner walks through QBC-0007 by hand | This step is for the owner. The run cannot do it. |
+
 ## Design choices (rule 7)
 
 1. **The click rule of the sidebar script.** The only way to reach the pages of "Other" is a click that opens it, so that click lasts only until the user leaves those pages. A click that closes the group lasts.
 2. **The alert starts hidden.** A site with a finished setup never sees it flash, and a user who cannot open the setup page never sees it.
-3. **The workspace cards.** This Frappe build styles link cards with no box on purpose (`desktop.scss`: "Links are navigation, not content, so they get no box"). The app does not override the desk style. The reference screenshot comes from an older build.
+3. **The workspace cards.** This Frappe build styles link cards with no box on purpose (`desktop.scss`: "Links are navigation, not content, so they get no box"). W9 shows boxed cards, and the closing UX review rated the difference a blocker. So the app draws the cards of W9 in its own Custom HTML Block, and does not override the desk style.
 4. **The patch imports with force.** A standard file is imported only when it is newer than the copy on the site, so an old site would keep its old sidebar.
 5. **Old failures.** A failure from before the last chain start or the last finished check of the books is history, and the Move data step does not show it.
 6. **The document row has no loading or error state.** It is one small row in the sidebar; it shows when its status arrives, and it stays hidden when the status cannot be read, so a form never shows a broken row.
@@ -133,7 +167,7 @@ None in this phase.
 ## Owner questions
 
 1. **W1 wording** (from phase 11): "Usually the last day of your last closed year".
-2. **Workspace cards with no box** (design choice 3): keep the core look of this build, or add a box with app CSS.
+2. **Workspace cards** (design choice 3): the app now draws the boxed cards of W9 in its own block. The workspace editor cannot change them; the link cards of the record are not shown.
 3. **Jargon on screens of earlier phases** that the final UX pass found: the Reconciliation report (R1 to R6, PASS, QuickBooks entity names), the Review page (category names, field codes), and the QuickBooks Settings form ("Not Saved" on load, "API Log rows", "Call Budget"). These screens are outside section W.
 4. **A button to run the check of the books again** on the Move data step.
 5. **Mobile filters** behind one "Filters" button on the QuickBooks Sync page (a new component).
@@ -143,6 +177,8 @@ None in this phase.
 
 These are for the owner (SPEC 14.4), with the owner questions above.
 
-1. **UX (final pass 2, nits).** The status hover card on the sync page can reach the right edge; the "1 row selected" label of the table covers a cell; the failed hover card of the document row has no Activity log link; "3 to review" on the summary is not styled as a link; Save & continue stays active while a code is "To map" (the server refuses it with the name of the code); "Load again" stays active while the codes load; the start date has no suggested value when the company has no closed fiscal year; the result sentence of Move data is long; the stopped alert is the subtle red style; the workspace links have no ↗ arrow (with owner question 2); negative amounts show as "$ -108.88"; the stock lists under Other show IDs.
+1. **UX (final pass 2, nits).** The status hover card on the sync page can reach the right edge; the "1 row selected" label of the table covers a cell; the failed hover card of the document row has no Activity log link; "3 to review" on the summary is not styled as a link; Save & continue stays active while a code is "To map" (the server refuses it with the name of the code); "Load again" stays active while the codes load; the start date has no suggested value when the company has no closed fiscal year; the result sentence of Move data is long; the stopped alert is the subtle red style; negative amounts show as "$ -108.88"; the stock lists under Other show IDs.
 2. **Code (round 5, nits).** Some non-retryable QuickBooks messages of a write promise an action; an old row "QuickBooksAPIError: … will run again" shows that old text; more test cases for the job errors of a 429 and a non-retryable answer.
-3. **The QuickBooks section of the document form** stays at the top of the Details tab (folded). Moving it needs a change of the custom fields.
+3. **Code (round 6, nits).** The workspace record keeps link cards that no block shows; the alert link has the shell in its address and the card links do not; the type name in the counts text is lower case, which is wrong for German.
+4. **The closing UX review.** The setup steps have card titles in two weights; the skeleton of the setup shell has overlapping bars; two retry buttons show on the error states of Map taxes and the data check; company names on the summary are grey; each status of the sync page has an (i) icon; an Accounts Manager has no screen check (the script and the test cover the link filter).
+5. **The QuickBooks section of the document form** stays at the top of the Details tab (folded). Moving it needs a change of the custom fields.

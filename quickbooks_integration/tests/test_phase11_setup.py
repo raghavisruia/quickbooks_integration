@@ -270,7 +270,7 @@ class TestPhase11Setup(Phase11TestCase):
 		# Phase 13 (final UX pass): plain words and the next step.
 		self.assertEqual(
 			view["failure"],
-			"Customer: 29 of 30 are in ERPNext. Fix the failed records on the QuickBooks Sync page, then click Resume.",
+			"29 of 30 customer records are in ERPNext. Fix the failed records on the QuickBooks Sync page, then click Resume.",
 		)
 		self.assertIn(
 			'__("You can leave this page. The migration continues.")',
