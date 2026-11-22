@@ -28,7 +28,9 @@ def signature_of(body: bytes, token: str) -> str:
 
 
 def verified_connections(body: bytes, signature: str | None) -> dict:
-	"""realm ID to connection name, for the connections whose verifier token signed the body."""
+	"""realm ID to the names of the connections whose verifier token signed the body. A realm ID is
+	unique in one environment; the event ID is unique for the whole table, so one event is stored
+	once."""
 	if not signature:
 		return {}
 	verified = {}
@@ -39,7 +41,7 @@ def verified_connections(body: bytes, signature: str | None) -> dict:
 			"QuickBooks Connection", row.name, "webhook_verifier_token", raise_exception=False
 		)
 		if token and hmac.compare_digest(signature_of(body, token), signature):
-			verified[row.realm_id] = row.name
+			verified.setdefault(row.realm_id, []).append(row.name)
 	return verified
 
 
@@ -62,9 +64,9 @@ def receive() -> dict:
 	for event in events if isinstance(events, list) else [events]:
 		if not isinstance(event, dict):
 			continue
-		connection = connections.get(str(event.get("intuitaccountid")))
-		if connection and store_event(connection, event):
-			stored.add(connection)
+		for connection in connections.get(str(event.get("intuitaccountid"))) or []:
+			if store_event(connection, event):
+				stored.add(connection)
 	for connection in stored:
 		frappe.enqueue(
 			"quickbooks_migrate_sync.api.webhooks.process_events",
@@ -115,15 +117,59 @@ def event_time(value: str | None):
 
 
 def process_events(connection_name: str) -> None:
-	"""Job: apply the merge events, mark the others processed, and queue a poll (the signal)."""
+	"""Job: apply the merge events, mark the others processed, and queue a poll (the signal). It
+	reads again until no event waits: an event stored while the job runs gets no job of its own,
+	because the job id is taken (phase 10 review)."""
 	from quickbooks_migrate_sync.engine.poll import queue_poll
 
-	for event in frappe.get_all(
+	while events := frappe.get_all(
 		"QuickBooks Webhook Event",
 		filters={"connection": connection_name, "status": "Received"},
 		fields=["name", "entity", "operation", "qbo_id", "deleted_id"],
 		order_by="event_time asc",
+		limit=500,
 	):
+		process_some(connection_name, events)
+	queue_poll(connection_name)
+
+
+def sweep_events() -> None:
+	"""Scheduler (each 15 minutes): queue the job of each connection with an event that waits."""
+	for name in frappe.get_all(
+		"QuickBooks Webhook Event", filters={"status": "Received"}, pluck="connection", distinct=True
+	):
+		frappe.enqueue(
+			"quickbooks_migrate_sync.api.webhooks.process_events",
+			queue="short",
+			job_id=f"qbo-webhook::{name}",
+			deduplicate=True,
+			enqueue_after_commit=True,
+			connection_name=name,
+		)
+
+
+def cleanup_events() -> int:
+	"""Daily: delete the processed events older than the log retention days."""
+	from frappe.utils import add_days, cint, nowdate
+
+	from quickbooks_migrate_sync.quickbooks_migrate_sync.doctype.quickbooks_settings.quickbooks_settings import (
+		get_settings,
+	)
+
+	cutoff = add_days(nowdate(), -(cint(get_settings().log_retention_days) or 30))
+	names = frappe.get_all(
+		"QuickBooks Webhook Event",
+		filters={"status": ("!=", "Received"), "creation": ("<", cutoff)},
+		pluck="name",
+		limit=5000,
+	)
+	for name in names:
+		frappe.delete_doc("QuickBooks Webhook Event", name, ignore_permissions=True, force=True)
+	return len(names)
+
+
+def process_some(connection_name: str, events: list) -> None:
+	for event in events:
 		status, error = "Processed", None
 		if event.deleted_id:
 			frappe.db.savepoint("qbo_merge")
@@ -138,7 +184,6 @@ def process_events(connection_name: str) -> None:
 			event.name,
 			{"status": status, "error": error, "processed_at": now_datetime()},
 		)
-	queue_poll(connection_name)
 
 
 def entity_name(lower: str | None) -> str | None:

@@ -13,6 +13,7 @@ from frappe.utils import add_months, flt, get_first_day, get_last_day, getdate
 
 from quickbooks_migrate_sync.engine import record_map
 from quickbooks_migrate_sync.engine.review import send_to_review
+from quickbooks_migrate_sync.migrate.opening_base import log_fault
 
 ENTITY = "Budget"
 WARN = "Warn"
@@ -56,6 +57,8 @@ def run(ctx) -> list[str]:
 			try:
 				name = make(ctx, budget, account_id, class_id, months, years)
 			except Exception as e:
+				# A fault of the app, not of the record, keeps its traceback (phase 10 review).
+				log_fault(e)
 				frappe.db.rollback(save_point="qbo_budget")
 				to_review(ctx, key, budget, e)
 				continue

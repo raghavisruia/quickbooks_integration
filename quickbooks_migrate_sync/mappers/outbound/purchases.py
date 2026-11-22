@@ -26,6 +26,14 @@ def purchase_lines(ctx, doc) -> tuple[list[dict], dict]:
 				"The document has a discount, and the QuickBooks discount account is not known, so post it by hand."
 			),
 		)
+	if doc.get("is_return") and doc.get("is_paid"):
+		# The refund went to the bank in ERPNext; a QBO VendorCredit would be an open credit
+		# (phase 10 review).
+		raise OutboundReview(
+			UNSUPPORTED, _("The debit note is paid, so post the refund in QuickBooks by hand.")
+		)
+	if flt(doc.get("write_off_amount")) and not doc.get("is_paid"):
+		raise OutboundReview(UNSUPPORTED, _("The bill has a write-off, so post it in QuickBooks by hand."))
 	if any(row.get("included_in_print_rate") for row in doc.get("taxes") or []):
 		# The row amounts already hold the tax: it would go two times (round 3 of phase 7).
 		raise OutboundReview(

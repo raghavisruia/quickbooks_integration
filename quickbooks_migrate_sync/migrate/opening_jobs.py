@@ -78,7 +78,9 @@ def refresh_lock(connection_name: str, chain: str) -> bool:
 
 def queue_opening(connection) -> dict:
 	from quickbooks_migrate_sync.migrate.jobs import latest_result
+	from quickbooks_migrate_sync.migrate.steps import refuse_during_sync
 
+	refuse_during_sync(connection)
 	r1 = latest_result(connection.name, "R1")
 	if not r1 or r1.get("result") != "PASS":
 		frappe.throw(

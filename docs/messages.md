@@ -1,0 +1,143 @@
+# Messages
+
+This page lists the messages of QuickBooks Migrate Sync, with the cause and the fix of each. A message dialog shows the title in bold. The message text follows the title.
+
+In the message text, `{0}` and `{1}` stand for a value, for example a document name.
+
+## Error messages
+
+The app shows these messages when it refuses an action or stops a step. They are in the order of the title.
+
+| Message | Cause | Fix |
+| :- | :- | :- |
+| **Account Missing**: A QuickBooks line has no account. | A line of a QuickBooks transaction has no account. | Add the account to the line in QuickBooks Online. Then use **Try again** on the review item. |
+| **Another Currency**: The account {0} is in another currency, so post this item by hand. | **Post as Journal Entry** found an account in another currency than the company currency. | Post the Journal Entry by hand. Then use **Link to an existing document**. |
+| **Budget Not Supported**: The budget entry type {0} has no ERPNext form. Other forms: a line for a customer or a location, dates that are not whole fiscal years, or a class when the class target is not Cost Center. | An ERPNext Budget cannot hold this QuickBooks budget. The budget goes to review. | Make the Budget in ERPNext by hand. Then use **Ignore with a reason** on the review item. |
+| **Chart Missing**: Company {0} has no {1} root account, so create its chart of accounts first. | The ERPNext company has no root account of this type. | Make the chart of accounts of the company. Then click **Migrate masters** again. |
+| **Company Already Linked**: {0} is linked to connection {1}, so select another company or remove that link. | Another connection uses this company. One company has one connection. | Select another company, or remove the company from the other connection. |
+| **Company Exists**: A company {0} exists already, so select it on path 2 or enter another name. | The path **New company** found a company with the same name. | Select the path **Existing company** and that company, or enter another name. |
+| **Company Fixed**: The migration into {0} has started, so the company cannot change now. | The migration wrote documents into the company. | Keep the company. To use another company, make a new connection. |
+| **Company Missing**: The connection has no company yet, so finish the Company step first. | You loaded the tax codes before the Company step was complete. | Complete the Company step. Then load the tax codes. |
+| **Company Not Available**: No company {0} is available to you, so select another company for path 2. | The company does not exist, or you cannot read it. | Select another company, or ask for read access to it. |
+| **Company Permission Missing**: This step needs the {0} permission on Company, so ask a System Manager for that access. | Your role cannot read or create a Company. | Ask a System Manager for the permission. |
+| **Conflict**: A conflict needs Keep QuickBooks or Keep ERPNext, so select one of them. | You used another action on a Conflict item. | Use **Keep QuickBooks** or **Keep ERPNext**. |
+| **Country Missing**: The QuickBooks company has no country, so read the profile again. | The company profile has no country, so the app cannot make the company. | Click **Read again** in the Company step. |
+| **Currency Differs**: {0} uses {1} and QuickBooks uses {2}, so select a company with the same currency. | The ERPNext company and the QuickBooks company use different currencies. | Select a company with the QuickBooks currency in the Company step. |
+| **Currency Missing**: The QuickBooks row has no balance in {0}, so the app cannot post it. | An opening row in a second currency has no balance in that currency and no exchange rate. | Check the row and its exchange rate in QuickBooks Online. Then run the opening balances again, or post the balance by hand. |
+| **Cutover Date Missing**: The cutover date is empty, so select one. | The Dates and Mode step has no cutover date. | Select a cutover date. |
+| **Dates Fixed**: The migration has started from the opening date, so the dates cannot change now. | The migration wrote documents from the opening date. | Keep the dates. |
+| **Dependency Missing**: {0} {1} is not migrated yet, so this record waits for it. | The record needs a master or a document that is not in ERPNext yet. | Wait for the retry job. If the record stays Failed, find the missing record in the Sync Monitor and fix it first. |
+| **Difference in QuickBooks**: The difference is inside QuickBooks, so post it with a party or a stock document, then resolve this item. | **Post as Journal Entry** cannot post a difference that QuickBooks holds on a receivable or a stock account. | Post the amount with a party or a stock document. Then use **Ignore with a reason**. |
+| **Document Mapped**: {0} {1} is mapped to QuickBooks {2} {3} already, so select another document. | **Link to an existing document** found a document that another QuickBooks record holds. | Select another document. |
+| **Document Missing**: Select a document that exists. Other form: The payment applies to {0} {1}, which is not in ERPNext yet. | The linked document does not exist. Or a payment refers to a document that the app has not posted yet. | Select a document that exists. A waiting payment gets a retry after its document posts. |
+| **Duplicate Mapper**: Entity {0} is registered two times, so remove one registration. | An app or a code change registers one QuickBooks entity two times. | Give the message to the developer of the app. |
+| **Field Not Mappable**: {0} is a {1} or read-only field, so choose a field that a user can enter. | A QuickBooks Field Map row points to a field that cannot hold a value. | Select a field that a user can enter. |
+| **Field Set by QuickBooks**: {0} comes from QuickBooks, so load the tax codes again in QuickBooks Setup. | You changed a value of a QuickBooks Tax Map row that comes from QuickBooks. | Click **Reload tax codes** in the Mapping step. |
+| **Field Set by Setup**: {0} changes only through QuickBooks Setup, so use the matching step there. | You changed a connection field that a wizard step sets. | Use the matching step of QuickBooks Setup. |
+| **Field Type Differs**: {0} is a {1} field and the QuickBooks value is {2}, so choose a matching field. | The field type of the Field Map row does not match the ERPNext field. | Select an ERPNext field of a matching type. |
+| **Intuit App Keys Missing**: The connection has no client ID or client secret, so enter the Intuit app keys first. | Connect started without the keys. | Enter the client ID and the client secret in the Connect step. |
+| **Invalid Field Path**: A legacy custom field path looks like CustomField[DefinitionId=1], so correct the path. Other forms: a standard path looks like DocNumber or BillAddr.City, and a DefinitionId is 1, 2, or 3. | The QuickBooks field path of a Field Map row has a wrong form. | Correct the path. |
+| **Invalid Field Type**: A legacy custom field is always text, so set the field type to Text. | A Field Map row for a legacy custom field has another type. | Set the field type to Text. |
+| **Invalid History Start Date**: The history start date is after the cutover date, so move it to the cutover date or before. | The history start date is after the cutover date. | Move the history start date to the cutover date or before. |
+| **Invalid OAuth State**: The state value of this callback is unknown, so start the connection again from the form. | The Intuit callback is older than 10 minutes, was used already, or came to another user. | Click **Connect to QuickBooks** again. |
+| **Invalid Pairs**: The pairs must be a list of entity and QuickBooks ID, so select them again. | The selected match pairs have a wrong form. | Click **Find matches** and select the pairs again. |
+| **Invalid Path**: The company path must be New Company or Existing Company. | The Company step got another path value. | Select **New company** or **Existing company**. |
+| **Invalid Row**: Tax map row {0} belongs to another connection, so load the tax codes again. | The Mapping step sent a tax map row of another connection. | Click **Reload tax codes**. |
+| **Item Closed**: The review item {0} is closed already. | Another user or job closed the item. | Click **Refresh** on the review page. |
+| **Link Not Supported**: A QuickBooks {0} links to no posting, so make it by hand, then ignore this item. | You tried to link a budget, a recurring template, or an attachment. | Make the record by hand. Then use **Ignore with a reason**. |
+| **Link Not Supported**: An edit in review links to no document: try it again, or ignore it with a reason. | You tried to link an Edit Held item or an item of an opening document. Its old document stays, so a link would count the amount two times. | Use **Try again**, or **Ignore with a reason** after you change the document by hand. |
+| **Master Missing**: {0} {1} is not migrated, so run the masters step first. | An opening step needs a master that is not migrated. | Click **Migrate masters**. Then run the opening balances again. |
+| **Masters Not Complete**: Check R1 has not passed, so migrate the masters first. | The counts check R1 did not pass. | Read the R1 rows that differ, fix them, and click **Migrate masters** again. |
+| **Match Not Accepted**: Path 2 needs the match decision first, so find the matches and accept the pairs you want. | On the path **Existing company**, the masters run needs your match decision. | Click **Find matches**. Then accept the pairs, or click **Create all as new**. |
+| **Migration Not Complete**: The opening balances are not migrated yet, so run that step first. | The reconciliation started before the opening balances. | Click **Migrate opening balances**. |
+| **Migration Running**: The masters migration is running, so load the tax codes after it ends. Other forms: "A migration job is running, so wait for it to end." and "The masters migration is running already, so wait for it to end." | A migration job of the connection runs now. | Wait until the job ends. Then try again. |
+| **No Amounts**: The review item has no amounts, so it cannot post a Journal Entry. | The item has no amounts to post. | Use another action, for example **Link to an existing document**. |
+| **No Custom Fields**: QuickBooks has legacy custom fields only on {0}, so select one of them. | The Field Map row uses a legacy custom field on an entity that has none. | Select Invoice, SalesReceipt, Estimate, CreditMemo, RefundReceipt, or PurchaseOrder. |
+| **No Matches**: No match result exists yet, so find the matches first. | You accepted pairs before a match search. | Click **Find matches**. |
+| **Not a Conflict**: Only a Conflict item has this action. | You used **Keep QuickBooks** or **Keep ERPNext** on another item. | Use an action that the row shows. |
+| **Not A Secret**: {0} is not a secret field, so it cannot be read here. | Code asked to decrypt a field that is not a secret. | Give the message to the developer of the app. |
+| **Not a Transaction**: Only a transaction can be tried again. | You used **Try again** on a master, a budget, or a recurring template. | Use another action. |
+| **Not Balanced**: The amounts of the review item do not balance. | The debits and the credits of the item differ. | Post the item by hand. Then use **Link to an existing document**. |
+| **Not Held**: The record is not held as a conflict now. | The conflict is decided already. | Click **Refresh** on the review page. |
+| **One Conflict at a Time**: Decide each conflict on its own. | A bulk action included a Conflict item. | Decide each Conflict item on its own row. |
+| **Opening Account Missing**: The connection has no temporary opening account, so set it in the Mapping step. | The opening step started with no temporary opening account. | Set the temporary opening account in the Mapping step. |
+| **Opening Item**: An opening item cannot be tried again, so use Post as Journal Entry. | You used **Try again** on an item of the opening balances. | Use **Post as Journal Entry**. |
+| **Outbound Item**: An ERPNext document in review takes Try again or Ignore with a reason. | You used another action on an ERPNext document. | Use **Try again** or **Ignore with a reason**. |
+| **Pair Changed**: {0} {1} is no longer a pair, so find the matches again. | A record of the pair changed after the match search. | Click **Find matches** again. |
+| **Party Missing**: The Journal Entry {0} has no amount for {1}. | A payment applies to an opening Journal Entry with no open amount for the party. | Check the party lines of the Journal Entry. Post the payment by hand, then link it. |
+| **Profile Missing**: Read the QuickBooks company first, so the currency is known. Other forms: the company name is not known, or the region cannot be selected before the read. | The QuickBooks company profile is not read yet. | Click **Read QuickBooks company** in the Company step. |
+| **QuickBooks Error**: the message from QuickBooks. | QuickBooks refused the call of the step. | Read the message. Fix the cause in QuickBooks Online or in the step, then run the step again. |
+| **QuickBooks Not Reachable**: QuickBooks is not reachable, so check the network. | The site cannot reach QuickBooks Online. | Check the network of the server. Then try again. |
+| **Readiness Failed**: The readiness check failed, so run it again. | The last readiness check could not read QuickBooks. | See the Error Log. Then click **Run again**. |
+| **Readiness Not Run**: No readiness report exists yet, so run the readiness check first. | You saved the Readiness step before a check. | Click **Run readiness check**. |
+| **Reason Missing**: Enter a reason to ignore the item. | **Ignore with a reason** got no reason. | Enter a reason. |
+| **Reconnect Needed**: the message of the refusal. | QuickBooks refused the stored token. The connection status is now Reconnect Needed, and its jobs stop. | Click **Reconnect to QuickBooks** and give consent again. |
+| **Schedule Not Supported**: The schedule {0} every {1} of a {2} has no Auto Repeat form, so set it up by hand. Other forms: the template makes two documents, the mapper submits its document, or the schedule day has no Auto Repeat form. | An ERPNext Auto Repeat cannot hold the schedule of the QuickBooks recurring template. The template goes to review. | Set up the recurring document in ERPNext by hand. Then use **Ignore with a reason**. |
+| **Setup Not Complete**: The earlier steps are not complete, so finish the steps up to Mapping first. | The masters migration started before the steps up to Mapping were complete. | Complete each step up to Mapping. |
+| **Stock Item**: Opening stock posts with a Stock Reconciliation, so enter it there and link it. | **Post as Journal Entry** cannot post opening stock. | Make a Stock Reconciliation on the opening date. Then use **Link to an existing document**. |
+| **Sync Not Available**: The migration is not complete and reconciled, so the mode cannot change to {0} yet. | You selected a sync mode before the migration was complete and reconciled. | Complete the Migrate and Reconcile steps. |
+| **Sync Running**: A sync job of the connection runs now, so try again in a minute. Other form: A sync job of the connection held the lock, so try again later. | A poll or a push of the connection holds the sync lock. | Try again after one minute. |
+| **Sync Running**: The connection syncs now, so set the mode to Migrate before you run the migration again. | You started the masters or the opening migration while the mode is One-way Sync or Two-way Sync. | Set the mode to Migrate on the connection form. Then run the step again. |
+| **Template Missing**: Tax code {0} applies to {1}, so select a template for each side. | A tax code has the status Mapped with no template on one side. | Select a sales template and a purchase template, as the code needs. |
+| **Template Not Supported**: The app posts a {0} at once, and a template must stay a draft, so set it up by hand. | The recurring template is of a type that the app submits at once. The template goes to review. | Set up the recurring document by hand. Then use **Ignore with a reason**. |
+| **Unknown Action**: {0} is not a review action. | The review page sent an action name that the app does not know. | Reload the page and use an action button. |
+| **Too Many Rows**: Select up to 500 rows to try again. | The bulk retry of the Sync Monitor got more than 500 rows, or a value that is not a row name. | Select fewer rows, or filter the list, then click **Retry** again. |
+| **Unknown Auto Repeat**: {0} is not a recurring template of this connection, so select another one. | The Final Move step got an Auto Repeat of another connection. | Reload the page and select again. |
+| **Unknown Country**: No country has the code {0}, so select the company by hand. | ERPNext has no country for the QuickBooks country code. | Make or select the company by hand, and use the path **Existing company**. |
+| **Unknown Custom Field**: The last profile read found no custom field {0}, so use one of: {1}, or read the QuickBooks company again. | The Field Map row names a legacy custom field that QuickBooks does not have. | Use one of the listed names, or read the QuickBooks company again. |
+| **Unknown Dependency**: {0} depends on {1}, which no mapper registers, so correct the name. | A mapper names a dependency that does not exist. | Give the message to the developer of the app. |
+| **Unknown Entity**: {0} is not a QuickBooks entity that the app syncs, so select another entity. | The Field Map row has an entity that the app does not sync. | Select an entity that the app syncs. |
+| **Unknown Field**: {0} has no field {1}, so choose a field that exists on it. | The Field Map row names a field that the document type does not have. | Select a field that exists. |
+| **Warehouse Missing**: The company has no warehouse, so set the default warehouse in the Mapping step. | The opening stock needs a warehouse, and the company has none. | Make a warehouse, and set it as the default warehouse in the Mapping step. |
+| **Wrong Company**: {0} {1} is not a ledger of company {2}, so select one of that company. Other form: {0} {1} does not belong to company {2}. | An account, a warehouse, or a template belongs to another company, or is a group. | Select a record of the connection company that is not a group. |
+| **Wrong Document**: Select a submitted document of the company {0}. | The linked document is a draft, is cancelled, or belongs to another company. | Select a submitted document of the connection company. |
+| **Wrong Document Type**: A QuickBooks {0} links to a {1}, a Journal Entry, or a Payment Entry. Other form: {0} maps to {1}, so select that document type. | The link or the Field Map row uses a document type that does not match the QuickBooks entity. | Select the document type that the message names. |
+| **Wrong Region**: The QuickBooks country gives the region {0}, so select {0} or Generic. | The region module does not match the QuickBooks country. | Select the region that the message names, or Generic. |
+
+## Review summaries
+
+A review item has a one-sentence summary. These are the main summaries. See [the review page](review.md) for each category.
+
+| Message | Cause | Fix |
+| :- | :- | :- |
+| **Tax Not Mapped**: The QuickBooks tax code {0} has no mapping, so map it in the Mapping step. | The record uses a tax code with no mapping. | Map the tax code in the Mapping step. Then use **Try again**. |
+| **Tax Not Mapped**: The QuickBooks tax rate {0} has no account in the mapped tax codes. | A tax rate of the record has no account in the templates. | Add a row with the account of the rate to the template. Then use **Try again**. |
+| **Tax Not Mapped**: The tax {0} has no QuickBooks tax code, so map it in the Mapping step. | An ERPNext tax has no QuickBooks tax code. | Map the tax code. Then use **Try again**. |
+| **Total Mismatch**: The ERPNext total {0} differs from the QuickBooks total {1}. | The totals of the document differ, for example by a rounding. | Post the document by hand with the QuickBooks total, and link it. |
+| **Total Mismatch**: {0} QuickBooks has {1} more on {2} than its report rows. | QuickBooks holds a difference on an account in its own data. | Post the amount with a party or a stock document. Then use **Ignore with a reason**. |
+| **Edit Held**: QuickBooks changed this record, so check the change with {0} {1}. | The edit rule holds each edit. | Use **Try again** to apply the edit, or **Ignore with a reason** to keep the document. |
+| **Edit Held**: {0} {1} has payments, so apply the QuickBooks change by hand. | The invoice has payments, so the app does not cancel it. | Apply the change by hand. Then use **Ignore with a reason**. |
+| **Edit Held**: Other documents link to {0} {1}, so cancel them first, then try again. | ERPNext refuses the cancel, because other documents link to the document. | Cancel the linked documents. Then use **Try again**. |
+| **Closed Period**: The date {0} is in a closed ERPNext period, so the document cannot post. | The record is dated in a closed ERPNext period. | Open the period and use **Try again**, or post a correction by hand and ignore the item. |
+| **Closed Period**: The document is dated on or before the QuickBooks book close date {0}, so QuickBooks refuses it. | The ERPNext document is dated in a closed QuickBooks period. | Post a correction in an open QuickBooks period. Then use **Ignore with a reason**. |
+| **Missing Mapping**: {0} {1} is not in QuickBooks yet, so the payment waits for it. | The payment refers to a document that is not in QuickBooks. | Send the referenced document first. Then use **Try again**. |
+| **Missing Mapping**: {0} {1} is kept out of QuickBooks, so the document cannot go. | The document needs a master that you ignored. | Post the document in QuickBooks by hand. Then use **Ignore with a reason**. |
+| **Region Limit**: QuickBooks keeps {0} for US companies only, so post it by hand. | An InventoryAdjustment came from a company outside the US. | Post the stock change by hand. Then link it or ignore the item. |
+| **Unsupported Structure**: A bundle line has no matching Product Bundle in ERPNext. | The bundle of the line has no Product Bundle. | Make the Product Bundle. Then use **Try again**. |
+| **Unsupported Structure**: A line has a negative quantity, which an ERPNext invoice cannot hold. | The invoice has a line with a negative quantity. | Post the invoice by hand, and link it. |
+| **Unsupported Structure**: A discount line needs discount accounting, so turn it on in Selling Settings and try again. | Discount accounting is off. | Turn on discount accounting in Selling Settings. Then use **Try again**. |
+| **Unsupported Structure**: The {0} {1} uses {2} in ERPNext, but the QuickBooks document uses {3}. | The party currency differs from the document currency. | Post the document by hand, and link it. |
+| **Unsupported Structure**: QuickBooks has a {0} of {1} that no API record carries, so post it in ERPNext by hand. | The QuickBooks ledger has an entry with no API record. | Use **Post as Journal Entry**, or post it by hand and link it. |
+| **Unsupported Structure**: QuickBooks merged {0} {1} into {2}. Merge {3} into {4} in ERPNext. | Two QuickBooks records were merged. | Merge the two ERPNext records by hand. Then use **Ignore with a reason**. |
+| **Unsupported Structure**: QuickBooks has a customer, vendor, or employee with this name, so change one of the names. | QuickBooks refused the name with error 6240. | Change one of the names. Then use **Try again**. |
+| **Unsupported Structure**: Row {0} has a batch or a serial number, which QuickBooks does not keep. | The ERPNext document has a batch or a serial number. | Post the document in QuickBooks by hand. Then use **Ignore with a reason**. |
+| **Conflict**: {0} {1} changed in QuickBooks and in ERPNext. Hold for manual review: The two versions wait for a decision. | The record changed in both systems, and the rule holds it. | Use **Keep QuickBooks** or **Keep ERPNext**. |
+
+## Status messages
+
+These messages show on the connection form, on the Sync Monitor, or in the Connect step.
+
+| Message | Cause | Fix |
+| :- | :- | :- |
+| **Connection Test Failed**: QuickBooks refused the keys, so check the client ID and secret. | The client ID or the client secret is wrong for the environment. | Correct the keys. |
+| **Connection Test Failed**: QuickBooks refused the stored token, so use Connect to QuickBooks again. | The refresh token is expired or revoked. | Click **Connect to QuickBooks**. |
+| The connection has no token yet, so use Connect to QuickBooks first. | The test ran before the consent. | Click **Connect to QuickBooks**. |
+| **No Poll**: The connection is not in a sync mode. | **Sync Now** ran in the mode Migrate. | Set a sync mode on the connection form. |
+| **No Poll**: The connection is paused. | **Sync Now** ran on a paused connection. | Click **QuickBooks** > **Resume**. |
+| The monthly call budget is used up, so polling stops until next month or a larger budget. | The metered calls of this month reached the Monthly Call Budget. | Wait for the next month, or set a larger **Monthly Call Budget** on the tab **Sync Rules**. |
+| 90% of the monthly call budget is used, so the poll interval doubles. | The metered calls reached 90% of the budget. | Set a larger budget, or accept the slower poll. |
+| The last poll is more than 30 days old, so the poll read the changes with queries. | The change feed keeps 30 days only. | No action. Check the result in the Sync Monitor. |
+| The last poll stopped: {0} | The last poll failed with this error. | Fix the cause. Then click **Sync Now**. |
+| **Revoke Not Confirmed**: Intuit did not confirm the revoke, so remove the app under Apps in QuickBooks if it is still listed. | The disconnect removed the tokens, but Intuit did not confirm the revoke. | Remove the app in QuickBooks Online under Apps. |
+| Two-way sync was off when the document was to go to QuickBooks. | The mode changed from Two-way Sync before the document went. | No action. Move back to Two-way Sync only for documents made after that time. |
+| The document was made before two-way sync was enabled. | Only documents made after **Two-way Sync Enabled On** go to QuickBooks. | Post the document in QuickBooks by hand if you need it there. |

@@ -91,6 +91,12 @@ def journal(
 
 
 def journal_entry(ctx, record: dict):
+	if flt((record.get("TxnTaxDetail") or {}).get("TotalTax")) or any(
+		flt((line.get("JournalEntryLineDetail") or {}).get("TaxAmount")) for line in record.get("Line") or []
+	):
+		# A journal with tax (GB, CA, AU) posts its tax on the tax account of the code, which the
+		# journal lines do not carry (phase 10 review).
+		raise ReviewNeeded(UNSUPPORTED, _("The journal has tax lines, so post it by hand."))
 	rows = []
 	for qbo_line in record.get("Line") or []:
 		detail = qbo_line.get("JournalEntryLineDetail")
@@ -204,26 +210,34 @@ def internal_transfer(ctx, record: dict, from_ref, to_ref):
 		if (frappe.get_cached_value("Account", account, "account_currency") or ctx.currency) != ctx.currency:
 			raise ReviewNeeded(
 				UNSUPPORTED,
-				_("A transfer with the account {0} in another currency needs phase 8.").format(account),
+				_(
+					"The transfer uses the account {0} in a second currency, which the app does not post, so post it by hand."
+				).format(account),
 			)
+	from quickbooks_migrate_sync.engine.field_map import inbound_values
+
+	# The inbound rows of the Field Map apply here too (D38, phase 10 review).
 	doc = frappe.get_doc(
-		{
-			"doctype": "Payment Entry",
-			"payment_type": "Internal Transfer",
-			"company": ctx.company,
-			"posting_date": record["TxnDate"],
-			"paid_from": paid_from,
-			"paid_to": paid_to,
-			"paid_amount": amount,
-			"received_amount": amount,
-			"source_exchange_rate": 1,
-			"target_exchange_rate": 1,
-			"reference_no": record.get("DocNumber") or record["Id"],
-			"reference_date": record["TxnDate"],
-			"cost_center": default_cost_center(ctx),
-			**dimensions(ctx, record),
-			**qbo_fields(ctx, record),
-		}
+		inbound_values(
+			"Payment Entry",
+			{
+				"doctype": "Payment Entry",
+				"payment_type": "Internal Transfer",
+				"company": ctx.company,
+				"posting_date": record["TxnDate"],
+				"paid_from": paid_from,
+				"paid_to": paid_to,
+				"paid_amount": amount,
+				"received_amount": amount,
+				"source_exchange_rate": 1,
+				"target_exchange_rate": 1,
+				"reference_no": record.get("DocNumber") or record["Id"],
+				"reference_date": record["TxnDate"],
+				"cost_center": default_cost_center(ctx),
+				**dimensions(ctx, record),
+				**qbo_fields(ctx, record),
+			},
+		)
 	)
 	check_closed_period(doc)
 	mark_inbound(doc)

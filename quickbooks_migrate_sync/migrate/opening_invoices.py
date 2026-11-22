@@ -17,7 +17,7 @@ from frappe.utils import flt
 from quickbooks_migrate_sync.engine import record_map
 from quickbooks_migrate_sync.engine.mapper import mark_inbound
 from quickbooks_migrate_sync.engine.review import send_to_review
-from quickbooks_migrate_sync.migrate.opening_base import amounts, money, party_of, review_detail
+from quickbooks_migrate_sync.migrate.opening_base import amounts, log_fault, money, party_of, review_detail
 
 KINDS = {
 	# kind: (aging key, aging type, QBO entity, doctype, party entity, party type, party field, account field)
@@ -99,6 +99,8 @@ def post_all(ctx, kind: str, max_records: int | None = None) -> list[str]:
 			)
 			made.append(name)
 		except Exception as e:
+			# A fault of the app, not of the record, keeps its traceback (phase 10 review).
+			log_fault(e)
 			frappe.db.rollback(save_point="qbo_opening_invoice")
 			reason = f"{type(e).__name__}: {frappe.utils.strip_html(str(e))}"[:300]
 			# The amount in review is in the home currency, with a debit as a positive value.

@@ -6,7 +6,7 @@ from frappe.tests import IntegrationTestCase
 from frappe.utils import today
 
 from quickbooks_migrate_sync.api.transport import set_transport
-from quickbooks_migrate_sync.tests.replay import ReplayTransport, load_fixture
+from quickbooks_migrate_sync.tests.replay import ReplayTransport, load_fixture, recorded_rows
 
 REGIONS = ("GB", "CA", "AU")
 # The seeded invoices of tests/seed_regions.py: net 100 and the tax of the code.
@@ -66,8 +66,7 @@ class TestRegions(IntegrationTestCase):
 			history = load_fixture(region, "history")["interactions"]
 			invoices = [
 				r
-				for i in history
-				for r in ((i["response"].get("body") or {}).get("QueryResponse") or {}).get("Invoice") or []
+				for r in recorded_rows(history, "Invoice")
 				if (r.get("PrivateNote") or "") in ("QMS-TEST-R1", "QMS-TEST-R2")
 			]
 			self.assertEqual(len(invoices), 2, region)
@@ -337,12 +336,7 @@ class TestRegions(IntegrationTestCase):
 		)
 		au_documents = frappe.db.count("Sales Invoice", {"company": au.company})
 		history = load_fixture("GB", "history")["interactions"]
-		record = next(
-			r
-			for i in history
-			for r in ((i["response"].get("body") or {}).get("QueryResponse") or {}).get("Invoice") or []
-			if r.get("PrivateNote") == "QMS-TEST-R1"
-		)
+		record = next(r for r in recorded_rows(history, "Invoice") if r.get("PrivateNote") == "QMS-TEST-R1")
 		changed = {
 			**record,
 			"SyncToken": str(int(record["SyncToken"]) + 1),

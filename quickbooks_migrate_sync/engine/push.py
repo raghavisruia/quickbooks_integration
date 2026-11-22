@@ -76,6 +76,10 @@ def push_locked(row_name: str, operation: str, has_lock: bool, counted: bool = F
 	if not row.pending_operation:
 		# Nothing waits: an earlier job sent it, or a rule ended it (round 3 of phase 7).
 		return row.status
+	if row.status == "Conflict":
+		# A held conflict waits for the user's decision; "Keep ERPNext" sets Queued first, so a push
+		# here would open a second item for the same record (phase 10 review).
+		return row.status
 	if not frappe.db.exists(row.document_type, row.document_name):
 		row.db_set(
 			{
@@ -261,45 +265,5 @@ def store(doc, row, entity: str, record: dict) -> None:
 		)
 
 
-def ignored(doc) -> bool:
-	"""The user kept the document out of QBO ("Ignore with a reason"); a system exclusion, such as
-	two-way sync off, does not stop a document that needs it (phase 7 follow-up 4)."""
-	return bool(
-		frappe.db.exists(
-			"QuickBooks Review Item",
-			{
-				"document_type": doc.doctype,
-				"document_name": doc.name,
-				"status": "Ignored",
-				"direction": "Outbound",
-			},
-		)
-	)
-
-
-def push_master(connection, doctype: str, name: str) -> str | None:
-	"""A transaction needs a party or an item that QBO does not have yet: send it first (P7-S16).
-	An error stays on the master's own row too, then goes up to the transaction (rounds 2 and 3).
-	A master that the user kept out of QBO stops the transaction."""
-	from quickbooks_migrate_sync.mappers.outbound.refs import MISSING_MAPPING
-
-	doc = frappe.get_doc(doctype, name)
-	row = row_of(connection.name, doc)
-	if row and row.status == EXCLUDED and ignored(doc):
-		raise OutboundReview(
-			MISSING_MAPPING,
-			_("{0} {1} is kept out of QuickBooks, so the document cannot go.").format(_(doctype), name),
-		)
-	row = set_status(connection, doc, row, QUEUED, None)
-	row.db_set("pending_operation", "create")
-	try:
-		return send(connection, doc, row)["Id"]
-	except OutboundReview as e:
-		open_review(connection, doc, row, e.category, e.summary, e.detail)
-		raise
-	except QuickBooksAPIError as e:
-		api_failure(connection, doc, row, e)
-		raise
-	except Exception as e:
-		fail(doc, row, str(e) or type(e).__name__, retryable=False)
-		raise
+# Split out to keep each file under 300 lines (SPEC 4.3.16, phase 10).
+from quickbooks_migrate_sync.engine.push_master import ignored, push_master

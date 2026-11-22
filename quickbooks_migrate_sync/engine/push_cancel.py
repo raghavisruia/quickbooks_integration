@@ -30,7 +30,17 @@ def cancel(connection, doc, row) -> str:
 
 	client = client_of(connection)
 	entity = row.qbo_entity
-	current = client.get(entity, row.qbo_id, reference=doc)[entity]
+	from quickbooks_migrate_sync.api.errors import KIND_NOT_FOUND, QuickBooksAPIError
+
+	try:
+		current = client.get(entity, row.qbo_id, reference=doc)[entity]
+	except QuickBooksAPIError as e:
+		if e.info.kind != KIND_NOT_FOUND:
+			raise
+		# QBO has no record any more: the cancel is done (phase 10 review).
+		row.db_set({"pending_operation": None, "pending_fields": None})
+		set_status(connection, doc, row, EXCLUDED, _("Deleted in QuickBooks."))
+		return EXCLUDED
 	stub = {"Id": row.qbo_id, "SyncToken": current["SyncToken"]}
 	if entity in VOID_PARAMS:
 		record = client.write(entity, {**stub, "sparse": True}, params=VOID_PARAMS[entity], reference=doc)[

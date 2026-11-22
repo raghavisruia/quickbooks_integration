@@ -23,6 +23,9 @@ def sales_payload(ctx, doc, date_field: str = "posting_date") -> dict:
 				"The document has a discount, and the QuickBooks discount account is not known, so post it by hand."
 			),
 		)
+	if flt(doc.get("write_off_amount")) and not doc.get("is_pos"):
+		# ERPNext closes the invoice with the write-off; QBO would keep the balance open (phase 10).
+		raise OutboundReview(UNSUPPORTED, _("The invoice has a write-off, so post it in QuickBooks by hand."))
 	base = base_fields(ctx, doc, date_field)
 	customer = ctx.ref("Customer", doc.get("customer") or doc.get("party_name"))
 	tax, code = tax_override(ctx, doc, "Sales")

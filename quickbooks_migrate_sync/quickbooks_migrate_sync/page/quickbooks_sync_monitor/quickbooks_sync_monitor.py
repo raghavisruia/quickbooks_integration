@@ -7,6 +7,7 @@ retry needs write on the connection.
 import json
 
 import frappe
+from frappe import _
 
 from quickbooks_migrate_sync.engine import monitor
 
@@ -58,6 +59,9 @@ def retry_rows(connection: str, names: str | list) -> dict:
 	"""The bulk retry runs as a job: each row calls QBO, and a web request must stay short."""
 	frappe.has_permission("QuickBooks Connection", "write", connection, throw=True)
 	rows = json.loads(names) if isinstance(names, str) else names
+	# Only names of rows, and one page at most (phase 10 review).
+	if not isinstance(rows, list) or len(rows) > 500 or not all(isinstance(n, str) for n in rows):
+		frappe.throw(_("Select up to 500 rows to try again."), title=_("Too Many Rows"))
 	frappe.enqueue(
 		"quickbooks_migrate_sync.engine.monitor.retry",
 		queue="long",

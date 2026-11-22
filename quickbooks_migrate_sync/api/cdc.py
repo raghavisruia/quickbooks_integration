@@ -37,8 +37,19 @@ def read_changes(client, entities: list[str], since: str) -> tuple[dict, str]:
 			more, more_count = rows_of(client.cdc([entity], entity_since), [entity])
 			changes.setdefault(entity, []).extend(more.get(entity) or [])
 			after = newest(more.get(entity))
-			# 1,000 changes with one time cannot move the time on; a later poll reads them again.
-			if more_count < CDC_MAX_OBJECTS or not after or aware(after) <= aware(entity_since):
+			if more_count >= CDC_MAX_OBJECTS and (not after or aware(after) <= aware(entity_since)):
+				# 1,000 changes with one time cannot move the time on, and the cursor moves past
+				# them: a query reads every record of the entity changed since then (phase 10).
+				# The query is inclusive: the rows at that time past the first 1,000 are the ones to
+				# read (round 3). A query gives no deletes, so a CDC read after that time adds them.
+				queried, _now = read_by_query(client, [entity], entity_since, inclusive=True)
+				changes[entity].extend(queried.get(entity) or [])
+				later_rows, _count = rows_of(client.cdc([entity], one_second_after(entity_since)), [entity])
+				changes[entity].extend(
+					r for r in later_rows.get(entity) or [] if r.get("status") == "Deleted"
+				)
+				break
+			if more_count < CDC_MAX_OBJECTS:
 				break
 			entity_since = after
 	return dedupe(changes), server_time
@@ -74,20 +85,28 @@ def later(current: str | None, value: str | None) -> str | None:
 	return value if not current or aware(value) > aware(current) else current
 
 
-def read_by_query(client, entities: list[str], since: str) -> tuple[dict, str]:
+def one_second_after(value: str) -> str:
+	from datetime import timedelta
+
+	return (aware(value) + timedelta(seconds=1)).isoformat()
+
+
+def read_by_query(client, entities: list[str], since: str, inclusive: bool = False) -> tuple[dict, str]:
 	"""The fallback for a cursor older than the CDC look-back: one query for each entity. `since`
 	is a QBO time with its offset. A list entity needs `Active IN (true, false)`, or the query
 	leaves out the records that QBO deactivated (SPEC 5.2); a transaction refuses that filter."""
 	from quickbooks_migrate_sync.engine.registry import registry
 
+	# The next cursor is the time before the queries, so a change during them is read again
+	# (phase 10 review).
+	now = now_datetime().replace(tzinfo=zoneinfo.ZoneInfo(get_system_timezone()), microsecond=0)
 	changes = {}
 	for entity in entities:
-		where = f"MetaData.LastUpdatedTime > '{since}'"
+		where = f"MetaData.LastUpdatedTime {'>=' if inclusive else '>'} '{since}'"
 		if registry.get(entity).kind == "master":
 			where = f"Active IN (true, false) and {where}"
 		changes[entity] = query_where(client, entity, where)
-	# The next cursor: now, with the offset of the system time zone, as the CDC server time has.
-	now = now_datetime().replace(tzinfo=zoneinfo.ZoneInfo(get_system_timezone()), microsecond=0)
+	# The cursor has the offset of the system time zone, as the CDC server time has.
 	return changes, now.isoformat()
 
 

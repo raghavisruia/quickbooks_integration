@@ -111,14 +111,17 @@ class QuickBooksClient:
 		reference=None,
 		raw_body: bytes | None = None,
 		content_type: str | None = None,
+		idempotent: bool = True,
 	) -> dict:
 		"""`raw_body` and `content_type`: a multipart upload (api/attachments.py), with a request id."""
 		url = f"{self.base_url}/v3/company/{self.connection.realm_id}/{path}"
 		params = {**(params or {}), "minorversion": MINOR_VERSION}
 		body = raw_body if raw_body is not None else json.dumps(payload) if payload is not None else None
 		is_write = method.upper() != "GET"
-		if is_write:
+		if is_write and idempotent:
 			params["requestid"] = request_id or make_request_id(self.connection.name, method, path, body)
+		# A batch read is a POST, not a write: a fixed request id would let QBO answer a second run
+		# with the first, old answer (phase 10 review round 1), so it sends none.
 		refreshed = waited = False
 		token = self.ensure_access_token()
 		while True:

@@ -31,7 +31,8 @@ class TestSyncReview(SyncTestCase):
 
 		_edited, old = self.posted_edit()
 		with mock.patch(
-			"quickbooks_migrate_sync.engine.inbound.cancel_documents",
+			# The delete lives in engine/inbound_delete.py since the split of phase 10.
+			"quickbooks_migrate_sync.engine.inbound_delete.cancel_documents",
 			side_effect=frappe.ValidationError("negative stock"),
 		):
 			self.assertEqual(inbound.delete(self.ctx, "Invoice", "166"), "Failed")

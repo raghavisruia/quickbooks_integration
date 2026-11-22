@@ -133,7 +133,13 @@ def cleanup_old_logs() -> int:
 	days = cint(get_settings().log_retention_days) or 30
 	cutoff = add_days(nowdate(), -days)
 	table = frappe.qb.DocType("QuickBooks API Log")
-	count = frappe.qb.from_(table).select(Count("*")).where(table.creation < cutoff).run()[0][0]
-	if count:
-		frappe.qb.from_(table).delete().where(table.creation < cutoff).run()
-	return cint(count)
+	# In parts, so one large delete does not lock the table (phase 10 review).
+	total = 0
+	while True:
+		names = frappe.get_all(
+			"QuickBooks API Log", filters={"creation": ("<", cutoff)}, pluck="name", limit=5000
+		)
+		if not names:
+			return total
+		frappe.qb.from_(table).delete().where(table.name.isin(names)).run()
+		total += len(names)

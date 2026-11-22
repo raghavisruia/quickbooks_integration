@@ -167,6 +167,11 @@ class TestHeldConflict(OutboundTestCase):
 			"QMS-TEST-Conflict QuickBooks",
 		)
 		self.assertEqual(frappe.db.get_value("QuickBooks Record Map", row.name, "status"), "Synced")
+		# Phase 7 follow-up 9 (closed in phase 10): the change that waited does not go out later.
+		self.assertEqual(
+			frappe.db.get_value("QuickBooks Record Map", row.name, ["pending_operation", "pending_fields"]),
+			(None, None),
+		)
 
 	def test_erpnext_wins_survives_a_poll_before_the_push(self):
 		_name, _items, row = self.conflict("ERPNext wins")

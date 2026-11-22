@@ -2,1801 +2,1717 @@
  "scenario": "history",
  "region": "AU",
  "synthetic": false,
- "recorded_on": "2026-11-21 15:45:18",
+ "recorded_on": "2026-11-21 16:39:06",
  "interactions": [
   {
    "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
+    "method": "POST",
+    "path": "v3/company/9341458750020793/batch",
     "query": {
-     "query": "select * from Estimate where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
      "minorversion": "75"
     },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b024923-1ccb819d33f5e1b04235e30a"
-    },
+    "body_hash": "07e5d17142e36b78ea8efd08632824001f1a3f5f82cc10712df74807efcc24c6",
     "body": {
-     "QueryResponse": {},
-     "time": "2026-11-21T17:45:07.330-08:00"
+     "BatchItemRequest": [
+      {
+       "bId": "0",
+       "Query": "select * from Estimate where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "1",
+       "Query": "select * from PurchaseOrder where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "2",
+       "Query": "select * from Bill where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "3",
+       "Query": "select * from VendorCredit where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "4",
+       "Query": "select * from Purchase where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "5",
+       "Query": "select * from Invoice where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "6",
+       "Query": "select * from SalesReceipt where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "7",
+       "Query": "select * from CreditMemo where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "8",
+       "Query": "select * from RefundReceipt where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "9",
+       "Query": "select * from JournalEntry where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "10",
+       "Query": "select * from Payment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "11",
+       "Query": "select * from BillPayment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "12",
+       "Query": "select * from Transfer where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "13",
+       "Query": "select * from CreditCardPayment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      },
+      {
+       "bId": "14",
+       "Query": "select * from Deposit where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000"
+      }
+     ]
     }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
-    "query": {
-     "query": "select * from PurchaseOrder where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
    },
    "response": {
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b024923-2f11e65a7825b6bb389eda03"
+     "intuit_tid": "1-6b0255c5-7583395a77d4c1852909d6a4"
     },
     "body": {
-     "QueryResponse": {},
-     "time": "2026-11-21T17:45:07.768-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
-    "query": {
-     "query": "select * from Bill where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b024924-1d5b62b425e12d6c636fdaf1"
-    },
-    "body": {
-     "QueryResponse": {},
-     "time": "2026-11-21T17:45:08.207-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
-    "query": {
-     "query": "select * from VendorCredit where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b024924-174925cb572ced360db60968"
-    },
-    "body": {
-     "QueryResponse": {},
-     "time": "2026-11-21T17:45:08.722-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
-    "query": {
-     "query": "select * from Purchase where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b024925-435d63127c135a027e08d066"
-    },
-    "body": {
-     "QueryResponse": {
-      "Purchase": [
-       {
-        "AccountRef": {
-         "value": "13",
-         "name": "Cash and cash equivalents"
-        },
-        "PaymentType": "Check",
-        "EntityRef": {
-         "value": "29",
-         "name": "Cass Hayden",
-         "type": "Vendor"
-        },
-        "RemitToAddr": {
-         "Id": "24",
-         "Line1": "84 Richmond St",
-         "City": "Melbourne",
-         "CountrySubDivisionCode": "VIC",
-         "PostalCode": "3001",
-         "Lat": "-37.818196",
-         "Long": "144.992737"
-        },
-        "TotalAmt": 825.0,
-        "PrintStatus": "NotSet",
-        "GlobalTaxCalculation": "TaxExcluded",
-        "PurchaseEx": {
-         "any": [
-          {
-           "name": "{http://schema.intuit.com/finance/v3}NameValue",
-           "declaredType": "com.intuit.schema.finance.v3.NameValue",
-           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-           "value": {
-            "Name": "TxnType",
-            "Value": "3"
-           },
-           "nil": false,
-           "globalScope": true,
-           "typeSubstituted": false
-          }
-         ]
-        },
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "81",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-04-17T06:40:49-07:00",
-         "LastUpdatedTime": "2026-04-17T06:40:49-07:00"
-        },
-        "DocNumber": "2044",
-        "TxnDate": "2026-11-20",
-        "CurrencyRef": {
-         "value": "AUD",
-         "name": "Australian Dollar"
-        },
-        "ExchangeRate": 1,
-        "Line": [
+     "BatchItemResponse": [
+      {
+       "QueryResponse": {},
+       "bId": "0"
+      },
+      {
+       "QueryResponse": {},
+       "bId": "1"
+      },
+      {
+       "QueryResponse": {},
+       "bId": "2"
+      },
+      {
+       "QueryResponse": {},
+       "bId": "3"
+      },
+      {
+       "QueryResponse": {
+        "Purchase": [
          {
-          "Id": "1",
-          "Description": "Insurance - General Liability",
-          "Amount": 750.0,
-          "DetailType": "AccountBasedExpenseLineDetail",
-          "AccountBasedExpenseLineDetail": {
-           "AccountRef": {
-            "value": "27",
-            "name": "Insurance - General"
-           },
-           "BillableStatus": "NotBillable",
-           "TaxCodeRef": {
-            "value": "2"
-           }
+          "AccountRef": {
+           "value": "13",
+           "name": "Cash and cash equivalents"
           },
-          "CustomExtensions": []
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 75.0,
-         "TaxLine": [
-          {
-           "Amount": 75.0,
-           "DetailType": "TaxLineDetail",
-           "TaxLineDetail": {
-            "TaxRateRef": {
-             "value": "1"
+          "PaymentType": "Check",
+          "EntityRef": {
+           "value": "29",
+           "name": "Cass Hayden",
+           "type": "Vendor"
+          },
+          "RemitToAddr": {
+           "Id": "24",
+           "Line1": "84 Richmond St",
+           "City": "Melbourne",
+           "CountrySubDivisionCode": "VIC",
+           "PostalCode": "3001",
+           "Lat": "-37.818196",
+           "Long": "144.992737"
+          },
+          "TotalAmt": 825.0,
+          "PrintStatus": "NotSet",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "PurchaseEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "TxnType",
+              "Value": "3"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          },
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "81",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-04-17T06:40:49-07:00",
+           "LastUpdatedTime": "2026-04-17T06:40:49-07:00"
+          },
+          "DocNumber": "2044",
+          "TxnDate": "2026-11-20",
+          "CurrencyRef": {
+           "value": "AUD",
+           "name": "Australian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "1",
+            "Description": "Insurance - General Liability",
+            "Amount": 750.0,
+            "DetailType": "AccountBasedExpenseLineDetail",
+            "AccountBasedExpenseLineDetail": {
+             "AccountRef": {
+              "value": "27",
+              "name": "Insurance - General"
+             },
+             "BillableStatus": "NotBillable",
+             "TaxCodeRef": {
+              "value": "2"
+             }
             },
-            "PercentBased": true,
-            "TaxPercent": 10,
-            "NetAmountTaxable": 750.0
+            "CustomExtensions": []
            }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 75.0,
+           "TaxLine": [
+            {
+             "Amount": 75.0,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "1"
+              },
+              "PercentBased": true,
+              "TaxPercent": 10,
+              "NetAmountTaxable": 750.0
+             }
+            }
+           ]
           }
-         ]
-        }
-       },
-       {
-        "AccountRef": {
-         "value": "13",
-         "name": "Cash and cash equivalents"
-        },
-        "PaymentType": "Check",
-        "EntityRef": {
-         "value": "25",
-         "name": "Bank of AnyCity",
-         "type": "Vendor"
-        },
-        "RemitToAddr": {
-         "Id": "20",
-         "Line1": "PO Box 984",
-         "City": "Sydney",
-         "CountrySubDivisionCode": "NSW",
-         "PostalCode": "2001",
-         "Lat": "-33.8851687",
-         "Long": "151.2086352"
-        },
-        "TotalAmt": 471.76,
-        "PrintStatus": "NotSet",
-        "GlobalTaxCalculation": "TaxExcluded",
-        "PurchaseEx": {
-         "any": [
-          {
-           "name": "{http://schema.intuit.com/finance/v3}NameValue",
-           "declaredType": "com.intuit.schema.finance.v3.NameValue",
-           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-           "value": {
-            "Name": "TxnType",
-            "Value": "3"
-           },
-           "nil": false,
-           "globalScope": true,
-           "typeSubstituted": false
-          }
-         ]
-        },
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "80",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-04-17T06:40:29-07:00",
-         "LastUpdatedTime": "2026-04-17T06:40:29-07:00"
-        },
-        "DocNumber": "2043",
-        "TxnDate": "2026-11-15",
-        "CurrencyRef": {
-         "value": "AUD",
-         "name": "Australian Dollar"
-        },
-        "ExchangeRate": 1,
-        "Line": [
-         {
-          "Id": "1",
-          "Description": "interest exp on loan",
-          "Amount": 95.0,
-          "DetailType": "AccountBasedExpenseLineDetail",
-          "AccountBasedExpenseLineDetail": {
-           "AccountRef": {
-            "value": "30",
-            "name": "Interest expense"
-           },
-           "BillableStatus": "NotBillable",
-           "TaxCodeRef": {
-            "value": "NON"
-           }
-          },
-          "CustomExtensions": []
          },
          {
-          "Id": "2",
-          "Description": "principal",
-          "Amount": 376.76,
-          "DetailType": "AccountBasedExpenseLineDetail",
-          "AccountBasedExpenseLineDetail": {
-           "AccountRef": {
-            "value": "79",
-            "name": "Note Payable"
-           },
-           "BillableStatus": "NotBillable",
-           "TaxCodeRef": {
-            "value": "NON"
-           }
+          "AccountRef": {
+           "value": "13",
+           "name": "Cash and cash equivalents"
           },
-          "CustomExtensions": []
-         }
-        ]
-       },
-       {
-        "AccountRef": {
-         "value": "13",
-         "name": "Cash and cash equivalents"
-        },
-        "PaymentType": "Check",
-        "EntityRef": {
-         "value": "43",
-         "name": "Garcia's Event Space",
-         "type": "Vendor"
-        },
-        "TotalAmt": 1100.0,
-        "PrintStatus": "NotSet",
-        "GlobalTaxCalculation": "TaxExcluded",
-        "PurchaseEx": {
-         "any": [
-          {
-           "name": "{http://schema.intuit.com/finance/v3}NameValue",
-           "declaredType": "com.intuit.schema.finance.v3.NameValue",
-           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-           "value": {
-            "Name": "TxnType",
-            "Value": "3"
+          "PaymentType": "Check",
+          "EntityRef": {
+           "value": "25",
+           "name": "Bank of AnyCity",
+           "type": "Vendor"
+          },
+          "RemitToAddr": {
+           "Id": "20",
+           "Line1": "PO Box 984",
+           "City": "Sydney",
+           "CountrySubDivisionCode": "NSW",
+           "PostalCode": "2001",
+           "Lat": "-33.8851687",
+           "Long": "151.2086352"
+          },
+          "TotalAmt": 471.76,
+          "PrintStatus": "NotSet",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "PurchaseEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "TxnType",
+              "Value": "3"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          },
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "80",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-04-17T06:40:29-07:00",
+           "LastUpdatedTime": "2026-04-17T06:40:29-07:00"
+          },
+          "DocNumber": "2043",
+          "TxnDate": "2026-11-15",
+          "CurrencyRef": {
+           "value": "AUD",
+           "name": "Australian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "1",
+            "Description": "interest exp on loan",
+            "Amount": 95.0,
+            "DetailType": "AccountBasedExpenseLineDetail",
+            "AccountBasedExpenseLineDetail": {
+             "AccountRef": {
+              "value": "30",
+              "name": "Interest expense"
+             },
+             "BillableStatus": "NotBillable",
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
            },
-           "nil": false,
-           "globalScope": true,
-           "typeSubstituted": false
-          }
-         ]
-        },
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "78",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-04-17T06:40:05-07:00",
-         "LastUpdatedTime": "2026-04-17T21:35:54-07:00"
-        },
-        "DocNumber": "2042",
-        "TxnDate": "2026-11-13",
-        "CurrencyRef": {
-         "value": "AUD",
-         "name": "Australian Dollar"
-        },
-        "ExchangeRate": 1,
-        "LinkedTxn": [
+           {
+            "Id": "2",
+            "Description": "principal",
+            "Amount": 376.76,
+            "DetailType": "AccountBasedExpenseLineDetail",
+            "AccountBasedExpenseLineDetail": {
+             "AccountRef": {
+              "value": "79",
+              "name": "Note Payable"
+             },
+             "BillableStatus": "NotBillable",
+             "TaxCodeRef": {
+              "value": "NON"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ]
+         },
          {
-          "TxnId": "79",
-          "TxnType": "ReimburseCharge"
-         }
-        ],
-        "Line": [
-         {
-          "Id": "1",
-          "Description": "Venue Rental",
-          "Amount": 1000.0,
+          "AccountRef": {
+           "value": "13",
+           "name": "Cash and cash equivalents"
+          },
+          "PaymentType": "Check",
+          "EntityRef": {
+           "value": "43",
+           "name": "Garcia's Event Space",
+           "type": "Vendor"
+          },
+          "TotalAmt": 1100.0,
+          "PrintStatus": "NotSet",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "PurchaseEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "TxnType",
+              "Value": "3"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          },
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "78",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-04-17T06:40:05-07:00",
+           "LastUpdatedTime": "2026-04-17T21:35:54-07:00"
+          },
+          "DocNumber": "2042",
+          "TxnDate": "2026-11-13",
+          "CurrencyRef": {
+           "value": "AUD",
+           "name": "Australian Dollar"
+          },
+          "ExchangeRate": 1,
           "LinkedTxn": [
            {
             "TxnId": "79",
             "TxnType": "ReimburseCharge"
            }
           ],
-          "DetailType": "ItemBasedExpenseLineDetail",
-          "ItemBasedExpenseLineDetail": {
-           "CustomerRef": {
-            "value": "5",
-            "name": "Cathy Quon"
-           },
-           "BillableStatus": "HasBeenBilled",
-           "ItemRef": {
-            "value": "16",
-            "name": "Venue Rental"
-           },
-           "UnitPrice": 1000,
-           "Qty": 1,
-           "TaxCodeRef": {
-            "value": "2"
-           }
-          },
-          "CustomExtensions": []
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 100.0,
-         "TaxLine": [
-          {
-           "Amount": 100.0,
-           "DetailType": "TaxLineDetail",
-           "TaxLineDetail": {
-            "TaxRateRef": {
-             "value": "1"
+          "Line": [
+           {
+            "Id": "1",
+            "Description": "Venue Rental",
+            "Amount": 1000.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "79",
+              "TxnType": "ReimburseCharge"
+             }
+            ],
+            "DetailType": "ItemBasedExpenseLineDetail",
+            "ItemBasedExpenseLineDetail": {
+             "CustomerRef": {
+              "value": "5",
+              "name": "Cathy Quon"
+             },
+             "BillableStatus": "HasBeenBilled",
+             "ItemRef": {
+              "value": "16",
+              "name": "Venue Rental"
+             },
+             "UnitPrice": 1000,
+             "Qty": 1,
+             "TaxCodeRef": {
+              "value": "2"
+             }
             },
-            "PercentBased": true,
-            "TaxPercent": 10,
-            "NetAmountTaxable": 1000.0
+            "CustomExtensions": []
            }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 100.0,
+           "TaxLine": [
+            {
+             "Amount": 100.0,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "1"
+              },
+              "PercentBased": true,
+              "TaxPercent": 10,
+              "NetAmountTaxable": 1000.0
+             }
+            }
+           ]
           }
-         ]
-        }
-       },
-       {
-        "AccountRef": {
-         "value": "13",
-         "name": "Cash and cash equivalents"
-        },
-        "PaymentType": "Check",
-        "EntityRef": {
-         "value": "35",
-         "name": "Jacque Hudspeth",
-         "type": "Vendor"
-        },
-        "RemitToAddr": {
-         "Id": "29",
-         "Line1": "PO BOX 2003",
-         "City": "Melbourne, VIC 3000",
-         "CountrySubDivisionCode": "VIC",
-         "PostalCode": "3000",
-         "Lat": "-37.8182146",
-         "Long": "144.9672068"
-        },
-        "TotalAmt": 4125.0,
-        "PrintStatus": "NotSet",
-        "GlobalTaxCalculation": "TaxExcluded",
-        "PurchaseEx": {
-         "any": [
-          {
-           "name": "{http://schema.intuit.com/finance/v3}NameValue",
-           "declaredType": "com.intuit.schema.finance.v3.NameValue",
-           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-           "value": {
-            "Name": "TxnType",
-            "Value": "3"
-           },
-           "nil": false,
-           "globalScope": true,
-           "typeSubstituted": false
-          }
-         ]
-        },
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "76",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-04-17T06:37:08-07:00",
-         "LastUpdatedTime": "2026-04-17T21:35:54-07:00"
-        },
-        "DocNumber": "2041",
-        "TxnDate": "2026-11-13",
-        "CurrencyRef": {
-         "value": "AUD",
-         "name": "Australian Dollar"
-        },
-        "ExchangeRate": 1,
-        "LinkedTxn": [
+         },
          {
-          "TxnId": "77",
-          "TxnType": "ReimburseCharge"
-         }
-        ],
-        "Line": [
-         {
-          "Id": "1",
-          "Description": "Catering -- food & beverage",
-          "Amount": 3750.0,
+          "AccountRef": {
+           "value": "13",
+           "name": "Cash and cash equivalents"
+          },
+          "PaymentType": "Check",
+          "EntityRef": {
+           "value": "35",
+           "name": "Jacque Hudspeth",
+           "type": "Vendor"
+          },
+          "RemitToAddr": {
+           "Id": "29",
+           "Line1": "PO BOX 2003",
+           "City": "Melbourne, VIC 3000",
+           "CountrySubDivisionCode": "VIC",
+           "PostalCode": "3000",
+           "Lat": "-37.8182146",
+           "Long": "144.9672068"
+          },
+          "TotalAmt": 4125.0,
+          "PrintStatus": "NotSet",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "PurchaseEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "TxnType",
+              "Value": "3"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          },
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "76",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-04-17T06:37:08-07:00",
+           "LastUpdatedTime": "2026-04-17T21:35:54-07:00"
+          },
+          "DocNumber": "2041",
+          "TxnDate": "2026-11-13",
+          "CurrencyRef": {
+           "value": "AUD",
+           "name": "Australian Dollar"
+          },
+          "ExchangeRate": 1,
           "LinkedTxn": [
            {
             "TxnId": "77",
             "TxnType": "ReimburseCharge"
            }
           ],
-          "DetailType": "ItemBasedExpenseLineDetail",
-          "ItemBasedExpenseLineDetail": {
-           "CustomerRef": {
-            "value": "5",
-            "name": "Cathy Quon"
-           },
-           "BillableStatus": "HasBeenBilled",
-           "ItemRef": {
-            "value": "3",
-            "name": "Catering"
-           },
-           "UnitPrice": 3750,
-           "Qty": 1,
-           "TaxCodeRef": {
-            "value": "2"
-           }
-          },
-          "CustomExtensions": []
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 375.0,
-         "TaxLine": [
-          {
-           "Amount": 375.0,
-           "DetailType": "TaxLineDetail",
-           "TaxLineDetail": {
-            "TaxRateRef": {
-             "value": "1"
+          "Line": [
+           {
+            "Id": "1",
+            "Description": "Catering -- food & beverage",
+            "Amount": 3750.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "77",
+              "TxnType": "ReimburseCharge"
+             }
+            ],
+            "DetailType": "ItemBasedExpenseLineDetail",
+            "ItemBasedExpenseLineDetail": {
+             "CustomerRef": {
+              "value": "5",
+              "name": "Cathy Quon"
+             },
+             "BillableStatus": "HasBeenBilled",
+             "ItemRef": {
+              "value": "3",
+              "name": "Catering"
+             },
+             "UnitPrice": 3750,
+             "Qty": 1,
+             "TaxCodeRef": {
+              "value": "2"
+             }
             },
-            "PercentBased": true,
-            "TaxPercent": 10,
-            "NetAmountTaxable": 3750.0
+            "CustomExtensions": []
            }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 375.0,
+           "TaxLine": [
+            {
+             "Amount": 375.0,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "1"
+              },
+              "PercentBased": true,
+              "TaxPercent": 10,
+              "NetAmountTaxable": 3750.0
+             }
+            }
+           ]
           }
-         ]
-        }
-       },
-       {
-        "AccountRef": {
-         "value": "13",
-         "name": "Cash and cash equivalents"
-        },
-        "PaymentType": "Check",
-        "EntityRef": {
-         "value": "31",
-         "name": "City Water Co",
-         "type": "Vendor"
-        },
-        "TotalAmt": 89.97,
-        "PrintStatus": "NotSet",
-        "GlobalTaxCalculation": "TaxExcluded",
-        "PurchaseEx": {
-         "any": [
-          {
-           "name": "{http://schema.intuit.com/finance/v3}NameValue",
-           "declaredType": "com.intuit.schema.finance.v3.NameValue",
-           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-           "value": {
-            "Name": "TxnType",
-            "Value": "3"
-           },
-           "nil": false,
-           "globalScope": true,
-           "typeSubstituted": false
-          }
-         ]
-        },
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "75",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-04-17T06:36:12-07:00",
-         "LastUpdatedTime": "2026-04-17T06:36:12-07:00"
-        },
-        "DocNumber": "2040",
-        "TxnDate": "2026-11-10",
-        "CurrencyRef": {
-         "value": "AUD",
-         "name": "Australian Dollar"
-        },
-        "ExchangeRate": 1,
-        "Line": [
-         {
-          "Id": "1",
-          "Description": "monthly water",
-          "Amount": 81.79,
-          "DetailType": "AccountBasedExpenseLineDetail",
-          "AccountBasedExpenseLineDetail": {
-           "AccountRef": {
-            "value": "84",
-            "name": "Utilities - Water"
-           },
-           "BillableStatus": "NotBillable",
-           "TaxCodeRef": {
-            "value": "2"
-           }
-          },
-          "CustomExtensions": []
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 8.18,
-         "TaxLine": [
-          {
-           "Amount": 8.18,
-           "DetailType": "TaxLineDetail",
-           "TaxLineDetail": {
-            "TaxRateRef": {
-             "value": "1"
-            },
-            "PercentBased": true,
-            "TaxPercent": 10,
-            "NetAmountTaxable": 81.79
-           }
-          }
-         ]
-        }
-       },
-       {
-        "AccountRef": {
-         "value": "13",
-         "name": "Cash and cash equivalents"
-        },
-        "PaymentType": "Check",
-        "EntityRef": {
-         "value": "57",
-         "name": "Town Electric & Gas Service",
-         "type": "Vendor"
-        },
-        "TotalAmt": 274.14,
-        "PrintStatus": "NotSet",
-        "GlobalTaxCalculation": "TaxExcluded",
-        "PurchaseEx": {
-         "any": [
-          {
-           "name": "{http://schema.intuit.com/finance/v3}NameValue",
-           "declaredType": "com.intuit.schema.finance.v3.NameValue",
-           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-           "value": {
-            "Name": "TxnType",
-            "Value": "3"
-           },
-           "nil": false,
-           "globalScope": true,
-           "typeSubstituted": false
-          }
-         ]
-        },
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "74",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-04-17T06:35:47-07:00",
-         "LastUpdatedTime": "2026-04-17T06:35:47-07:00"
-        },
-        "DocNumber": "2039",
-        "TxnDate": "2026-11-10",
-        "CurrencyRef": {
-         "value": "AUD",
-         "name": "Australian Dollar"
-        },
-        "ExchangeRate": 1,
-        "Line": [
-         {
-          "Id": "1",
-          "Description": "Monthly electric / gas bill",
-          "Amount": 249.22,
-          "DetailType": "AccountBasedExpenseLineDetail",
-          "AccountBasedExpenseLineDetail": {
-           "AccountRef": {
-            "value": "83",
-            "name": "Utilities - Electric & Gas"
-           },
-           "BillableStatus": "NotBillable",
-           "TaxCodeRef": {
-            "value": "2"
-           }
-          },
-          "CustomExtensions": []
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 24.92,
-         "TaxLine": [
-          {
-           "Amount": 24.92,
-           "DetailType": "TaxLineDetail",
-           "TaxLineDetail": {
-            "TaxRateRef": {
-             "value": "1"
-            },
-            "PercentBased": true,
-            "TaxPercent": 10,
-            "NetAmountTaxable": 249.22
-           }
-          }
-         ]
-        }
-       },
-       {
-        "AccountRef": {
-         "value": "13",
-         "name": "Cash and cash equivalents"
-        },
-        "PaymentType": "Check",
-        "EntityRef": {
-         "value": "44",
-         "name": "Mark Howard",
-         "type": "Vendor"
-        },
-        "TotalAmt": 1375.0,
-        "PrintStatus": "NotSet",
-        "GlobalTaxCalculation": "TaxExcluded",
-        "PurchaseEx": {
-         "any": [
-          {
-           "name": "{http://schema.intuit.com/finance/v3}NameValue",
-           "declaredType": "com.intuit.schema.finance.v3.NameValue",
-           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-           "value": {
-            "Name": "TxnType",
-            "Value": "3"
-           },
-           "nil": false,
-           "globalScope": true,
-           "typeSubstituted": false
-          }
-         ]
-        },
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "73",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-04-17T06:35:17-07:00",
-         "LastUpdatedTime": "2026-04-17T06:35:17-07:00"
-        },
-        "DocNumber": "2038",
-        "TxnDate": "2026-11-10",
-        "CurrencyRef": {
-         "value": "AUD",
-         "name": "Australian Dollar"
-        },
-        "ExchangeRate": 1,
-        "Line": [
-         {
-          "Id": "1",
-          "Description": "Monthly office rent",
-          "Amount": 1250.0,
-          "DetailType": "AccountBasedExpenseLineDetail",
-          "AccountBasedExpenseLineDetail": {
-           "AccountRef": {
-            "value": "52",
-            "name": "Rent or lease payments"
-           },
-           "BillableStatus": "NotBillable",
-           "TaxCodeRef": {
-            "value": "2"
-           }
-          },
-          "CustomExtensions": []
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 125.0,
-         "TaxLine": [
-          {
-           "Amount": 125.0,
-           "DetailType": "TaxLineDetail",
-           "TaxLineDetail": {
-            "TaxRateRef": {
-             "value": "1"
-            },
-            "PercentBased": true,
-            "TaxPercent": 10,
-            "NetAmountTaxable": 1250.0
-           }
-          }
-         ]
-        }
-       },
-       {
-        "AccountRef": {
-         "value": "13",
-         "name": "Cash and cash equivalents"
-        },
-        "PaymentType": "Check",
-        "EntityRef": {
-         "value": "40",
-         "name": "Kristina Gibson",
-         "type": "Vendor"
-        },
-        "RemitToAddr": {
-         "Id": "34",
-         "Line1": "10 Cogs Crescent",
-         "City": "Sydney",
-         "CountrySubDivisionCode": "NSW",
-         "PostalCode": "2001",
-         "Lat": "INVALID",
-         "Long": "INVALID"
-        },
-        "TotalAmt": 815.65,
-        "PrintStatus": "NotSet",
-        "GlobalTaxCalculation": "TaxExcluded",
-        "PurchaseEx": {
-         "any": [
-          {
-           "name": "{http://schema.intuit.com/finance/v3}NameValue",
-           "declaredType": "com.intuit.schema.finance.v3.NameValue",
-           "scope": "javax.xml.bind.JAXBElement$GlobalScope",
-           "value": {
-            "Name": "TxnType",
-            "Value": "3"
-           },
-           "nil": false,
-           "globalScope": true,
-           "typeSubstituted": false
-          }
-         ]
-        },
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "69",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-04-17T06:34:53-07:00",
-         "LastUpdatedTime": "2026-04-17T21:35:54-07:00"
-        },
-        "DocNumber": "2037",
-        "TxnDate": "2026-11-06",
-        "CurrencyRef": {
-         "value": "AUD",
-         "name": "Australian Dollar"
-        },
-        "ExchangeRate": 1,
-        "LinkedTxn": [
-         {
-          "TxnId": "70",
-          "TxnType": "ReimburseCharge"
          },
          {
-          "TxnId": "71",
-          "TxnType": "ReimburseCharge"
+          "AccountRef": {
+           "value": "13",
+           "name": "Cash and cash equivalents"
+          },
+          "PaymentType": "Check",
+          "EntityRef": {
+           "value": "31",
+           "name": "City Water Co",
+           "type": "Vendor"
+          },
+          "TotalAmt": 89.97,
+          "PrintStatus": "NotSet",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "PurchaseEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "TxnType",
+              "Value": "3"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          },
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "75",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-04-17T06:36:12-07:00",
+           "LastUpdatedTime": "2026-04-17T06:36:12-07:00"
+          },
+          "DocNumber": "2040",
+          "TxnDate": "2026-11-10",
+          "CurrencyRef": {
+           "value": "AUD",
+           "name": "Australian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "1",
+            "Description": "monthly water",
+            "Amount": 81.79,
+            "DetailType": "AccountBasedExpenseLineDetail",
+            "AccountBasedExpenseLineDetail": {
+             "AccountRef": {
+              "value": "84",
+              "name": "Utilities - Water"
+             },
+             "BillableStatus": "NotBillable",
+             "TaxCodeRef": {
+              "value": "2"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 8.18,
+           "TaxLine": [
+            {
+             "Amount": 8.18,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "1"
+              },
+              "PercentBased": true,
+              "TaxPercent": 10,
+              "NetAmountTaxable": 81.79
+             }
+            }
+           ]
+          }
          },
          {
-          "TxnId": "72",
-          "TxnType": "ReimburseCharge"
-         }
-        ],
-        "Line": [
+          "AccountRef": {
+           "value": "13",
+           "name": "Cash and cash equivalents"
+          },
+          "PaymentType": "Check",
+          "EntityRef": {
+           "value": "57",
+           "name": "Town Electric & Gas Service",
+           "type": "Vendor"
+          },
+          "TotalAmt": 274.14,
+          "PrintStatus": "NotSet",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "PurchaseEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "TxnType",
+              "Value": "3"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          },
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "74",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-04-17T06:35:47-07:00",
+           "LastUpdatedTime": "2026-04-17T06:35:47-07:00"
+          },
+          "DocNumber": "2039",
+          "TxnDate": "2026-11-10",
+          "CurrencyRef": {
+           "value": "AUD",
+           "name": "Australian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "1",
+            "Description": "Monthly electric / gas bill",
+            "Amount": 249.22,
+            "DetailType": "AccountBasedExpenseLineDetail",
+            "AccountBasedExpenseLineDetail": {
+             "AccountRef": {
+              "value": "83",
+              "name": "Utilities - Electric & Gas"
+             },
+             "BillableStatus": "NotBillable",
+             "TaxCodeRef": {
+              "value": "2"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 24.92,
+           "TaxLine": [
+            {
+             "Amount": 24.92,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "1"
+              },
+              "PercentBased": true,
+              "TaxPercent": 10,
+              "NetAmountTaxable": 249.22
+             }
+            }
+           ]
+          }
+         },
          {
-          "Id": "1",
-          "Description": "Promotional items - engraved padfolios",
-          "Amount": 375.0,
+          "AccountRef": {
+           "value": "13",
+           "name": "Cash and cash equivalents"
+          },
+          "PaymentType": "Check",
+          "EntityRef": {
+           "value": "44",
+           "name": "Mark Howard",
+           "type": "Vendor"
+          },
+          "TotalAmt": 1375.0,
+          "PrintStatus": "NotSet",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "PurchaseEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "TxnType",
+              "Value": "3"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          },
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "73",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-04-17T06:35:17-07:00",
+           "LastUpdatedTime": "2026-04-17T06:35:17-07:00"
+          },
+          "DocNumber": "2038",
+          "TxnDate": "2026-11-10",
+          "CurrencyRef": {
+           "value": "AUD",
+           "name": "Australian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "1",
+            "Description": "Monthly office rent",
+            "Amount": 1250.0,
+            "DetailType": "AccountBasedExpenseLineDetail",
+            "AccountBasedExpenseLineDetail": {
+             "AccountRef": {
+              "value": "52",
+              "name": "Rent or lease payments"
+             },
+             "BillableStatus": "NotBillable",
+             "TaxCodeRef": {
+              "value": "2"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 125.0,
+           "TaxLine": [
+            {
+             "Amount": 125.0,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "1"
+              },
+              "PercentBased": true,
+              "TaxPercent": 10,
+              "NetAmountTaxable": 1250.0
+             }
+            }
+           ]
+          }
+         },
+         {
+          "AccountRef": {
+           "value": "13",
+           "name": "Cash and cash equivalents"
+          },
+          "PaymentType": "Check",
+          "EntityRef": {
+           "value": "40",
+           "name": "Kristina Gibson",
+           "type": "Vendor"
+          },
+          "RemitToAddr": {
+           "Id": "34",
+           "Line1": "10 Cogs Crescent",
+           "City": "Sydney",
+           "CountrySubDivisionCode": "NSW",
+           "PostalCode": "2001",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "TotalAmt": 815.65,
+          "PrintStatus": "NotSet",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "PurchaseEx": {
+           "any": [
+            {
+             "name": "{http://schema.intuit.com/finance/v3}NameValue",
+             "declaredType": "com.intuit.schema.finance.v3.NameValue",
+             "scope": "javax.xml.bind.JAXBElement$GlobalScope",
+             "value": {
+              "Name": "TxnType",
+              "Value": "3"
+             },
+             "nil": false,
+             "globalScope": true,
+             "typeSubstituted": false
+            }
+           ]
+          },
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "69",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-04-17T06:34:53-07:00",
+           "LastUpdatedTime": "2026-04-17T21:35:54-07:00"
+          },
+          "DocNumber": "2037",
+          "TxnDate": "2026-11-06",
+          "CurrencyRef": {
+           "value": "AUD",
+           "name": "Australian Dollar"
+          },
+          "ExchangeRate": 1,
           "LinkedTxn": [
            {
             "TxnId": "70",
             "TxnType": "ReimburseCharge"
-           }
-          ],
-          "DetailType": "ItemBasedExpenseLineDetail",
-          "ItemBasedExpenseLineDetail": {
-           "CustomerRef": {
-            "value": "5",
-            "name": "Cathy Quon"
            },
-           "BillableStatus": "HasBeenBilled",
-           "ItemRef": {
-            "value": "10",
-            "name": "Pad folios"
-           },
-           "UnitPrice": 7.5,
-           "MarkupInfo": {
-            "Percent": 100
-           },
-           "Qty": 50,
-           "TaxCodeRef": {
-            "value": "2"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "2",
-          "Description": "Promotional items -- pens engraved",
-          "Amount": 200.0,
-          "LinkedTxn": [
            {
             "TxnId": "71",
             "TxnType": "ReimburseCharge"
-           }
-          ],
-          "DetailType": "ItemBasedExpenseLineDetail",
-          "ItemBasedExpenseLineDetail": {
-           "CustomerRef": {
-            "value": "5",
-            "name": "Cathy Quon"
            },
-           "BillableStatus": "HasBeenBilled",
-           "ItemRef": {
-            "value": "12",
-            "name": "Pens"
-           },
-           "UnitPrice": 4,
-           "MarkupInfo": {
-            "Percent": 100
-           },
-           "Qty": 50,
-           "TaxCodeRef": {
-            "value": "2"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "3",
-          "Description": "promotional items -- misc engraved items",
-          "Amount": 166.5,
-          "LinkedTxn": [
            {
             "TxnId": "72",
             "TxnType": "ReimburseCharge"
            }
           ],
-          "DetailType": "ItemBasedExpenseLineDetail",
-          "ItemBasedExpenseLineDetail": {
-           "CustomerRef": {
-            "value": "5",
-            "name": "Cathy Quon"
+          "Line": [
+           {
+            "Id": "1",
+            "Description": "Promotional items - engraved padfolios",
+            "Amount": 375.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "70",
+              "TxnType": "ReimburseCharge"
+             }
+            ],
+            "DetailType": "ItemBasedExpenseLineDetail",
+            "ItemBasedExpenseLineDetail": {
+             "CustomerRef": {
+              "value": "5",
+              "name": "Cathy Quon"
+             },
+             "BillableStatus": "HasBeenBilled",
+             "ItemRef": {
+              "value": "10",
+              "name": "Pad folios"
+             },
+             "UnitPrice": 7.5,
+             "MarkupInfo": {
+              "Percent": 100
+             },
+             "Qty": 50,
+             "TaxCodeRef": {
+              "value": "2"
+             }
+            },
+            "CustomExtensions": []
            },
-           "BillableStatus": "HasBeenBilled",
-           "ItemRef": {
-            "value": "11",
-            "name": "Misc"
+           {
+            "Id": "2",
+            "Description": "Promotional items -- pens engraved",
+            "Amount": 200.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "71",
+              "TxnType": "ReimburseCharge"
+             }
+            ],
+            "DetailType": "ItemBasedExpenseLineDetail",
+            "ItemBasedExpenseLineDetail": {
+             "CustomerRef": {
+              "value": "5",
+              "name": "Cathy Quon"
+             },
+             "BillableStatus": "HasBeenBilled",
+             "ItemRef": {
+              "value": "12",
+              "name": "Pens"
+             },
+             "UnitPrice": 4,
+             "MarkupInfo": {
+              "Percent": 100
+             },
+             "Qty": 50,
+             "TaxCodeRef": {
+              "value": "2"
+             }
+            },
+            "CustomExtensions": []
            },
-           "UnitPrice": 3.33,
-           "MarkupInfo": {
-            "Percent": 100
-           },
-           "Qty": 50,
-           "TaxCodeRef": {
-            "value": "2"
+           {
+            "Id": "3",
+            "Description": "promotional items -- misc engraved items",
+            "Amount": 166.5,
+            "LinkedTxn": [
+             {
+              "TxnId": "72",
+              "TxnType": "ReimburseCharge"
+             }
+            ],
+            "DetailType": "ItemBasedExpenseLineDetail",
+            "ItemBasedExpenseLineDetail": {
+             "CustomerRef": {
+              "value": "5",
+              "name": "Cathy Quon"
+             },
+             "BillableStatus": "HasBeenBilled",
+             "ItemRef": {
+              "value": "11",
+              "name": "Misc"
+             },
+             "UnitPrice": 3.33,
+             "MarkupInfo": {
+              "Percent": 100
+             },
+             "Qty": 50,
+             "TaxCodeRef": {
+              "value": "2"
+             }
+            },
+            "CustomExtensions": []
            }
-          },
-          "CustomExtensions": []
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 74.15,
+           "TaxLine": [
+            {
+             "Amount": 74.15,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "1"
+              },
+              "PercentBased": true,
+              "TaxPercent": 10,
+              "NetAmountTaxable": 741.5
+             }
+            }
+           ]
+          }
          }
         ],
-        "TxnTaxDetail": {
-         "TotalTax": 74.15,
-         "TaxLine": [
-          {
-           "Amount": 74.15,
-           "DetailType": "TaxLineDetail",
-           "TaxLineDetail": {
-            "TaxRateRef": {
-             "value": "1"
-            },
-            "PercentBased": true,
-            "TaxPercent": 10,
-            "NetAmountTaxable": 741.5
-           }
-          }
-         ]
-        }
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 8
-     },
-     "time": "2026-11-21T17:45:09.158-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
-    "query": {
-     "query": "select * from Invoice where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b024925-580815395a7e40904aa19334"
-    },
-    "body": {
-     "QueryResponse": {
-      "Invoice": [
-       {
-        "AllowIPNPayment": false,
-        "AllowOnlinePayment": false,
-        "AllowOnlineCreditCardPayment": false,
-        "AllowOnlineACHPayment": false,
-        "AllowOnlinePayPalPayment": false,
-        "AllowOnlineAffirmPayment": false,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "197",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T13:58:22-08:00",
-         "LastModifiedByRef": {
-          "value": "9341458750068025"
-         },
-         "LastUpdatedTime": "2026-11-21T13:58:22-08:00"
-        },
-        "CustomField": [],
-        "TxnDate": "2026-11-15",
-        "CurrencyRef": {
-         "value": "AUD",
-         "name": "Australian Dollar"
-        },
-        "ExchangeRate": 1,
-        "PrivateNote": "QMS-TEST-R2",
-        "LinkedTxn": [],
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Amount": 100.0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "TaxInclusiveAmt": 110.0,
-           "ItemRef": {
-            "value": "5",
-            "name": "Employee events:Employee Training"
-           },
-           "UnitPrice": 100,
-           "Qty": 1,
-           "ItemAccountRef": {
-            "value": "1",
-            "name": "Services"
-           },
-           "TaxCodeRef": {
-            "value": "10"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 100.0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 10.0,
-         "TaxLine": [
-          {
-           "Amount": 10.0,
-           "DetailType": "TaxLineDetail",
-           "TaxLineDetail": {
-            "TaxRateRef": {
-             "value": "20"
-            },
-            "PercentBased": true,
-            "TaxPercent": 10,
-            "NetAmountTaxable": 100.0
-           }
-          }
-         ]
-        },
-        "CustomerRef": {
-         "value": "1",
-         "name": "Adwin Ko"
-        },
-        "BillAddr": {
-         "Id": "2",
-         "Line1": "25 Stone Drive",
-         "City": "Sydney",
-         "CountrySubDivisionCode": "NSW",
-         "PostalCode": "2001",
-         "Lat": "-33.737492",
-         "Long": "151.195909"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "58",
-         "Line1": "2500 Garcia Ave",
-         "Line2": "Sydney NSW  2050"
-        },
-        "DueDate": "2026-12-15",
-        "GlobalTaxCalculation": "TaxInclusive",
-        "TotalAmt": 110.0,
-        "HomeTotalAmt": 110.0,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet",
-        "Balance": 110.0,
-        "HomeBalance": 110.0
+        "startPosition": 1,
+        "maxResults": 8
        },
-       {
-        "AllowIPNPayment": false,
-        "AllowOnlinePayment": false,
-        "AllowOnlineCreditCardPayment": false,
-        "AllowOnlineACHPayment": false,
-        "AllowOnlinePayPalPayment": false,
-        "AllowOnlineAffirmPayment": false,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "196",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-11-21T13:58:20-08:00",
-         "LastModifiedByRef": {
-          "value": "9341458750068025"
-         },
-         "LastUpdatedTime": "2026-11-21T13:58:20-08:00"
-        },
-        "CustomField": [],
-        "TxnDate": "2026-11-15",
-        "CurrencyRef": {
-         "value": "AUD",
-         "name": "Australian Dollar"
-        },
-        "ExchangeRate": 1,
-        "PrivateNote": "QMS-TEST-R1",
-        "LinkedTxn": [],
-        "Line": [
+       "bId": "4"
+      },
+      {
+       "QueryResponse": {
+        "Invoice": [
          {
-          "Id": "1",
-          "LineNum": 1,
-          "Amount": 100.0,
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ItemRef": {
-            "value": "5",
-            "name": "Employee events:Employee Training"
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": false,
+          "AllowOnlineCreditCardPayment": false,
+          "AllowOnlineACHPayment": false,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "197",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T13:58:22-08:00",
+           "LastModifiedByRef": {
+            "value": "9341458750068025"
            },
-           "UnitPrice": 100,
-           "Qty": 1,
-           "ItemAccountRef": {
-            "value": "1",
-            "name": "Services"
-           },
-           "TaxCodeRef": {
-            "value": "10"
-           }
+           "LastUpdatedTime": "2026-11-21T13:58:22-08:00"
           },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 100.0,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 10.0,
-         "TaxLine": [
-          {
-           "Amount": 10.0,
-           "DetailType": "TaxLineDetail",
-           "TaxLineDetail": {
-            "TaxRateRef": {
-             "value": "20"
+          "CustomField": [],
+          "TxnDate": "2026-11-15",
+          "CurrencyRef": {
+           "value": "AUD",
+           "name": "Australian Dollar"
+          },
+          "ExchangeRate": 1,
+          "PrivateNote": "QMS-TEST-R2",
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Amount": 100.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "TaxInclusiveAmt": 110.0,
+             "ItemRef": {
+              "value": "5",
+              "name": "Employee events:Employee Training"
+             },
+             "UnitPrice": 100,
+             "Qty": 1,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "10"
+             }
             },
-            "PercentBased": true,
-            "TaxPercent": 10,
-            "NetAmountTaxable": 100.0
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 100.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
            }
-          }
-         ]
-        },
-        "CustomerRef": {
-         "value": "1",
-         "name": "Adwin Ko"
-        },
-        "BillAddr": {
-         "Id": "2",
-         "Line1": "25 Stone Drive",
-         "City": "Sydney",
-         "CountrySubDivisionCode": "NSW",
-         "PostalCode": "2001",
-         "Lat": "-33.737492",
-         "Long": "151.195909"
-        },
-        "FreeFormAddress": false,
-        "ShipFromAddr": {
-         "Id": "57",
-         "Line1": "2500 Garcia Ave",
-         "Line2": "Sydney NSW  2050"
-        },
-        "DueDate": "2026-12-15",
-        "GlobalTaxCalculation": "TaxExcluded",
-        "TotalAmt": 110.0,
-        "HomeTotalAmt": 110.0,
-        "PrintStatus": "NeedToPrint",
-        "EmailStatus": "NotSet",
-        "Balance": 110.0,
-        "HomeBalance": 110.0
-       },
-       {
-        "AllowIPNPayment": false,
-        "AllowOnlinePayment": false,
-        "AllowOnlineCreditCardPayment": false,
-        "AllowOnlineACHPayment": false,
-        "AllowOnlinePayPalPayment": false,
-        "AllowOnlineAffirmPayment": false,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "123",
-        "SyncToken": "1",
-        "MetaData": {
-         "CreateTime": "2026-04-17T14:11:22-07:00",
-         "LastModifiedByRef": {
-          "value": "9341458750068025"
-         },
-         "LastUpdatedTime": "2026-04-17T21:35:54-07:00"
-        },
-        "CustomField": [],
-        "DocNumber": "1004",
-        "TxnDate": "2026-11-20",
-        "CurrencyRef": {
-         "value": "AUD",
-         "name": "Australian Dollar"
-        },
-        "ExchangeRate": 1,
-        "LinkedTxn": [
-         {
-          "TxnId": "70",
-          "TxnType": "ReimburseCharge"
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 10.0,
+           "TaxLine": [
+            {
+             "Amount": 10.0,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "20"
+              },
+              "PercentBased": true,
+              "TaxPercent": 10,
+              "NetAmountTaxable": 100.0
+             }
+            }
+           ]
+          },
+          "CustomerRef": {
+           "value": "1",
+           "name": "Adwin Ko"
+          },
+          "BillAddr": {
+           "Id": "2",
+           "Line1": "25 Stone Drive",
+           "City": "Sydney",
+           "CountrySubDivisionCode": "NSW",
+           "PostalCode": "2001",
+           "Lat": "-33.737492",
+           "Long": "151.195909"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "58",
+           "Line1": "2500 Garcia Ave",
+           "Line2": "Sydney NSW  2050"
+          },
+          "DueDate": "2026-12-15",
+          "GlobalTaxCalculation": "TaxInclusive",
+          "TotalAmt": 110.0,
+          "HomeTotalAmt": 110.0,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 110.0,
+          "HomeBalance": 110.0
          },
          {
-          "TxnId": "71",
-          "TxnType": "ReimburseCharge"
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": false,
+          "AllowOnlineCreditCardPayment": false,
+          "AllowOnlineACHPayment": false,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "196",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-11-21T13:58:20-08:00",
+           "LastModifiedByRef": {
+            "value": "9341458750068025"
+           },
+           "LastUpdatedTime": "2026-11-21T13:58:20-08:00"
+          },
+          "CustomField": [],
+          "TxnDate": "2026-11-15",
+          "CurrencyRef": {
+           "value": "AUD",
+           "name": "Australian Dollar"
+          },
+          "ExchangeRate": 1,
+          "PrivateNote": "QMS-TEST-R1",
+          "LinkedTxn": [],
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Amount": 100.0,
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ItemRef": {
+              "value": "5",
+              "name": "Employee events:Employee Training"
+             },
+             "UnitPrice": 100,
+             "Qty": 1,
+             "ItemAccountRef": {
+              "value": "1",
+              "name": "Services"
+             },
+             "TaxCodeRef": {
+              "value": "10"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 100.0,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
+           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 10.0,
+           "TaxLine": [
+            {
+             "Amount": 10.0,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "20"
+              },
+              "PercentBased": true,
+              "TaxPercent": 10,
+              "NetAmountTaxable": 100.0
+             }
+            }
+           ]
+          },
+          "CustomerRef": {
+           "value": "1",
+           "name": "Adwin Ko"
+          },
+          "BillAddr": {
+           "Id": "2",
+           "Line1": "25 Stone Drive",
+           "City": "Sydney",
+           "CountrySubDivisionCode": "NSW",
+           "PostalCode": "2001",
+           "Lat": "-33.737492",
+           "Long": "151.195909"
+          },
+          "FreeFormAddress": false,
+          "ShipFromAddr": {
+           "Id": "57",
+           "Line1": "2500 Garcia Ave",
+           "Line2": "Sydney NSW  2050"
+          },
+          "DueDate": "2026-12-15",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "TotalAmt": 110.0,
+          "HomeTotalAmt": 110.0,
+          "PrintStatus": "NeedToPrint",
+          "EmailStatus": "NotSet",
+          "Balance": 110.0,
+          "HomeBalance": 110.0
          },
          {
-          "TxnId": "72",
-          "TxnType": "ReimburseCharge"
-         },
-         {
-          "TxnId": "77",
-          "TxnType": "ReimburseCharge"
-         },
-         {
-          "TxnId": "79",
-          "TxnType": "ReimburseCharge"
-         },
-         {
-          "TxnId": "135",
-          "TxnType": "Payment"
-         }
-        ],
-        "Line": [
-         {
-          "Id": "1",
-          "LineNum": 1,
-          "Description": "Promotional items - engraved padfolios",
-          "Amount": 375.0,
+          "AllowIPNPayment": false,
+          "AllowOnlinePayment": false,
+          "AllowOnlineCreditCardPayment": false,
+          "AllowOnlineACHPayment": false,
+          "AllowOnlinePayPalPayment": false,
+          "AllowOnlineAffirmPayment": false,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "123",
+          "SyncToken": "1",
+          "MetaData": {
+           "CreateTime": "2026-04-17T14:11:22-07:00",
+           "LastModifiedByRef": {
+            "value": "9341458750068025"
+           },
+           "LastUpdatedTime": "2026-04-17T21:35:54-07:00"
+          },
+          "CustomField": [],
+          "DocNumber": "1004",
+          "TxnDate": "2026-11-20",
+          "CurrencyRef": {
+           "value": "AUD",
+           "name": "Australian Dollar"
+          },
+          "ExchangeRate": 1,
           "LinkedTxn": [
            {
             "TxnId": "70",
-            "TxnType": "ReimburseCharge",
-            "TxnLineId": "1"
-           }
-          ],
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ServiceDate": "2026-11-06",
-           "ItemRef": {
-            "value": "10",
-            "name": "Promotional items:Pad folios"
+            "TxnType": "ReimburseCharge"
            },
-           "UnitPrice": 7.5,
-           "MarkupInfo": {
-            "PercentBased": true,
-            "Value": 375.0,
-            "Percent": 100,
-            "MarkUpIncomeAccountRef": {
-             "value": "75",
-             "name": "Billable Expenses Income"
-            }
-           },
-           "Qty": 50,
-           "ItemAccountRef": {
-            "value": "75",
-            "name": "Billable Expenses Income"
-           },
-           "TaxCodeRef": {
-            "value": "10"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "2",
-          "LineNum": 2,
-          "Description": "100% markup for Promotional items - engraved padfolios",
-          "Amount": 0,
-          "LinkedTxn": [
-           {
-            "TxnId": "70",
-            "TxnType": "ReimburseCharge",
-            "TxnLineId": "2"
-           }
-          ],
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ServiceDate": "2026-11-06",
-           "MarkupInfo": {
-            "PercentBased": true,
-            "Value": 0,
-            "Percent": 100,
-            "MarkUpIncomeAccountRef": {
-             "value": "68",
-             "name": "Markup"
-            }
-           },
-           "ItemAccountRef": {
-            "value": "68",
-            "name": "Markup"
-           },
-           "TaxCodeRef": {
-            "value": "10"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "3",
-          "LineNum": 3,
-          "Description": "Promotional items -- pens engraved",
-          "Amount": 200.0,
-          "LinkedTxn": [
            {
             "TxnId": "71",
-            "TxnType": "ReimburseCharge",
-            "TxnLineId": "1"
-           }
-          ],
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ServiceDate": "2026-11-06",
-           "ItemRef": {
-            "value": "12",
-            "name": "Promotional items:Pens"
+            "TxnType": "ReimburseCharge"
            },
-           "UnitPrice": 4,
-           "MarkupInfo": {
-            "PercentBased": true,
-            "Value": 200.0,
-            "Percent": 100,
-            "MarkUpIncomeAccountRef": {
-             "value": "75",
-             "name": "Billable Expenses Income"
-            }
-           },
-           "Qty": 50,
-           "ItemAccountRef": {
-            "value": "75",
-            "name": "Billable Expenses Income"
-           },
-           "TaxCodeRef": {
-            "value": "10"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "4",
-          "LineNum": 4,
-          "Description": "100% markup for Promotional items -- pens engraved",
-          "Amount": 0,
-          "LinkedTxn": [
-           {
-            "TxnId": "71",
-            "TxnType": "ReimburseCharge",
-            "TxnLineId": "2"
-           }
-          ],
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ServiceDate": "2026-11-06",
-           "MarkupInfo": {
-            "PercentBased": true,
-            "Value": 0,
-            "Percent": 100,
-            "MarkUpIncomeAccountRef": {
-             "value": "68",
-             "name": "Markup"
-            }
-           },
-           "ItemAccountRef": {
-            "value": "68",
-            "name": "Markup"
-           },
-           "TaxCodeRef": {
-            "value": "10"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "5",
-          "LineNum": 5,
-          "Description": "promotional items -- misc engraved items",
-          "Amount": 166.5,
-          "LinkedTxn": [
            {
             "TxnId": "72",
-            "TxnType": "ReimburseCharge",
-            "TxnLineId": "1"
-           }
-          ],
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ServiceDate": "2026-11-06",
-           "ItemRef": {
-            "value": "11",
-            "name": "Promotional items:Misc"
+            "TxnType": "ReimburseCharge"
            },
-           "UnitPrice": 3.33,
-           "MarkupInfo": {
-            "PercentBased": true,
-            "Value": 166.5,
-            "Percent": 100,
-            "MarkUpIncomeAccountRef": {
-             "value": "75",
-             "name": "Billable Expenses Income"
-            }
-           },
-           "Qty": 50,
-           "ItemAccountRef": {
-            "value": "75",
-            "name": "Billable Expenses Income"
-           },
-           "TaxCodeRef": {
-            "value": "10"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "6",
-          "LineNum": 6,
-          "Description": "100% markup for promotional items -- misc engraved items",
-          "Amount": 0,
-          "LinkedTxn": [
-           {
-            "TxnId": "72",
-            "TxnType": "ReimburseCharge",
-            "TxnLineId": "2"
-           }
-          ],
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ServiceDate": "2026-11-06",
-           "MarkupInfo": {
-            "PercentBased": true,
-            "Value": 0,
-            "Percent": 100,
-            "MarkUpIncomeAccountRef": {
-             "value": "68",
-             "name": "Markup"
-            }
-           },
-           "ItemAccountRef": {
-            "value": "68",
-            "name": "Markup"
-           },
-           "TaxCodeRef": {
-            "value": "10"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "7",
-          "LineNum": 7,
-          "Description": "Catering -- food & beverage",
-          "Amount": 3750.0,
-          "LinkedTxn": [
            {
             "TxnId": "77",
-            "TxnType": "ReimburseCharge",
-            "TxnLineId": "1"
-           }
-          ],
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ServiceDate": "2026-11-13",
-           "ItemRef": {
-            "value": "3",
-            "name": "General services:Catering"
+            "TxnType": "ReimburseCharge"
            },
-           "UnitPrice": 3750,
-           "MarkupInfo": {
-            "PercentBased": true,
-            "Value": 3750.0,
-            "Percent": 100,
-            "MarkUpIncomeAccountRef": {
-             "value": "75",
-             "name": "Billable Expenses Income"
-            }
-           },
-           "Qty": 1,
-           "ItemAccountRef": {
-            "value": "75",
-            "name": "Billable Expenses Income"
-           },
-           "TaxCodeRef": {
-            "value": "10"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "8",
-          "LineNum": 8,
-          "Description": "100% markup for Catering -- food & beverage",
-          "Amount": 0,
-          "LinkedTxn": [
-           {
-            "TxnId": "77",
-            "TxnType": "ReimburseCharge",
-            "TxnLineId": "2"
-           }
-          ],
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ServiceDate": "2026-11-13",
-           "MarkupInfo": {
-            "PercentBased": true,
-            "Value": 0,
-            "Percent": 100,
-            "MarkUpIncomeAccountRef": {
-             "value": "68",
-             "name": "Markup"
-            }
-           },
-           "ItemAccountRef": {
-            "value": "68",
-            "name": "Markup"
-           },
-           "TaxCodeRef": {
-            "value": "10"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "9",
-          "LineNum": 9,
-          "Description": "Venue Rental",
-          "Amount": 1000.0,
-          "LinkedTxn": [
            {
             "TxnId": "79",
-            "TxnType": "ReimburseCharge",
-            "TxnLineId": "1"
-           }
-          ],
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ServiceDate": "2026-11-13",
-           "ItemRef": {
-            "value": "16",
-            "name": "General services:Venue Rental"
+            "TxnType": "ReimburseCharge"
            },
-           "UnitPrice": 1000,
-           "MarkupInfo": {
-            "PercentBased": true,
-            "Value": 1000.0,
-            "Percent": 100,
-            "MarkUpIncomeAccountRef": {
-             "value": "75",
-             "name": "Billable Expenses Income"
-            }
-           },
-           "Qty": 1,
-           "ItemAccountRef": {
-            "value": "75",
-            "name": "Billable Expenses Income"
-           },
-           "TaxCodeRef": {
-            "value": "10"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "10",
-          "LineNum": 10,
-          "Description": "100% markup for Venue Rental",
-          "Amount": 0,
-          "LinkedTxn": [
            {
-            "TxnId": "79",
-            "TxnType": "ReimburseCharge",
-            "TxnLineId": "2"
+            "TxnId": "135",
+            "TxnType": "Payment"
            }
           ],
-          "DetailType": "SalesItemLineDetail",
-          "SalesItemLineDetail": {
-           "ServiceDate": "2026-11-13",
-           "MarkupInfo": {
-            "PercentBased": true,
-            "Value": 0,
-            "Percent": 100,
-            "MarkUpIncomeAccountRef": {
-             "value": "68",
-             "name": "Markup"
-            }
-           },
-           "ItemAccountRef": {
-            "value": "68",
-            "name": "Markup"
-           },
-           "TaxCodeRef": {
-            "value": "10"
-           }
-          },
-          "CustomExtensions": []
-         },
-         {
-          "Amount": 5491.5,
-          "DetailType": "SubTotalLineDetail",
-          "SubTotalLineDetail": {}
-         }
-        ],
-        "TxnTaxDetail": {
-         "TotalTax": 549.15,
-         "TaxLine": [
-          {
-           "Amount": 549.15,
-           "DetailType": "TaxLineDetail",
-           "TaxLineDetail": {
-            "TaxRateRef": {
-             "value": "20"
+          "Line": [
+           {
+            "Id": "1",
+            "LineNum": 1,
+            "Description": "Promotional items - engraved padfolios",
+            "Amount": 375.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "70",
+              "TxnType": "ReimburseCharge",
+              "TxnLineId": "1"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ServiceDate": "2026-11-06",
+             "ItemRef": {
+              "value": "10",
+              "name": "Promotional items:Pad folios"
+             },
+             "UnitPrice": 7.5,
+             "MarkupInfo": {
+              "PercentBased": true,
+              "Value": 375.0,
+              "Percent": 100,
+              "MarkUpIncomeAccountRef": {
+               "value": "75",
+               "name": "Billable Expenses Income"
+              }
+             },
+             "Qty": 50,
+             "ItemAccountRef": {
+              "value": "75",
+              "name": "Billable Expenses Income"
+             },
+             "TaxCodeRef": {
+              "value": "10"
+             }
             },
-            "PercentBased": true,
-            "TaxPercent": 10,
-            "NetAmountTaxable": 5491.5
+            "CustomExtensions": []
+           },
+           {
+            "Id": "2",
+            "LineNum": 2,
+            "Description": "100% markup for Promotional items - engraved padfolios",
+            "Amount": 0,
+            "LinkedTxn": [
+             {
+              "TxnId": "70",
+              "TxnType": "ReimburseCharge",
+              "TxnLineId": "2"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ServiceDate": "2026-11-06",
+             "MarkupInfo": {
+              "PercentBased": true,
+              "Value": 0,
+              "Percent": 100,
+              "MarkUpIncomeAccountRef": {
+               "value": "68",
+               "name": "Markup"
+              }
+             },
+             "ItemAccountRef": {
+              "value": "68",
+              "name": "Markup"
+             },
+             "TaxCodeRef": {
+              "value": "10"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "3",
+            "LineNum": 3,
+            "Description": "Promotional items -- pens engraved",
+            "Amount": 200.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "71",
+              "TxnType": "ReimburseCharge",
+              "TxnLineId": "1"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ServiceDate": "2026-11-06",
+             "ItemRef": {
+              "value": "12",
+              "name": "Promotional items:Pens"
+             },
+             "UnitPrice": 4,
+             "MarkupInfo": {
+              "PercentBased": true,
+              "Value": 200.0,
+              "Percent": 100,
+              "MarkUpIncomeAccountRef": {
+               "value": "75",
+               "name": "Billable Expenses Income"
+              }
+             },
+             "Qty": 50,
+             "ItemAccountRef": {
+              "value": "75",
+              "name": "Billable Expenses Income"
+             },
+             "TaxCodeRef": {
+              "value": "10"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "4",
+            "LineNum": 4,
+            "Description": "100% markup for Promotional items -- pens engraved",
+            "Amount": 0,
+            "LinkedTxn": [
+             {
+              "TxnId": "71",
+              "TxnType": "ReimburseCharge",
+              "TxnLineId": "2"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ServiceDate": "2026-11-06",
+             "MarkupInfo": {
+              "PercentBased": true,
+              "Value": 0,
+              "Percent": 100,
+              "MarkUpIncomeAccountRef": {
+               "value": "68",
+               "name": "Markup"
+              }
+             },
+             "ItemAccountRef": {
+              "value": "68",
+              "name": "Markup"
+             },
+             "TaxCodeRef": {
+              "value": "10"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "5",
+            "LineNum": 5,
+            "Description": "promotional items -- misc engraved items",
+            "Amount": 166.5,
+            "LinkedTxn": [
+             {
+              "TxnId": "72",
+              "TxnType": "ReimburseCharge",
+              "TxnLineId": "1"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ServiceDate": "2026-11-06",
+             "ItemRef": {
+              "value": "11",
+              "name": "Promotional items:Misc"
+             },
+             "UnitPrice": 3.33,
+             "MarkupInfo": {
+              "PercentBased": true,
+              "Value": 166.5,
+              "Percent": 100,
+              "MarkUpIncomeAccountRef": {
+               "value": "75",
+               "name": "Billable Expenses Income"
+              }
+             },
+             "Qty": 50,
+             "ItemAccountRef": {
+              "value": "75",
+              "name": "Billable Expenses Income"
+             },
+             "TaxCodeRef": {
+              "value": "10"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "6",
+            "LineNum": 6,
+            "Description": "100% markup for promotional items -- misc engraved items",
+            "Amount": 0,
+            "LinkedTxn": [
+             {
+              "TxnId": "72",
+              "TxnType": "ReimburseCharge",
+              "TxnLineId": "2"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ServiceDate": "2026-11-06",
+             "MarkupInfo": {
+              "PercentBased": true,
+              "Value": 0,
+              "Percent": 100,
+              "MarkUpIncomeAccountRef": {
+               "value": "68",
+               "name": "Markup"
+              }
+             },
+             "ItemAccountRef": {
+              "value": "68",
+              "name": "Markup"
+             },
+             "TaxCodeRef": {
+              "value": "10"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "7",
+            "LineNum": 7,
+            "Description": "Catering -- food & beverage",
+            "Amount": 3750.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "77",
+              "TxnType": "ReimburseCharge",
+              "TxnLineId": "1"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ServiceDate": "2026-11-13",
+             "ItemRef": {
+              "value": "3",
+              "name": "General services:Catering"
+             },
+             "UnitPrice": 3750,
+             "MarkupInfo": {
+              "PercentBased": true,
+              "Value": 3750.0,
+              "Percent": 100,
+              "MarkUpIncomeAccountRef": {
+               "value": "75",
+               "name": "Billable Expenses Income"
+              }
+             },
+             "Qty": 1,
+             "ItemAccountRef": {
+              "value": "75",
+              "name": "Billable Expenses Income"
+             },
+             "TaxCodeRef": {
+              "value": "10"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "8",
+            "LineNum": 8,
+            "Description": "100% markup for Catering -- food & beverage",
+            "Amount": 0,
+            "LinkedTxn": [
+             {
+              "TxnId": "77",
+              "TxnType": "ReimburseCharge",
+              "TxnLineId": "2"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ServiceDate": "2026-11-13",
+             "MarkupInfo": {
+              "PercentBased": true,
+              "Value": 0,
+              "Percent": 100,
+              "MarkUpIncomeAccountRef": {
+               "value": "68",
+               "name": "Markup"
+              }
+             },
+             "ItemAccountRef": {
+              "value": "68",
+              "name": "Markup"
+             },
+             "TaxCodeRef": {
+              "value": "10"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "9",
+            "LineNum": 9,
+            "Description": "Venue Rental",
+            "Amount": 1000.0,
+            "LinkedTxn": [
+             {
+              "TxnId": "79",
+              "TxnType": "ReimburseCharge",
+              "TxnLineId": "1"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ServiceDate": "2026-11-13",
+             "ItemRef": {
+              "value": "16",
+              "name": "General services:Venue Rental"
+             },
+             "UnitPrice": 1000,
+             "MarkupInfo": {
+              "PercentBased": true,
+              "Value": 1000.0,
+              "Percent": 100,
+              "MarkUpIncomeAccountRef": {
+               "value": "75",
+               "name": "Billable Expenses Income"
+              }
+             },
+             "Qty": 1,
+             "ItemAccountRef": {
+              "value": "75",
+              "name": "Billable Expenses Income"
+             },
+             "TaxCodeRef": {
+              "value": "10"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "10",
+            "LineNum": 10,
+            "Description": "100% markup for Venue Rental",
+            "Amount": 0,
+            "LinkedTxn": [
+             {
+              "TxnId": "79",
+              "TxnType": "ReimburseCharge",
+              "TxnLineId": "2"
+             }
+            ],
+            "DetailType": "SalesItemLineDetail",
+            "SalesItemLineDetail": {
+             "ServiceDate": "2026-11-13",
+             "MarkupInfo": {
+              "PercentBased": true,
+              "Value": 0,
+              "Percent": 100,
+              "MarkUpIncomeAccountRef": {
+               "value": "68",
+               "name": "Markup"
+              }
+             },
+             "ItemAccountRef": {
+              "value": "68",
+              "name": "Markup"
+             },
+             "TaxCodeRef": {
+              "value": "10"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Amount": 5491.5,
+            "DetailType": "SubTotalLineDetail",
+            "SubTotalLineDetail": {}
            }
-          }
-         ]
-        },
-        "CustomerRef": {
-         "value": "5",
-         "name": "Cathy Quon"
-        },
-        "CustomerMemo": {
-         "value": "Thanks for your business!  We appreciate referrals!"
-        },
-        "BillAddr": {
-         "Id": "5",
-         "Line1": "12 Bagot Pl",
-         "City": "Melbourne",
-         "CountrySubDivisionCode": "VIC",
-         "PostalCode": "3001",
-         "Lat": "INVALID",
-         "Long": "INVALID"
-        },
-        "FreeFormAddress": false,
-        "SalesTermRef": {
-         "value": "3"
-        },
-        "DueDate": "2025-12-20",
-        "GlobalTaxCalculation": "TaxExcluded",
-        "TotalAmt": 6040.65,
-        "HomeTotalAmt": 6040.65,
-        "PrintStatus": "NotSet",
-        "EmailStatus": "NotSet",
-        "Balance": 0,
-        "HomeBalance": 0
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 3,
-      "totalCount": 3
-     },
-     "time": "2026-11-21T17:45:09.888-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
-    "query": {
-     "query": "select * from SalesReceipt where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b024926-4f856dda79f2c7076ffc8fbb"
-    },
-    "body": {
-     "QueryResponse": {},
-     "time": "2026-11-21T17:45:10.451-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
-    "query": {
-     "query": "select * from CreditMemo where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b024926-00d2383b31be3ebe261fb358"
-    },
-    "body": {
-     "QueryResponse": {},
-     "time": "2026-11-21T17:45:10.891-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
-    "query": {
-     "query": "select * from RefundReceipt where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b024927-22fb51cb560cfe1778fcb614"
-    },
-    "body": {
-     "QueryResponse": {},
-     "time": "2026-11-21T17:45:11.366-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
-    "query": {
-     "query": "select * from JournalEntry where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b024927-08cb5e3746c5940f267d060a"
-    },
-    "body": {
-     "QueryResponse": {
-      "JournalEntry": [
-       {
-        "Adjustment": false,
-        "GlobalTaxCalculation": "TaxExcluded",
-        "TotalAmt": 0,
-        "HomeTotalAmt": 0,
-        "domain": "QBO",
-        "sparse": false,
-        "Id": "12",
-        "SyncToken": "0",
-        "MetaData": {
-         "CreateTime": "2026-03-19T23:42:30-07:00",
-         "LastUpdatedTime": "2026-03-19T23:42:30-07:00"
-        },
-        "DocNumber": "7",
-        "TxnDate": "2026-11-06",
-        "CurrencyRef": {
-         "value": "AUD",
-         "name": "Australian Dollar"
-        },
-        "ExchangeRate": 1,
-        "Line": [
-         {
-          "Id": "0",
-          "Amount": 33.33,
-          "DetailType": "JournalEntryLineDetail",
-          "JournalEntryLineDetail": {
-           "PostingType": "Debit",
-           "AccountRef": {
-            "value": "8",
-            "name": "Amortisation (and depreciation) expense"
-           }
+          ],
+          "TxnTaxDetail": {
+           "TotalTax": 549.15,
+           "TaxLine": [
+            {
+             "Amount": 549.15,
+             "DetailType": "TaxLineDetail",
+             "TaxLineDetail": {
+              "TaxRateRef": {
+               "value": "20"
+              },
+              "PercentBased": true,
+              "TaxPercent": 10,
+              "NetAmountTaxable": 5491.5
+             }
+            }
+           ]
           },
-          "CustomExtensions": []
-         },
-         {
-          "Id": "1",
-          "Amount": 33.33,
-          "DetailType": "JournalEntryLineDetail",
-          "JournalEntryLineDetail": {
-           "PostingType": "Credit",
-           "AccountRef": {
-            "value": "6",
-            "name": "Accumulated depreciation on property, plant and equipment"
-           }
+          "CustomerRef": {
+           "value": "5",
+           "name": "Cathy Quon"
           },
-          "CustomExtensions": []
+          "CustomerMemo": {
+           "value": "Thanks for your business!  We appreciate referrals!"
+          },
+          "BillAddr": {
+           "Id": "5",
+           "Line1": "12 Bagot Pl",
+           "City": "Melbourne",
+           "CountrySubDivisionCode": "VIC",
+           "PostalCode": "3001",
+           "Lat": "INVALID",
+           "Long": "INVALID"
+          },
+          "FreeFormAddress": false,
+          "SalesTermRef": {
+           "value": "3"
+          },
+          "DueDate": "2025-12-20",
+          "GlobalTaxCalculation": "TaxExcluded",
+          "TotalAmt": 6040.65,
+          "HomeTotalAmt": 6040.65,
+          "PrintStatus": "NotSet",
+          "EmailStatus": "NotSet",
+          "Balance": 0,
+          "HomeBalance": 0
          }
         ],
-        "TxnTaxDetail": {}
-       }
-      ],
-      "startPosition": 1,
-      "maxResults": 1,
-      "totalCount": 1
-     },
-     "time": "2026-11-21T17:45:11.790-08:00"
+        "startPosition": 1,
+        "maxResults": 3,
+        "totalCount": 3
+       },
+       "bId": "5"
+      },
+      {
+       "QueryResponse": {},
+       "bId": "6"
+      },
+      {
+       "QueryResponse": {},
+       "bId": "7"
+      },
+      {
+       "QueryResponse": {},
+       "bId": "8"
+      },
+      {
+       "QueryResponse": {
+        "JournalEntry": [
+         {
+          "Adjustment": false,
+          "GlobalTaxCalculation": "TaxExcluded",
+          "TotalAmt": 0,
+          "HomeTotalAmt": 0,
+          "domain": "QBO",
+          "sparse": false,
+          "Id": "12",
+          "SyncToken": "0",
+          "MetaData": {
+           "CreateTime": "2026-03-19T23:42:30-07:00",
+           "LastUpdatedTime": "2026-03-19T23:42:30-07:00"
+          },
+          "DocNumber": "7",
+          "TxnDate": "2026-11-06",
+          "CurrencyRef": {
+           "value": "AUD",
+           "name": "Australian Dollar"
+          },
+          "ExchangeRate": 1,
+          "Line": [
+           {
+            "Id": "0",
+            "Amount": 33.33,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Debit",
+             "AccountRef": {
+              "value": "8",
+              "name": "Amortisation (and depreciation) expense"
+             }
+            },
+            "CustomExtensions": []
+           },
+           {
+            "Id": "1",
+            "Amount": 33.33,
+            "DetailType": "JournalEntryLineDetail",
+            "JournalEntryLineDetail": {
+             "PostingType": "Credit",
+             "AccountRef": {
+              "value": "6",
+              "name": "Accumulated depreciation on property, plant and equipment"
+             }
+            },
+            "CustomExtensions": []
+           }
+          ],
+          "TxnTaxDetail": {}
+         }
+        ],
+        "startPosition": 1,
+        "maxResults": 1,
+        "totalCount": 1
+       },
+       "bId": "9"
+      },
+      {
+       "QueryResponse": {},
+       "bId": "10"
+      },
+      {
+       "QueryResponse": {},
+       "bId": "11"
+      },
+      {
+       "QueryResponse": {},
+       "bId": "12"
+      },
+      {
+       "QueryResponse": {},
+       "bId": "13"
+      },
+      {
+       "QueryResponse": {},
+       "bId": "14"
+      }
+     ],
+     "time": "2026-11-21T18:39:02.285-08:00"
     }
    }
   },
@@ -1816,7 +1732,7 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b024928-653cb9512bce3c227925eb59"
+     "intuit_tid": "1-6b0255c6-3aaef38645405e1d3d2a29b0"
     },
     "body": {
      "CDCResponse": [
@@ -1826,122 +1742,7 @@
        ]
       }
      ],
-     "time": "2026-11-21T17:45:12.320-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
-    "query": {
-     "query": "select * from Payment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b024928-77048ad5232dfacd71b2b57d"
-    },
-    "body": {
-     "QueryResponse": {},
-     "time": "2026-11-21T17:45:12.711-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
-    "query": {
-     "query": "select * from BillPayment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b024929-10e961e606bd061144571f5d"
-    },
-    "body": {
-     "QueryResponse": {},
-     "time": "2026-11-21T17:45:13.148-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
-    "query": {
-     "query": "select * from Transfer where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json;charset=UTF-8",
-     "intuit_tid": "1-6b024929-43118ccf2602a5310145ee7f"
-    },
-    "body": {
-     "QueryResponse": {},
-     "time": "2026-11-21T17:45:13.700-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
-    "query": {
-     "query": "select * from CreditCardPayment where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b02492a-00f2d58c3d9f9a9b668d9ba0"
-    },
-    "body": {
-     "QueryResponse": {},
-     "time": "2026-11-21T17:45:14.078-08:00"
-    }
-   }
-  },
-  {
-   "request": {
-    "method": "GET",
-    "path": "v3/company/9341458750020793/query",
-    "query": {
-     "query": "select * from Deposit where TxnDate > '2026-10-31' and TxnDate <= '2026-11-21' startposition 1 maxresults 1000",
-     "minorversion": "75"
-    },
-    "body_hash": null,
-    "body": null
-   },
-   "response": {
-    "status": 200,
-    "headers": {
-     "Content-Type": "application/json",
-     "intuit_tid": "1-6b02492a-68e25b36531ea21502675a25"
-    },
-    "body": {
-     "QueryResponse": {},
-     "time": "2026-11-21T17:45:14.498-08:00"
+     "time": "2026-11-21T18:39:02.916-08:00"
     }
    }
   },
@@ -1962,11 +1763,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02492a-76e0acda6e8e58f1110263a3"
+     "intuit_tid": "1-6b0255c7-33ab24eb77cbfed977027acb"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T17:45:15-08:00",
+      "Time": "2026-11-21T18:39:03-08:00",
       "ReportName": "TrialBalance",
       "ReportBasis": "Accrual",
       "StartPeriod": "2026-01-01",
@@ -2443,11 +2244,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02492b-1c7b95aa29882abf183ce4d5"
+     "intuit_tid": "1-6b0255c7-4653f825561be5c163464434"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T17:45:16-08:00",
+      "Time": "2026-11-21T18:39:04-08:00",
       "ReportName": "InventoryValuationSummary",
       "StartPeriod": "2026-11-21",
       "EndPeriod": "2026-11-21",
@@ -2706,11 +2507,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02492c-20889f5a792e28d50e53e7b5"
+     "intuit_tid": "1-6b0255c8-09b58ad3034469eb245174e0"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T17:45:16-08:00",
+      "Time": "2026-11-21T18:39:04-08:00",
       "ReportName": "AgedReceivableDetail",
       "EndPeriod": "2026-11-21",
       "Currency": "AUD",
@@ -3244,11 +3045,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02492c-166e78996cf7ee5e46aa74f4"
+     "intuit_tid": "1-6b0255c8-015b925d546f811f74ad8a4f"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T17:45:17-08:00",
+      "Time": "2026-11-21T18:39:05-08:00",
       "ReportName": "AgedPayableDetail",
       "EndPeriod": "2026-11-21",
       "Currency": "AUD",
@@ -3528,11 +3329,11 @@
     "status": 200,
     "headers": {
      "Content-Type": "application/json",
-     "intuit_tid": "1-6b02492d-687934075ff8f6bb58b285ea"
+     "intuit_tid": "1-6b0255c9-61e58c5e5e93af1747cd7344"
     },
     "body": {
      "Header": {
-      "Time": "2026-11-21T17:45:17-08:00",
+      "Time": "2026-11-21T18:39:05-08:00",
       "ReportName": "GeneralLedger",
       "ReportBasis": "Accrual",
       "StartPeriod": "2026-11-01",

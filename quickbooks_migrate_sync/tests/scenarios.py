@@ -7,22 +7,6 @@ sandbox and stores every request and response (tests/record.py).
 from quickbooks_migrate_sync.api.query import query_all, query_one
 
 # The list entities of SPEC 6.1 that a query can read, in dependency order.
-MASTER_ENTITIES = (
-	"Account",
-	"TaxAgency",
-	"TaxRate",
-	"TaxCode",
-	"Term",
-	"PaymentMethod",
-	"Class",
-	"Department",
-	"CustomerType",
-	"Customer",
-	"Vendor",
-	"Employee",
-	"Item",
-	"CompanyCurrency",
-)
 
 
 def read_company_info(client, context):
@@ -33,12 +17,11 @@ def read_preferences(client, context):
 	context["preferences"] = query_one(client, "Preferences")
 
 
-def read_all(entity: str):
-	def step(client, context):
-		context.setdefault("masters", {})[entity] = query_all(client, entity)
+def read_masters(client, context):
+	"""The master lists in batch requests, as the masters step reads them (P10-S01)."""
+	from quickbooks_migrate_sync.migrate.masters import read_data
 
-	step.__name__ = f"read_all_{entity}"
-	return step
+	context["masters"] = read_data(client)
 
 
 # The opening date of the recorded opening data. Test connections use the same dates, so a
@@ -140,7 +123,7 @@ def run_extras(client, context):
 SCENARIOS = {
 	"company_info": [read_company_info],
 	"company": [read_company_info, read_preferences],
-	"masters": [read_all(entity) for entity in MASTER_ENTITIES],
+	"masters": [read_masters],
 	"opening": [read_opening_data],
 	"report_cash_basis": [read_cash_basis_trial_balance],
 	"history": [read_history_data],

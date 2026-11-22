@@ -50,7 +50,7 @@ class QuickBooksSetupFinalStep {
 			columns: [__("Document"), __("Frequency"), __("Start date"), __("Total"), __("Status")].map((name) => ({ name, editable: false })),
 			// The titles come from QuickBooks, so each cell is escaped.
 			data: rows.map((r) =>
-				[`${__(r.reference_doctype)} ${r.title}`, __(r.frequency), frappe.datetime.str_to_user(r.start_date), format_currency(r.total), __(r.status)].map((v) => frappe.utils.escape_html(String(v ?? "")))
+				[`${__(r.reference_doctype)} ${r.title}`, __(r.frequency), frappe.datetime.str_to_user(r.start_date), r.total == null ? "" : format_currency(r.total), __(r.status)].map((v) => frappe.utils.escape_html(String(v ?? "")))
 			),
 			checkboxColumn: true,
 			layout: "fluid",

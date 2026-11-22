@@ -164,3 +164,11 @@ def review_detail(ctx, party_entity: str, party_type: str, qbo_party_id, amount:
 		"account": account,
 		"amount": money(amount),
 	}
+
+
+def log_fault(error: Exception) -> None:
+	"""A record that cannot post goes to review. A fault that is not a validation of the record
+	(a KeyError, for example) is a fault of the app: the Error Log keeps its traceback, so a review
+	item never hides it (phase 10 review)."""
+	if not isinstance(error, frappe.ValidationError):
+		frappe.log_error(title=f"QuickBooks migration fault: {type(error).__name__}")

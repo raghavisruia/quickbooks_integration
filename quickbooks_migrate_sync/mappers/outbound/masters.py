@@ -65,11 +65,29 @@ def display_name(value: str) -> str:
 	return NOT_IN_NAMES.sub(" ", value or "").strip()[:500]
 
 
+def home_currency_only(ctx, doc, field: str) -> None:
+	"""SPEC 6.3: QBO makes a party or an account in the home currency and cannot change it later,
+	so one in a second currency goes to review (phase 10 review)."""
+	currency = doc.get(field)
+	home = frappe.get_cached_value("Company", ctx.connection.company, "default_currency")
+	if currency and currency != home:
+		raise OutboundReview(
+			UNSUPPORTED,
+			_("{0} uses the second currency {1}, so make it in QuickBooks by hand.").format(
+				doc.name, currency
+			),
+		)
+
+
 def customer(ctx, doc) -> dict:
+	if not ctx.update:
+		home_currency_only(ctx, doc, "default_currency")
 	return {"DisplayName": display_name(doc.customer_name), "Active": not cint(doc.disabled)}
 
 
 def vendor(ctx, doc) -> dict:
+	if not ctx.update:
+		home_currency_only(ctx, doc, "default_currency")
 	return {"DisplayName": display_name(doc.supplier_name), "Active": not cint(doc.disabled)}
 
 
@@ -124,6 +142,7 @@ def account(ctx, doc) -> dict:
 	if ctx.update:
 		# The QBO type is finer than the ERPNext root type, so an update keeps the QBO type.
 		return name
+	home_currency_only(ctx, doc, "account_currency")
 	if cint(doc.is_group):
 		# A QBO parent account is an ERPNext group; a new group has no QuickBooks form.
 		raise OutboundReview(UNSUPPORTED, _("A group account has no QuickBooks form."))

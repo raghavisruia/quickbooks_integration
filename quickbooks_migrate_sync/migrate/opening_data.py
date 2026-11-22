@@ -6,13 +6,25 @@ opening date, so a document that was open then and paid later still has its bala
 date (SPEC 7.5). The invoices and bills of those rows are read for their lines.
 """
 
-from quickbooks_migrate_sync.api.query import query_where
+from quickbooks_migrate_sync.api.query import select_where
 from quickbooks_migrate_sync.api.reports import aging_detail, inventory_valuation, trial_balance
 
 
 def read_opening(client, opening_date: str, year_start: str) -> dict:
+	from quickbooks_migrate_sync.api.batch import query_many
+
 	receivable = aging_detail(client, "AgedReceivableDetail", opening_date)
 	payable = aging_detail(client, "AgedPayableDetail", opening_date)
+	# The invoices, the bills, and the journals in batch requests (P10-S01).
+	specs = {
+		**id_specs("invoices", "Invoice", [r["type_id"] for r in receivable if r["type"] == "Invoice"]),
+		**id_specs("bills", "Bill", [r["type_id"] for r in payable if r["type"] == "Bill"]),
+		("journal_entries", 0): (
+			"JournalEntry",
+			lambda start: select_where("JournalEntry", f"TxnDate <= '{opening_date}'", start),
+		),
+	}
+	found = query_many(client, specs)
 	return {
 		"opening_date": opening_date,
 		"year_start": year_start,
@@ -20,19 +32,20 @@ def read_opening(client, opening_date: str, year_start: str) -> dict:
 		"inventory": inventory_valuation(client, opening_date),
 		"receivable": receivable,
 		"payable": payable,
-		"invoices": by_ids(client, "Invoice", [r["type_id"] for r in receivable if r["type"] == "Invoice"]),
-		"bills": by_ids(client, "Bill", [r["type_id"] for r in payable if r["type"] == "Bill"]),
-		"journal_entries": query_where(client, "JournalEntry", f"TxnDate <= '{opening_date}'"),
+		**{
+			name: [r for (key, _n), rows in found.items() if key == name for r in rows]
+			for name in ("invoices", "bills", "journal_entries")
+		},
 	}
 
 
-def by_ids(client, entity: str, ids: list[str]) -> list[dict]:
-	"""The records with these ids, in batches of 100 ids for each query."""
-	records = []
-	for start in range(0, len(ids), 100):
-		quoted = ", ".join(f"'{i}'" for i in ids[start : start + 100])
-		records += query_where(client, entity, f"Id in ({quoted})")
-	return records
+def id_specs(name: str, entity: str, ids: list[str]) -> dict:
+	"""One query for each 100 ids."""
+	specs = {}
+	for n, start in enumerate(range(0, len(ids), 100)):
+		where = "Id in ({})".format(", ".join(f"'{i}'" for i in ids[start : start + 100]))
+		specs[(name, n)] = (entity, lambda page, where=where: select_where(entity, where, page))
+	return specs
 
 
 def read_migration(client, connection) -> dict:

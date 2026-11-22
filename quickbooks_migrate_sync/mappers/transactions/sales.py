@@ -63,6 +63,9 @@ def sales_invoice(ctx, record: dict, is_return: bool = False) -> dict:
 		**dimensions(ctx, record),
 		**qbo_fields(ctx, record),
 	}
+	from quickbooks_migrate_sync.mappers.transactions.party_account import party_account
+
+	doc.update(party_account(ctx, record, "Sales Invoice", currency))
 	apply_discount(ctx, doc, record, sign)
 	return doc
 
@@ -91,6 +94,12 @@ def apply_discount(ctx, doc: dict, record: dict, sign: int) -> None:
 
 
 def invoice(ctx, record: dict):
+	if flt(record.get("Deposit")):
+		# QBO posts the deposit of an invoice to the bank at once; the invoice holds no payment for
+		# it (phase 10 review).
+		raise ReviewNeeded(
+			UNSUPPORTED, _("The invoice has a deposit, so post the invoice and its payment by hand.")
+		)
 	return submit(sales_invoice(ctx, record), record, record.get("TotalAmt"))
 
 

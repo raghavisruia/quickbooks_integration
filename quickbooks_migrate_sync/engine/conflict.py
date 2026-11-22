@@ -25,8 +25,10 @@ CONFLICT = "Conflict"
 
 
 def changed_in_erpnext(row) -> bool:
-	"""The ERPNext document changed after the last sync of its row."""
-	if not row or not row.document_name or not row.last_synced:
+	"""An ERPNext change of the document waits to go to QBO: the hook stored it on the row after the
+	last sync. A save that changes no QBO field queues nothing, so it is no conflict (phase 10
+	review: a credit limit or another connection's save made false master conflicts)."""
+	if not row or not row.document_name or not row.last_synced or not row.get("pending_operation"):
 		return False
 	modified = frappe.db.get_value(row.document_type, row.document_name, "modified")
 	return bool(modified) and get_datetime(modified) > get_datetime(row.last_synced)

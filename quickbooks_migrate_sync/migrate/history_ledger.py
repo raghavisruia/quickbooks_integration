@@ -14,6 +14,7 @@ from frappe.utils import add_days, add_months, flt, get_first_day, get_last_day,
 
 from quickbooks_migrate_sync.engine import record_map
 from quickbooks_migrate_sync.engine.review import send_to_review
+from quickbooks_migrate_sync.migrate.opening_base import log_fault
 
 ENTITY = "LedgerEntry"
 GL_ONLY = ("Sales Tax Payment", "Tax Payment", "Tax Adjustment", "Inventory Starting Value")
@@ -88,6 +89,8 @@ def run(ctx) -> int:
 		try:
 			post_group(ctx, key, entries, history)
 		except Exception as e:
+			# A fault of the app, not of the record, keeps its traceback (phase 10 review).
+			log_fault(e)
 			# One entry that fails must not stop the import: it goes to review (D19).
 			frappe.db.rollback(save_point="qbo_ledger_entry")
 			to_review(ctx, key, entries, debits(ctx, entries), str(e)[:200])

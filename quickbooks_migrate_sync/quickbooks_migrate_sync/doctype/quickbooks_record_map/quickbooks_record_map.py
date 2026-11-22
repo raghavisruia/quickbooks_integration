@@ -31,3 +31,12 @@ def on_doctype_update():
 		["connection", "document_type", "document_name"],
 		constraint_name="unique_erpnext_document",
 	)
+	# The Sync Monitor filters and sorts each tab of one connection (P10-S02): by status, by origin,
+	# and by the sync time. The entity filter uses the unique index above.
+	frappe.db.add_index(
+		"QuickBooks Record Map", ["connection", "status", "last_synced"], "monitor_status_synced"
+	)
+	frappe.db.add_index("QuickBooks Record Map", ["connection", "last_synced"], "monitor_synced")
+	frappe.db.add_index(
+		"QuickBooks Record Map", ["connection", "origin", "last_synced"], "monitor_origin_synced"
+	)

@@ -26,6 +26,7 @@ from quickbooks_migrate_sync.migrate.opening_base import (
 	amounts,
 	held,
 	hold_for_review,
+	log_fault,
 	money,
 	party_of,
 	review_detail,
@@ -103,6 +104,8 @@ def post_row(ctx, row: dict, key: str, party_entity: str, party_type: str, sign:
 		remark = _("QuickBooks {0} {1}").format(row["type"], row.get("number") or row["type_id"])
 		return [submit_new(opening_entry(ctx, lines, remark), ctx.connection.name, key)]
 	except Exception as e:
+		# A fault of the app, not of the record, keeps its traceback (phase 10 review).
+		log_fault(e)
 		frappe.db.rollback(save_point="qbo_opening_party")
 		detail = review_detail(ctx, party_entity, party_type, row.get("party_id"), sign * row["open_balance"])
 		to_review(ctx, row["type"], key, row.get("number") or row["type_id"], e, detail)
@@ -127,6 +130,8 @@ def employees(ctx) -> list[str]:
 			entry = opening_entry(ctx, lines, _("QuickBooks employee balance"))
 			made.append(submit_new(entry, ctx.connection.name, key))
 		except Exception as e:
+			# A fault of the app, not of the record, keeps its traceback (phase 10 review).
+			log_fault(e)
 			frappe.db.rollback(save_point="qbo_opening_employee")
 			detail = {
 				"party_type": "Employee",

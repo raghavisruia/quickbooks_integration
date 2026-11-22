@@ -106,6 +106,8 @@ class ReplayTransport:
 			recorded = self._pop(
 				request_key(request.method, request.url, request.params, request.body, with_body=False)
 			)
+		if recorded is None and request.method.upper() == "POST" and request.path.endswith("/batch"):
+			recorded = self.batch_from_queries(request)
 		if recorded is None:
 			raise ReplayMiss(
 				f"No recorded response for {request.method} {request.path} with params {request.params}."
@@ -125,6 +127,34 @@ class ReplayTransport:
 			content=content,
 		)
 
+	def batch_from_queries(self, request: Request) -> dict | None:
+		"""A fixture of an earlier phase holds one recorded query for each statement of a batch
+		(P10-S01; the US token was refused, so its fixtures could not be recorded again). The
+		answer puts the recorded answer of each statement in the shape of a recorded batch answer
+		(tests/fixtures/AU/masters.json). Each statement must have its recorded answer."""
+		items = []
+		base = request.url.rsplit("/batch", 1)[0] + "/query"
+		for item in json.loads(request.body or "{}").get("BatchItemRequest") or []:
+			key = request_key(
+				"GET",
+				base,
+				{"query": item["Query"], "minorversion": request.params.get("minorversion")},
+				None,
+			)
+			answer = self._pop(key)
+			if answer is None or not isinstance(answer.get("body"), dict):
+				return None
+			if int(answer.get("status") or 200) != 200 or answer["body"].get("Fault"):
+				# A recorded fault stays a fault of its item, as a batch answer gives it.
+				items.append({"bId": item["bId"], "Fault": answer["body"].get("Fault") or {}})
+				continue
+			items.append({"bId": item["bId"], "QueryResponse": answer["body"].get("QueryResponse") or {}})
+		return {
+			"status": 200,
+			"headers": {"Content-Type": "application/json"},
+			"body": {"BatchItemResponse": items},
+		}
+
 	def _pop(self, key: tuple) -> dict | None:
 		queue = self._queues.get(key)
 		if not queue:
@@ -138,3 +168,16 @@ class ReplayTransport:
 			if (method is None or r.method.upper() == method.upper())
 			and (path_contains is None or path_contains in r.url)
 		)
+
+
+def recorded_rows(interactions: list[dict], entity: str) -> list[dict]:
+	"""The records of an entity in recorded query answers, plain or in a batch answer (P10-S01)."""
+	rows = []
+	for interaction in interactions:
+		body = interaction["response"].get("body") or {}
+		if not isinstance(body, dict):
+			continue
+		answers = body.get("BatchItemResponse") or [body]
+		for answer in answers:
+			rows += (answer.get("QueryResponse") or {}).get(entity) or []
+	return rows

@@ -35,9 +35,35 @@ def ledger_lines(ctx) -> tuple[list[dict], list[dict]]:
 		root_type, account_type = frappe.get_cached_value("Account", account, ["root_type", "account_type"])
 		if account_type in LEFT_OUT_TYPES:
 			continue
+		if (frappe.get_cached_value("Account", account, "account_currency") or ctx.currency) != ctx.currency:
+			foreign_balance(ctx, qbo_id, account, money(balance))
+			continue
 		line = {"account": account, "balance": money(balance)}
 		(profit_loss if root_type in ("Income", "Expense") else balance_sheet).append(line)
 	return balance_sheet, profit_loss
+
+
+def foreign_balance(ctx, qbo_id: str, account: str, balance: float) -> None:
+	"""An account in a second currency: the trial balance gives only the home amount, and an
+	opening entry needs the amount in the account currency too. The balance goes to review on the
+	account and on the temporary opening account, so R2 and R5 subtract it (D19, phase 10 review)."""
+	from frappe import _
+
+	from quickbooks_migrate_sync.engine.review import send_to_review
+
+	summary = _(
+		"The account {0} is in {1}, and the trial balance gives only the home amount {2}, so post its opening balance with the exchange rate by hand."
+	).format(account, frappe.get_cached_value("Account", account, "account_currency"), balance)
+	detail = {"accounts": {account: balance, ctx.temp_account: -balance}, "ledger_difference": 1}
+	send_to_review(
+		ctx.connection.name,
+		"Account",
+		f"foreign-balance-{qbo_id}",
+		summary,
+		balance,
+		detail,
+		"Unsupported Structure",
+	)
 
 
 def run(ctx) -> list[str]:

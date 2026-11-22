@@ -4,7 +4,7 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from quickbooks_migrate_sync.api.transport import set_transport
-from quickbooks_migrate_sync.tests.replay import ReplayTransport, load_fixture
+from quickbooks_migrate_sync.tests.replay import ReplayTransport, load_fixture, recorded_rows
 from quickbooks_migrate_sync.tests.test_regions import mapped
 
 
@@ -79,8 +79,7 @@ class TestGenericRegion(IntegrationTestCase):
 		self.assertEqual(frappe.db.get_value("QuickBooks Tax Map", code.name, "status"), "Mapped")
 		record = next(
 			r
-			for i in load_fixture("GB", "history")["interactions"]
-			for r in ((i["response"].get("body") or {}).get("QueryResponse") or {}).get("Invoice") or []
+			for r in recorded_rows(load_fixture("GB", "history")["interactions"], "Invoice")
 			if r.get("PrivateNote") == "QMS-TEST-R1"
 		)
 		connection.db_set({"cutover_date": "2026-10-31", "opening_date": "2026-10-31"})

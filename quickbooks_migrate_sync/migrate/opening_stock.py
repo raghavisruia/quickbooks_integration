@@ -23,7 +23,18 @@ def run(ctx) -> list[str]:
 	rows = {}
 	for qbo_id, (qty, value) in ctx.data["inventory"].items():
 		if qty <= 0:
-			# A negative or zero quantity cannot open in ERPNext. Check R4 shows it.
+			# A negative or zero quantity cannot open in ERPNext. A value with it goes to review, so
+			# the checks know it (D19, phase 10 review).
+			if value:
+				to_review(
+					ctx,
+					qbo_id,
+					ctx.mapped("Item", qbo_id),
+					qty,
+					value,
+					target,
+					_("The stock quantity is zero or below zero."),
+				)
 			continue
 		item = ctx.mapped("Item", qbo_id)
 		if not item or value < 0:

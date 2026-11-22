@@ -84,15 +84,11 @@ def region_result(region: str) -> dict:
 
 
 def gate_connection(region: str):
-	from quickbooks_migrate_sync.tests.replay import load_fixture
+	from quickbooks_migrate_sync.tests.replay import load_fixture, recorded_rows
 
 	realm = (frappe.conf.get("qbo_sandbox_realms") or {})[region]
 	masters = load_fixture(region, "masters")["interactions"]
-	accounts = next(
-		i["response"]["body"]["QueryResponse"].get("Account")
-		for i in masters
-		if "Account" in (i["response"]["body"] or {}).get("QueryResponse", {})
-	)
+	accounts = recorded_rows(masters, "Account")
 	currency = accounts[0]["CurrencyRef"]["value"]
 	company = f"QMS Gate {region}"
 	# Canada as the country: a second company of a regional country runs its DDL setup.

@@ -66,7 +66,7 @@ class QuickBooksSetupMappingSteps {
 			if (this.cur !== "mapping") return;
 			this.state = state;
 			this.render();
-			if (state.tax_failure) frappe.msgprint({ title: __("Tax Codes Not Loaded"), message: state.tax_failure, indicator: "red" });
+			if (state.tax_failure) frappe.msgprint({ title: __("Tax Codes Not Loaded"), message: frappe.utils.escape_html(state.tax_failure), indicator: "red" });
 		});
 	}
 

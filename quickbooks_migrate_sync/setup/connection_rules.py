@@ -26,9 +26,31 @@ STEP_FIELDS = (
 	"multi_currency_enabled",
 	"enabled_features",
 )
+# The sync state. The jobs write it with no new `modified`, so a form that is open during a poll
+# sends old values: a save keeps the stored values instead of a refusal (phase 10 review).
+SYNC_STATE_FIELDS = (
+	"cdc_cursor",
+	"two_way_enabled_on",
+	"last_successful_poll",
+	"last_reconciliation_result",
+	"last_reconciliation_on",
+	"setup_complete",
+	"connected_on",
+)
 CHECK_FIELDS = ("migration_complete", "reconciled", "readiness_accepted", "multi_currency_enabled")
 # The dates set the opening balances, so they are fixed after the migration starts.
 DATE_FIELDS = ("cutover_date", "history_start_date")
+
+
+def keep_sync_state(connection) -> None:
+	"""A save outside the app's own steps keeps the stored sync state (the CDC cursor, the
+	two-way date): a REST save or a stale form cannot move it (phase 10 review)."""
+	if connection.flags.qbo_step or connection.is_new():
+		return
+	stored = frappe.db.get_value(
+		connection.doctype, connection.name, list(SYNC_STATE_FIELDS), as_dict=True, for_update=True
+	)
+	connection.update(stored or {})
 
 
 def check_step_fields(connection) -> None:

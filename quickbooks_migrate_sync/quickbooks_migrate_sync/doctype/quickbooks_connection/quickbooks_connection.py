@@ -21,6 +21,7 @@ from quickbooks_migrate_sync.setup.connection_rules import (
 	check_mapping_links,
 	check_region_module,
 	check_step_fields,
+	keep_sync_state,
 )
 
 SECRET_FIELDS = ("client_secret", "access_token", "refresh_token", "webhook_verifier_token")
@@ -51,6 +52,8 @@ class QuickBooksConnection(Document):
 		# Only api/side_db.py writes the token rows. A document save never touches them.
 		self.flags.ignore_save_passwords = list(TOKEN_FIELDS)
 		self.set_opening_date()
+		# Before the mode check, so the two-way date of a new Two-way Sync stays.
+		keep_sync_state(self)
 		self.validate_mode_change()
 		check_step_fields(self)
 		check_dates_fixed(self)

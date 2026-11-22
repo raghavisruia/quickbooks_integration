@@ -15,6 +15,7 @@ from quickbooks_migrate_sync.engine import record_map
 from quickbooks_migrate_sync.engine.mapper import MapperContext
 from quickbooks_migrate_sync.engine.registry import registry
 from quickbooks_migrate_sync.engine.review import send_to_review
+from quickbooks_migrate_sync.migrate.opening_base import log_fault
 
 ENTITY = "RecurringTransaction"
 SUBMITTING = ("Payment", "BillPayment", "Transfer", "CreditCardPayment")
@@ -65,6 +66,8 @@ def run(ctx) -> list[str]:
 			)
 			made.append(name)
 		except Exception as e:
+			# A fault of the app, not of the record, keeps its traceback (phase 10 review).
+			log_fault(e)
 			frappe.db.rollback(save_point="qbo_recurring")
 			summary = _("The QuickBooks recurring template {0} could not come in: {1}").format(
 				(record.get("RecurringInfo") or {}).get("Name") or key, frappe.utils.strip_html(str(e))[:300]
@@ -144,8 +147,8 @@ def post_template(ctx, entity: str, record: dict) -> str:
 	)
 	repeat.flags.ignore_permissions = True
 	repeat.insert()
-	# Outside tests the insert moves a past start date to today; the period before the QBO next
-	# date is the right start, so the step writes it after the insert.
+	# Outside tests the insert moves a past start date to today; one period before the first
+	# document is the right start, so the step writes it after the insert.
 	repeat.db_set("start_date", start, update_modified=False)
 	return repeat.name
 
@@ -163,7 +166,39 @@ def schedule_start(schedule: dict, frequency: str) -> tuple:
 	if frequency in DAYS:
 		return add_days(next_date, -DAYS[frequency]), {}
 	day = cint(schedule.get("DayOfMonth")) or next_date.day
-	first = next_date + relativedelta(day=day)
+	if not 1 <= day <= 31:
+		# Phase 9 follow-up 2: a day out of range has no Auto Repeat form.
+		frappe.throw(
+			_("The schedule day {0} has no Auto Repeat form, so set it up by hand.").format(day),
+			title=_("Schedule Not Supported"),
+		)
+	month = month_of(schedule.get("MonthOfYear")) if MONTHS[frequency] == 12 else None
+	# Phase 9 follow-up 1: a yearly schedule that names its month runs in that month.
+	first = next_date + relativedelta(day=day, **({"month": month} if month else {}))
 	if first < next_date:
-		first = next_date + relativedelta(months=1, day=day)
+		first += relativedelta(months=MONTHS[frequency] if month else 1, day=day)
 	return first + relativedelta(months=-MONTHS[frequency], day=day), {"repeat_on_day": day}
+
+
+def month_of(value) -> int | None:
+	"""The month of QBO MonthOfYear: a number, or the English name of the month."""
+	if not value:
+		return None
+	if str(value).isdigit():
+		return cint(value) if 1 <= cint(value) <= 12 else None
+	names = (
+		"january",
+		"february",
+		"march",
+		"april",
+		"may",
+		"june",
+		"july",
+		"august",
+		"september",
+		"october",
+		"november",
+		"december",
+	)
+	name = str(value).strip().lower()
+	return names.index(name) + 1 if name in names else None

@@ -10,7 +10,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, getdate
 
-from quickbooks_migrate_sync.api.query import BODY_KEYS, query_where
+from quickbooks_migrate_sync.api.query import BODY_KEYS, query_where, select_where
 from quickbooks_migrate_sync.api.reports import aging_detail, inventory_valuation, trial_balance
 
 # The import order of SPEC 5.5: documents first, then payments by date, then deposits. Purchases
@@ -38,17 +38,28 @@ CDC_DAYS = 29
 
 
 def read_history(client, opening_date: str, today: str, year_start: str) -> dict:
+	from quickbooks_migrate_sync.api.batch import query_many
 	from quickbooks_migrate_sync.migrate.history_ledger import read_entries
 
+	# Up to today: a record dated later comes in through the sync (phase 6). The queries go in
+	# batch requests (P10-S01).
+	where = f"TxnDate > '{opening_date}' and TxnDate <= '{today}'"
+	found = query_many(
+		client,
+		{
+			entity: (
+				BODY_KEYS.get(entity, entity),
+				lambda start, entity=entity: select_where(entity, where, start),
+			)
+			for entity in HISTORY_ENTITIES
+			if entity not in CDC_ENTITIES
+		},
+	)
 	records = {}
 	for entity in HISTORY_ENTITIES:
-		if entity in CDC_ENTITIES:
-			records[entity] = read_by_cdc(client, entity, opening_date, today)
-		else:
-			# Up to today: a record dated later comes in through the sync (phase 6).
-			records[entity] = query_where(
-				client, entity, f"TxnDate > '{opening_date}' and TxnDate <= '{today}'"
-			)
+		records[entity] = (
+			read_by_cdc(client, entity, opening_date, today) if entity in CDC_ENTITIES else found[entity]
+		)
 	return {
 		"opening_date": opening_date,
 		"today": today,

@@ -40,6 +40,32 @@ def undeposited_account(ctx) -> str:
 	return name
 
 
+def invoice_account(refs: list[tuple[str, str, float]]) -> str | None:
+	"""The A/R or A/P account of the invoices that a payment pays. An invoice posts to the account of
+	its QBO reference (party_account.py), so its payment must use that account too. Invoices on two
+	accounts cannot share one payment (phase 10 review)."""
+	field = {"Sales Invoice": "debit_to", "Purchase Invoice": "credit_to"}
+	accounts = {
+		frappe.db.get_value(doctype, name, field[doctype])
+		for doctype, name, _amount in refs
+		if doctype in field
+	}
+	if accounts:
+		# A journal that the payment pays has its own party account; it must be the same (round 3).
+		accounts |= {
+			frappe.db.get_value(
+				"Journal Entry Account", {"parent": name, "party_type": ("is", "set")}, "account"
+			)
+			for doctype, name, _amount in refs
+			if doctype == "Journal Entry"
+		}
+	if len(accounts) > 1:
+		raise ReviewNeeded(
+			UNSUPPORTED, _("The payment pays invoices on two A/R or A/P accounts, so post it by hand.")
+		)
+	return accounts.pop() if accounts else None
+
+
 def payment_entry(
 	ctx,
 	record: dict,
@@ -55,39 +81,48 @@ def payment_entry(
 	from erpnext.accounts.party import get_party_account
 
 	bank = ledger_account(ctx, qbo_account_id) if qbo_account_id else undeposited_account(ctx)
-	party_account = get_party_account(party_type, party, ctx.company)
+	party_account = invoice_account(refs) or get_party_account(party_type, party, ctx.company)
 	currency, rate = currency_of(ctx, record)
 	if currency != ctx.currency:
 		raise ReviewNeeded(
-			UNSUPPORTED, _("A payment in {0} needs the multi-currency rules of phase 8.").format(currency)
+			UNSUPPORTED,
+			_(
+				"The payment is in the second currency {0}, which the app does not post, so post it by hand."
+			).format(currency),
 		)
 	check_party_currency(ctx, party_type, party, currency)
 	reference = record.get("PaymentRefNum") or record.get("DocNumber") or record["Id"]
+	from quickbooks_migrate_sync.engine.field_map import inbound_values
+
+	# The inbound rows of the Field Map apply to a payment too (D38, phase 10 review).
 	doc = frappe.get_doc(
-		{
-			"doctype": "Payment Entry",
-			"payment_type": payment_type,
-			"company": ctx.company,
-			"posting_date": record["TxnDate"],
-			"party_type": party_type,
-			"party": party,
-			"paid_from": party_account if payment_type == "Receive" else bank,
-			"paid_to": bank if payment_type == "Receive" else party_account,
-			"paid_amount": money(amount),
-			"received_amount": money(amount),
-			"source_exchange_rate": rate,
-			"target_exchange_rate": rate,
-			"mode_of_payment": mode_of_payment,
-			"reference_no": str(reference)[:140],
-			"reference_date": record["TxnDate"],
-			"cost_center": default_cost_center(ctx),
-			**dimensions(ctx, record),
-			"references": [
-				{"reference_doctype": doctype, "reference_name": name, "allocated_amount": allocated}
-				for doctype, name, allocated in refs
-			],
-			**qbo_fields(ctx, record),
-		}
+		inbound_values(
+			"Payment Entry",
+			{
+				"doctype": "Payment Entry",
+				"payment_type": payment_type,
+				"company": ctx.company,
+				"posting_date": record["TxnDate"],
+				"party_type": party_type,
+				"party": party,
+				"paid_from": party_account if payment_type == "Receive" else bank,
+				"paid_to": bank if payment_type == "Receive" else party_account,
+				"paid_amount": money(amount),
+				"received_amount": money(amount),
+				"source_exchange_rate": rate,
+				"target_exchange_rate": rate,
+				"mode_of_payment": mode_of_payment,
+				"reference_no": str(reference)[:140],
+				"reference_date": record["TxnDate"],
+				"cost_center": default_cost_center(ctx),
+				**dimensions(ctx, record),
+				"references": [
+					{"reference_doctype": doctype, "reference_name": name, "allocated_amount": allocated}
+					for doctype, name, allocated in refs
+				],
+				**qbo_fields(ctx, record),
+			},
+		)
 	)
 	check_closed_period(doc)
 	mark_inbound(doc)

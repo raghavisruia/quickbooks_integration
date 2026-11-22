@@ -6,3 +6,4 @@
 # Patches added in this section will be executed after doctypes are migrated
 quickbooks_migrate_sync.patches.v1.remove_retired_rights
 
+quickbooks_migrate_sync.patches.v1.add_monitor_indexes

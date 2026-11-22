@@ -17,10 +17,11 @@ def after_migrate():
 def setup_app():
 	make_roles()
 	make_read_permissions()
-	make_custom_fields()
 	from quickbooks_migrate_sync.setup.auto_repeat import allow_auto_repeat
 
 	allow_auto_repeat()
+	# Last: its DDL commits, also the rows above, when an uninstall test makes them again.
+	make_custom_fields()
 
 
 def before_uninstall():

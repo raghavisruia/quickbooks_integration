@@ -6,24 +6,28 @@ import frappe
 from frappe.custom.doctype.property_setter.property_setter import make_property_setter
 
 DOCTYPES = ("Sales Invoice", "Purchase Invoice")
-MODULE = "QuickBooks Migrate Sync"
+# The module of the app (modules.txt): the uninstaller also deletes the records of this module.
+MODULE = "Quickbooks Migrate Sync"
 
 
 def allow_auto_repeat() -> None:
 	for doctype in DOCTYPES:
-		if frappe.get_meta(doctype).allow_auto_repeat:
-			continue
-		make_property_setter(
-			doctype,
-			None,
-			"allow_auto_repeat",
-			1,
-			"Check",
-			for_doctype=True,
-			validate_fields_for_doctype=False,
-		)
+		if not frappe.get_meta(doctype).allow_auto_repeat:
+			make_property_setter(
+				doctype,
+				None,
+				"allow_auto_repeat",
+				1,
+				"Check",
+				for_doctype=True,
+				validate_fields_for_doctype=False,
+			)
+		# The row has the app module, also a row of an earlier version (phase 10).
 		frappe.db.set_value(
-			"Property Setter", {"doc_type": doctype, "property": "allow_auto_repeat"}, "module", MODULE
+			"Property Setter",
+			{"doc_type": doctype, "property": "allow_auto_repeat", "value": "1"},
+			"module",
+			MODULE,
 		)
 		frappe.clear_cache(doctype=doctype)
 

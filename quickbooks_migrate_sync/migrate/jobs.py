@@ -25,10 +25,11 @@ def take_lock(connection_name: str, holder: str, message: str) -> None:
 	"""Take the lock of the connection in one Redis transaction: SETNX and EXPIRE together, so
 	two starts cannot both pass and a dead worker cannot leave a lock with no expiry. The value
 	is pickled, as `set_value` stores it, so `get_value` reads it back (the chain of a slice)."""
-	pipe = frappe.cache.pipeline()
-	pipe.setnx(frappe.cache.make_key(lock_key(connection_name)), pickle.dumps(holder))
-	pipe.expire(frappe.cache.make_key(lock_key(connection_name)), LOCK_TTL)
-	taken, _expire = pipe.execute()
+	# One SET NX EX: a failed take does not renew the expiry of a lock that a dead worker left
+	# (phase 10 review).
+	taken = frappe.cache.execute_command(
+		"SET", frappe.cache.make_key(lock_key(connection_name)), pickle.dumps(holder), "NX", "EX", LOCK_TTL
+	)
 	if not taken:
 		frappe.throw(message, title=_("Migration Running"))
 

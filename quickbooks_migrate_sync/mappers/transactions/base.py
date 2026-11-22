@@ -146,6 +146,13 @@ def item_lines(ctx, record: dict, account_field: str, sign: int = 1) -> list[dic
 
 def item_row(ctx, record: dict, line: dict, account_field: str, sign: int) -> dict:
 	detail = line.get(line["DetailType"]) or {}
+	if (
+		not flt(detail.get("Qty"))
+		and detail.get("ItemRef")
+		and is_stock_item(ctx.lookup("Item", detail.get("ItemRef")))
+	):
+		# A stock line with no quantity would move one unit that QBO did not move (phase 10 review).
+		raise ReviewNeeded(UNSUPPORTED, _("A stock item line has no quantity, so post the document by hand."))
 	qty = flt(detail.get("Qty")) or 1
 	if qty < 0:
 		raise ReviewNeeded(
@@ -160,6 +167,11 @@ def item_row(ctx, record: dict, line: dict, account_field: str, sign: int) -> di
 			{**line, ACCOUNT_EXPENSE: {"AccountRef": detail.get("ItemAccountRef")}},
 			account_field,
 			sign,
+		)
+	if (detail.get("ItemRef") or {}).get("value") == "SHIPPING_ITEM_ID":
+		# The QBO shipping line has no item in the masters (phase 10 review).
+		raise ReviewNeeded(
+			UNSUPPORTED, _("A shipping line has no ERPNext item, so post the document by hand.")
 		)
 	item = ctx.require("Item", detail.get("ItemRef"))
 	row = {
@@ -216,97 +228,11 @@ CLOSED_PERIOD = "Closed Period"
 NO_LEDGER = ("Quotation", "Purchase Order")
 
 
-def check_closed_period(doc) -> None:
-	"""SPEC 6.3: a change in a closed ERPNext period goes to review. ERPNext refuses a posting on or
-	before the company's frozen date, on or before the end of the last Period Closing Voucher, and
-	in an Accounting Period that is closed for the doctype."""
-	if doc.doctype in NO_LEDGER:
-		return
-	date = getdate(doc.get("posting_date"))
-	frozen = frappe.get_cached_value("Company", doc.company, "accounts_frozen_till_date")
-	closed_until = frappe.get_all(
-		"Period Closing Voucher",
-		filters={"company": doc.company, "docstatus": 1},
-		pluck="period_end_date",
-		order_by="period_end_date desc",
-		limit=1,
-	)
-	closed = frappe.db.sql(
-		"""select ap.name from `tabAccounting Period` ap join `tabClosed Document` cd on cd.parent = ap.name
-		where ap.company = %s and ap.disabled = 0 and cd.closed = 1 and cd.document_type = %s
-		and %s between ap.start_date and ap.end_date""",
-		(doc.company, doc.doctype, date),
-	)
-	if (frozen and date <= getdate(frozen)) or (closed_until and date <= getdate(closed_until[0])) or closed:
-		raise ReviewNeeded(
-			CLOSED_PERIOD,
-			_("The date {0} is in a closed ERPNext period, so the document cannot post.").format(date),
-		)
-
-
-def insert_name(doc, number: str | None) -> str | None:
-	"""The name to insert with. An edit amends the cancelled document (D18), so Frappe gives the
-	amended name; otherwise the QBO number, when it is free (D25)."""
-	amend = frappe.flags.qbo_amend or {}
-	if doc.doctype in amend:
-		doc.amended_from = amend.pop(doc.doctype)
-		return None
-	return free_document_name(doc.doctype, number)
-
-
-def free_document_name(doctype: str, number: str | None) -> str | None:
-	"""D25: the QBO number when it is free, else the number with "-QB2", "-QB3", and so on. Frappe
-	names an amendment "<name>-1", so a plain number suffix could clash with a later amendment."""
-	if not number:
-		return None
-	if not frappe.db.exists(doctype, number):
-		return number
-	n = 2
-	while frappe.db.exists(doctype, f"{number}-QB{n}"):
-		n += 1
-	return f"{number}-QB{n}"
-
-
-def qbo_fields(ctx, record: dict) -> dict:
-	return {
-		"qbo_connection": ctx.connection.name,
-		"qbo_id": record["Id"],
-		"qbo_doc_number": record.get("DocNumber"),
-		"qbo_sync_status": "Synced",
-	}
-
-
-def submit(
-	doc_dict: dict,
-	record: dict,
-	qbo_total=None,
-	total_field: str = "grand_total",
-	sign: int = 1,
-):
-	"""Insert with the QBO number as the name (D25), compare the totals (D20), then submit."""
-	from quickbooks_migrate_sync.engine.field_map import inbound_values
-
-	# The inbound rows of the Field Map (D38).
-	doc = frappe.get_doc(inbound_values(doc_dict["doctype"], doc_dict))
-	check_closed_period(doc)
-	mark_inbound(doc)
-	from quickbooks_migrate_sync.integrations.taxjar import inbound
-
-	with inbound(doc):
-		doc.insert(set_name=insert_name(doc, record.get("DocNumber")))
-	if qbo_total is not None:
-		erpnext_total = money(sign * flt(doc.get(total_field)))
-		if abs(erpnext_total - money(qbo_total)) > 0.005:
-			raise ReviewNeeded(
-				TOTAL_MISMATCH,
-				_("The ERPNext total {0} differs from the QuickBooks total {1}.").format(
-					erpnext_total, money(qbo_total)
-				),
-				erpnext_total=erpnext_total,
-			)
-	if frappe.flags.qbo_draft:
-		# A recurring template stays a draft, with its Auto Repeat (D29, migrate/recurring.py).
-		return doc
-	with inbound(doc):
-		doc.submit()
-	return doc
+# Split out to keep each file under 300 lines (SPEC 4.3.16, phase 10).
+from quickbooks_migrate_sync.mappers.transactions.posting import (
+	check_closed_period,
+	free_document_name,
+	insert_name,
+	qbo_fields,
+	submit,
+)

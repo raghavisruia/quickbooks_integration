@@ -9,7 +9,6 @@ already holds its sync token is skipped, so a second full run creates and update
 import frappe
 from frappe.utils import cint, get_datetime, now_datetime
 
-from quickbooks_migrate_sync.api.query import query_all
 from quickbooks_migrate_sync.engine import record_map
 from quickbooks_migrate_sync.engine.mapper import (
 	CREATED,
@@ -33,8 +32,17 @@ def master_entries() -> list:
 
 
 def read_data(client) -> dict:
-	"""Every master list from QuickBooks, by entity."""
-	return {entry.entity: query_all(client, entry.entity) for entry in master_entries()}
+	"""Every master list from QuickBooks, by entity, in batch requests (P10-S01)."""
+	from quickbooks_migrate_sync.api.batch import query_many
+	from quickbooks_migrate_sync.api.query import select_all
+
+	return query_many(
+		client,
+		{
+			entry.entity: (entry.entity, lambda start, entity=entry.entity: select_all(entity, start))
+			for entry in master_entries()
+		},
+	)
 
 
 def run_masters(

@@ -63,7 +63,7 @@ frappe.ui.form.on("QuickBooks Connection", {
 		add(__("Sync Now"), () =>
 			frm.call("sync_now").then((r) => {
 				const result = r.message || {};
-				if (result.reason) frappe.msgprint({ title: __("No Poll"), message: result.reason, indicator: "orange" });
+				if (result.reason) frappe.msgprint({ title: __("No Poll"), message: frappe.utils.escape_html(result.reason), indicator: "orange" });
 				else frappe.ui.toast({ message: __("The poll is queued. The Sync Monitor shows the result.") });
 			})
 		);
@@ -98,7 +98,7 @@ function test_connection(frm) {
 		if (res.ok) {
 			frappe.ui.toast({ message: res.message, type: "success" });
 		} else {
-			frappe.msgprint({ title: __("Connection Test Failed"), message: res.message, indicator: "red" });
+			frappe.msgprint({ title: __("Connection Test Failed"), message: frappe.utils.escape_html(res.message), indicator: "red" });
 		}
 		// The test can change the stored status, so the form shows the new one.
 		frm.reload_doc();

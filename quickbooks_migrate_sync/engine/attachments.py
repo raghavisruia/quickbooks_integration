@@ -13,7 +13,7 @@ from frappe import _
 from frappe.utils import cint, flt, now_datetime
 
 from quickbooks_migrate_sync.api import attachments as api
-from quickbooks_migrate_sync.api.errors import KIND_AUTH, KIND_NOT_FOUND, QuickBooksAPIError
+from quickbooks_migrate_sync.api.errors import KIND_AUTH, KIND_NOT_FOUND, KIND_THROTTLE, QuickBooksAPIError
 from quickbooks_migrate_sync.engine import record_map
 
 ENTITY = "Attachable"
@@ -190,17 +190,17 @@ def pull(connection_name: str) -> dict:
 
 
 def read_again(client, connection_name: str, qbo_id: str) -> dict | None:
-	"""One failed Attachable, read again. A read that fails counts as a try; a record that QBO
-	deleted gets an Excluded row. One such row never stops the pull (round 2 of phase 9)."""
+	"""One failed Attachable, read again. A fault of the row's own counts a try, and a record that
+	QBO deleted gets an Excluded row, so one row never stops the pull. A fault that holds for every
+	row (auth, throttle, network) stops the pull and counts no try (phase 9 follow-ups 3 and 4).
+	A failed token refresh raises QuickBooksAuthError, which this function does not catch."""
 	from quickbooks_migrate_sync.api.transport import TransportError
 
 	try:
 		return client.get(ENTITY, qbo_id)[ENTITY]
 	except (QuickBooksAPIError, TransportError) as e:
-		if isinstance(e, QuickBooksAPIError) and e.info.kind == KIND_AUTH:
-			# An auth fault holds for every row: it stops the pull and counts no try (round 4).
+		if isinstance(e, TransportError) or e.info.kind in (KIND_AUTH, KIND_THROTTLE):
 			raise
-		# An auth error is another class: it stops the pull and counts no try (round 3 of phase 9).
 		row = record_map.find(connection_name, ENTITY, qbo_id)
 		if isinstance(e, QuickBooksAPIError) and e.info.kind == KIND_NOT_FOUND:
 			row.db_set({"status": EXCLUDED, "reason": _("QuickBooks no longer has the file.")})

@@ -21,6 +21,7 @@ from quickbooks_migrate_sync.mappers.transactions.base import (
 	submit,
 	warehouse,
 )
+from quickbooks_migrate_sync.mappers.transactions.party_account import party_account
 from quickbooks_migrate_sync.mappers.transactions.tax import tax_rows
 
 
@@ -58,6 +59,7 @@ def purchase_invoice(ctx, record: dict, supplier: str, is_return: bool = False) 
 		"items": items,
 		"taxes_and_charges": template,
 		"taxes": taxes,
+		**party_account(ctx, record, "Purchase Invoice", currency),
 		**dimensions(ctx, record),
 		**qbo_fields(ctx, record),
 	}

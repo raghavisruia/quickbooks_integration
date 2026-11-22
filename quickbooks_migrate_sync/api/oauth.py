@@ -1,5 +1,6 @@
 """OAuth 2.0 connect flow. The state value binds the callback to one connection and one user."""
 
+import re
 from urllib.parse import quote
 
 import frappe
@@ -8,6 +9,7 @@ from frappe.utils import now_datetime
 
 from quickbooks_migrate_sync.api.constants import OAUTH_STATE_TTL_SECONDS
 from quickbooks_migrate_sync.api.errors import QuickBooksAPIError
+from quickbooks_migrate_sync.api.token_store import DUMMY
 from quickbooks_migrate_sync.api.transport import TransportError
 from quickbooks_migrate_sync.auth.base import get_provider
 
@@ -35,14 +37,17 @@ def start_connect(connection, return_to: str | None = None) -> str:
 
 def pop_state(state: str | None) -> dict:
 	"""Return the cache entry for a state value, once. Refuse a wrong or used state."""
-	entry = frappe.cache.get_value(f"{STATE_CACHE_PREFIX}:{state}", expires=True) if state else None
-	if not entry or entry.get("user") != frappe.session.user:
+	key = f"{STATE_CACHE_PREFIX}:{state}"
+	entry = frappe.cache.get_value(key, expires=True) if state else None
+	# The delete answers how many keys it removed: of two callbacks at once, only one removes the
+	# state (phase 10 review).
+	removed = frappe.cache.delete(frappe.cache.make_key(key)) if entry else 0
+	if not entry or not removed or entry.get("user") != frappe.session.user:
 		frappe.throw(
 			_("The state value of this callback is unknown, so start the connection again from the form."),
 			frappe.PermissionError,
 			title=_("Invalid OAuth State"),
 		)
-	frappe.cache.delete_value(f"{STATE_CACHE_PREFIX}:{state}")
 	return entry
 
 
@@ -55,6 +60,9 @@ def callback(
 	connection = frappe.get_doc("QuickBooks Connection", entry["connection"])
 	connection.check_permission("write")
 	connected = False
+	# The URL values go into a stored text: only the forms that Intuit sends (phase 10 review).
+	error = re.sub(r"[^a-z_]", "", (error or "").lower())[:64]
+	realmId = realmId if (realmId or "").isdigit() else None
 	if error or not code:
 		connection.set_last_error(_("Intuit returned {0} instead of a code.").format(error or "no code"))
 	else:
@@ -92,7 +100,8 @@ def _finish_connect(connection, code: str, realm_id: str | None) -> bool:
 	mirror = {}
 	# This is a short request, so the row copy of the state is written here (see token_store.py).
 	mirror.update(connection.mirror_values())
-	mirror.update(dict.fromkeys(("access_token", "refresh_token"), connection.access_token))
+	# The row keeps a dummy value; the tokens are in the token store (see token_store.py).
+	mirror.update({"access_token": DUMMY, "refresh_token": DUMMY})
 	connection.db_set(mirror, update_modified=False)
 	return True
 

@@ -38,9 +38,19 @@ def accept_matches(connection, keys: list[dict]) -> dict:
 	return {"accepted": accepted}
 
 
+def refuse_during_sync(connection) -> None:
+	"""A migration run during a sync would race the poll and move its cursor (phase 10 review)."""
+	if connection.mode in ("One-way Sync", "Two-way Sync"):
+		frappe.throw(
+			_("The connection syncs now, so set the mode to Migrate before you run the migration again."),
+			title=_("Sync Running"),
+		)
+
+
 def queue_masters(connection) -> dict:
 	from quickbooks_migrate_sync.setup.wizard import step_status
 
+	refuse_during_sync(connection)
 	status = step_status(connection)
 	if not all(status.get(step) for step in ("company", "dates", "readiness", "mapping")):
 		frappe.throw(
