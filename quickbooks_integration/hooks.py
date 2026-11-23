@@ -197,6 +197,19 @@ del _OUT
 # Scheduled Tasks
 # ---------------
 
+# Keys that a full frappe.clear_cache() must keep. ERPNext clears the whole site cache when the
+# migration makes some records (an Accounting Dimension, for example). Without this list, that clear
+# removes the lock of a running chain, and the chain stops at its next hand-off with no error.
+persistent_cache_keys = [
+	"qbo_masters_lock:*",  # the lock of the migration chain (migrate/jobs.py)
+	"qbo_masters_data:*",  # the lists that the masters slices share
+	"qbo_opening_data:*",  # the data that the opening steps share
+	"qbo_sync_lock:*",  # one sync job of a connection at a time (engine/sync_lock.py)
+	"qbo_readiness_*",  # the readiness check: queued and checked flags
+	"qbo_oauth_state*",  # the OAuth state between the Connect click and Intuit's return
+	"qbo_full_pass_due:*",  # the daily full poll
+]
+
 scheduler_events = {
 	"cron": {
 		# The poll of each connection runs at its own interval; this job queues the due ones.

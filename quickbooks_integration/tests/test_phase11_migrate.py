@@ -75,6 +75,44 @@ class TestPhase11Migrate(Phase11TestCase):
 		self.assertEqual(statuses(view)["masters"], "failed")
 		self.assertIn("QuickBooks did not answer.", view["failure"])
 
+	def test_p11_s11_the_tax_load_does_not_count_as_a_started_migration(self):
+		"""The Map taxes step makes masters runs for accounts and tax codes. A new setup then shows
+		Start migration, not "The migration stopped" (video run of 22 Nov 2026)."""
+		connection = self.us_connection()
+		for entity in ("Account", "TaxAgency", "TaxRate", "TaxCode"):
+			sync_run(connection.name, f"masters:{entity}", "Completed")
+		self.assertFalse(migration.started(connection.name))
+		self.assertIsNone(page.get_migrate_state(connection.name).get("failure"))
+		jobs.store_result(connection.name, migration.CHAIN_START, {})
+		self.assertTrue(migration.started(connection.name))
+
+	def test_p11_s10_a_full_cache_clear_keeps_the_lock_of_a_running_chain(self):
+		"""A full frappe.clear_cache() in a job (ERPNext calls it when the migration makes an Accounting
+		Dimension) kept no lock, so the chain stopped at its next hand-off with no error (video run of
+		22 Nov 2026). The hook persistent_cache_keys keeps the lock and the shared job data."""
+		from quickbooks_integration.engine.sync_lock import release_sync_lock, take_sync_lock
+		from quickbooks_integration.migrate.opening_jobs import refresh_lock
+
+		connection = self.us_connection()
+		jobs.take_lock(connection.name, "chain-p11-clear", "busy")
+		frappe.cache.set_value(f"qbo_opening_data:{connection.name}", {"read_at": "x"})
+		token = take_sync_lock(connection.name)
+		try:
+			frappe.clear_cache()
+			self.assertEqual(
+				frappe.cache.get_value(jobs.lock_key(connection.name), use_local_cache=False),
+				"chain-p11-clear",
+			)
+			self.assertTrue(refresh_lock(connection.name, "chain-p11-clear"))
+			self.assertEqual(
+				frappe.cache.get_value(f"qbo_opening_data:{connection.name}", use_local_cache=False),
+				{"read_at": "x"},
+			)
+			self.assertIsNone(take_sync_lock(connection.name), "the sync lock survives the clear")
+		finally:
+			frappe.cache.delete_value([jobs.lock_key(connection.name), f"qbo_opening_data:{connection.name}"])
+			release_sync_lock(connection.name, token)
+
 	def test_p11_s11_an_old_failure_does_not_show_while_the_chain_runs_again(self):
 		"""Round 2 issue 3: during a resumed run, the old failure does not show, and the part that
 		runs is "running", not "failed"."""

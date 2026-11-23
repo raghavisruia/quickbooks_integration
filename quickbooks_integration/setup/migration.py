@@ -276,11 +276,26 @@ def counts_failure(r1: dict | None) -> str | None:
 	)
 
 
+# The masters runs that the Map taxes step makes before any migration (accounts and tax codes).
+TAX_LOAD_STEPS = ("masters:Account", "masters:TaxAgency", "masters:TaxRate", "masters:TaxCode")
+
+
 def started(connection_name: str) -> bool:
-	"""True once the chain made a masters run; a job that failed before its first entity stores the
-	step "masters" (round 4 of phase 11)."""
+	"""True once the chain started: its start run, or a masters run that the Map taxes step does not
+	make. A job that fails before its first entity stores the step "masters" (round 4 of phase 11).
+	The tax load alone does not count, so a new setup shows Start migration, not "stopped" (video
+	run of 22 Nov 2026)."""
+	if frappe.db.exists("QuickBooks Sync Run", {"connection": connection_name, "step": CHAIN_START}):
+		return True
 	return bool(
-		frappe.db.exists("QuickBooks Sync Run", {"connection": connection_name, "step": ("like", "masters%")})
+		frappe.db.exists(
+			"QuickBooks Sync Run",
+			[
+				["connection", "=", connection_name],
+				["step", "like", "masters%"],
+				["step", "not in", TAX_LOAD_STEPS],
+			],
+		)
 	)
 
 
