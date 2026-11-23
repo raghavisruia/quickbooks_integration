@@ -8,21 +8,30 @@ import frappe
 from frappe import _
 from frappe.utils import flt, getdate
 
+from quickbooks_integration.engine import record_map
 from quickbooks_integration.engine.mapper import ref_value
 from quickbooks_integration.mappers.transactions.base import (
+	ACCOUNT_EXPENSE,
 	ITEM_EXPENSE,
+	SALES_DETAIL,
 	check_party_currency,
 	currency_of,
 	dimensions,
 	is_stock_item,
 	item_lines,
 	ledger_account,
+	money,
 	qbo_fields,
 	submit,
 	warehouse,
 )
 from quickbooks_integration.mappers.transactions.party_account import party_account
 from quickbooks_integration.mappers.transactions.tax import tax_rows
+
+# The QBO line types that `item_lines` turns into rows, one row for each line, in line order.
+ROW_DETAILS = (SALES_DETAIL, ITEM_EXPENSE, ACCOUNT_EXPENSE)
+# A purchase order in these states takes no more bills in ERPNext.
+CLOSED_ORDER = ("Closed", "On Hold", "Completed")
 
 
 def purchase_invoice(ctx, record: dict, supplier: str, is_return: bool = False) -> dict:
@@ -67,7 +76,65 @@ def purchase_invoice(ctx, record: dict, supplier: str, is_return: bool = False) 
 
 def bill(ctx, record: dict):
 	supplier = ctx.require("Vendor", record.get("VendorRef"))
-	return submit(purchase_invoice(ctx, record, supplier), record, record.get("TotalAmt"))
+	doc = purchase_invoice(ctx, record, supplier)
+	link_purchase_orders(ctx, record, doc)
+	return submit(doc, record, record.get("TotalAmt"))
+
+
+def link_purchase_orders(ctx, record: dict, doc: dict) -> None:
+	"""A bill line that QBO made from a purchase order line names that order. The row then bills
+	the ERPNext Purchase Order, so the order shows the bill. A row links only when the order line
+	has room for it. Otherwise the row stays unlinked, and the bill still posts."""
+	lines = [line for line in record.get("Line") or [] if line.get("DetailType") in ROW_DETAILS]
+	taken = {}
+	for line, row in zip(lines, doc["items"], strict=True):
+		order = linked_order(ctx, line)
+		detail = order and row.get("item_code") and order_line(order, row, doc, taken)
+		if detail:
+			row.update({"purchase_order": order, "po_detail": detail})
+
+
+def linked_order(ctx, line: dict) -> str | None:
+	for link in line.get("LinkedTxn") or []:
+		if link.get("TxnType") != "PurchaseOrder":
+			continue
+		row = record_map.find(ctx.connection.name, "PurchaseOrder", link.get("TxnId"))
+		if row and row.document_type == "Purchase Order" and row.document_name:
+			return row.document_name
+	return None
+
+
+def order_line(order: str, row: dict, doc: dict, taken: dict) -> str | None:
+	"""The open line of the order for this row. `taken` holds what earlier rows of the same bill
+	took from each order line, because the order has no record of them yet."""
+	header = frappe.db.get_value(
+		"Purchase Order", order, ["docstatus", "supplier", "currency", "status"], as_dict=True
+	)
+	if (
+		not header
+		or header.docstatus != 1
+		or header.status in CLOSED_ORDER
+		or (header.supplier, header.currency) != (doc["supplier"], doc["currency"])
+	):
+		return None
+	same_rate = frappe.db.get_single_value("Buying Settings", "maintain_same_rate")
+	qty, amount = flt(row["qty"]), money(flt(row["qty"]) * flt(row["rate"]))
+	for line in frappe.get_all(
+		"Purchase Order Item",
+		filters={"parent": order, "item_code": row["item_code"]},
+		fields=["name", "qty", "received_qty", "rate", "amount", "billed_amt"],
+		order_by="idx",
+	):
+		taken_qty, taken_amount = taken.get(line.name, (0, 0))
+		if amount > money(flt(line.amount) - flt(line.billed_amt) - taken_amount):
+			continue
+		if doc.get("update_stock") and qty > flt(line.qty) - flt(line.received_qty) - taken_qty:
+			continue
+		if same_rate and money(row["rate"]) != money(line.rate):
+			continue
+		taken[line.name] = (taken_qty + qty, taken_amount + amount)
+		return line.name
+	return None
 
 
 def vendor_credit(ctx, record: dict):
