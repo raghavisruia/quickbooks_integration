@@ -21,6 +21,7 @@ from quickbooks_integration.engine.mapper import (
 	shared_by_name,
 	upsert,
 )
+from quickbooks_integration.mappers.masters.account import ledger_for
 
 ORDER = {"Category": 0, "Service": 1, "NonInventory": 1, "Inventory": 1, "Group": 2}
 # QBO allows a fraction of a unit (3.5 hours of a service). "Nos" accepts whole numbers only.
@@ -69,9 +70,7 @@ def item(ctx, record: dict) -> Outcome:
 	stock = record.get("Type") == "Inventory" or bool(record.get("TrackQtyOnHand"))
 	name = ctx.lookup("Item", record["Id"]) or existing_item(ctx, record)
 	default = {
-		"company": ctx.company,
-		"income_account": ctx.require("Account", record.get("IncomeAccountRef")),
-		"expense_account": ctx.require("Account", record.get("ExpenseAccountRef")),
+		**item_accounts(ctx, record),
 		"default_warehouse": ctx.connection.default_warehouse if stock else None,
 	}
 	if held_elsewhere(ctx, "Item", name):
@@ -106,12 +105,19 @@ def stock_uom() -> str:
 
 def link_pair(ctx, record: dict, item_code: str) -> None:
 	"""Path 2: an accepted item pair gets this company's Item Default and nothing else."""
-	default = {
+	set_company_default(item_code, item_accounts(ctx, record))
+
+
+def item_accounts(ctx, record: dict) -> dict:
+	"""The company and the two accounts of an Item Default row. A QBO parent account is an ERPNext
+	group, and an invoice cannot post to a group, so the row gets its "QuickBooks own" ledger."""
+	income = ctx.require("Account", record.get("IncomeAccountRef"))
+	expense = ctx.require("Account", record.get("ExpenseAccountRef"))
+	return {
 		"company": ctx.company,
-		"income_account": ctx.require("Account", record.get("IncomeAccountRef")),
-		"expense_account": ctx.require("Account", record.get("ExpenseAccountRef")),
+		"income_account": ledger_for(income) if income else None,
+		"expense_account": ledger_for(expense) if expense else None,
 	}
-	set_company_default(item_code, default)
 
 
 def existing_item(ctx, record: dict) -> str | None:

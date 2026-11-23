@@ -51,6 +51,8 @@ class OutboundContext:
 		key = (doctype, name)
 		if key not in self._refs:
 			qbo_id = qbo_id_of(self.connection.name, doctype, name, ENTITY_OF.get(doctype))
+			if not qbo_id and doctype == "Account":
+				qbo_id = own_group_id(self.connection.name, name)
 			if not qbo_id and doctype in MASTER_DOCTYPES:
 				from quickbooks_integration.engine.push import push_master
 
@@ -87,6 +89,14 @@ def qbo_id_of(connection: str, doctype: str, name: str, entity: str | None = Non
 	return frappe.db.get_value(
 		"QuickBooks Record Map", {**filters, "qbo_id": ("is", "set"), "status": ("!=", "Failed")}, "qbo_id"
 	)
+
+
+def own_group_id(connection: str, account: str) -> str | None:
+	"""The QBO ID of the parent account whose own balance this "QuickBooks own" ledger holds."""
+	from quickbooks_integration.mappers.masters.account import own_group
+
+	group = own_group(account)
+	return qbo_id_of(connection, "Account", group, "Account") if group else None
 
 
 def account_ref(ctx, account: str | None, required: bool = True) -> dict | None:

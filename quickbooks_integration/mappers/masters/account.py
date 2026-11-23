@@ -172,3 +172,16 @@ def ledger_for(account: str, create: bool = True) -> str | None:
 	mark_inbound(doc)
 	doc.insert()
 	return doc.name
+
+
+def own_group(account: str) -> str | None:
+	"""The group whose own balance this ledger holds, when it is a "<name> (QuickBooks own)" child.
+	In QBO that balance is on the parent account itself, so a reference to the ledger goes there."""
+	parent, account_name = frappe.db.get_value("Account", account, ["parent_account", "account_name"]) or (
+		None,
+		None,
+	)
+	if not parent:
+		return None
+	parent_name = frappe.db.get_value("Account", parent, "account_name")
+	return parent if account_name == _("{0} (QuickBooks own)").format(parent_name) else None
