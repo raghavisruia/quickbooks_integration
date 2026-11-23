@@ -1,4 +1,4 @@
-"""Defects that the video runs found on real data (findings 3, 5, 6 and 8).
+"""Defects that the video runs found on real data (findings 3, 5, 6, 7, and 8).
 
 The masters class maps the recorded US masters once. In that realm the item "Gardening" posts to
 "Landscaping Services", a parent account, and "Mastercard" is a credit card account.
@@ -8,6 +8,7 @@ from pathlib import Path
 
 import frappe
 
+from quickbooks_integration.api.client import QuickBooksClient
 from quickbooks_integration.engine.mapper import MapperContext
 from quickbooks_integration.engine.registry import registry
 from quickbooks_integration.mappers.outbound.masters import account_kind
@@ -15,6 +16,7 @@ from quickbooks_integration.mappers.outbound.payments import pay_type
 from quickbooks_integration.mappers.outbound.refs import OutboundContext
 from quickbooks_integration.migrate.masters import run_entity
 from quickbooks_integration.setup.readiness import bundles
+from quickbooks_integration.setup.taxes import clear_unmapped_defaults, load_and_map
 from quickbooks_integration.tests.test_masters import COMPANY, MastersTestCase
 
 APP = Path(__file__).resolve().parents[1]
@@ -78,6 +80,42 @@ class TestVideoFindings(MastersTestCase):
 		ctx.data = self.data
 		run_entity(ctx, registry.get("Account"), self.data["Account"])
 		self.assertEqual(frappe.db.count("Bank Account", {"company": COMPANY}), before)
+
+	def test_finding_7_an_unmapped_tax_template_is_not_the_default(self):
+		"""Finding 7: on path 1 the tax step clears the default of a template with no QBO tax
+		code. A template that a Tax Map row uses stays the default."""
+		tax_account = frappe.db.get_value(
+			"Account", {"company": COMPANY, "account_type": "Tax", "is_group": 0}
+		)
+		standard = {}
+		for doctype in ("Sales Taxes and Charges Template", "Purchase Taxes and Charges Template"):
+			doc = frappe.get_doc(
+				{
+					"doctype": doctype,
+					"title": "QMS-TEST ST 6%",
+					"company": COMPANY,
+					"taxes": [
+						{
+							"charge_type": "On Net Total",
+							"account_head": tax_account,
+							"rate": 6,
+							"description": "ST 6%",
+						}
+					],
+				}
+			).insert()
+			frappe.db.set_value(doctype, doc.name, "is_default", 1)
+			standard[doctype] = doc.name
+		load_and_map(self.connection, QuickBooksClient(self.connection))
+		for doctype, name in standard.items():
+			self.assertEqual(frappe.db.get_value(doctype, name, "is_default"), 0, doctype)
+		mapped = frappe.db.get_value(
+			"QuickBooks Tax Map", {"connection": self.connection.name, "status": "Mapped"}, "sales_template"
+		)
+		self.assertTrue(mapped)
+		frappe.db.set_value("Sales Taxes and Charges Template", mapped, "is_default", 1)
+		clear_unmapped_defaults(self.connection)
+		self.assertEqual(frappe.db.get_value("Sales Taxes and Charges Template", mapped, "is_default"), 1)
 
 	def test_finding_8_a_credit_card_account_is_a_bank_type_account(self):
 		"""Finding 8: a QBO credit card account is an ERPNext "Bank" account, so the bank tools and

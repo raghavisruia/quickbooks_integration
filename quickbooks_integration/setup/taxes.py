@@ -7,6 +7,11 @@ from frappe.utils import flt, now_datetime
 
 from quickbooks_integration.api.query import query_all
 
+TEMPLATE_SIDES = (
+	("Sales Taxes and Charges Template", "sales_template"),
+	("Purchase Taxes and Charges Template", "purchase_template"),
+)
+
 
 def rate_rows(rate_list: dict | None, rates: dict, side: str) -> list[dict]:
 	rows = []
@@ -108,6 +113,24 @@ def load_and_map(connection, client) -> None:
 	# whose payable account is not mapped yet waits, and its code stays for the user (B2).
 	for entity in entities if ctx.match_by_name else ("TaxRate", "TaxCode"):
 		run_entity(ctx, registry.get(entity), data[entity])
+	if ctx.match_by_name:
+		clear_unmapped_defaults(connection)
+
+
+def clear_unmapped_defaults(connection) -> None:
+	"""Path 1: the new company gets the standard ERPNext tax templates of its country, and one of
+	them ("US ST 6%") is the default. No QBO tax code maps to it, so each document with the
+	default tax would wait in review (D21), and a bill would get a tax that QBO does not have.
+	A template that a Tax Map row uses stays the default."""
+	for doctype, field in TEMPLATE_SIDES:
+		mapped = frappe.get_all(
+			"QuickBooks Tax Map", filters={"connection": connection.name}, pluck=field, distinct=True
+		)
+		for name in frappe.get_all(
+			doctype, filters={"company": connection.company, "is_default": 1}, pluck="name"
+		):
+			if name not in mapped:
+				frappe.db.set_value(doctype, name, "is_default", 0)
 
 
 def tax_codes_loaded(connection):
