@@ -116,10 +116,16 @@ def bill_payment(ctx, doc) -> dict:
 		**fields(ctx, doc),
 		"DocNumber": doc.name[:21],
 		"VendorRef": ctx.ref("Supplier", doc.party),
-		"PayType": "Check",
-		"CheckPayment": {"BankAccountRef": ctx.ref("Account", doc.paid_from)},
+		**pay_type(ctx, doc.paid_from),
 		"Line": linked_lines(ctx, doc),
 	}
+
+
+def pay_type(ctx, account: str) -> dict:
+	"""A bill paid from a credit card account is a CreditCard payment in QBO, else a Check."""
+	if frappe.get_cached_value("Account", account, "root_type") == "Liability":
+		return {"PayType": "CreditCard", "CreditCardPayment": {"CCAccountRef": ctx.ref("Account", account)}}
+	return {"PayType": "Check", "CheckPayment": {"BankAccountRef": ctx.ref("Account", account)}}
 
 
 def transfer(ctx, doc) -> dict:

@@ -1,4 +1,4 @@
-"""Defects that the video runs found on real data (findings 3 and 5).
+"""Defects that the video runs found on real data (findings 3, 5 and 8).
 
 The masters class maps the recorded US masters once. In that realm the item "Gardening" posts to
 "Landscaping Services", a parent account, and "Mastercard" is a credit card account.
@@ -8,6 +8,8 @@ from pathlib import Path
 
 import frappe
 
+from quickbooks_integration.mappers.outbound.masters import account_kind
+from quickbooks_integration.mappers.outbound.payments import pay_type
 from quickbooks_integration.mappers.outbound.refs import OutboundContext
 from quickbooks_integration.setup.readiness import bundles
 from quickbooks_integration.tests.test_masters import COMPANY, MastersTestCase
@@ -58,3 +60,17 @@ class TestVideoFindings(MastersTestCase):
 			self.assertIn(text, (APP / path).read_text(), path)
 		review = (APP / "quickbooks_integration/page/quickbooks_review/quickbooks_review.js").read_text()
 		self.assertIn('__("The action runs on 1 item as a job.', review)
+
+	def test_finding_8_a_credit_card_account_is_a_bank_type_account(self):
+		"""Finding 8: a QBO credit card account is an ERPNext "Bank" account, so the bank tools and
+		the Banking app can use it. Outbound it stays a credit card account in QBO."""
+		card = frappe.get_doc("Account", self.account(MASTERCARD))
+		self.assertEqual((card.account_type, card.root_type), ("Bank", "Liability"))
+		self.assertEqual(account_kind(card), "Credit Card")
+		self.assertEqual(account_kind(frappe.get_doc("Account", self.account(CHECKING))), "Bank")
+		ctx = OutboundContext(self.connection, None, True)
+		self.assertEqual(
+			pay_type(ctx, card.name),
+			{"PayType": "CreditCard", "CreditCardPayment": {"CCAccountRef": {"value": MASTERCARD}}},
+		)
+		self.assertEqual(pay_type(ctx, self.account(CHECKING))["PayType"], "Check")

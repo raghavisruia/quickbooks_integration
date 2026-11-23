@@ -19,6 +19,9 @@ ROOT_TYPES = {
 }
 ACCOUNT_TYPES = {
 	"Bank": "Bank",
+	# ERPNext has no card type. Its bank tools (Bank Account, the Banking app) accept only "Bank",
+	# and a Bank Account with "Is Credit Card" posts Credit Card Entries.
+	"Credit Card": "Bank",
 	"Accounts Receivable": "Receivable",
 	"Accounts Payable": "Payable",
 	"Fixed Asset": "Fixed Asset",

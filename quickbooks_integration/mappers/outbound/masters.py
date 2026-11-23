@@ -146,12 +146,19 @@ def account(ctx, doc) -> dict:
 	if cint(doc.is_group):
 		# A QBO parent account is an ERPNext group; a new group has no QuickBooks form.
 		raise OutboundReview(UNSUPPORTED, _("A group account has no QuickBooks form."))
-	kind = ACCOUNT_TYPES.get(doc.account_type) or ROOT_TYPES.get(doc.root_type)
+	kind = account_kind(doc)
 	if not kind:
 		raise OutboundReview(
 			UNSUPPORTED, _("The account type {0} has no QuickBooks form.").format(doc.account_type)
 		)
 	return {**name, "AccountType": kind}
+
+
+def account_kind(doc) -> str | None:
+	"""The QBO account type. A "Bank" account on the liability side is a credit card account."""
+	if doc.account_type == "Bank" and doc.root_type == "Liability":
+		return "Credit Card"
+	return ACCOUNT_TYPES.get(doc.account_type) or ROOT_TYPES.get(doc.root_type)
 
 
 def term(ctx, doc) -> dict:
