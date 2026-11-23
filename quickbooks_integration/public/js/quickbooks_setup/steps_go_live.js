@@ -74,7 +74,7 @@ class QuickBooksSetupGoLiveStep {
 			// QuickBooks can still run the same templates (round 1 of phase 9).
 			return new Promise((resolve, reject) => {
 				frappe.confirm(
-					__("Stop these {0} templates in QuickBooks first. Turn them on in ERPNext now?", [selected.length]),
+					selected.length === 1 ? __("Stop this template in QuickBooks first. Turn it on in ERPNext now?") : __("Stop these {0} templates in QuickBooks first. Turn them on in ERPNext now?", [selected.length]),
 					() => save().then(resolve, reject),
 					() => resolve(null)
 				);

@@ -1,14 +1,18 @@
-"""Defects that the video runs found on real data (finding 3).
+"""Defects that the video runs found on real data (findings 3 and 5).
 
 The masters class maps the recorded US masters once. In that realm the item "Gardening" posts to
 "Landscaping Services", a parent account, and "Mastercard" is a credit card account.
 """
 
+from pathlib import Path
+
 import frappe
 
 from quickbooks_integration.mappers.outbound.refs import OutboundContext
+from quickbooks_integration.setup.readiness import bundles
 from quickbooks_integration.tests.test_masters import COMPANY, MastersTestCase
 
+APP = Path(__file__).resolve().parents[1]
 GARDENING, LANDSCAPING = "6", "45"
 CHECKING, SAVINGS, MASTERCARD = "35", "36", "41"
 
@@ -34,3 +38,23 @@ class TestVideoFindings(MastersTestCase):
 			for account in (row.income_account, row.expense_account):
 				if account:
 					self.assertEqual(frappe.db.get_value("Account", account, "is_group"), 0, account)
+
+	def test_finding_5_counts_of_one_use_the_singular(self):
+		"""Finding 5: each count text has a singular form for 1, in _() or __()."""
+		self.assertIn(
+			"1 bundle becomes a Product Bundle.",
+			bundles({"Item": [{"Name": "B", "Type": "Group"}]})["detail"],
+		)
+		self.assertIn(
+			"2 bundles become", bundles({"Item": [{"Name": n, "Type": "Group"} for n in "AB"]})["detail"]
+		)
+		texts = {
+			"public/js/quickbooks_setup/steps_migrate.js": '__("1 record needs review.")',
+			"public/js/quickbooks_setup/steps_go_live.js": '__("Stop this template in QuickBooks first.',
+			"quickbooks_integration/page/quickbooks_sync_monitor/quickbooks_sync_monitor.js": '__("QuickBooks tries 1 record again.")',
+			"quickbooks_integration/page/quickbooks_review/quickbooks_review.js": '__("1 custom field is not synced")',
+		}
+		for path, text in texts.items():
+			self.assertIn(text, (APP / path).read_text(), path)
+		review = (APP / "quickbooks_integration/page/quickbooks_review/quickbooks_review.js").read_text()
+		self.assertIn('__("The action runs on 1 item as a job.', review)

@@ -87,7 +87,7 @@ class QuickBooksReview {
 		const esc = frappe.utils.escape_html;
 		const items = fields.map((f) => `<li>${esc(__(f.document_type))}: ${esc(__(f.label))}</li>`).join("");
 		const $alert = frappe.ui.alert({
-			title: __("{0} custom fields are not synced", [fields.length]),
+			title: fields.length === 1 ? __("1 custom field is not synced") : __("{0} custom fields are not synced", [fields.length]),
 			description: __("QuickBooks gets no value of these fields. To sync one, add a field map on the Field Maps list."),
 			theme: "yellow",
 		});
@@ -274,7 +274,7 @@ class QuickBooksReview {
 		if (!names.length) return frappe.ui.toast({ message: __("Select the items first."), theme: "yellow" });
 		await frappe.xcall(`${QBS_REVIEW_METHOD}.review_bulk`, { names, action, reason });
 		this.selected.clear();
-		frappe.ui.toast({ message: __("The action runs on {0} items as a job. Refresh to see the result.", [names.length]) });
+		frappe.ui.toast({ message: names.length === 1 ? __("The action runs on 1 item as a job. Refresh to see the result.") : __("The action runs on {0} items as a job. Refresh to see the result.", [names.length]) });
 		this.refresh();
 	}
 }

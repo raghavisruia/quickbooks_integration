@@ -131,9 +131,11 @@ def bundles(data: dict) -> dict:
 		"bundles",
 		"info",
 		_("Bundles are one-way"),
-		_("{0} bundles become Product Bundles. A change in ERPNext does not go back to QuickBooks.").format(
-			len(names)
-		),
+		_("1 bundle becomes a Product Bundle. A change in ERPNext does not go back to QuickBooks.")
+		if len(names) == 1
+		else _(
+			"{0} bundles become Product Bundles. A change in ERPNext does not go back to QuickBooks."
+		).format(len(names)),
 		len(names),
 		names,
 	)

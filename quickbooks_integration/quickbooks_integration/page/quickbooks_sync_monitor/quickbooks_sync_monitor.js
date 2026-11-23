@@ -412,7 +412,7 @@ class QuickBooksSync {
 		frappe
 			.xcall(`${QBS_SYNC_PAGE}.retry_rows`, { connection: this.connection, names })
 			.then(() => {
-				frappe.ui.toast({ message: __("QuickBooks tries {0} records again.", [names.length]) });
+				frappe.ui.toast({ message: names.length === 1 ? __("QuickBooks tries 1 record again.") : __("QuickBooks tries {0} records again.", [names.length]) });
 				// The ticks go, so the next timed read draws the new statuses (round 3).
 				this.datatable?.rowmanager.checkAll(false);
 				this.refresh(true);
