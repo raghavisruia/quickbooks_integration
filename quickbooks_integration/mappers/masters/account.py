@@ -9,6 +9,7 @@ import frappe
 from frappe import _
 
 from quickbooks_integration.engine.mapper import Outcome, active, mark_inbound, ref_value, unheld, upsert
+from quickbooks_integration.mappers.masters.bank_account import ensure_bank_account
 
 ROOT_TYPES = {
 	"Asset": "Asset",
@@ -77,7 +78,9 @@ def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
 		name = existing_account(ctx, record, values["is_group"])
 		if not name:
 			values["account_name"] = free_name(ctx, record)
-	return upsert("Account", name, values)
+	outcome = upsert("Account", name, values)
+	ensure_bank_account(ctx, record, outcome.name)
+	return outcome
 
 
 def free_name(ctx, record: dict) -> str:

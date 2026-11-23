@@ -1,4 +1,4 @@
-"""Defects that the video runs found on real data (findings 3, 5 and 8).
+"""Defects that the video runs found on real data (findings 3, 5, 6 and 8).
 
 The masters class maps the recorded US masters once. In that realm the item "Gardening" posts to
 "Landscaping Services", a parent account, and "Mastercard" is a credit card account.
@@ -8,9 +8,12 @@ from pathlib import Path
 
 import frappe
 
+from quickbooks_integration.engine.mapper import MapperContext
+from quickbooks_integration.engine.registry import registry
 from quickbooks_integration.mappers.outbound.masters import account_kind
 from quickbooks_integration.mappers.outbound.payments import pay_type
 from quickbooks_integration.mappers.outbound.refs import OutboundContext
+from quickbooks_integration.migrate.masters import run_entity
 from quickbooks_integration.setup.readiness import bundles
 from quickbooks_integration.tests.test_masters import COMPANY, MastersTestCase
 
@@ -60,6 +63,21 @@ class TestVideoFindings(MastersTestCase):
 			self.assertIn(text, (APP / path).read_text(), path)
 		review = (APP / "quickbooks_integration/page/quickbooks_review/quickbooks_review.js").read_text()
 		self.assertIn('__("The action runs on 1 item as a job.', review)
+
+	def test_finding_6_each_bank_and_card_account_gets_a_bank_account(self):
+		"""Finding 6: a QBO bank or credit card account gets a company Bank Account, once."""
+		for qbo_id in (CHECKING, SAVINGS, MASTERCARD):
+			account = self.account(qbo_id)
+			bank_account = frappe.get_doc("Bank Account", {"account": account})
+			self.assertEqual(bank_account.company, COMPANY)
+			self.assertEqual(bank_account.is_company_account, 1)
+			self.assertEqual(bank_account.is_credit_card, 1 if qbo_id == MASTERCARD else 0)
+			self.assertTrue(frappe.db.exists("Bank", bank_account.bank))
+		before = frappe.db.count("Bank Account", {"company": COMPANY})
+		ctx = MapperContext.for_connection(self.connection)
+		ctx.data = self.data
+		run_entity(ctx, registry.get("Account"), self.data["Account"])
+		self.assertEqual(frappe.db.count("Bank Account", {"company": COMPANY}), before)
 
 	def test_finding_8_a_credit_card_account_is_a_bank_type_account(self):
 		"""Finding 8: a QBO credit card account is an ERPNext "Bank" account, so the bank tools and
