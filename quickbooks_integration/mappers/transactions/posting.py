@@ -2,7 +2,7 @@
 
 import frappe
 from frappe import _, scrub
-from frappe.utils import flt, getdate
+from frappe.utils import flt, fmt_money, getdate
 
 from quickbooks_integration.engine.mapper import mark_inbound, ref_value
 from quickbooks_integration.mappers.transactions.accounts import (
@@ -97,10 +97,15 @@ def submit(
 		if abs(erpnext_total - money(qbo_total)) > 0.005:
 			raise ReviewNeeded(
 				TOTAL_MISMATCH,
-				_("The ERPNext total {0} differs from the QuickBooks total {1}.").format(
-					erpnext_total, money(qbo_total)
+				_(
+					"The ERPNext total {0} differs from the QuickBooks total {1}, so post the document by hand."
+				).format(
+					fmt_money(erpnext_total, currency=doc.get("currency")),
+					fmt_money(money(qbo_total), currency=doc.get("currency")),
 				),
 				erpnext_total=erpnext_total,
+				# The Review page shows the amounts in the currency of the QuickBooks document.
+				detail={"currency": doc.get("currency")} if doc.get("currency") else None,
 			)
 	if frappe.flags.qbo_draft:
 		# A recurring template stays a draft, with its Auto Repeat (D29, migrate/recurring.py).

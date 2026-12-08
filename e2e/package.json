@@ -1,0 +1,12 @@
+{
+  "name": "quickbooks-integration-e2e",
+  "private": true,
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "1.64",
+    "@types/node": "^26.6.6",
+    "@xstate/graph": "^3.0.4",
+    "typescript": "^7.0.2",
+    "xstate": "^5.33.4"
+  }
+}

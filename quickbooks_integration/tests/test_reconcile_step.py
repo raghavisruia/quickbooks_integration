@@ -1,4 +1,5 @@
-"""The Reconcile step and the QuickBooks Reconciliation report: P4-S10, P4-S13, P1-S13."""
+"""The Reconcile step and the Books check page (it replaced the QuickBooks Reconciliation report on
+4 Dec 2026): P4-S10, P4-S13, P1-S13."""
 
 from unittest import mock
 
@@ -7,44 +8,60 @@ from frappe.tests.classes.context_managers import set_user
 
 from quickbooks_integration.migrate import opening_jobs
 from quickbooks_integration.quickbooks_integration.page.quickbooks_setup import quickbooks_setup as page
-from quickbooks_integration.quickbooks_integration.report.quickbooks_reconciliation import (
-	quickbooks_reconciliation as report,
+from quickbooks_integration.quickbooks_integration.page.quickbooks_books_check import (
+	quickbooks_books_check as books,
 )
-from quickbooks_integration.setup.books_result import check_labels
 from quickbooks_integration.tests.test_opening import OpeningTestCase
 from quickbooks_integration.tests.utils import READER_USER, ensure_user, make_connection
 
 
 class TestReconcileStep(OpeningTestCase):
-	def test_p4_s10_the_report_shows_each_check_with_pass(self):
-		"""P4-S10: the report shows the rows of each check and a PASS summary."""
+	def test_p4_s10_the_books_check_shows_each_check_with_a_match(self):
+		"""P4-S10: the page shows a tab for each group of checks, the rows of each in their groups,
+		and the verdict with the two counts. A run that matches has no row that differs."""
 		self.outcome()
-		_columns, data, _message, _chart, summary = report.execute({"connection": self.connection.name})
-		self.assertTrue(data)
-		# The screen names each check and result in plain words (closing UX review of phase 13).
-		labels = check_labels()
-		self.assertEqual({s["label"] for s in summary}, set(labels.values()))
-		self.assertTrue(all(s["indicator"] == "Green" and s["value"] == "Match" for s in summary))
-		self.assertEqual({r["result"] for r in data}, {"Match"})
-		r1 = [r for r in data if r["counts"]]
-		self.assertIn("Customer", {r["label"] for r in r1})
-		self.assertNotIn("CompanyCurrency", {r["label"] for r in r1})
-		only_r2 = report.execute({"connection": self.connection.name, "check": "R2"})[1]
-		self.assertEqual({r["check"] for r in only_r2}, {labels["R2"]})
-		# A filter on a check also shows its "today" run, named in plain words.
-		self.assertEqual(report.check_label("R2 today"), f"Today: {labels['R2']}")
-		with mock.patch.object(
-			report,
-			"last_outcome",
-			return_value={
-				"checks": [
-					{"check": "R2 today", "result": "PASS", "rows": [{"label": "A", "ok": True}]},
-					{"check": "R3 today", "result": "PASS", "rows": [{"label": "B", "ok": True}]},
-				]
-			},
-		):
-			rows = report.execute({"connection": self.connection.name, "check": "R2"})[1]
-		self.assertEqual([r["check"] for r in rows], [f"Today: {labels['R2']}"])
+		data = books.get_books_check(self.connection.name)
+		self.assertTrue(data["run"]["match"])
+		self.assertTrue(data["match"])
+		self.assertEqual(data["differs"], 0)
+		keys = [t["key"] for t in data["tabs"]]
+		self.assertEqual(keys[:2], ["records", "balances"])
+		records = next(t for t in data["tabs"] if t["key"] == "records")
+		names = {r["name"] for g in records["views"]["opening"] for r in g["rows"]}
+		self.assertIn("Customer", names)
+		self.assertNotIn("CompanyCurrency", names)
+		groups = [g["name"] for g in records["views"]["opening"]]
+		self.assertTrue(set(groups) <= {"Setup", "People & items", "Transactions"}, groups)
+		self.assertEqual([s["label"] for s in data["stats"]], ["Record counts", "Balances"])
+
+	def test_a_row_that_differs_says_why_and_offers_the_review(self):
+		"""A count that differs names how many records are missing; an amount in review says so.
+		The difference is ERPNext less QuickBooks, after the amount in review."""
+		outcome = {
+			"result": "FAIL",
+			"checks": [
+				{"check": "R1", "result": "FAIL", "rows": [{"entity": "Invoice", "qbo": 4, "erpnext": 3, "ok": False, "missing": ["37"]}]},
+				{"check": "R2", "result": "FAIL", "rows": [{"label": "A/R", "qbo": 100, "erpnext": 80, "in_review": 20, "difference": 0, "ok": True}]},
+				{"check": "R2 today", "result": "PASS", "rows": [{"label": "A/R", "qbo": 1, "erpnext": 1, "ok": True}]},
+			],
+		}
+		view = books.view_of(self.connection.name, outcome)
+		self.assertEqual(view["differs"], 1)
+		invoice = view["tabs"][0]["views"]["opening"][0]["rows"][0]
+		self.assertEqual((invoice["difference"], invoice["action"]), (-1, "review"))
+		self.assertIn("1 QuickBooks record is not in ERPNext", invoice["note"])
+		balances = view["tabs"][1]
+		self.assertEqual(list(balances["views"]), ["opening", "today"])
+		ar = balances["views"]["opening"][0]["rows"][0]
+		self.assertTrue(ar["ok"])
+		self.assertIn("is in review", ar["note"])
+
+	def test_an_empty_books_check_says_where_the_check_runs(self):
+		"""With no run, the page says where the check runs (the page shows the sentence)."""
+		connection = make_connection("9800000000000062")
+		self.assertIsNone(books.get_books_check(connection.name)["run"])
+		with open(frappe.get_app_path("quickbooks_integration", "quickbooks_integration", "page", "quickbooks_books_check", "quickbooks_books_check.js")) as fh:
+			self.assertIn("on the Move data step of the company setup", fh.read())
 
 	def test_p4_s10_the_step_state_has_the_result_and_the_opening_runs(self):
 		"""P4-S10: the Reconcile step reads the last result and the opening runs."""
@@ -70,7 +87,7 @@ class TestReconcileStep(OpeningTestCase):
 			self.assertIn("result", page.get_migrate_state(self.connection.name))
 			for call in (
 				lambda: page.start_migration(self.connection.name),
-				lambda: page.save_go_live(self.connection.name, 0),
+				lambda: page.finish_setup(self.connection.name),
 			):
 				with self.assertRaises(frappe.PermissionError):
 					call()

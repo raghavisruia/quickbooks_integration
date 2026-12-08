@@ -145,11 +145,19 @@ def account(ctx, doc) -> dict:
 	home_currency_only(ctx, doc, "account_currency")
 	if cint(doc.is_group):
 		# A QBO parent account is an ERPNext group; a new group has no QuickBooks form.
-		raise OutboundReview(UNSUPPORTED, _("A group account has no QuickBooks form."))
+		raise OutboundReview(
+			UNSUPPORTED,
+			_(
+				"The account is a group, and the app sends no new group account, so make it in QuickBooks by hand."
+			),
+		)
 	kind = account_kind(doc)
 	if not kind:
 		raise OutboundReview(
-			UNSUPPORTED, _("The account type {0} has no QuickBooks form.").format(doc.account_type)
+			UNSUPPORTED,
+			_("QuickBooks has no account type for {0}, so make the account in QuickBooks by hand.").format(
+				doc.account_type
+			),
 		)
 	return {**name, "AccountType": kind}
 
@@ -174,7 +182,12 @@ def payment_method(ctx, doc) -> dict:
 
 def class_(ctx, doc) -> dict:
 	if cint(doc.is_group) and not ctx.update:
-		raise OutboundReview(UNSUPPORTED, _("A group cost center has no QuickBooks class."))
+		raise OutboundReview(
+			UNSUPPORTED,
+			_(
+				"The cost center is a group, and the app sends no new group class, so make it in QuickBooks by hand."
+			),
+		)
 	return {"Name": display_name(doc.cost_center_name)[:100], "Active": not cint(doc.disabled)}
 
 

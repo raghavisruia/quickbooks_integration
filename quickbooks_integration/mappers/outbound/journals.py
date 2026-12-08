@@ -34,7 +34,10 @@ def journal_entry(ctx, doc) -> dict:
 		if row.get("party_type") and row.get("party"):
 			if row.party_type not in PARTY_TYPES:
 				raise OutboundReview(
-					UNSUPPORTED, _("Row {0} has a party of type {1}.").format(row.idx, _(row.party_type))
+					UNSUPPORTED,
+					_(
+						"Row {0} has a party of type {1}, which QuickBooks does not take, so post the entry in QuickBooks by hand."
+					).format(row.idx, _(row.party_type)),
 				)
 			detail["Entity"] = {
 				"Type": PARTY_TYPES[row.party_type],
@@ -62,26 +65,26 @@ def inventory_adjustment(ctx, doc) -> dict:
 		if ctx.connection.default_warehouse and row.warehouse != ctx.connection.default_warehouse:
 			raise OutboundReview(
 				UNSUPPORTED,
-				_("Row {0} uses the warehouse {1}, and QuickBooks keeps one location.").format(
-					row.idx, row.warehouse
-				),
+				_(
+					"Row {0} uses the warehouse {1}, and QuickBooks keeps one location, so post the change in QuickBooks by hand."
+				).format(row.idx, row.warehouse),
 			)
 		if money(row.valuation_rate) != money(row.current_valuation_rate) and flt(row.current_qty):
 			# QBO adjusts the quantity at its own cost, so a new rate would move the stock value apart.
 			raise OutboundReview(
 				UNSUPPORTED,
-				_("Row {0} changes the valuation rate, and QuickBooks adjusts only the quantity.").format(
-					row.idx
-				),
+				_(
+					"Row {0} changes the valuation rate, and QuickBooks adjusts only the quantity, so post the change in QuickBooks by hand."
+				).format(row.idx),
 			)
 		change = flt(row.qty) - flt(row.current_qty)
 		if not change:
 			if money(row.amount_difference):
 				raise OutboundReview(
 					UNSUPPORTED,
-					_("Row {0} changes only the value, and QuickBooks adjusts only the quantity.").format(
-						row.idx
-					),
+					_(
+						"Row {0} changes only the value, and QuickBooks adjusts only the quantity, so post the change in QuickBooks by hand."
+					).format(row.idx),
 				)
 			continue
 		lines.append(
@@ -120,9 +123,9 @@ def stock_entry(ctx, doc) -> dict:
 		if ctx.connection.default_warehouse and warehouse != ctx.connection.default_warehouse:
 			raise OutboundReview(
 				UNSUPPORTED,
-				_("Row {0} uses the warehouse {1}, and QuickBooks keeps one location.").format(
-					row.idx, warehouse
-				),
+				_(
+					"Row {0} uses the warehouse {1}, and QuickBooks keeps one location, so post the change in QuickBooks by hand."
+				).format(row.idx, warehouse),
 			)
 		lines.append(
 			{

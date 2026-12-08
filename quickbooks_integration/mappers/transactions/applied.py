@@ -19,6 +19,7 @@ from frappe import _
 
 from quickbooks_integration.engine import record_map
 from quickbooks_integration.engine.mapper import ref_value
+from quickbooks_integration.engine.monitor_types import type_label
 from quickbooks_integration.mappers.transactions.base import (
 	UNSUPPORTED,
 	DocumentMissing,
@@ -53,7 +54,9 @@ def references(
 			if not doctype:
 				raise ReviewNeeded(
 					UNSUPPORTED,
-					_("A payment line applies to a {0}, which has no mapping.").format(link.get("TxnType")),
+					_(
+						"A payment line applies to a {0}, which the app does not post, so post the payment by hand."
+					).format(type_label(link.get("TxnType")).lower()),
 				)
 			amount = money(line.get("Amount"))
 			row = record_map.find(ctx.connection.name, link["TxnType"], link["TxnId"])
@@ -61,9 +64,9 @@ def references(
 			if (row and row.status == "In Review") or any(o.status == "In Review" for o in openings):
 				raise ReviewNeeded(
 					UNSUPPORTED,
-					_("The payment applies to {0} {1}, which is in review.").format(
-						link["TxnType"], link["TxnId"]
-					),
+					_(
+						"{0} {1} of this payment is in review, so resolve that item first, then try again."
+					).format(type_label(link["TxnType"]), link["TxnId"]),
 				)
 			if row and row.status == "Synced" and row.document_name:
 				if doctype == "Journal Entry":
@@ -76,8 +79,8 @@ def references(
 			else:
 				# Not review: a later run tries the payment again after its document posts.
 				frappe.throw(
-					_("The payment applies to {0} {1}, which is not in ERPNext yet.").format(
-						link["TxnType"], link["TxnId"]
+					_("{0} {1} of this payment is not in ERPNext yet, so the payment waits for it.").format(
+						type_label(link["TxnType"]), link["TxnId"]
 					),
 					title=_("Document Missing"),
 					exc=DocumentMissing,
@@ -99,7 +102,9 @@ def journal_references(
 		owed = owed_on(entry, party_type, party, payment_type)
 		if not money(owed):
 			frappe.throw(
-				_("The Journal Entry {0} has no amount for {1}.").format(entry, party),
+				_(
+					"The Journal Entry {0} has no amount for {1}, so post the payment by hand, then link it."
+				).format(entry, party),
 				title=_("Party Missing"),
 			)
 		available = (
@@ -156,7 +161,7 @@ def owed_on(entry: str, party_type: str, party: str, payment_type: str) -> float
 	if lines and not free:
 		raise ReviewNeeded(
 			UNSUPPORTED,
-			_("The Journal Entry {0} has no open line on the account {1} for {2}.").format(
+			_("The Journal Entry {0} has no open line on {1} for {2}, so post the payment by hand.").format(
 				entry, account, party
 			),
 		)
@@ -193,7 +198,8 @@ def apply_credits(ctx, record: dict, party_type: str, party: str, refs: list):
 	check_party_currency(ctx, party_type, party, currency_of(ctx, record)[0])
 	if money(sum(allocated for _doctype, _name, allocated in refs)):
 		raise ReviewNeeded(
-			UNSUPPORTED, _("The payment has a zero total, but its lines do not add up to zero.")
+			UNSUPPORTED,
+			_("The payment has a zero total, but its lines do not add up to zero, so post it by hand."),
 		)
 	account = get_party_account(party_type, party, ctx.company)
 	# A customer's invoice is a debit on the receivable, so applying to it is a credit.

@@ -13,20 +13,22 @@ from quickbooks_integration.setup import workspace
 from quickbooks_integration.tests.utils import ensure_user, make_connection
 
 APP = Path(frappe.get_app_path("quickbooks_integration"))
+# The flat sidebar of 4 Dec 2026: one link for each task, no groups, and no raw list. Each label is
+# the title of its page; no label repeats the "QuickBooks" of the sidebar header.
 W9 = [
 	("Link", "Home"),
-	("Section Break", "Setup"),
-	("Link", "QuickBooks Setup"),
-	("Section Break", "Sync"),
-	("Link", "QuickBooks Sync"),
-	("Link", "Review"),
-	("Section Break", "Reports"),
-	("Link", "Reconciliation"),
-	("Section Break", "Other"),
-	("Link", "QuickBooks API Logs"),
-	("Link", "QuickBooks Settings"),
-	("Link", "Field Maps"),
+	("Link", "Companies"),
+	("Link", "Activity"),
+	("Link", "Errors"),
+	("Link", "Books check"),
 ]
+ICONS = {"Home": "house", "Companies": "building-2", "Activity": "arrow-left-right", "Errors": "circle-alert", "Books check": "scale"}
+PAGES = {
+	"Companies": "quickbooks-setup",
+	"Activity": "quickbooks-sync-monitor",
+	"Errors": "quickbooks-review",
+	"Books check": "quickbooks-books-check",
+}
 REMOVED = (
 	"QuickBooks Record Map",
 	"QuickBooks Sync Run",
@@ -34,6 +36,7 @@ REMOVED = (
 	"QuickBooks Tax Map",
 	"QuickBooks Webhook Event",
 	"QuickBooks Connection",
+	"QuickBooks API Log",
 )
 
 
@@ -56,15 +59,21 @@ class TestPhase13Sidebar(IntegrationTestCase):
 		self.assertEqual([(r.type, r.label) for r in sidebar_rows()], W9)
 		items = json.loads(source("quickbooks_integration/sidebar/quickbooks/quickbooks.json"))["items"]
 		self.assertEqual([(i["type"], i["label"]) for i in items], W9)
+		for item in items:
+			self.assertEqual(item.get("icon"), ICONS[item["label"]], item["label"])
 		links = {r.label: r.link_to for r in sidebar_rows() if r.type == "Link"}
-		self.assertEqual(links["QuickBooks Sync"], "quickbooks-sync-monitor")
-		self.assertEqual(links["QuickBooks API Logs"], "QuickBooks API Log")
+		for label, route in PAGES.items():
+			self.assertEqual(links[label], route)
+			# The label is the title of the page, so the sidebar and the page head agree.
+			self.assertEqual(frappe.db.get_value("Page", route, "title"), label)
+		# No raw list: the menu of Activity links them.
+		self.assertFalse([r for r in sidebar_rows() if r.link_to and r.link_to.startswith("QuickBooks ")])
 
 	def test_p13_s02_other_is_closed_and_closes_again_after_its_pages(self):
 		"""P13-S02: "Other" is the one group marked closed; the desk script closes it again when the
 		route leaves its pages; a click that opens it lasts while the route stays. The screen check proves the browser part."""
 		closed = [r.label for r in sidebar_rows() if r.keep_closed]
-		self.assertEqual(closed, ["Other"])
+		self.assertEqual(closed, [])
 		hooks = frappe.get_hooks("app_include_js", app_name="quickbooks_integration")
 		self.assertIn("/assets/quickbooks_integration/js/desk_sidebar.js", hooks)
 		js = source("public/js/desk_sidebar.js")
@@ -75,38 +84,31 @@ class TestPhase13Sidebar(IntegrationTestCase):
 
 	def test_p13_s03_the_workspace_shows_the_setup_alert_until_a_setup_is_complete(self):
 		"""P13-S03: the workspace starts with the alert block, full width; the status method tells the
-		alert to hide once a connection has a finished setup."""
+		alert to change to its green state once a connection has a finished setup."""
 		ws = frappe.get_doc("Workspace", workspace.WORKSPACE)
 		first = json.loads(ws.content)[0]
 		self.assertEqual(
 			(first["type"], first["data"]["custom_block_name"], first["data"]["col"]),
 			("custom_block", workspace.ALERT_BLOCK, 12),
 		)
-		# The boxed cards of W9 are the second block; this Frappe build draws link cards with no box.
-		second = json.loads(ws.content)[1]["data"]["custom_block_name"]
-		self.assertEqual(second, workspace.CARDS_BLOCK)
-		cards = frappe.get_doc("Custom HTML Block", workspace.CARDS_BLOCK)
-		for title in (
-			"Sync",
-			"Reports",
-			"Other",
-			"QuickBooks Sync",
-			"Review",
-			"Reconciliation",
-			"Field Maps",
-		):
-			self.assertIn(f">{title}<", cards.html)
-		self.assertIn("frappe.set_route", cards.script)
-		# Round 6: a doctype link carries its doctype, and the script removes it when the user cannot
-		# read it; each label goes through __().
-		self.assertIn('data-doctype="QuickBooks Settings"', cards.html)
-		self.assertIn("frappe.model.can_read(link.dataset.doctype)", cards.script)
-		self.assertIn("__(node.dataset.label)", cards.script)
+		# The three standard link cards of the desk follow, a third of the width each, as on the
+		# TaxJar workspace. The custom cards block of phase 13 is gone.
+		cards = [(b["type"], b["data"]["card_name"], b["data"]["col"]) for b in json.loads(ws.content)[1 : 1 + len(workspace.CARDS)]]
+		self.assertEqual(cards, [("card", name, 4) for name in workspace.CARDS])
+		self.assertFalse(frappe.db.exists("Custom HTML Block", workspace.OLD_CARDS_BLOCK))
+		links = {(l.type, l.label) for l in ws.links}
+		for title in workspace.CARDS:
+			self.assertIn(("Card Break", title), links)
+		for title in PAGES:
+			self.assertIn(("Link", title), links)
+		self.assertFalse([l for l in ws.links if l.link_type == "DocType"])
 		block = frappe.get_doc("Custom HTML Block", workspace.ALERT_BLOCK)
 		self.assertIn("Set up QuickBooks Integration", block.html)
 		self.assertIn("Go to guided setup", block.html)
 		self.assertIn("status.any_complete", block.script)
-		self.assertIn("display: none;", block.html, "the alert starts hidden")
+		# Both states start invisible in one slot, so the cards do not move when one shows (W-06).
+		self.assertIn("visibility: hidden;", block.html, "the alert starts hidden")
+		self.assertIn("grid-area: 1 / 1;", block.html)
 		self.assertIn("status.can_setup", block.script)
 		# Only the roles that can open the setup page get the block; a migrate puts them back.
 		self.assertEqual({r.role for r in block.roles}, set(workspace.ALERT_ROLES))
@@ -151,7 +153,7 @@ class TestPhase13Sidebar(IntegrationTestCase):
 				}
 			).db_insert()
 		frappe.db.delete(
-			"Custom HTML Block", {"name": ("in", [workspace.ALERT_BLOCK, workspace.CARDS_BLOCK])}
+			"Custom HTML Block", {"name": ("in", [workspace.ALERT_BLOCK, workspace.OLD_CARDS_BLOCK])}
 		)
 		frappe.db.delete("Workspace Custom Block", {"parent": workspace.WORKSPACE})
 		tracking = json.dumps(
@@ -169,21 +171,22 @@ class TestPhase13Sidebar(IntegrationTestCase):
 		update_sidebar_and_workspace.execute()
 		self.assertEqual([(r.type, r.label) for r in sidebar_rows()], W9)
 		self.assertTrue(frappe.db.exists("Custom HTML Block", workspace.ALERT_BLOCK))
-		self.assertTrue(frappe.db.exists("Custom HTML Block", workspace.CARDS_BLOCK))
+		self.assertFalse(frappe.db.exists("Custom HTML Block", workspace.OLD_CARDS_BLOCK))
 		ws = frappe.get_doc("Workspace", workspace.WORKSPACE)
 		self.assertEqual(json.loads(ws.content)[0]["data"]["custom_block_name"], workspace.ALERT_BLOCK)
 		content = ws.content
 		update_sidebar_and_workspace.execute()
 		ws = frappe.get_doc("Workspace", workspace.WORKSPACE)
 		self.assertEqual(ws.content, content)
-		self.assertEqual(sum(1 for b in json.loads(ws.content) if b["type"] == "custom_block"), 2)
-		self.assertEqual(sum(1 for r in ws.custom_blocks if r.custom_block_name == workspace.CARDS_BLOCK), 1)
+		self.assertEqual(sum(1 for b in json.loads(ws.content) if b["type"] == "custom_block"), 1)
+		self.assertEqual([b["data"]["card_name"] for b in json.loads(ws.content) if b["type"] == "card"], list(workspace.CARDS))
 		self.assertEqual(sum(1 for r in ws.custom_blocks if r.custom_block_name == workspace.ALERT_BLOCK), 1)
 		self.assertEqual([(r.type, r.label) for r in sidebar_rows()], W9)
 
-	def test_p13_s04_b_splice_puts_the_blocks_first_and_removes_the_old_cards(self):
-		"""P13-S04: content with the old link cards and the alert in the wrong place gets the alert first,
-		the cards block second, and no old cards; a second run changes nothing (round 6)."""
+	def test_p13_s04_b_splice_puts_the_alert_first_and_the_cards_after_it(self):
+		"""P13-S04: content with the cards, the old cards block and the alert in the wrong place gets
+		the alert first, the three link cards next, and no old cards block; a second run changes
+		nothing."""
 		ws = frappe.get_doc("Workspace", workspace.WORKSPACE)
 		ws.set("custom_blocks", [])
 		other = {"id": "x_header", "type": "header", "data": {"text": "Notes", "col": 12}}
@@ -196,16 +199,17 @@ class TestPhase13Sidebar(IntegrationTestCase):
 			"type": "custom_block",
 			"data": {"custom_block_name": workspace.ALERT_BLOCK, "col": 6},
 		}
-		ws.content = json.dumps([*old, other, alert])
+		old_block = {"id": "c", "type": "custom_block", "data": {"custom_block_name": workspace.OLD_CARDS_BLOCK, "col": 12}}
+		ws.append("custom_blocks", {"custom_block_name": workspace.ALERT_BLOCK, "label": "x"})
+		ws.content = json.dumps([*old, other, alert, old_block])
 		self.assertTrue(workspace.splice_alert(ws))
 		content = json.loads(ws.content)
-		names = [b["data"].get("custom_block_name") for b in content[:2]]
-		self.assertEqual(names, [workspace.ALERT_BLOCK, workspace.CARDS_BLOCK])
-		self.assertEqual(content[2:], [other])
-		self.assertEqual(
-			sorted(r.custom_block_name for r in ws.custom_blocks),
-			sorted([workspace.ALERT_BLOCK, workspace.CARDS_BLOCK]),
-		)
+		self.assertEqual(content[0]["data"]["custom_block_name"], workspace.ALERT_BLOCK)
+		cards = len(workspace.CARDS)
+		self.assertEqual([(b["type"], b["data"]["card_name"]) for b in content[1 : 1 + cards]], [("card", n) for n in workspace.CARDS])
+		# The cards of phase 13 go.
+		self.assertEqual(content[1 + cards :], [other])
+		self.assertEqual([r.custom_block_name for r in ws.custom_blocks], [workspace.ALERT_BLOCK])
 		self.assertFalse(workspace.splice_alert(ws))
 
 	def test_p13_s05_the_docs_name_each_wizard_step_as_the_ui_does(self):

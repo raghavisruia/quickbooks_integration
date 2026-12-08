@@ -10,8 +10,9 @@ import json
 import frappe
 from frappe import _
 from frappe.utils import cint
+from frappe.utils.xlsxutils import make_xlsx
 
-from quickbooks_integration.engine import monitor
+from quickbooks_integration.engine import monitor, monitor_rows
 
 
 def _read(connection: str) -> None:
@@ -42,6 +43,7 @@ def get_monitor(
 	record_type: str | None = None,
 	direction: str | None = None,
 	page_length: int = monitor.PAGE_LENGTH,
+	search: str | None = None,
 ) -> dict:
 	"""The page of the QuickBooks Sync screen (W8): the alerts, the stat cards, the tab counts, and
 	one page of rows. The filters run on the server (P12-S08)."""
@@ -69,9 +71,18 @@ def get_monitor(
 		"company": frappe.db.get_value("QuickBooks Connection", connection, "company"),
 		"summary": summary,
 		**monitor.rows(
-			connection, start=start, page_length=length, status=status, tab=tab, total=total, **filters
+			connection,
+			start=start,
+			page_length=length,
+			status=status,
+			tab=tab,
+			total=total,
+			search=search,
+			**filters,
 		),
 		"page_length": length,
+		# The export has a limit: the page knows it before the press (the button says why it waits).
+		"export_limit": monitor_rows.EXPORT_LIMIT,
 		"type_options": type_options(),
 		"can_write": bool(frappe.has_permission("QuickBooks Connection", "write", connection)),
 	}
@@ -89,13 +100,14 @@ def export_rows(
 	tab: str | None = None,
 	record_type: str | None = None,
 	direction: str | None = None,
+	search: str | None = None,
 ) -> None:
 	connection = resolve(connection, company)
 	if not connection:
 		frappe.throw(_("No QuickBooks company is set up yet."), title=_("No Connection"))
 	_read(connection)
 	frappe.has_permission("QuickBooks Record Map", "export", throw=True)
-	content = monitor.export(
+	table = monitor_rows.export(
 		connection,
 		status=status,
 		entity=entity,
@@ -105,9 +117,16 @@ def export_rows(
 		tab=tab,
 		record_type=record_type,
 		direction=direction,
+		search=search,
 	)
+	# The file is named after the company and the tab, so two files in one folder say which is which.
+	company = frappe.db.get_value("QuickBooks Connection", connection, "company")
 	frappe.response.update(
-		{"filename": f"quickbooks-sync-{connection}.xlsx", "filecontent": content, "type": "binary"}
+		{
+			"filename": monitor_rows.export_name(company, tab),
+			"filecontent": make_xlsx(table, _("QuickBooks Sync")).getvalue(),
+			"type": "binary",
+		}
 	)
 
 
@@ -120,12 +139,17 @@ def resume_sync(connection: str) -> dict:
 
 @frappe.whitelist(methods=["POST"])
 def retry_rows(connection: str, names: str | list) -> dict:
-	"""The bulk retry runs as a job: each row calls QBO, and a web request must stay short."""
+	"""The bulk retry runs as a job: each row calls QBO, and a web request must stay short. The
+	open page reads its rows again when the job ends (monitor_rows.notify)."""
 	frappe.has_permission("QuickBooks Connection", "write", connection, throw=True)
 	rows = json.loads(names) if isinstance(names, str) else names
 	# Only names of rows, and one page at most (phase 10 review).
 	if not isinstance(rows, list) or len(rows) > 500 or not all(isinstance(n, str) for n in rows):
 		frappe.throw(_("Select up to 500 rows to try again."), title=_("Too Many Rows"))
+	# Only the rows that a retry can act on count: the toast says the real number.
+	rows = monitor_rows.retryable(connection, rows)
+	if not rows:
+		return {"queued": 0}
 	frappe.enqueue(
 		"quickbooks_integration.engine.monitor.retry",
 		queue="long",

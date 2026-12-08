@@ -28,7 +28,7 @@ class TestSetupPage(ReplayTestCase):
 		# Phase 11: no step is locked for a later version; the six steps come from the server.
 		self.assertNotIn("locked_steps", state)
 		self.assertEqual(
-			[s["key"] for s in state["steps"]], ["start", "connect", "company", "taxes", "migrate", "go_live"]
+			[s["key"] for s in state["steps"]], ["start", "connect", "company", "history", "taxes", "migrate"]
 		)
 
 	def test_p1_s13_reader_can_read_the_state_and_cannot_run_a_write_step(self):
@@ -44,7 +44,7 @@ class TestSetupPage(ReplayTestCase):
 				lambda: page.start_migration(connection.name),
 				lambda: page.save_taxes(connection.name, "{}", "[]"),
 				lambda: page.open_taxes(connection.name),
-				lambda: page.save_go_live(connection.name, 0),
+				lambda: page.finish_setup(connection.name),
 				lambda: page.connect_url(connection.name),
 				lambda: page.read_profile(connection.name),
 				lambda: page.run_readiness(connection.name),

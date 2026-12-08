@@ -6,6 +6,7 @@ from frappe.utils import flt
 
 from quickbooks_integration.engine import record_map
 from quickbooks_integration.engine.mapper import mark_inbound
+from quickbooks_integration.engine.monitor_types import type_label
 
 # The record map entity of the opening documents that have no QBO record of their own.
 OPENING_ENTITY = "Opening"
@@ -48,7 +49,9 @@ class OpeningContext:
 		name = self.mapped(entity, qbo_id)
 		if not name:
 			frappe.throw(
-				_("{0} {1} is not migrated, so run the masters step first.").format(entity, qbo_id),
+				_("{0} {1} is not in ERPNext yet, so run the Move data step first.").format(
+					type_label(entity), qbo_id
+				),
 				title=_("Master Missing"),
 			)
 		return name

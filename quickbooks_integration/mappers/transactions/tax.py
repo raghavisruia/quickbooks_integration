@@ -51,6 +51,15 @@ def rate_accounts(tax_map, side: str) -> dict:
 	return accounts
 
 
+def rate_name(maps: list, rate_id: str | None) -> str:
+	"""The name of a QBO tax rate from the Tax Map rows, so a summary does not show its raw id."""
+	for tax_map in maps:
+		for rate in frappe.parse_json((tax_map or {}).get("qbo_rates") or "[]"):
+			if str(rate.get("id")) == str(rate_id) and rate.get("name"):
+				return rate["name"]
+	return rate_id or ""
+
+
 def tax_lines(record: dict) -> list[dict]:
 	return [
 		line for line in (record.get("TxnTaxDetail") or {}).get("TaxLine") or [] if money(line.get("Amount"))
@@ -88,7 +97,9 @@ def tax_rows(ctx, record: dict, side: str = "Sales") -> tuple[str | None, list[d
 		if not accounts.get(rate_id):
 			raise ReviewNeeded(
 				TAX_NOT_MAPPED,
-				_("The QuickBooks tax rate {0} has no account in the mapped tax codes.").format(rate_id),
+				_(
+					"The QuickBooks tax rate {0} has no account in its template, so add a row for it to the template, then try again."
+				).format(rate_name(maps, rate_id)),
 			)
 		rows.append(
 			{

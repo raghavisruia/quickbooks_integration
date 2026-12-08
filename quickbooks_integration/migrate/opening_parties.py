@@ -20,6 +20,8 @@ import frappe
 from erpnext.accounts.party import get_party_account
 from frappe import _
 
+from quickbooks_integration.api.errors import failure_reason
+from quickbooks_integration.engine.monitor_types import type_label
 from quickbooks_integration.engine.review import send_to_review
 from quickbooks_integration.mappers.masters.account import ledger_for
 from quickbooks_integration.migrate.opening_base import (
@@ -172,8 +174,8 @@ def employee_balances(ctx) -> dict:
 def to_review(ctx, entity: str, key: str, number, error: Exception, detail: dict) -> None:
 	"""The review item has the opening key as its QBO id, so two rows of one QBO transaction
 	(or one employee on two accounts) keep two items."""
-	reason = f"{type(error).__name__}: {frappe.utils.strip_html(str(error))}"[:300]
-	summary = _("Opening {0} {1} could not post: {2}").format(entity, number, reason)
+	reason = failure_reason(error)[:300]
+	summary = _("Opening {0} {1} could not post: {2}").format(type_label(entity).lower(), number, reason)
 	send_to_review(ctx.connection.name, entity, key, summary, detail["amount"], detail)
 	hold_for_review(ctx.connection.name, key, reason)
 

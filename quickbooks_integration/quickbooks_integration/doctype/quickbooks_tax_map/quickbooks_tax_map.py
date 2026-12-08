@@ -32,7 +32,7 @@ class QuickBooksTaxMap(Document):
 			changed.append("rate_percent")
 		for field in changed:
 			frappe.throw(
-				_("{0} comes from QuickBooks, so load the tax codes again in QuickBooks Setup.").format(
+				_("{0} comes from QuickBooks, so load the tax codes again on the Map taxes step of the company setup.").format(
 					_(self.meta.get_label(field))
 				),
 				title=_("Field Set by QuickBooks"),

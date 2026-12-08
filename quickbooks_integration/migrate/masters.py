@@ -9,6 +9,7 @@ already holds its sync token is skipped, so a second full run creates and update
 import frappe
 from frappe.utils import cint, get_datetime, now_datetime
 
+from quickbooks_integration.api.errors import failure_reason
 from quickbooks_integration.engine import record_map
 from quickbooks_integration.engine.mapper import (
 	CREATED,
@@ -156,7 +157,7 @@ def map_one(ctx, entity: str, handler, record: dict, records: list[dict], run, c
 	except Exception as e:
 		frappe.db.rollback(save_point="qbo_master")
 		ctx.forget(entity, record["Id"])
-		reason = f"{type(e).__name__}: {frappe.utils.strip_html(str(e))}"[:500]
+		reason = failure_reason(e)
 		record_map.store(ctx.connection.name, entity, record, "Failed", reason=reason)
 		run.records_failed = cint(run.records_failed) + 1
 		frappe.log_error(

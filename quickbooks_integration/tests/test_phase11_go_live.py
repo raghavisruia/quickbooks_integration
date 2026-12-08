@@ -1,4 +1,6 @@
-"""Phase 11: the Go live step, the summary, the copy, the states, and the roles (P11-S13 to P11-S18)."""
+"""Phase 11: the finish of the setup, the company list, the copy, the states, and the roles
+(P11-S13 to P11-S18). Move data is the last step: its Finish sets the mode that the Company step
+chose (design of 4 Dec 2026)."""
 
 import re
 from unittest import mock
@@ -7,7 +9,7 @@ import frappe
 from frappe.tests.classes.context_managers import set_user
 
 from quickbooks_integration.quickbooks_integration.page.quickbooks_setup import quickbooks_setup as page
-from quickbooks_integration.setup import go_live, wizard
+from quickbooks_integration.setup import finish, wizard
 from quickbooks_integration.setup.roles import QUICKBOOKS_MANAGER, has_app_permission
 from quickbooks_integration.tests.test_phase11_setup import (
 	FORBIDDEN,
@@ -20,25 +22,60 @@ from quickbooks_integration.tests.utils import READER_USER, ensure_user
 
 
 class TestPhase11GoLive(Phase11TestCase):
-	def test_p11_s13_go_live_sets_the_mode_through_the_controller_rules(self):
-		"""P11-S13: sync off sets Migrate; "QuickBooks → ERPNext" sets One-way Sync; "Both ways"
-		sets Two-way Sync and the two-way date of D23."""
+	def test_p11_s13_finish_sets_the_mode_that_the_company_step_chose(self):
+		"""P11-S13: "Don't sync" sets Migrate; "QuickBooks → ERPNext" sets One-way Sync; "Both ways"
+		sets Two-way Sync and the two-way date of D23. With books that do not match, Finish keeps
+		sync off (D2) and still finishes the setup."""
 		connection = self.us_connection()
 		connection.db_set({"migration_complete": 1, "reconciled": 1, "mode": "Migrate"})
 		connection.reload()
-		self.assertEqual(go_live.save_go_live(connection, 0, None, {}, [])["mode"], "Migrate")
+		for direction, mode in (("none", "Migrate"), ("qb", "One-way Sync"), ("both", "Two-way Sync")):
+			finish.save_sync(connection, direction, "Every 15 minutes", {})
+			connection.save()
+			self.assertEqual(finish.finish_setup(connection, [])["mode"], mode, direction)
+		self.assertEqual(connection.poll_interval_minutes, 15)
 		self.assertEqual(frappe.db.get_value("QuickBooks Connection", connection.name, "setup_complete"), 1)
-		self.assertEqual(
-			go_live.save_go_live(connection, 1, "inbound", {"poll_interval_minutes": 10}, [])["mode"],
-			"One-way Sync",
-		)
-		self.assertEqual(connection.poll_interval_minutes, 10)
-		self.assertEqual(go_live.save_go_live(connection, 1, "both", {}, [])["mode"], "Two-way Sync")
 		self.assertTrue(frappe.db.get_value("QuickBooks Connection", connection.name, "two_way_enabled_on"))
-		connection.db_set("reconciled", 0)
+		connection.db_set({"reconciled": 0, "mode": "Migrate"})
+		connection.reload()
+		self.assertFalse(finish.finish_state(connection)["will_sync"])
+		self.assertEqual(finish.finish_setup(connection, [])["mode"], "Migrate")
+
+	def test_instantly_needs_the_webhook_token_and_every_15_minutes_clears_it(self):
+		"""The speed that the Company step shows is true: "Instantly" needs the webhook verifier
+		token, and "Every 15 minutes" clears it, so QuickBooks webhooks are refused."""
+		connection = self.us_connection()
+		connection.webhook_verifier_token = None
+		connection.save()
 		connection.reload()
 		with self.assertRaises(frappe.ValidationError):
-			go_live.save_go_live(connection, 1, "inbound", {}, [])
+			finish.save_sync(connection, "qb", "Instantly", {})
+		finish.save_sync(connection, "qb", "Instantly", {}, "QMS-TEST-token")
+		connection.save()
+		self.assertEqual((connection.sync_speed, connection.poll_interval_minutes), ("Instantly", 5))
+		finish.save_sync(connection, "qb", "Every 15 minutes", {})
+		connection.save()
+		connection.reload()
+		self.assertFalse(connection.get_password("webhook_verifier_token", raise_exception=False))
+
+	def test_set_up_production_copies_the_settings_and_not_the_keys(self):
+		"""Set up production: a new Production connection with the sync choice and the rules of the
+		test company; no keys, no company, no dates. The tax maps follow by code name."""
+		source = self.us_connection()
+		source.db_set({"sync_after_move": "Two-way Sync", "conflict_rule": "ERPNext wins"})
+		source.reload()
+		# The test realm runs as Production in these tests; the copy reads the environment only.
+		source.environment = "Sandbox"
+		name = finish.copy_to_production(source, "QMS Prod Co")["connection"]
+		self.addCleanup(frappe.delete_doc, "QuickBooks Connection", name, force=True)
+		copy = frappe.get_doc("QuickBooks Connection", name)
+		self.assertEqual(
+			(copy.environment, copy.sync_after_move, copy.conflict_rule, copy.copied_from, copy.new_company_name),
+			("Production", "Two-way Sync", "ERPNext wins", source.name, "QMS Prod Co"),
+		)
+		self.assertFalse(copy.client_id or copy.company or copy.cutover_date or copy.realm_id)
+		with self.assertRaises(frappe.ValidationError):
+			finish.copy_to_production(copy, None)
 
 	def test_p11_s15_a_finished_setup_opens_on_the_summary_and_edit_reaches_each_step(self):
 		"""P11-S15: a finished setup has a card on the summary, and the page opens the summary on
@@ -49,10 +86,11 @@ class TestPhase11GoLive(Phase11TestCase):
 		self.assertTrue(state["any_complete"])
 		card = next(c for c in state["companies"] if c["name"] == connection.name)
 		self.assertTrue(card["setup_complete"])
-		self.assertTrue(state["step_status"]["go_live"])
+		self.assertTrue(state["step_status"]["migrate"])
 		source = js_source("quickbooks_integration/page/quickbooks_setup/quickbooks_setup.js")
 		self.assertIn("this.arriving && this.has_overview() && !step && !this.cur", source)
-		self.assertIn('this.cur = "connect";', source)
+		# "Settings" on a live company opens its Company step, where the sync choice is.
+		self.assertIn('this.cur = "company";', source)
 		self.assertIn("if (this.state.setup_complete) return keys.length - 1;", source)
 
 	def test_p11_s16_the_setup_text_has_none_of_the_forbidden_words(self):
@@ -66,7 +104,7 @@ class TestPhase11GoLive(Phase11TestCase):
 		# The messages of the methods that the page calls (round 1 of phase 11).
 		for relative in (
 			"setup/migration.py",
-			"setup/go_live.py",
+			"setup/finish.py",
 			"migrate/steps.py",
 			"migrate/opening_jobs.py",
 			"migrate/jobs.py",
@@ -87,13 +125,14 @@ class TestPhase11GoLive(Phase11TestCase):
 		"""P11-S17: the shell shows a skeleton while a step loads and an error state with "Try
 		again". Each step file that reads its own data has its own skeleton, empty state, and error."""
 		shell = js_source(SETUP_JS[0])
-		self.assertIn("render_loading()", shell)
+		self.assertIn("render_loading(", shell)
 		self.assertIn("frappe.ui.skeleton(", shell)
 		self.assertIn('title: __("The setup could not load")', shell)
 		# The summary draws from the state that the shell loads: the shell shows its loading and
 		# error states, and the summary has its own empty state.
 		self.assertIn("frappe.ui.empty_state(", js_source(SETUP_JS[5]))
-		for relative in SETUP_JS[2:5]:
+		# History reads no data of its own: it draws from the state that the shell loads.
+		for relative in SETUP_JS[3:5]:
 			source = js_source(relative)
 			self.assertIn("frappe.ui.skeleton(", source, relative)
 			self.assertIn("frappe.ui.empty_state(", source, relative)
@@ -104,7 +143,7 @@ class TestPhase11GoLive(Phase11TestCase):
 		# The Connect step reads the profile in a job: a skeleton, and the error of the last call.
 		connect = js_source(SETUP_JS[1])
 		self.assertIn("frappe.ui.skeleton(", connect)
-		self.assertIn('this.error_alert($status, __("QuickBooks did not connect")', connect)
+		self.assertIn('title(__("QuickBooks did not connect"));', connect)
 
 	def test_p11_s18_the_apps_screen_shows_the_app_to_the_right_roles(self):
 		"""P11-S18: has_app_permission is True for a QuickBooks Manager, an Accounts Manager, a
@@ -135,7 +174,8 @@ class TestPhase11GoLive(Phase11TestCase):
 			for call in (
 				lambda: page.open_taxes(connection.name),
 				lambda: page.start_migration(connection.name),
-				lambda: page.save_go_live(connection.name, 0),
+				lambda: page.finish_setup(connection.name),
+				lambda: page.save_history(connection.name, None, "2026-01-01"),
 				lambda: page.connect_url(connection.name, "Sandbox", "x", "y"),
 			):
 				with self.assertRaises(frappe.PermissionError):

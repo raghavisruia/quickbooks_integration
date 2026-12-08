@@ -73,9 +73,16 @@ class MapperContext:
 			return None
 		name = self.lookup(entity, qbo_id)
 		if not name:
+			from quickbooks_integration.engine.monitor_types import type_label
+			from quickbooks_integration.mappers.transactions.base import DocumentMissing
+
+			# A DocumentMissing gets the retry job, so the record posts after its dependency.
 			frappe.throw(
-				_("{0} {1} is not migrated yet, so this record waits for it.").format(entity, qbo_id),
+				_("{0} {1} is not in ERPNext yet, so this record waits for it.").format(
+					type_label(entity), qbo_id
+				),
 				title=_("Dependency Missing"),
+				exc=DocumentMissing,
 			)
 		return name
 

@@ -82,8 +82,9 @@ class TestConnection(ReplayTestCase):
 			self.assertTrue(reader_copy.has_permission("read"))
 			with self.assertRaises(frappe.PermissionError):
 				reader_copy.get_connect_url()
-			with self.assertRaises(frappe.PermissionError):
-				oauth.callback(code="x", state="y", realmId="z")
+			# An unknown state gets a plain refusal page and stores nothing.
+			oauth.callback(code="x", state="y", realmId="z")
+			self.assertEqual(frappe.local.response.get("http_status_code"), 403)
 			# A valid state for the reader still fails on the write check of the callback.
 			state = parse_qs(urlsplit(oauth.start_connect(reader_copy)).query)["state"][0]
 			with self.assertRaises(frappe.PermissionError):
@@ -113,3 +114,43 @@ class TestConnection(ReplayTestCase):
 		self.assertEqual(doc["status"], "Not Connected")
 		meta_default = frappe.get_meta("QuickBooks Connection").get_field("status").default
 		self.assertEqual(meta_default, "Not Connected")
+
+	def test_the_call_counter_never_lands_in_the_timeline(self):
+		"""Visual polish W-18: the counter fields are virtual on the connection. The form shows the value
+		of the state row, and a save records no counter change in its version."""
+		from quickbooks_integration.api.budget import record_metered_call
+
+		meta = frappe.get_meta("QuickBooks Connection")
+		for fieldname in ("calls_month", "calls_used_this_month"):
+			self.assertTrue(meta.get_field(fieldname).is_virtual, fieldname)
+		connection = make_connection("9200000000000951")
+		record_metered_call(connection.name)
+		record_metered_call(connection.name)
+		doc = frappe.get_doc("QuickBooks Connection", connection.name)
+		doc.run_method("onload")
+		state = frappe.db.get_value("QuickBooks Connection State", connection.name, "calls_used_this_month")
+		self.assertEqual(doc.as_dict().get("calls_used_this_month"), state)
+		# The diff that a save records: the stored row against the row after the validate step that copies
+		# the counter from the state row.
+		from frappe.core.doctype.version.version import get_diff
+
+		before = frappe.get_doc("QuickBooks Connection", connection.name)
+		doc.poll_interval_minutes = 7
+		doc.keep_mirrored_state()
+		self.assertEqual(doc.calls_used_this_month, state)
+		changed = [row[0] for row in get_diff(before, doc)["changed"]]
+		self.assertIn("poll_interval_minutes", changed)
+		self.assertNotIn("calls_used_this_month", changed)
+		self.assertNotIn("calls_month", changed)
+
+	def test_the_stored_reconciliation_result_is_in_sentence_case(self):
+		"""Visual polish W-17: the field holds "Pass" or "Fail", and the patch converts an old row."""
+		from quickbooks_integration.patches.v1 import sentence_case_reconciliation_result
+
+		options = frappe.get_meta("QuickBooks Connection").get_field("last_reconciliation_result").options
+		self.assertEqual(options.split("\n"), ["", "Pass", "Fail"])
+		connection = make_connection("9200000000000952")
+		frappe.db.set_value("QuickBooks Connection", connection.name, "last_reconciliation_result", "FAIL")
+		sentence_case_reconciliation_result.execute()
+		stored = frappe.db.get_value("QuickBooks Connection", connection.name, "last_reconciliation_result")
+		self.assertEqual(stored, "Fail")

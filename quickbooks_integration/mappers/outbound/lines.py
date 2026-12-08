@@ -29,7 +29,9 @@ def check_items(doc) -> None:
 		if row.get("batch_no") or row.get("serial_no") or row.get("serial_and_batch_bundle"):
 			raise OutboundReview(
 				UNSUPPORTED,
-				_("Row {0} has a batch or a serial number, which QuickBooks does not keep.").format(row.idx),
+				_(
+					"Row {0} has a batch or a serial number, which QuickBooks does not keep, so post it in QuickBooks by hand."
+				).format(row.idx),
 			)
 		if flt(row.get("conversion_factor") or 1) != 1:
 			raise OutboundReview(
@@ -39,7 +41,12 @@ def check_items(doc) -> None:
 				).format(row.idx, row.uom),
 			)
 		if flt(row.get("qty")) < 0 and not doc.get("is_return"):
-			raise OutboundReview(UNSUPPORTED, _("Row {0} has a negative quantity.").format(row.idx))
+			raise OutboundReview(
+				UNSUPPORTED,
+				_("Row {0} has a negative quantity, so post the document in QuickBooks by hand.").format(
+					row.idx
+				),
+			)
 
 
 def sales_lines(ctx, doc, tax_code: str | None = None) -> list[dict]:
@@ -138,9 +145,9 @@ def check_income_account(ctx, row) -> None:
 	if default and row.get("income_account") and row.income_account != default:
 		raise OutboundReview(
 			UNSUPPORTED,
-			_("Row {0} uses the income account {1}, and QuickBooks posts the item to {2}.").format(
-				row.idx, row.income_account, default
-			),
+			_(
+				"Row {0} uses {1}, and QuickBooks posts the item to {2}, so post it in QuickBooks by hand."
+			).format(row.idx, row.income_account, default),
 		)
 
 

@@ -57,9 +57,9 @@ class TestVideoFindings(MastersTestCase):
 		)
 		texts = {
 			"public/js/quickbooks_setup/steps_migrate.js": '__("1 record needs review.")',
-			"public/js/quickbooks_setup/steps_go_live.js": '__("Stop this template in QuickBooks first.',
+			"public/js/quickbooks_setup/steps_migrate.js": '__("Stop this template in QuickBooks first.',
 			"quickbooks_integration/page/quickbooks_sync_monitor/quickbooks_sync_monitor.js": '__("QuickBooks tries 1 record again.")',
-			"quickbooks_integration/page/quickbooks_review/quickbooks_review.js": '__("1 custom field is not synced")',
+			"quickbooks_integration/page/quickbooks_review/quickbooks_review.js": '__("1 custom field is not synced.")',
 		}
 		for path, text in texts.items():
 			self.assertIn(text, (APP / path).read_text(), path)

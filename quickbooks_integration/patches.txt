@@ -8,3 +8,10 @@ quickbooks_integration.patches.v1.remove_retired_rights
 
 quickbooks_integration.patches.v1.add_monitor_indexes
 quickbooks_integration.patches.v1.update_sidebar_and_workspace
+quickbooks_integration.patches.v1.set_review_item_titles
+quickbooks_integration.patches.v1.sentence_case_reconciliation_result
+quickbooks_integration.patches.v1.replace_reconciliation_report
+quickbooks_integration.patches.v1.set_live_since
+quickbooks_integration.patches.v1.flat_navigation
+quickbooks_integration.patches.v1.rename_reconciliation_link
+quickbooks_integration.patches.v1.workspace_card_names

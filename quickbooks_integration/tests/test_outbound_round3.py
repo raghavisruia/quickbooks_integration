@@ -53,7 +53,9 @@ class TestOutboundRound3(OutboundTestCase):
 		row = row_of(self.connection.name, doc)
 		with mock.patch("quickbooks_integration.engine.push.push", side_effect=RuntimeError("boom")):
 			self.assertEqual(retry.retry_push(row.name), "Failed")
-		self.assertIn("boom", frappe.db.get_value("QuickBooks Record Map", row.name, "reason"))
+		# A fault in the code reads as one sentence; the class and the text go to the Error Log.
+		reason = frappe.db.get_value("QuickBooks Record Map", row.name, "reason")
+		self.assertEqual(reason, "A fault in the app stopped this record, so check the Error Log.")
 
 	def test_a_us_purchase_with_tax_in_the_rate_goes_to_review(self):
 		"""Round 3 I4: a US purchase tax included in the rate would go two times."""

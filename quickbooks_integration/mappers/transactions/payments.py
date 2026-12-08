@@ -36,7 +36,12 @@ def undeposited_account(ctx) -> str:
 		"Account", {"company": ctx.company, "account_name": ("like", f"{UNDEPOSITED}%"), "is_group": 0}
 	)
 	if not name:
-		raise ReviewNeeded(UNSUPPORTED, _("The company has no Undeposited Funds account for this payment."))
+		raise ReviewNeeded(
+			UNSUPPORTED,
+			_(
+				"The company has no Undeposited Funds account, so add one to its chart of accounts, then try again."
+			),
+		)
 	return name
 
 
@@ -162,7 +167,10 @@ def bill_payment(ctx, record: dict):
 	detail = record.get("CheckPayment") or record.get("CreditCardPayment") or {}
 	account = ref_value(detail.get("BankAccountRef") or detail.get("CCAccountRef"))
 	if not account and money(record.get("TotalAmt")):
-		raise ReviewNeeded(UNSUPPORTED, _("The bill payment has no bank or card account."))
+		raise ReviewNeeded(
+			UNSUPPORTED,
+			_("The bill payment has no bank or card account, so add one in QuickBooks, then try again."),
+		)
 	refs = references(ctx, record, "Pay", "Supplier", supplier)
 	if not money(record.get("TotalAmt")):
 		return apply_credits(ctx, record, "Supplier", supplier, refs)

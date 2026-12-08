@@ -85,7 +85,9 @@ def purchase(ctx, doc) -> dict:
 	party in EntityRef (recorded in phase 7)."""
 	lines, tax = purchase_lines(ctx, doc)
 	if not doc.get("cash_bank_account"):
-		raise OutboundReview(UNSUPPORTED, _("The paid purchase invoice has no bank or cash account."))
+		raise OutboundReview(
+			UNSUPPORTED, _("The paid purchase invoice has no Cash/Bank Account, so set one, then try again.")
+		)
 	if abs(flt(doc.get("outstanding_amount"))) > 0.005 or flt(doc.get("write_off_amount")):
 		# A QBO Purchase is paid in full; a part-paid invoice is a Bill and a payment.
 		raise OutboundReview(

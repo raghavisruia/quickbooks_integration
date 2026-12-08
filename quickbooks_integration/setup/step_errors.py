@@ -6,7 +6,7 @@ import frappe
 from frappe import _
 
 from quickbooks_integration.api.client import QuickBooksAuthError
-from quickbooks_integration.api.errors import QuickBooksAPIError
+from quickbooks_integration.api.errors import QuickBooksAPIError, action_message
 from quickbooks_integration.api.transport import TransportError
 
 
@@ -18,7 +18,7 @@ def quickbooks_errors():
 	except QuickBooksAuthError as e:
 		frappe.throw(str(e), title=_("Reconnect Needed"))
 	except QuickBooksAPIError as e:
-		frappe.throw(e.info.message, title=_("QuickBooks Error"))
+		frappe.throw(action_message(e), title=_("QuickBooks Error"))
 	except TransportError:
 		frappe.throw(
 			_("QuickBooks is not reachable, so check the network."), title=_("QuickBooks Not Reachable")

@@ -33,12 +33,16 @@ def run(ctx) -> list[str]:
 					qty,
 					value,
 					target,
-					_("The stock quantity is zero or below zero."),
+					_("The stock quantity is zero or below zero, so post its opening stock by hand."),
 				)
 			continue
 		item = ctx.mapped("Item", qbo_id)
 		if not item or value < 0:
-			reason = _("The item is not migrated.") if not item else _("The stock value is below zero.")
+			reason = (
+				_("The item is not in ERPNext yet, so post its opening stock by hand.")
+				if not item
+				else _("The stock value is below zero, so post its opening stock by hand.")
+			)
 			to_review(ctx, qbo_id, item, qty, value, target, reason)
 			continue
 		# Two QBO items can share one ERPNext item (path 2), so their rows add up.
@@ -82,7 +86,8 @@ def to_review(ctx, qbo_id: str, item, qty: float, value: float, target: str, rea
 		"Company", ctx.company, "default_inventory_account"
 	)
 	detail = {"account": account, "qbo_item": qbo_id, "item": item, "qty": qty, "amount": money(value)}
-	summary = _("Opening stock of QBO item {0} could not post: {1}").format(qbo_id, reason)
+	name = item or (ctx.data.get("inventory_names") or {}).get(qbo_id) or qbo_id
+	summary = _("Opening stock of the item {0} could not post: {1}").format(name, reason)
 	send_to_review(ctx.connection.name, "Item", qbo_id, summary, value, detail)
 
 

@@ -35,26 +35,30 @@
    "in_standard_filter": 1,
    "label": "Connection",
    "options": "QuickBooks Connection",
+   "read_only": 1,
    "search_index": 1
   },
   {
    "fieldname": "method",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Method"
+   "label": "Method",
+   "read_only": 1
   },
   {
    "fieldname": "endpoint",
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Endpoint",
-   "length": 500
+   "length": 500,
+   "read_only": 1
   },
   {
    "fieldname": "entity",
    "fieldtype": "Data",
    "in_standard_filter": 1,
-   "label": "Entity"
+   "label": "Entity",
+   "read_only": 1
   },
   {
    "fieldname": "al_col_1",
@@ -64,7 +68,8 @@
    "fieldname": "http_status",
    "fieldtype": "Int",
    "in_list_view": 1,
-   "label": "HTTP Status"
+   "label": "HTTP Status",
+   "read_only": 1
   },
   {
    "fieldname": "status",
@@ -72,17 +77,20 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Status",
-   "options": "Success\nError"
+   "options": "Success\nError",
+   "read_only": 1
   },
   {
    "fieldname": "duration_ms",
    "fieldtype": "Int",
-   "label": "Duration (ms)"
+   "label": "Duration (ms)",
+   "read_only": 1
   },
   {
    "fieldname": "metered",
    "fieldtype": "Check",
-   "label": "Metered"
+   "label": "Metered",
+   "read_only": 1
   },
   {
    "fieldname": "al_ids_section",
@@ -92,53 +100,66 @@
   {
    "fieldname": "intuit_tid",
    "fieldtype": "Data",
-   "label": "Intuit Transaction ID"
+   "label": "Intuit Transaction ID",
+   "read_only": 1
   },
   {
+   "depends_on": "eval:doc.request_id",
    "fieldname": "request_id",
    "fieldtype": "Data",
-   "label": "Request ID"
+   "label": "Request ID",
+   "read_only": 1
   },
   {
    "fieldname": "al_col_2",
    "fieldtype": "Column Break"
   },
   {
+   "depends_on": "eval:doc.reference_name",
    "fieldname": "reference_doctype",
    "fieldtype": "Link",
    "label": "Reference Document Type",
-   "options": "DocType"
+   "options": "DocType",
+   "read_only": 1
   },
   {
+   "depends_on": "eval:doc.reference_name",
    "fieldname": "reference_name",
    "fieldtype": "Dynamic Link",
    "label": "Reference Name",
-   "options": "reference_doctype"
+   "options": "reference_doctype",
+   "read_only": 1
   },
   {
    "fieldname": "al_body_section",
    "fieldtype": "Section Break",
-   "label": "Request And Response"
+   "label": "Request and Response"
   },
   {
    "fieldname": "request",
-   "fieldtype": "Long Text",
-   "label": "Request"
+   "fieldtype": "Code",
+   "label": "Request",
+   "options": "JSON",
+   "read_only": 1
   },
   {
    "fieldname": "response",
-   "fieldtype": "Long Text",
-   "label": "Response"
+   "fieldtype": "Code",
+   "label": "Response",
+   "options": "JSON",
+   "read_only": 1
   },
   {
+   "depends_on": "eval:doc.error",
    "fieldname": "error",
-   "fieldtype": "Long Text",
-   "label": "Error"
+   "fieldtype": "Code",
+   "label": "Error",
+   "read_only": 1
   }
  ],
  "in_create": 1,
  "links": [],
- "modified": "2026-11-22 16:00:00.000000",
+ "modified": "2026-11-25 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "QuickBooks Integration",
  "name": "QuickBooks API Log",
@@ -177,7 +198,9 @@
    "role": "Accounts Manager"
   }
  ],
+ "show_title_field_in_link": 0,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "entity"
 }

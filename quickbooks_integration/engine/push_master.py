@@ -71,5 +71,7 @@ def push_master(connection, doctype: str, name: str) -> str | None:
 		api_failure(connection, doc, row, e)
 		raise
 	except Exception as e:
-		fail(doc, row, str(e) or type(e).__name__, retryable=False)
+		from quickbooks_integration.api.errors import failure_reason
+
+		fail(doc, row, failure_reason(e), retryable=False)
 		raise

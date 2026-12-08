@@ -9,6 +9,7 @@ from frappe import _
 from frappe.utils import cint
 
 from quickbooks_integration.api import attachments as api
+from quickbooks_integration.api.errors import failure_reason
 from quickbooks_integration.engine import record_map
 from quickbooks_integration.engine.attachments import ENTITY, EXCLUDED, FAILED, SYNCED, sending, too_large
 
@@ -114,7 +115,10 @@ def push_file(file_name: str, connection_name: str) -> str:
 			f"qms-{key}",
 		)
 	except Exception as e:
-		reason = f"{type(e).__name__}: {frappe.utils.strip_html(str(e))}"[:500]
+		reason = failure_reason(e)
+		frappe.log_error(
+			title=_("QuickBooks attachment upload failed"), reference_doctype="File", reference_name=file.name
+		)
 		stored = store_outbound(connection_name, {"Id": key}, FAILED, file.name, reason)
 		stored.db_set("retry_count", cint(stored.retry_count) + 1)
 		return FAILED

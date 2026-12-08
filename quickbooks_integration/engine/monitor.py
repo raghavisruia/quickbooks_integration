@@ -1,17 +1,20 @@
 """The data of the QuickBooks Sync page (SPEC 8, D16, D23, P6-S16, Phase 12).
 
 The page reads the record map rows of a connection: the count of each status tab and group, one
-page of rows with the filters applied on the server, an Excel export of the filtered rows, and
-the alerts (paused, a failed check, the call budget above 90 %). A bulk retry tries the failed
-rows again.
+page of rows with the filters applied on the server, and the alerts (paused, a failed check, the
+call budget above 90 %). A bulk retry tries the failed rows again. The words of each row and the
+export are in engine/monitor_rows.py.
 """
 
-import re
 from urllib.parse import quote
+
+import re
 
 import frappe
 from frappe import _
 from frappe.utils import add_to_date, cint
+
+from quickbooks_integration.engine.monitor_rows import clean_reason
 
 STATUSES = ("Queued", "Synced", "Failed", "In Review", "Conflict", "Excluded")
 # The tabs of the page (Phase 12, W8). A conflict needs the user's decision, as a review item does.
@@ -39,6 +42,8 @@ FIELDS = [
 	"retryable",
 	"retry_count",
 	"last_synced",
+	"pending_operation",
+	"modified",
 ]
 PAGE_LENGTH = PAGE_LENGTHS[0]
 
@@ -78,6 +83,81 @@ def filters_of(
 	elif to_date:
 		filters["last_synced"] = ("<=", f"{to_date} 23:59:59")
 	return filters
+
+
+# The most document names that the Amount search sends to the row query.
+AMOUNT_MATCHES = 1000
+# The words of the Direction column, as the page shows them and as the export writes them.
+# The words of the Activity column, and the older direction words, for the search box.
+DIRECTION_LABELS = {
+	"ERPNext": ("send to quickbooks", "→ qb", "to quickbooks"),
+	"QuickBooks": ("copy to erpnext", "← qb", "from quickbooks"),
+}
+
+
+def parse_search(search) -> dict:
+	"""The text of each search box of the table, by column. An old page sends one string: the
+	text of the Document box."""
+	if not search:
+		return {}
+	if isinstance(search, str):
+		search = frappe.parse_json(search) if search.lstrip().startswith("{") else {"document": search}
+	return {key: str(value).strip() for key, value in (search or {}).items() if str(value or "").strip()}
+
+
+def search_of(search) -> tuple[list, list | None]:
+	"""The filters of the search boxes of the table: AND filters, and the OR filters of the Document
+	box (the ERPNext document or the QuickBooks ID). The boxes filter the table and the export, not
+	the counts of the cards. A text that matches no value gives no row."""
+	from quickbooks_integration.engine.monitor_types import AMOUNT_FIELDS, TYPE_LABELS
+
+	terms = parse_search(search)
+	filters, or_filters = [], None
+	if text := terms.get("document"):
+		or_filters = [["document_name", "like", f"%{text}%"], ["qbo_id", "like", f"%{text}%"]]
+	if text := terms.get("last_synced"):
+		# The page sends a full date as YYYY-MM-DD; a part of a date matches the stored text.
+		if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+			filters.append(["last_synced", "between", [text, f"{text} 23:59:59"]])
+		else:
+			filters.append(["last_synced", "like", f"%{text}%"])
+	if text := terms.get("type"):
+		words = text.lower()
+		entities = [e for e, label in TYPE_LABELS.items() if words in _(label).lower() or words in e.lower()]
+		filters.append(["qbo_entity", "in", entities or [""]])
+	if text := terms.get("origin"):
+		words = text.lower()
+		origins = [o for o, labels in DIRECTION_LABELS.items() if any(words in w or words in _(w).lower() for w in labels)]
+		filters.append(["origin", "in", origins or [""]])
+	if text := terms.get("status"):
+		words = text.lower()
+		statuses = [s for s in STATUSES if words in s.lower() or words in _(s).lower()]
+		# "Not sent" is a queued row whose job is gone.
+		if words in _("Not sent").lower():
+			statuses.append("Queued")
+		filters.append(["status", "in", statuses or [""]])
+	if text := terms.get("amount"):
+		number = text.replace(",", "").lstrip("$€£ ")
+		names = []
+		for doctype, (field, _currency) in AMOUNT_FIELDS.items():
+			names += frappe.get_all(doctype, filters={field: ("like", f"%{number}%")}, pluck="name", limit=AMOUNT_MATCHES)
+		filters.append(["document_name", "in", names[:AMOUNT_MATCHES] or [""]])
+	return filters, or_filters
+
+
+def as_list(conditions: dict) -> list:
+	"""The filters of filters_of as a list, so a search can add a second filter on one field."""
+	return [[field, *value] if isinstance(value, tuple) else [field, "=", value] for field, value in conditions.items()]
+
+
+def count_of(conditions: list, or_filters: list | None) -> int:
+	"""The count of the rows of the filters and of the search."""
+	return frappe.get_all(
+		"QuickBooks Record Map",
+		filters=conditions,
+		or_filters=or_filters,
+		fields=[{"COUNT": "*", "as": "n"}],
+	)[0].n
 
 
 def summary(connection: str, **filters) -> dict:
@@ -137,9 +217,8 @@ def alerts_of(doc, budget: dict) -> list[dict]:
 				)
 				== "Reconnect Needed"
 				or "QuickBooksAuthError" in (last_run.error or ""),
-				# The stored error starts with its class name, which is not for the user.
 				"title": _("The last check of QuickBooks failed: {0}").format(
-					re.sub(r"^\w+(Error|Exception): ", "", last_run.error or "")
+					clean_reason(last_run.error) or ""
 				),
 			}
 		)
@@ -157,22 +236,41 @@ def alerts_of(doc, budget: dict) -> list[dict]:
 
 
 def rows(
-	connection: str, start: int = 0, page_length: int = PAGE_LENGTH, total: int | None = None, **filters
+	connection: str,
+	start: int = 0,
+	page_length: int = PAGE_LENGTH,
+	total: int | None = None,
+	search: str | dict | None = None,
+	**filters,
 ) -> dict:
 	"""One page of rows, filtered and paged on the server. `total` comes from the grouped counts of the
-	summary when the caller has them (round 2 of phase 12)."""
-	conditions = filters_of(connection, **filters)
-	base = qbo_base(frappe.get_doc("QuickBooks Connection", connection))
+	summary when the caller has them (round 2 of phase 12). A page past the end gives the last page,
+	so a retry that empties the last page never shows an empty table under "Page 3 of 2"."""
+	extra, or_filters = search_of(search)
+	conditions = as_list(filters_of(connection, **filters)) + extra
+	length = min(cint(page_length) or PAGE_LENGTH, 500)
+	if total is None or extra or or_filters:
+		total = count_of(conditions, or_filters)
+	start = min(max(cint(start), 0), max(total - 1, 0) // length * length)
 	data = frappe.get_all(
 		"QuickBooks Record Map",
 		filters=conditions,
+		or_filters=or_filters,
 		fields=FIELDS,
 		order_by="last_synced desc, modified desc",
-		start=cint(start),
-		page_length=min(cint(page_length) or PAGE_LENGTH, 500),
+		start=start,
+		page_length=length,
 	)
+	describe(data, frappe.get_doc("QuickBooks Connection", connection))
+	return {"rows": data, "total": total, "start": start}
+
+
+def describe(data: list, doc) -> None:
+	"""The words, the amount, and the links of each row, for the page and for the export."""
+	from quickbooks_integration.engine.monitor_rows import decorate
 	from quickbooks_integration.engine.monitor_types import add_amounts, add_labels, type_label
 
+	base = qbo_base(doc)
 	add_amounts(data)
 	add_labels(data)
 	for row in data:
@@ -183,42 +281,15 @@ def rows(
 		if row.last_synced:
 			row["log_from"] = str(add_to_date(row.last_synced, minutes=-60))
 			row["log_to"] = str(add_to_date(row.last_synced, minutes=1))
-	if total is None:
-		total = frappe.db.count("QuickBooks Record Map", conditions)
-	return {"rows": data, "total": total}
-
-
-def export(connection: str, **filters) -> bytes:
-	"""The filtered rows as an Excel file."""
-	from frappe.utils.xlsxutils import make_xlsx
-
-	data = frappe.get_all(
-		"QuickBooks Record Map",
-		filters=filters_of(connection, **filters),
-		fields=FIELDS,
-		order_by="last_synced desc",
-	)
-	header = [
-		_("Record Map"),
-		_("QuickBooks Entity"),
-		_("QuickBooks ID"),
-		_("Document Type"),
-		_("Document"),
-		_("Origin"),
-		_("Status"),
-		_("Reason"),
-		_("Retryable"),
-		_("Retry Count"),
-		_("Last Synced"),
-	]
-	table = [header] + [[row.get(field) for field in FIELDS] for row in data]
-	return make_xlsx(table, _("QuickBooks Sync")).getvalue()
+	decorate(data, doc)
 
 
 def retry(connection: str, names: list[str]) -> dict:
-	"""Bulk retry of failed transactions: each row is read from QBO and mapped again, under the sync
-	lock of the connection, so a poll cannot post the same record at the same time."""
-	from quickbooks_integration.engine.poll import release_after_commit, take_sync_lock
+	"""Bulk retry: each failed row (and each queued push with no job) is read from QBO or sent again,
+	under the sync lock of the connection, so a poll cannot post the same record at the same time.
+	The open sync page of the user reads its rows again when the job ends."""
+	from quickbooks_integration.engine.monitor_rows import notify, retryable
+	from quickbooks_integration.engine.poll import release_after_commit
 	from quickbooks_integration.engine.retry import retry_row
 
 	frappe.has_permission("QuickBooks Connection", "write", connection, throw=True)
@@ -226,23 +297,27 @@ def retry(connection: str, names: list[str]) -> dict:
 	token = wait_for_lock(connection)
 	if not token:
 		# A poll holds the lock for long: record that the retry did not run, so the user sees it.
-		frappe.get_doc("QuickBooks Connection", connection).add_comment(
-			"Comment",
-			_("A bulk retry of {0} records did not run: a sync job held the lock. Retry them again.").format(
+		message = (
+			_("A retry of 1 record did not run: a sync job held the lock. Retry it again.")
+			if len(names) == 1
+			else _("A retry of {0} records did not run: a sync job held the lock. Retry them again.").format(
 				len(names)
-			),
+			)
 		)
+		frappe.get_doc("QuickBooks Connection", connection).add_comment("Comment", message)
+		notify(connection, message)
 		return {}
 	try:
 		doc = frappe.get_doc("QuickBooks Connection", connection)
 		rows = frappe.get_all(
 			"QuickBooks Record Map",
-			filters={"name": ("in", names), "connection": connection, "status": "Failed"},
+			filters={"name": ("in", retryable(connection, names))},
 			fields=["name", "qbo_entity", "qbo_id", "origin", "pending_operation"],
 		)
 		return {row.name: retry_row(doc, row) for row in rows}
 	finally:
 		release_after_commit(connection, token)
+		notify(connection)
 
 
 # The page of each entity in the QBO web app. A list entity opens its list.

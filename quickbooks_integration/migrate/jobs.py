@@ -98,29 +98,19 @@ def masters_job(
 FAULT_MARK = "[fault] "
 
 
-def is_user_error(error: Exception) -> bool:
-	"""True for an error whose text is a sentence for the user."""
-	from quickbooks_integration.api.client import QuickBooksAuthError
-	from quickbooks_integration.api.errors import QuickBooksAPIError, QuickBooksReportBasisError
-
-	user = (frappe.ValidationError, frappe.PermissionError, QuickBooksAuthError, QuickBooksAPIError)
-	return isinstance(error, (*user, QuickBooksReportBasisError))
-
-
 def error_text(error: Exception) -> str:
 	"""The stored text of a job error: the sentence of a user error; the one-sentence message of a
 	network error or a QuickBooks answer; else the class and text of the fault, with FAULT_MARK."""
-	from quickbooks_integration.api.errors import QuickBooksAPIError, classify_error
+	from quickbooks_integration.api.errors import QuickBooksAPIError, action_message, is_user_error
 	from quickbooks_integration.api.transport import TransportError
 
 	if isinstance(error, TransportError | QuickBooksAPIError):
-		info = classify_error(error)
-		# The message of a call says that the call runs again; a job does not (round 4 of phase 13).
-		return _("QuickBooks did not complete the request. Try again.") if info.retryable else info.message
+		# The message of a call says that the app tries again; a job does not (round 4 of phase 13).
+		return action_message(error)
 	text = frappe.utils.strip_html(str(error)).strip()
 	if is_user_error(error) and text:
 		return text
-	return f"{FAULT_MARK}{type(error).__name__}: {text}"
+	return f"{FAULT_MARK}{type(error).__name__}: {text}"  # audit: class name filtered by plain_error
 
 
 def release_after_commit(connection_name: str, user: str | None, step: str = "migrate") -> None:

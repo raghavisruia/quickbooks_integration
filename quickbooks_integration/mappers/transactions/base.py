@@ -73,7 +73,7 @@ def check_party_currency(ctx, party_type: str, party: str, currency: str) -> Non
 	if party_currency and party_currency != currency:
 		raise ReviewNeeded(
 			UNSUPPORTED,
-			_("The {0} {1} uses {2} in ERPNext, but the QuickBooks document uses {3}.").format(
+			_("{0} {1} uses {2} in ERPNext and the QuickBooks document uses {3}, so post it by hand.").format(
 				_(party_type), party, party_currency, currency
 			),
 		)
@@ -130,7 +130,12 @@ def item_lines(ctx, record: dict, account_field: str, sign: int = 1) -> list[dic
 		if detail_type in SKIPPED_DETAILS:
 			continue
 		if detail_type == "GroupLineDetail":
-			raise ReviewNeeded(UNSUPPORTED, _("A bundle line has no matching Product Bundle in ERPNext."))
+			raise ReviewNeeded(
+				UNSUPPORTED,
+				_(
+					"A bundle line has no matching Product Bundle in ERPNext, so make the Product Bundle, then try again."
+				),
+			)
 		if detail_type in (SALES_DETAIL, ITEM_EXPENSE):
 			rows.append(item_row(ctx, record, line, account_field, sign))
 		elif detail_type == ACCOUNT_EXPENSE:
@@ -139,7 +144,8 @@ def item_lines(ctx, record: dict, account_field: str, sign: int = 1) -> list[dic
 			continue
 		else:
 			raise ReviewNeeded(
-				UNSUPPORTED, _("A line of the type {0} has no ERPNext mapping.").format(detail_type)
+				UNSUPPORTED,
+				_("The document has a line of a kind that the app does not post, so post it by hand."),
 			)
 	return rows
 
@@ -156,7 +162,10 @@ def item_row(ctx, record: dict, line: dict, account_field: str, sign: int) -> di
 	qty = flt(detail.get("Qty")) or 1
 	if qty < 0:
 		raise ReviewNeeded(
-			UNSUPPORTED, _("A line has a negative quantity, which an ERPNext invoice cannot hold.")
+			UNSUPPORTED,
+			_(
+				"A line has a negative quantity, which an ERPNext invoice cannot hold, so post the document by hand."
+			),
 		)
 	amount = money(line.get("Amount"))
 	if not detail.get("ItemRef"):

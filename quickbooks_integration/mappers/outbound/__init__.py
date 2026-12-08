@@ -61,7 +61,12 @@ def entity_of(doc) -> str:
 		return sales.entity_of(doc)
 	if doc.doctype == "Quotation":
 		if doc.quotation_to != "Customer":
-			raise OutboundReview(UNSUPPORTED, _("A quotation to a lead has no QuickBooks customer."))
+			raise OutboundReview(
+				UNSUPPORTED,
+				_(
+					"The quotation is for a lead, and QuickBooks takes quotes for customers only, so make it for a customer."
+				),
+			)
 		return "Estimate"
 	if doc.doctype in ("Purchase Invoice", "Purchase Order"):
 		return purchases.entity_of(doc)
@@ -76,11 +81,14 @@ def entity_of(doc) -> str:
 			raise OutboundReview(
 				UNSUPPORTED,
 				_(
-					"QuickBooks keeps one location, so a stock entry of type {0} has no QuickBooks form."
+					"QuickBooks keeps one location, so post a stock entry of type {0} in QuickBooks by hand."
 				).format(_(doc.purpose)),
 			)
 		return "InventoryAdjustment"
-	raise OutboundReview(UNSUPPORTED, _("{0} has no QuickBooks form.").format(_(doc.doctype)))
+	raise OutboundReview(
+		UNSUPPORTED,
+		_("QuickBooks has no form for a {0}, so post it in QuickBooks by hand.").format(_(doc.doctype)),
+	)
 
 
 def build(ctx, entity: str, doc) -> dict:

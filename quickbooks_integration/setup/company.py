@@ -20,7 +20,7 @@ def set_company(
 ) -> dict:
 	"""Path 1 creates a Company from the QBO profile. Path 2 links an existing one. Safe to run again."""
 	if path not in (PATH_NEW, PATH_EXISTING):
-		frappe.throw(_("The company path must be New Company or Existing Company."), title=_("Invalid Path"))
+		frappe.throw(_("Select Create new or Use existing."), title=_("Invalid Company Choice"))
 	if not connection.home_currency:
 		frappe.throw(
 			_("Read the QuickBooks company first, so the currency is known."), title=_("Profile Missing")
@@ -97,9 +97,7 @@ def select_existing_company(connection, company: str | None) -> str:
 		or not frappe.has_permission("Company", "read", doc=company)
 	):
 		frappe.throw(
-			_("No company {0} is available to you, so select another company for path 2.").format(
-				company or ""
-			),
+			_("No company {0} is available to you, so select another company.").format(company or ""),
 			title=_("Company Not Available"),
 		)
 	currency = frappe.db.get_value("Company", company, "default_currency")
@@ -126,7 +124,9 @@ def create_company_from_profile(connection, company_name: str | None = None, abb
 		if connection.company == name and connection.company_path == PATH_NEW:
 			return name
 		frappe.throw(
-			_("A company {0} exists already, so select it on path 2 or enter another name.").format(name),
+			_("A company {0} exists already, so select it with Use existing, or enter another name.").format(
+				name
+			),
 			title=_("Company Exists"),
 		)
 	doc = frappe.get_doc(

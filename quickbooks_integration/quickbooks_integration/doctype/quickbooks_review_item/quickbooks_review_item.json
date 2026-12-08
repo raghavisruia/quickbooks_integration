@@ -7,6 +7,7 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "title",
   "connection",
   "direction",
   "category",
@@ -16,12 +17,14 @@
   "ri_records_section",
   "qbo_entity",
   "qbo_id",
-  "qbo_total",
   "ri_col_2",
   "document_type",
   "document_name",
-  "erpnext_total",
   "record_map",
+  "ri_totals_section",
+  "qbo_total",
+  "ri_col_4",
+  "erpnext_total",
   "ri_detail_section",
   "detail",
   "ri_resolution_section",
@@ -33,14 +36,22 @@
  ],
  "fields": [
   {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
    "fieldname": "connection",
    "fieldtype": "Link",
-   "in_list_view": 1,
+   "in_list_view": 0,
    "in_standard_filter": 1,
    "label": "Connection",
    "options": "QuickBooks Connection",
-   "reqd": 1,
-   "search_index": 1
+   "search_index": 1,
+   "read_only": 1
   },
   {
    "fieldname": "direction",
@@ -48,7 +59,7 @@
    "in_standard_filter": 1,
    "label": "Direction",
    "options": "Inbound\nOutbound",
-   "reqd": 1
+   "read_only": 1
   },
   {
    "fieldname": "category",
@@ -57,7 +68,7 @@
    "in_standard_filter": 1,
    "label": "Category",
    "options": "Unsupported Structure\nTax Not Mapped\nTotal Mismatch\nConflict\nEdit Held\nClosed Period\nMissing Mapping\nRegion Limit",
-   "reqd": 1
+   "read_only": 1
   },
   {
    "fieldname": "ri_col_1",
@@ -71,14 +82,16 @@
    "in_standard_filter": 1,
    "label": "Status",
    "options": "Open\nResolved\nIgnored",
-   "search_index": 1
+   "search_index": 1,
+   "read_only": 1
   },
   {
    "fieldname": "summary",
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Summary",
-   "length": 250
+   "length": 250,
+   "read_only": 1
   },
   {
    "fieldname": "ri_records_section",
@@ -88,17 +101,14 @@
   {
    "fieldname": "qbo_entity",
    "fieldtype": "Data",
-   "label": "QuickBooks Entity"
+   "label": "QuickBooks Entity",
+   "read_only": 1
   },
   {
    "fieldname": "qbo_id",
    "fieldtype": "Data",
-   "label": "QuickBooks ID"
-  },
-  {
-   "fieldname": "qbo_total",
-   "fieldtype": "Currency",
-   "label": "QuickBooks Total"
+   "label": "QuickBooks ID",
+   "read_only": 1
   },
   {
    "fieldname": "ri_col_2",
@@ -108,34 +118,56 @@
    "fieldname": "document_type",
    "fieldtype": "Link",
    "label": "Document Type",
-   "options": "DocType"
+   "options": "DocType",
+   "read_only": 1
   },
   {
    "fieldname": "document_name",
    "fieldtype": "Dynamic Link",
    "label": "Document Name",
-   "options": "document_type"
-  },
-  {
-   "fieldname": "erpnext_total",
-   "fieldtype": "Currency",
-   "label": "ERPNext Total"
+   "options": "document_type",
+   "read_only": 1
   },
   {
    "fieldname": "record_map",
    "fieldtype": "Link",
    "label": "Record Map",
-   "options": "QuickBooks Record Map"
+   "options": "QuickBooks Record Map",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ri_totals_section",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "qbo_total",
+   "fieldtype": "Currency",
+   "label": "QuickBooks Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ri_col_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "erpnext_total",
+   "fieldtype": "Currency",
+   "label": "ERPNext Total",
+   "read_only": 1,
+   "depends_on": "eval:doc.erpnext_total"
   },
   {
    "fieldname": "ri_detail_section",
    "fieldtype": "Section Break",
-   "label": "Detail"
+   "label": "Detail",
+   "collapsible": 1
   },
   {
    "fieldname": "detail",
    "fieldtype": "JSON",
-   "label": "Detail"
+   "label": "Detail",
+   "read_only": 1
   },
   {
    "fieldname": "ri_resolution_section",
@@ -146,12 +178,14 @@
    "fieldname": "action_taken",
    "fieldtype": "Select",
    "label": "Action Taken",
-   "options": "\nPost as Journal Entry\nLink to an existing document\nIgnore with a reason\nTry again\nMapped\nKeep QuickBooks\nKeep ERPNext"
+   "options": "\nPost as Journal Entry\nLink to an existing document\nIgnore with a reason\nTry again\nMapped\nKeep QuickBooks\nKeep ERPNext",
+   "read_only": 1
   },
   {
    "fieldname": "reason",
    "fieldtype": "Small Text",
-   "label": "Reason"
+   "label": "Reason",
+   "read_only": 1
   },
   {
    "fieldname": "ri_col_3",
@@ -172,7 +206,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-21 06:30:00.000000",
+ "modified": "2026-11-24 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "QuickBooks Integration",
  "name": "QuickBooks Review Item",
@@ -215,5 +249,7 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "title_field": "summary"
+ "title_field": "title",
+ "show_title_field_in_link": 0,
+ "in_create": 1
 }

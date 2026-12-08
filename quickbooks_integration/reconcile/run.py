@@ -77,7 +77,8 @@ def store(doc, outcome: dict) -> None:
 		}
 	).insert(ignore_permissions=True)
 	values = {
-		"last_reconciliation_result": outcome["result"],
+		# The stored field uses the words that the form shows; the checks keep "PASS" and "FAIL".
+		"last_reconciliation_result": "Pass" if outcome["result"] == "PASS" else "Fail",
 		"last_reconciliation_on": now_datetime(),
 		"reconciled": 1 if outcome["result"] == "PASS" and doc.migration_complete else 0,
 	}

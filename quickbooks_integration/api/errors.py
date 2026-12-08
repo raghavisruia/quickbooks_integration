@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from frappe import _
 
+from quickbooks_integration.api.retry_texts import now_message, retry_message
 from quickbooks_integration.api.transport import Response, TransportError
 
 KIND_AUTH = "auth"
@@ -63,7 +64,12 @@ def parse_json_body(response: Response, request_summary: str) -> dict:
 
 
 def classify_error(error) -> ErrorInfo:
-	"""Return kind, retryable flag, one-sentence message, and log detail for an error."""
+	"""Return kind, retryable flag, one-sentence message, and log detail for an error.
+
+	The message is for any screen: it names the cause, then a fix that holds on that screen too. A
+	retryable message says that the app tries again; a caller that does not try again (a setup step,
+	a job the user started) words its own sentence. The QuickBooks text goes to `detail`, which the
+	QuickBooks API Log keeps."""
 	if isinstance(error, TransportError):
 		return _classify_transport(error)
 	if isinstance(error, QuickBooksAPIError):
@@ -71,15 +77,12 @@ def classify_error(error) -> ErrorInfo:
 	if isinstance(error, Response):
 		return _classify_response(error)
 	return ErrorInfo(
-		KIND_UNKNOWN, None, False, _("An unknown error stopped the call, so check the API log."), str(error)
+		KIND_UNKNOWN, None, False, _("The call to QuickBooks did not finish, so try again."), str(error)
 	)
 
 
 def _classify_transport(error: TransportError) -> ErrorInfo:
-	if error.kind == "timeout":
-		message = _("QuickBooks did not answer within the time limit, so the call will run again.")
-	else:
-		message = _("The connection to QuickBooks failed, so the call will run again.")
+	message = retry_message("timeout" if error.kind == "timeout" else "unreachable")
 	return ErrorInfo(KIND_CONNECTION, None, True, message, str(error))
 
 
@@ -89,75 +92,128 @@ def _classify_response(response: Response) -> ErrorInfo:
 	detail = fault_detail or (response.text or "")[:2000]
 
 	oauth_error = body.get("error") if isinstance(body, dict) else None
-	if response.status == 401 or oauth_error in ("invalid_grant", "invalid_client"):
+	if oauth_error == "invalid_client":
+		# Wrong app keys and a lapsed consent look alike but need different fixes.
+		message = _("QuickBooks refused the Intuit app keys, so check the Client ID and the Client Secret.")
+		return ErrorInfo(KIND_AUTH, response.status, False, message, detail, oauth_error)
+	if response.status == 401 or oauth_error == "invalid_grant":
 		return ErrorInfo(
-			KIND_AUTH,
-			response.status,
-			False,
-			_("QuickBooks refused the credentials, so reconnect the company."),
-			detail,
-			code or oauth_error,
+			KIND_AUTH, response.status, False, _code_message(KIND_AUTH), detail, code or oauth_error
 		)
 	if response.status == 429:
-		return ErrorInfo(
-			KIND_THROTTLE,
-			response.status,
-			True,
-			_("QuickBooks limited the request rate, so the call waits and runs again."),
-			detail,
-			code,
-		)
+		return ErrorInfo(KIND_THROTTLE, response.status, True, retry_message("throttle"), detail, code)
 	if code in CODE_KINDS:
 		return ErrorInfo(
 			CODE_KINDS[code], response.status, False, _code_message(CODE_KINDS[code]), detail, code
 		)
 	if body is None:
-		return ErrorInfo(
-			KIND_UNKNOWN,
-			response.status,
-			response.status >= 500,
-			_("QuickBooks returned an unreadable answer, so check the API log."),
-			detail,
-			code,
-		)
+		retryable = response.status >= 500
+		message = retry_message("unreadable") if retryable else now_message(retry_message("unreadable"))
+		return ErrorInfo(KIND_UNKNOWN, response.status, retryable, message, detail, code)
 	if response.status >= 500:
-		return ErrorInfo(
-			KIND_CONNECTION,
-			response.status,
-			True,
-			_("QuickBooks had a server error, so the call will run again."),
-			detail,
-			code,
-		)
+		return ErrorInfo(KIND_CONNECTION, response.status, True, retry_message("server"), detail, code)
 	if code or response.status == 400:
 		return ErrorInfo(
-			KIND_VALIDATION,
-			response.status,
-			False,
-			_("QuickBooks rejected the data, so correct it and try again."),
-			detail,
-			code,
+			KIND_VALIDATION, response.status, False, _validation_message(code, body), detail, code
 		)
-	return ErrorInfo(
-		KIND_UNKNOWN,
-		response.status,
-		False,
-		_("QuickBooks returned an unexpected answer, so check the API log."),
-		detail,
-		code,
-	)
+	message = _(
+		"QuickBooks gave an answer that the app does not know (HTTP {0}), so try again later."
+	).format(response.status)
+	return ErrorInfo(KIND_UNKNOWN, response.status, False, message, detail, code)
 
 
 def _code_message(kind: str) -> str:
 	return {
-		KIND_STALE_TOKEN: _("The QuickBooks record changed since it was read, so the app reads it again."),
-		KIND_CLOSED_PERIOD: _("The date is in a closed QuickBooks period, so the document goes to review."),
-		KIND_DUPLICATE_NAME: _(
-			"The name exists in QuickBooks for another party, so the record goes to review."
+		KIND_STALE_TOKEN: _("The record changed in QuickBooks while the app wrote it, so try again."),
+		KIND_CLOSED_PERIOD: _(
+			"The date is in a closed QuickBooks period, so change the date or post the document by hand."
 		),
-		KIND_NOT_FOUND: _("The record does not exist in QuickBooks, so check the record map."),
-		KIND_AUTH: _("QuickBooks refused the credentials, so reconnect the company."),
+		KIND_DUPLICATE_NAME: _(
+			"QuickBooks has a customer, supplier, or employee with this name, so change one of the names."
+		),
+		KIND_NOT_FOUND: _("The record is no longer in QuickBooks, so check if someone deleted it there."),
+		KIND_AUTH: _("QuickBooks refused the stored sign-in, so connect to QuickBooks again."),
 	}[kind]
+
+
+def _validation_message(code: str | None, body) -> str:
+	"""Our own sentence for the common refusals (Intuit error codes). Other refusals keep the short
+	QuickBooks name of the fault in brackets, as support needs it; the full fault is in `detail`."""
+	fixed = {
+		"2020": _("QuickBooks needs a value that the document does not have, so complete it and try again."),
+		"2500": _(
+			"The document refers to an account, item, tax code, or party that QuickBooks does not have, so check the mappings and try again."
+		),
+		"6140": _("QuickBooks has another document with this number, so change the number and try again."),
+		"6190": _("The QuickBooks subscription of the company is not active, so renew it in QuickBooks."),
+	}
+	if code in fixed:
+		return fixed[code]
+	reason = _business_reason(body) if code == "6000" else None
+	if reason:
+		return _("QuickBooks refused the document: {0}").format(reason)
+	name = _fault_name(body)
+	if name:
+		return _("QuickBooks refused the data ({0}), so correct it and try again.").format(name)
+	return _("QuickBooks refused the data, so correct it and try again.")
+
+
+def _business_reason(body) -> str | None:
+	"""A business validation fault (6000) has a sentence that QuickBooks writes for its own users,
+	after "Business Validation Error:"."""
+	detail = (_first_error(body) or {}).get("Detail") or ""
+	_head, mark, reason = detail.partition("Business Validation Error:")
+	reason = reason.strip() if mark else ""
+	if not reason:
+		return None
+	return reason if reason.endswith(".") else f"{reason}."
+
+
+def _fault_name(body) -> str | None:
+	message = ((_first_error(body) or {}).get("Message") or "").strip().rstrip(".")
+	# An auth-style "message=...; errorCode=..." string is no name for a person.
+	return message[:80] if message and "=" not in message else None
+
+
+def _first_error(body) -> dict | None:
+	if not isinstance(body, dict):
+		return None
+	errors = (body.get("Fault") or {}).get("Error") or []
+	return (errors[0] or {}) if errors else None
+
+
+def is_user_error(error: Exception) -> bool:
+	"""True for an error whose text is a sentence written for the user."""
+	import frappe
+
+	from quickbooks_integration.api.client import QuickBooksAuthError
+
+	user = (frappe.ValidationError, frappe.PermissionError, QuickBooksAuthError)
+	return isinstance(error, (*user, QuickBooksAPIError, QuickBooksReportBasisError))
+
+
+def failure_reason(error: Exception) -> str:
+	"""The one sentence that a record keeps for a failed step: the message of a QuickBooks or
+	network error, the sentence of a user error, or a plain fault sentence. A class name or a
+	traceback never shows; the caller writes the fault to the Error Log."""
+	import frappe
+
+	if isinstance(error, TransportError | QuickBooksAPIError):
+		return classify_error(error).message
+	text = frappe.utils.strip_html(str(error)).strip()
+	if is_user_error(error) and text:
+		return text[:500]
+	return fault_reason()
+
+
+def fault_reason() -> str:
+	return _("A fault in the app stopped this record, so check the Error Log.")
+
+
+def action_message(error) -> str:
+	"""The sentence for a step that the user started and waits for: no job tries it again, so a
+	retryable cause asks the user to try again."""
+	return now_message(classify_error(error).message)
 
 
 def _read_body(response: Response):

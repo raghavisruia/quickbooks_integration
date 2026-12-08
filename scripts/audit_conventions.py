@@ -2,11 +2,13 @@
 """Audit the code rules of SPEC section 4.3 that a script can check.
 
 Checks:
-  1. Each frappe.throw has a title.
+  1. Each frappe.throw has a title, and the title and the message are translated with _().
   2. Each frappe.enqueue has job_id, deduplicate, and enqueue_after_commit.
   3. Each whitelisted method has methods=[...] and a type hint on each parameter.
   4. No Python file is over 400 lines.
   5. Each dotted path in hooks.py resolves to a Python object.
+  6. No exception class name goes into a text: `type(e).__name__` in an f-string only in a log
+     call, or on a line marked with CLASS_NAME_MARK.
 
 Run with the bench Python so that hooks resolve:
   env/bin/python apps/quickbooks_integration/scripts/audit_conventions.py
@@ -27,6 +29,9 @@ MAX_LINES = 400
 SKIP_DIRS = {"node_modules", "public", "__pycache__", ".git"}
 HOOK_PATH = re.compile(r"^quickbooks_integration(\.[A-Za-z_][A-Za-z0-9_]*)+$")
 ASSET_SUFFIXES = (".js", ".css", ".json", ".html", ".scss", ".svg", ".png")
+# A text that a later step filters on purpose, for example the fault mark of a job error.
+CLASS_NAME_MARK = "# audit: class name filtered"
+LOG_CALLS = {"log_error", "debug", "info", "warning", "error", "exception"}
 
 
 @dataclass
@@ -51,19 +56,75 @@ def audit_source(code: str, path: str) -> list[Finding]:
 			findings.extend(_audit_call(node, path))
 		elif isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
 			findings.extend(_audit_function(node, path))
+	findings.extend(_audit_class_names(tree, code.splitlines(), path))
 	return findings
 
 
 def _audit_call(node: ast.Call, path: str) -> list[Finding]:
 	name = _frappe_attr(node.func)
 	keywords = {kw.arg for kw in node.keywords if kw.arg}
-	if name == "throw" and "title" not in keywords:
-		return [Finding(path, node.lineno, "frappe.throw has no title")]
+	if name == "throw":
+		return _audit_throw(node, keywords, path)
 	if name == "enqueue":
 		missing = [kw for kw in ("job_id", "deduplicate", "enqueue_after_commit") if kw not in keywords]
 		if missing:
 			return [Finding(path, node.lineno, "frappe.enqueue is missing " + ", ".join(missing))]
 	return []
+
+
+def _audit_throw(node: ast.Call, keywords: set, path: str) -> list[Finding]:
+	"""A throw shows its title and message to the user: both are translated, so neither is a plain
+	literal or an f-string (an f-string puts its values inside the text that a translator sees)."""
+	if "title" not in keywords:
+		return [Finding(path, node.lineno, "frappe.throw has no title")]
+	findings = []
+	title = next(kw.value for kw in node.keywords if kw.arg == "title")
+	if not _is_translated(title):
+		findings.append(Finding(path, node.lineno, "frappe.throw title is not wrapped in _()"))
+	message = node.args[0] if node.args else next((kw.value for kw in node.keywords if kw.arg == "msg"), None)
+	if isinstance(message, ast.Constant | ast.JoinedStr):
+		findings.append(Finding(path, node.lineno, "frappe.throw message is not wrapped in _()"))
+	return findings
+
+
+def _is_translated(node) -> bool:
+	"""A `_("...")` call, or a name or call that holds an already translated text."""
+	if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "_":
+		return True
+	return not isinstance(node, ast.Constant | ast.JoinedStr)
+
+
+def _audit_class_names(tree, lines: list[str], path: str) -> list[Finding]:
+	"""`type(e).__name__` in an f-string puts a class name like "KeyError" into a text that a user
+	reads. A log call may keep it."""
+	in_log = set()
+	for node in ast.walk(tree):
+		if isinstance(node, ast.Call) and _call_name(node.func) in LOG_CALLS:
+			in_log.update(id(child) for child in ast.walk(node))
+	findings = []
+	for node in ast.walk(tree):
+		if not isinstance(node, ast.JoinedStr) or id(node) in in_log:
+			continue
+		if any(_is_class_name(child) for child in ast.walk(node)):
+			if CLASS_NAME_MARK not in lines[node.lineno - 1]:
+				findings.append(Finding(path, node.lineno, "an exception class name goes into a text"))
+	return findings
+
+
+def _is_class_name(node) -> bool:
+	return (
+		isinstance(node, ast.Attribute)
+		and node.attr == "__name__"
+		and isinstance(node.value, ast.Call)
+		and isinstance(node.value.func, ast.Name)
+		and node.value.func.id == "type"
+	)
+
+
+def _call_name(func) -> str | None:
+	if isinstance(func, ast.Attribute):
+		return func.attr
+	return func.id if isinstance(func, ast.Name) else None
 
 
 def _audit_function(node, path: str) -> list[Finding]:

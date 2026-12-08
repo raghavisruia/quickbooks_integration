@@ -11,9 +11,8 @@ from quickbooks_integration.engine.review_actions import *
 def link(item, doctype: str | None = None, docname: str | None = None, **_kwargs) -> dict:
 	if not (doctype and docname and frappe.db.exists(doctype, docname)):
 		frappe.throw(_("Select a document that exists."), title=_("Document Missing"))
-	from quickbooks_integration.engine.registry import registry
+	from quickbooks_integration.engine.monitor_types import type_label
 
-	entry = registry.get(item.qbo_entity)
 	detail = frappe.parse_json(item.detail or "{}")
 	if item.category == "Edit Held" or detail.get("opening"):
 		# The old document stays live, so a link would count its amount two times (phase 10 review).
@@ -26,15 +25,15 @@ def link(item, doctype: str | None = None, docname: str | None = None, **_kwargs
 		# ignores the item (round 2 of phase 9).
 		frappe.throw(
 			_("A QuickBooks {0} links to no posting, so make it by hand, then ignore this item.").format(
-				item.qbo_entity
+				type_label(item.qbo_entity)
 			),
 			title=_("Link Not Supported"),
 		)
-	allowed = {entry.doctype if entry else None, "Journal Entry", "Payment Entry"}
+	allowed = link_doctypes(item, detail)
 	if doctype not in allowed:
 		frappe.throw(
-			_("A QuickBooks {0} links to a {1}, a Journal Entry, or a Payment Entry.").format(
-				item.qbo_entity, _(entry.doctype) if entry else _("document")
+			_("A QuickBooks {0} links to one of these document types: {1}.").format(
+				type_label(item.qbo_entity), ", ".join(_(d) for d in allowed)
 			),
 			title=_("Wrong Document Type"),
 		)

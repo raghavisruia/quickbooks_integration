@@ -14,7 +14,12 @@ import frappe
 from frappe import _
 from frappe.utils import cint, now_datetime
 
-from quickbooks_integration.api.errors import KIND_STALE_TOKEN, QuickBooksAPIError
+from quickbooks_integration.api.errors import (
+	KIND_STALE_TOKEN,
+	QuickBooksAPIError,
+	failure_reason,
+	retry_message,
+)
 from quickbooks_integration.engine import record_map
 from quickbooks_integration.engine.outbound import (
 	CANCEL,
@@ -105,16 +110,13 @@ def push_locked(row_name: str, operation: str, has_lock: bool, counted: bool = F
 		)
 		return EXCLUDED
 	if cint(connection.paused) or not connection.can_run_jobs():
-		reason = _(
-			"The connection is paused or not connected, so the document goes when the connection runs again."
-		)
-		fail(doc, row, reason, retryable=True)
+		fail(doc, row, retry_message("paused"), retryable=True)
 		return FAILED
 	if not has_lock:
 		fail(
 			doc,
 			row,
-			_("A sync job of the connection ran, so the push runs again in 15 minutes."),
+			retry_message("busy"),
 			retryable=True,
 		)
 		# A lock miss is no try of the document: the retry job counted it, so take it back (phase 8).
@@ -159,7 +161,7 @@ def guarded(connection, doc, row, step, savepoint: bool):
 		api_failure(connection, doc, row, e)
 	except Exception as e:
 		rollback(savepoint)
-		fail(doc, row, str(e) or type(e).__name__, retryable=False)
+		fail(doc, row, failure_reason(e), retryable=False)
 		frappe.log_error(
 			title=_("QuickBooks push failed"), reference_doctype=doc.doctype, reference_name=doc.name
 		)

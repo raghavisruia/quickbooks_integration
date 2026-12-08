@@ -46,9 +46,9 @@ def cancel_documents(row, reason: str) -> dict:
 		except ReviewNeeded:
 			raise ReviewNeeded(
 				CLOSED_PERIOD,
-				_("{0} {1} is in a closed ERPNext period, so QuickBooks cannot change it.").format(
-					_(doc.doctype), doc.name
-				),
+				_(
+					"{0} {1} is in a closed ERPNext period, so open the period and try again, or apply the QuickBooks change by hand."
+				).format(_(doc.doctype), doc.name),
 			) from None
 		if paid_by_others(doc, row):
 			# ERPNext unlinks the payments of a cancelled invoice, so the amended one would show open
@@ -171,7 +171,7 @@ def flag_edit(
 			item.db_set(
 				{
 					"detail": frappe.as_json(detail),
-					"summary": summary[:140],
+					"summary": summary[:250],
 					"category": EDIT_HELD,
 					"qbo_total": flt(record.get("TotalAmt")),
 				}

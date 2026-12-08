@@ -13,7 +13,10 @@ def ledger_account(ctx, ref) -> str:
 
 	name = ctx.require("Account", ref)
 	if not name:
-		frappe.throw(_("A QuickBooks line has no account."), title=_("Account Missing"))
+		frappe.throw(
+			_("A QuickBooks line has no account, so add one in QuickBooks, then try again."),
+			title=_("Account Missing"),
+		)
 	return ledger_for(name)
 
 

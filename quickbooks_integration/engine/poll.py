@@ -23,6 +23,7 @@ from frappe.utils import (
 
 from quickbooks_integration.api.budget import get_budget_state
 from quickbooks_integration.api.cdc import cursor_too_old, read_by_query, read_changes
+from quickbooks_integration.api.errors import failure_reason
 from quickbooks_integration.engine import inbound
 from quickbooks_integration.engine.mapper import MapperContext
 from quickbooks_integration.engine.registry import registry
@@ -175,7 +176,7 @@ def poll_locked(connection, full: bool) -> dict:
 		frappe.db.rollback(save_point="qbo_poll")
 		failed_run(connection.name, full, e)
 		frappe.log_error(title=f"QuickBooks poll of {connection.name} failed")
-		return {"error": str(e)}
+		return {"error": failure_reason(e)}
 	return {"run": run.name, "warning": warning}
 
 
@@ -194,7 +195,7 @@ def failed_run(connection_name: str, full: bool, error: Exception) -> None:
 			"status": "Failed",
 			"started_at": now_datetime(),
 			"ended_at": now_datetime(),
-			"error": f"{type(error).__name__}: {frappe.utils.strip_html(str(error))}"[:500],
+			"error": failure_reason(error),
 		}
 	).insert(ignore_permissions=True)
 

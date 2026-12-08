@@ -44,8 +44,14 @@ def inventory_valuation(client, as_of: str) -> dict:
 	VERIFY fact 7: the report takes a past date only as start_date and end_date together. A
 	`report_date` alone gives today's values (docs/api-notes.md).
 	"""
-	report = client.report("InventoryValuationSummary", {"start_date": as_of, "end_date": as_of})
-	return {row["id"]: (flt(row["values"][1]), flt(row["values"][2])) for row in data_rows(report)}
+	return inventory_report(client, as_of)[0]
+
+
+def inventory_report(client, as_of: str) -> tuple[dict, dict]:
+	"""The values of `inventory_valuation`, and the QBO item id to its name, from one report call."""
+	rows = data_rows(client.report("InventoryValuationSummary", {"start_date": as_of, "end_date": as_of}))
+	values = {row["id"]: (flt(row["values"][1]), flt(row["values"][2])) for row in rows}
+	return values, {row["id"]: row["name"] for row in rows if row.get("name")}
 
 
 AGING_COLUMNS = {

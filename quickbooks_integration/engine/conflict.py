@@ -69,16 +69,21 @@ def qbo_system_time(record: dict):
 RESULTS = {
 	QUICKBOOKS: "The QuickBooks version stays, and the ERPNext change is replaced.",
 	ERPNEXT: "The ERPNext version stays, and it goes to QuickBooks.",
-	HELD: "The two versions wait for a decision.",
 }
 
 
 def record(connection, row, doc, qbo_record: dict, rule: str, side: str) -> str:
 	"""A Conflict review item for each conflict (D17). Only a held conflict stays open."""
 	held = side == HELD
-	summary = _("{0} {1} changed in QuickBooks and in ERPNext. {2}: {3}").format(
-		_(doc.doctype), doc.name, _(rule), _(RESULTS[side])
-	)
+	if held:
+		# An open item says what to do; the rule that held it adds nothing.
+		summary = _("{0} {1} changed in QuickBooks and in ERPNext, so keep one of the two versions.").format(
+			_(doc.doctype), doc.name
+		)
+	else:
+		summary = _("{0} {1} changed in QuickBooks and in ERPNext. {2}: {3}").format(
+			_(doc.doctype), doc.name, _(rule), _(RESULTS[side])
+		)
 	item = frappe.get_doc(
 		{
 			"doctype": "QuickBooks Review Item",
@@ -86,7 +91,7 @@ def record(connection, row, doc, qbo_record: dict, rule: str, side: str) -> str:
 			"direction": "Inbound" if side == QUICKBOOKS else "Outbound",
 			"category": CONFLICT,
 			"status": "Open" if held else "Resolved",
-			"summary": summary[:140],
+			"summary": summary[:250],
 			"qbo_entity": row.qbo_entity,
 			"qbo_id": row.qbo_id,
 			"document_type": doc.doctype,

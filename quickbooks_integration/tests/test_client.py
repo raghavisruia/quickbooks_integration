@@ -138,7 +138,7 @@ class TestClient(ReplayTestCase):
 		state = connection.reload_token_state()
 		self.assertEqual(state["status"], "Reconnect Needed")
 		self.assertFalse(connection.can_run_jobs())
-		self.assertIn("reconnect", state["last_error"])
+		self.assertIn("connect to QuickBooks again", state["last_error"])
 		fresh = frappe.get_doc("QuickBooks Connection", connection.name)
 		self.assertEqual(fresh.mirror_values()["status"], "Reconnect Needed")
 		self.assertEqual(self.transport.count(path_contains="companyinfo"), 0)

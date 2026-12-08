@@ -30,7 +30,7 @@ def send_to_review(
 		"direction": "Inbound",
 		"category": category,
 		"status": "Open",
-		"summary": summary[:140],
+		"summary": summary[:250],
 		"qbo_entity": entity,
 		"qbo_id": str(qbo_id),
 		"qbo_total": flt(qbo_total),

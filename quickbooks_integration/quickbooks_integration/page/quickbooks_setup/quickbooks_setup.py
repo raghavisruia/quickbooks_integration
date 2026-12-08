@@ -1,7 +1,8 @@
-"""Whitelisted methods of the QuickBooks Setup page (Phase 11: six steps and a summary).
+"""Whitelisted methods of the QuickBooks Setup page (six steps and the company list).
 
-The steps are Before you start, Connect, Company, Map taxes, Move data, and Go live. The work of
-each step is in setup/wizard.py, setup/migration.py, and setup/go_live.py.
+The steps are Before you start, Connect, Company, History, Map taxes, and Move data. Move data ends
+with Finish, which turns on the sync that the Company step chose. The work of each step is in
+setup/wizard.py, setup/migration.py, and setup/finish.py.
 """
 
 import json
@@ -102,7 +103,9 @@ def save_company(
 	abbr: str | None = None,
 	cutover_date: str | None = None,
 	history_start_date: str | None = None,
+	sync: dict | str | None = None,
 ) -> dict:
+	"""The company, and where the team works after the move (the sync choice)."""
 	return wizard.save_company(
 		_connection(connection),
 		path,
@@ -111,8 +114,37 @@ def save_company(
 		abbr,
 		cutover_date,
 		history_start_date,
-		with_dates=True,
+		sync=_json(sync, None),
 	)
+
+
+@frappe.whitelist(methods=["POST"])
+def save_sync(connection: str, sync: dict | str) -> dict:
+	"""The screen "Where will your team work after the move?": the direction, the speed, the rules."""
+	from quickbooks_integration.setup.finish import save_sync as save
+
+	doc = _connection(connection)
+	values = _json(sync, {})
+	save(doc, values.get("direction"), values.get("speed"), values.get("rules"), values.get("webhook_verifier_token"))
+	doc.save()
+	return {"saved": True}
+
+
+@frappe.whitelist(methods=["POST"])
+def copy_to_production(connection: str, company_name: str | None = None) -> dict:
+	"""Set up production: a new Production connection with the settings of this test company."""
+	from quickbooks_integration.setup.finish import copy_to_production as copy
+
+	frappe.has_permission("QuickBooks Connection", "create", throw=True)
+	return copy(_connection(connection, "read"), company_name)
+
+
+# ------------------------------------------------------------ History
+
+
+@frappe.whitelist(methods=["POST"])
+def save_history(connection: str, history_start_date: str | None = None, cutover_date: str | None = None) -> dict:
+	return wizard.save_history(_connection(connection), history_start_date, cutover_date)
 
 
 # ------------------------------------------------------------ Map taxes
@@ -188,32 +220,65 @@ def accept_matches(connection: str, keys: list | str | None = None) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
-def start_migration(connection: str) -> dict:
-	"""Start the chain, or resume it from the step that stopped (P11-S09, P11-S10)."""
+def start_migration(connection: str, options: dict | str | None = None) -> dict:
+	"""Start the chain, or resume it from the step that stopped (P11-S09, P11-S10). `options` are
+	the attachment settings of "More options": the migration copies attachments."""
+	from quickbooks_integration.setup.finish import ATTACHMENT_FIELDS
 	from quickbooks_integration.setup.migration import start_migration as start
 
-	return start(_connection(connection))
-
-
-# ------------------------------------------------------------ Go live
+	doc = _connection(connection)
+	values = {k: v for k, v in _json(options, {}).items() if k in ATTACHMENT_FIELDS and v is not None}
+	if values:
+		doc.update(values)
+		doc.save()
+	return start(doc)
 
 
 @frappe.whitelist(methods=["GET", "POST"])
-def get_go_live_state(connection: str) -> dict:
-	"""The sync rules and the recurring documents that wait. Reads only."""
-	from quickbooks_integration.setup.go_live import go_live_state
+def get_finish_state(connection: str) -> dict:
+	"""What Finish does: the mode it sets, and the recurring documents that wait. Reads only."""
+	from quickbooks_integration.setup.finish import finish_state
 
-	return go_live_state(_connection(connection, "read"))
+	return finish_state(_connection(connection, "read"))
 
 
 @frappe.whitelist(methods=["POST"])
-def save_go_live(
-	connection: str,
-	sync_on: int | str = 0,
-	direction: str | None = None,
-	rules: dict | str | None = None,
-	auto_repeats: list | str | None = None,
-) -> dict:
-	from quickbooks_integration.setup.go_live import save_go_live as save
+def finish_setup(connection: str, auto_repeats: list | str | None = None) -> dict:
+	from quickbooks_integration.setup.finish import finish_setup as finish
 
-	return save(_connection(connection), sync_on, direction, _json(rules, {}), _json(auto_repeats, []))
+	return finish(_connection(connection), _json(auto_repeats, []))
+
+
+# ------------------------------------------------------------ custom fields (Company step)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def get_field_maps(connection: str) -> dict:
+	"""The custom fields section: the maps, and the fields on either side with no map."""
+	from quickbooks_integration.setup.field_maps import field_state
+
+	return field_state(_connection(connection, "read"))
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def get_field_options(connection: str, document_type: str) -> list:
+	"""The fields of one ERPNext document that a map can fill."""
+	from quickbooks_integration.setup.field_maps import field_options
+
+	_connection(connection, "read")
+	return field_options(document_type)
+
+
+@frappe.whitelist(methods=["POST"])
+def save_field_map(connection: str, values: dict | str, field_map: str | None = None) -> dict:
+	from quickbooks_integration.setup.field_maps import save_field_map as save
+
+	return save(_connection(connection), _json(values, {}), field_map)
+
+
+@frappe.whitelist(methods=["POST"])
+def remove_field_map(connection: str, field_map: str) -> dict:
+	from quickbooks_integration.setup.field_maps import remove_field_map as remove
+
+	remove(_connection(connection), field_map)
+	return {"removed": field_map}

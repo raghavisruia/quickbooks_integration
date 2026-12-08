@@ -5,6 +5,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint
 
+from quickbooks_integration.api.errors import failure_reason
 from quickbooks_integration.engine import inbound
 from quickbooks_integration.engine.mapper import MapperContext
 from quickbooks_integration.engine.poll import (
@@ -46,7 +47,23 @@ def retry_connection(connection) -> int:
 	for row in rows:
 		frappe.db.set_value("QuickBooks Record Map", row.name, "retry_count", cint(row.retry_count) + 1)
 		retry_row(connection, row)
+		if cint(row.retry_count) + 1 >= MAX_RETRIES:
+			last_try(row.name)
 	return len(rows)
+
+
+def last_try(name: str) -> None:
+	"""After the last automatic try, a failure no longer says that the app tries again."""
+	from quickbooks_integration.api.retry_texts import stopped_reason
+
+	current = frappe.db.get_value(
+		"QuickBooks Record Map", name, ["status", "retryable", "reason", "retry_count"], as_dict=True
+	)
+	if not current or current.status != "Failed" or not cint(current.retryable):
+		return
+	reason = stopped_reason(current.reason, cint(current.retry_count))
+	if reason != current.reason:
+		set_row(name, {"reason": reason})
 
 
 def retry_push(row_name: str) -> str:
@@ -81,7 +98,7 @@ def retry_push(row_name: str) -> str:
 		raise
 	except Exception as e:
 		frappe.db.rollback(save_point="qbo_retry_push")
-		reason = f"{type(e).__name__}: {frappe.utils.strip_html(str(e))}"[:500]
+		reason = failure_reason(e)
 		set_row(row.name, {"reason": reason})
 		frappe.log_error(
 			title=_("QuickBooks retry failed"),
@@ -114,11 +131,16 @@ def retry_row(connection, row) -> str:
 		if gone and inbound.has_live_document(row.name):
 			# QBO deleted the record after the failure: the delete cancels the document (D24).
 			return inbound.delete(MapperContext.for_connection(connection), row.qbo_entity, row.qbo_id)
-		reason = f"{type(e).__name__}: {frappe.utils.strip_html(str(e))}"[:500]
+		reason = failure_reason(e)
 		values = {"reason": reason}
 		if gone or not (isinstance(e, QuickBooksAPIError) and e.info.retryable):
 			values["retryable"] = 0
 		set_row(row.name, values)
+		frappe.log_error(
+			title=_("QuickBooks retry failed"),
+			reference_doctype="QuickBooks Record Map",
+			reference_name=row.name,
+		)
 		return inbound.FAILED
 
 

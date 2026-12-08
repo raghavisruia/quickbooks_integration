@@ -16,7 +16,9 @@ import frappe
 from frappe import _
 from frappe.utils import now_datetime
 
+from quickbooks_integration.api.errors import failure_reason
 from quickbooks_integration.engine import record_map
+from quickbooks_integration.engine.monitor_types import type_label
 from quickbooks_integration.engine.registry import registry
 from quickbooks_integration.engine.review import send_to_review
 
@@ -178,7 +180,12 @@ def process_some(connection_name: str, events: list) -> None:
 			except Exception as e:
 				# A merge that fails half-way leaves nothing behind.
 				frappe.db.rollback(save_point="qbo_merge")
-				status, error = "Failed", f"{type(e).__name__}: {e}"[:500]
+				status, error = "Failed", failure_reason(e)
+				frappe.log_error(
+					title=_("QuickBooks merge failed"),
+					reference_doctype="QuickBooks Webhook Event",
+					reference_name=event.name,
+				)
 		frappe.db.set_value(
 			"QuickBooks Webhook Event",
 			event.name,
@@ -200,14 +207,14 @@ def merge(connection: str, entity: str | None, deleted_id: str, surviving_id: st
 	new = record_map.find(connection, entity, surviving_id)
 	if new:
 		old.db_set({"status": "Excluded", "reason": _("Merged in QuickBooks into {0}.").format(surviving_id)})
-		summary = _("QuickBooks merged {0} {1} into {2}. Merge {3} into {4} in ERPNext.").format(
-			entity, deleted_id, surviving_id, old.document_name, new.document_name
+		summary = _("QuickBooks merged {0} {1} into {2}, so merge {3} into {4} in ERPNext.").format(
+			type_label(entity), deleted_id, surviving_id, old.document_name, new.document_name
 		)
 	else:
 		old.db_set("qbo_id", surviving_id)
-		summary = _("QuickBooks merged {0} {1} into {2}. {3} now maps to {2}; check it in ERPNext.").format(
-			entity, deleted_id, surviving_id, old.document_name
-		)
+		summary = _(
+			"QuickBooks merged {0} {1} into {2}, and {3} now maps to it, so check {3} in ERPNext."
+		).format(type_label(entity), deleted_id, surviving_id, old.document_name)
 	send_to_review(
 		connection, entity, deleted_id, summary, 0, {"merged_into": surviving_id}, "Unsupported Structure"
 	)

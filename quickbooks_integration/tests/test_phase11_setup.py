@@ -18,10 +18,11 @@ from quickbooks_integration.tests.utils import TOKEN_PATH, add_synthetic
 SETUP_JS = (
 	"quickbooks_integration/page/quickbooks_setup/quickbooks_setup.js",
 	"public/js/quickbooks_setup/steps_setup.js",
+	"public/js/quickbooks_setup/steps_history.js",
 	"public/js/quickbooks_setup/steps_mapping.js",
 	"public/js/quickbooks_setup/steps_migrate.js",
-	"public/js/quickbooks_setup/steps_go_live.js",
 	"public/js/quickbooks_setup/steps_summary.js",
+	"public/js/quickbooks_setup/setup_components.js",
 )
 # The words that the setup must not show (SPEC 12.1, the copy table).
 FORBIDDEN = (
@@ -120,11 +121,11 @@ class TestPhase11Setup(Phase11TestCase):
 		)
 
 	def test_p11_s04_the_webhook_token_shows_only_with_live_updates_on(self):
-		"""P11-S04: the token field shows only when "Live updates from QuickBooks" is on; a save with
-		the switch off clears the stored token."""
+		"""P11-S04: the token field shows only when the sync speed is "Instantly"; the old Connect
+		save with live updates off still clears the stored token."""
 		source = js_source("public/js/quickbooks_setup/steps_setup.js")
-		self.assertIn('label: __("Live updates from QuickBooks")', source)
-		self.assertIn("$token.toggle(!!live.get_value())", source)
+		self.assertIn('{ label: __("Instantly"), value: "Instantly" }', source)
+		self.assertIn("$token.toggle(instant);", source)
 		connection = self.us_connection()
 		wizard.save_connect(connection.name, None, None, None, "QMS-TEST-token", 1)
 		self.assertEqual(
@@ -307,5 +308,5 @@ class TestPhase11Setup(Phase11TestCase):
 		)
 		self.assertEqual(page.get_migrate_state(connection.name)["review_count"], 0)
 		source = js_source("public/js/quickbooks_setup/steps_migrate.js")
-		self.assertIn('__("Books match")', source)
-		self.assertIn('__("Open review")', source)
+		self.assertIn('__("Books match {0}", [when])', source)
+		self.assertIn('label: __("Review")', source)

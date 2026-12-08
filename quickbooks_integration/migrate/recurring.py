@@ -11,8 +11,10 @@ from dateutil.relativedelta import relativedelta
 from frappe import _
 from frappe.utils import add_days, cint, getdate, today
 
+from quickbooks_integration.api.errors import failure_reason
 from quickbooks_integration.engine import record_map
 from quickbooks_integration.engine.mapper import MapperContext
+from quickbooks_integration.engine.monitor_types import type_label
 from quickbooks_integration.engine.registry import registry
 from quickbooks_integration.engine.review import send_to_review
 from quickbooks_integration.migrate.opening_base import log_fault
@@ -70,7 +72,7 @@ def run(ctx) -> list[str]:
 			log_fault(e)
 			frappe.db.rollback(save_point="qbo_recurring")
 			summary = _("The QuickBooks recurring template {0} could not come in: {1}").format(
-				(record.get("RecurringInfo") or {}).get("Name") or key, frappe.utils.strip_html(str(e))[:300]
+				(record.get("RecurringInfo") or {}).get("Name") or key, failure_reason(e)[:300]
 			)
 			send_to_review(ctx.connection.name, ENTITY, key, summary, 0, {"scope": "recurring"})
 			record_map.store(
@@ -94,14 +96,16 @@ def post_template(ctx, entity: str, record: dict) -> str:
 		# These mappers submit by themselves, so a template of them cannot stay a draft (round 3).
 		frappe.throw(
 			_("The app posts a {0} at once, and a template must stay a draft, so set it up by hand.").format(
-				entity
+				type_label(entity).lower()
 			),
 			title=_("Template Not Supported"),
 		)
 	if not frequency or extra or not entry or entry.kind != "transaction":
 		frappe.throw(
 			_("The schedule {0} every {1} of a {2} has no Auto Repeat form, so set it up by hand.").format(
-				schedule.get("IntervalType") or _("(none)"), schedule.get("NumInterval") or 1, entity
+				schedule.get("IntervalType") or _("(none)"),
+				schedule.get("NumInterval") or 1,
+				type_label(entity).lower(),
 			),
 			title=_("Schedule Not Supported"),
 		)
@@ -126,9 +130,9 @@ def post_template(ctx, entity: str, record: dict) -> str:
 		# A mapper that submits on its own (a Transfer, for example) posted a real document; the
 		# savepoint of the run takes it back (round 2 of phase 9).
 		frappe.throw(
-			_(
-				"The mapper of a {0} submits its document, and a template must stay a draft, so set it up by hand."
-			).format(entity),
+			_("The app posts a {0} at once, and a template must stay a draft, so set it up by hand.").format(
+				type_label(entity).lower()
+			),
 			title=_("Schedule Not Supported"),
 		)
 	# The draft is a template, not a QBO record: no QBO keys and no sync status (round 1 of phase 9).

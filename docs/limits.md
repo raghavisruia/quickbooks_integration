@@ -111,5 +111,5 @@ In Two-way Sync, these ERPNext documents do not go to QuickBooks Online.
 - A merge in QuickBooks reaches the app only through a webhook. The app does not merge ERPNext records. A review item tells you to merge them by hand.
 - An old credit in a payment stays as an unallocated advance next to the invoice. Match them in Payment Reconciliation.
 - In Two-way Sync, a line sends its class only when classes map to cost centers. A location and a project do not go to QuickBooks.
-- An ERPNext account that a user enables again after QuickBooks made it inactive does not go to QuickBooks. The push fails, and the QuickBooks Sync page shows the QuickBooks error.
+- An ERPNext account that a user enables again after QuickBooks made it inactive does not go to QuickBooks. The push fails, and the Activity page shows the QuickBooks error.
 - The check of your data and the check of the books read whole QuickBooks lists. A company with a very large list makes them long.

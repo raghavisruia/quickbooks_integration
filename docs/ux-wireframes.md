@@ -139,7 +139,7 @@ The owner approved these wireframes on 22 Nov 2026. SPEC section 13, phases 11 t
  └─────────────────────────────────────────────────────────────┘
 ```
 
-**W8 QuickBooks Sync page**
+**W8 Activity page**
 ```
  QuickBooks Sync                                       Checked 2 min ago (↻)   [Export]
  ⚠ Sync is paused.  [Resume]        (only when paused, failed, or budget above 90 %)
@@ -161,15 +161,13 @@ The owner approved these wireframes on 22 Nov 2026. SPEC section 13, phases 11 t
 **W9 Sidebar and workspace**
 ```
  ⌂  Home                               ┌────────────────────────────────────────────────┐
- ⚙  Setup                ⌄             │ (i) Set up QuickBooks Integration               │
-    QuickBooks Setup                   │     Go to guided setup →                       │
- ⟳  Sync                 ⌄             └────────────────────────────────────────────────┘
-    QuickBooks Sync                    ┌ Sync ───────────┐ ┌ Reports ────────┐ ┌ Other ────────┐
-    Review                             │ QuickBooks Sync ↗│ │ Reconciliation ↗│ │ API Logs ↗    │
- ▤  Reports              ⌄             │ Review ↗         │ └─────────────────┘ └───────────────┘
-    Reconciliation                     └─────────────────┘
- ⋯  Other                ›  (closed)
-    QuickBooks API Logs · QuickBooks Settings · Field Maps
+ ⚙  Setup                              │ (i) Set up QuickBooks Integration               │
+ ⟳  Sync                 ⌄             │     Go to guided setup →                       │
+    Sync                               └────────────────────────────────────────────────┘
+    Review                             ┌ Sync ───────────┐ ┌ Reports ────────┐ ┌ Other ────────┐
+ ▤  Reconciliation                     │ Sync            │ │ Reconciliation  │ │ API Logs      │
+ ▢  Other                ›  (closed)   │ Review          │ └─────────────────┘ └───────────────┘
+    API Logs · Settings · Field Maps   └─────────────────┘
 ```
 
 **W10 Document sidebar row**

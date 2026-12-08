@@ -1,15 +1,11 @@
 {
  "charts": [],
- "content": "[{\"id\": \"qbo_guided_setup_alert\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"QuickBooks Guided Setup Alert\", \"col\": 12}}, {\"id\": \"qbo_workspace_cards\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"QuickBooks Workspace Cards\", \"col\": 12}}]",
+ "content": "[{\"id\": \"qbo_guided_setup_alert\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"QuickBooks Guided Setup Alert\", \"col\": 12}}, {\"id\": \"qbo_card_sync\", \"type\": \"card\", \"data\": {\"card_name\": \"Sync\", \"col\": 4}}, {\"id\": \"qbo_card_setup\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
  "creation": "2026-11-21 09:00:00.000000",
  "custom_blocks": [
   {
    "custom_block_name": "QuickBooks Guided Setup Alert",
    "label": "QuickBooks Guided Setup Alert"
-  },
-  {
-   "custom_block_name": "QuickBooks Workspace Cards",
-   "label": "QuickBooks Workspace Cards"
   }
  ],
  "docstatus": 0,
@@ -25,88 +21,70 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Sync",
-   "link_count": 2,
+   "link_count": 3,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "link_to": null,
+   "link_type": null,
+   "description": null
   },
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "QuickBooks Sync",
+   "label": "Activity",
    "link_count": 0,
    "link_to": "quickbooks-sync-monitor",
    "link_type": "Page",
    "onboard": 0,
-   "type": "Link"
+   "type": "Link",
+   "description": "Each record that syncs, with its status."
   },
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Review",
+   "label": "Errors",
    "link_count": 0,
    "link_to": "quickbooks-review",
    "link_type": "Page",
    "onboard": 0,
-   "type": "Link"
+   "type": "Link",
+   "description": "Records that did not sync, and how to fix them."
   },
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Reports",
-   "link_count": 1,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
    "label": "Reconciliation",
    "link_count": 0,
-   "link_to": "QuickBooks Reconciliation",
-   "link_type": "Report",
+   "link_to": "quickbooks-books-check",
+   "link_type": "Page",
    "onboard": 0,
-   "type": "Link"
+   "type": "Link",
+   "description": "Check that ERPNext matches QuickBooks."
   },
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Other",
-   "link_count": 3,
+   "label": "Setup",
+   "link_count": 1,
    "onboard": 0,
-   "type": "Card Break"
+   "type": "Card Break",
+   "link_to": null,
+   "link_type": null,
+   "description": null
   },
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "QuickBooks API Logs",
+   "label": "Companies",
    "link_count": 0,
-   "link_to": "QuickBooks API Log",
-   "link_type": "DocType",
+   "link_to": "quickbooks-setup",
+   "link_type": "Page",
    "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "QuickBooks Settings",
-   "link_count": 0,
-   "link_to": "QuickBooks Settings",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Field Maps",
-   "link_count": 0,
-   "link_to": "QuickBooks Field Map",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
+   "type": "Link",
+   "description": "Connect and set up your QuickBooks companies."
   }
  ],
- "modified": "2026-11-22 18:00:00.000000",
+ "modified": "2026-12-04 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "QuickBooks Integration",
  "name": "QuickBooks",

@@ -11,6 +11,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_months, flt, get_first_day, get_last_day, getdate
 
+from quickbooks_integration.api.errors import failure_reason
 from quickbooks_integration.engine import record_map
 from quickbooks_integration.engine.review import send_to_review
 from quickbooks_integration.migrate.opening_base import log_fault
@@ -83,7 +84,7 @@ def done(ctx, key: str) -> bool:
 def to_review(ctx, key: str, budget: dict, error: Exception) -> None:
 	summary = _(
 		"The QuickBooks budget {0} could not post: {1} Make the Budget by hand, then ignore this item."
-	).format(budget.get("Name"), frappe.utils.strip_html(str(error))[:300])
+	).format(budget.get("Name"), failure_reason(error)[:300])
 	send_to_review(ctx.connection.name, ENTITY, key, summary, 0, {"scope": "budget"})
 	record_map.store(ctx.connection.name, ENTITY, {"Id": key}, "In Review", reason=summary[:500])
 	counts = getattr(ctx, "counts", None)

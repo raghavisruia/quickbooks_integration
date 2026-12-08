@@ -5,7 +5,7 @@ import json
 
 import frappe
 from frappe import _
-from frappe.utils import flt, getdate, now_datetime
+from frappe.utils import flt, fmt_money, getdate, now_datetime
 
 from quickbooks_integration.api.errors import (
 	KIND_AUTH,
@@ -46,8 +46,12 @@ def check_totals(connection, doc, row, entity: str, record: dict) -> None:
 	qbo_total = money(record.get("TotalAmt"))
 	if abs(total - qbo_total) <= 0.005:
 		return
-	summary = _("The QuickBooks total {0} differs from the ERPNext total {1}.").format(qbo_total, total)
-	open_review(connection, doc, row, TOTAL_MISMATCH, summary, {"qbo_id": record["Id"]}, qbo_total, total)
+	currency = doc.get("currency")
+	summary = _(
+		"The QuickBooks total {0} differs from the ERPNext total {1}, so correct one of the two."
+	).format(fmt_money(qbo_total, currency=currency), fmt_money(total, currency=currency))
+	detail = {"qbo_id": record["Id"], **({"currency": currency} if currency else {})}
+	open_review(connection, doc, row, TOTAL_MISMATCH, summary, detail, qbo_total, total)
 
 
 def check_close_date(connection, doc) -> None:
@@ -58,7 +62,7 @@ def check_close_date(connection, doc) -> None:
 		raise OutboundReview(
 			CLOSED_PERIOD,
 			_(
-				"The document is dated on or before the QuickBooks book close date {0}, so QuickBooks refuses it."
+				"The document is dated on or before the QuickBooks book close date {0}, so QuickBooks refuses it. Post a correction in an open QuickBooks period."
 			).format(close),
 		)
 
@@ -69,7 +73,7 @@ def api_failure(connection, doc, row, error: QuickBooksAPIError) -> None:
 		open_review(connection, doc, row, CLOSED_PERIOD, error.info.message)
 	elif kind == KIND_DUPLICATE_NAME:
 		summary = _(
-			"QuickBooks has a customer, vendor, or employee with this name, so change one of the names."
+			"QuickBooks has a customer, supplier, or employee with this name, so change one of the names."
 		)
 		open_review(connection, doc, row, UNSUPPORTED, summary)
 	else:
@@ -117,7 +121,7 @@ def open_review(connection, doc, row, category: str, summary: str, detail=None, 
 			"direction": "Outbound",
 			"category": category,
 			"status": "Open",
-			"summary": summary[:140],
+			"summary": summary[:250],
 			"qbo_entity": row.qbo_entity,
 			"qbo_id": row.qbo_id,
 			"qbo_total": qbo_total,

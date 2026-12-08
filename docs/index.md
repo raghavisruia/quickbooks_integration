@@ -11,7 +11,7 @@ These pages are for the person who sets up the connection and runs the migration
 ## Do a task
 
 - [Setup wizard](setup-wizard.md): the six steps of QuickBooks Setup and the summary, what to enter, and what each message means.
-- [Review page](review.md): each review category, what causes it, and which action fixes it. Also the QuickBooks Sync page.
+- [Review page](review.md): each review category, what causes it, and which action fixes it. Also the Activity page.
 
 ## Understand the app
 
@@ -24,14 +24,15 @@ These pages are for the person who sets up the connection and runs the migration
 
 ## The screens of the app
 
-The sidebar of the QuickBooks workspace links to the main screens. The search and the menu of the QuickBooks Sync page reach the other records, for example QuickBooks Connection.
+The sidebar of the QuickBooks workspace has one link for each task. The search and the **⋯** menu of the Activity page reach the other records, for example QuickBooks Connection and the API log.
 
 | Screen | Sidebar | Use |
 | :- | :- | :- |
-| QuickBooks Setup | **Setup** > **QuickBooks Setup** | The guided setup in six steps, from **Before you start** to **Go live**, and the summary of the companies. |
-| QuickBooks Sync | **Sync** > **QuickBooks Sync** | The sync status and the reason of each record, the alerts, and **Retry selected**. |
-| QuickBooks Review | **Sync** > **Review** | The records that the app did not post, with the actions. |
-| QuickBooks Reconciliation | **Reports** > **Reconciliation** | The check that the books match, with the QuickBooks value and the ERPNext value of each row. |
-| QuickBooks Connection | Search, or **Connections** in the menu of QuickBooks Sync | The settings of each connection, the mode, and the actions Connect, Test Connection, Pause, Sync Now, and Disconnect. |
+| Companies | **Companies** | The company list, and the guided setup in six steps, from **Before you start** to **Move data**. The Company step also has the custom fields. |
+| Activity | **Activity** | The sync status and the reason of each record, the alerts, and **Retry**. |
+| Errors | **Errors** | The records that the app did not post, grouped by cause, with the fix of each group. |
+| Reconciliation | **Reconciliation** | Does ERPNext agree with QuickBooks? The verdict, then one tab for each group of checks: the QuickBooks value, the ERPNext value, and the difference of each row. **Check again** runs the check again. |
+| QuickBooks Connection | Search, or **Connections** in the menu of Activity | The settings of each connection, the mode, and the actions Connect, Test Connection, Pause, Sync Now, and Disconnect. |
+| QuickBooks API Log and its settings | **API log** and **Log settings** in the menu of Activity | One row for each call to QuickBooks, and how long the rows stay. |
 
 The form of a synced document also shows a **QuickBooks** row with the sync status. See [the modes](modes.md#the-quickbooks-row-on-a-document).

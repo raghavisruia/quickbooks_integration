@@ -29,8 +29,10 @@ class TestOAuth(ReplayTestCase):
 		"""P1-S01: the callback refuses a wrong state and stores nothing."""
 		connection = make_connection("9000000000000002")
 		connection.get_connect_url()
-		with self.assertRaises(frappe.PermissionError):
-			oauth.callback(code="abc", state="not-the-state", realmId="123")
+		oauth.callback(code="abc", state="not-the-state", realmId="123")
+		# A plain page with one way out, not the raw error page (UX pass of the messages).
+		self.assertEqual(frappe.local.response.get("type"), "page")
+		self.assertEqual(frappe.local.response.get("http_status_code"), 403)
 		self.assertEqual(self.transport.count(), 0)
 
 	def test_p1_s01_state_can_be_used_once(self):

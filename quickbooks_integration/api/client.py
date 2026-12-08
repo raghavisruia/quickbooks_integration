@@ -224,7 +224,7 @@ class QuickBooksClient:
 	def _refresh(self, refresh_token: str | None) -> None:
 		connection = self.connection
 		if not refresh_token:
-			message = _("No refresh token is stored, so connect the company again.")
+			message = _("The connection has no stored sign-in, so connect to QuickBooks again.")
 			if self.mark_auth_failure:
 				connection.mark_reconnect_needed(message)
 			raise QuickBooksAuthError(message)

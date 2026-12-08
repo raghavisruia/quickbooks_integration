@@ -115,6 +115,11 @@ def load_and_map(connection, client) -> None:
 		run_entity(ctx, registry.get(entity), data[entity])
 	if ctx.match_by_name:
 		clear_unmapped_defaults(connection)
+	# A production connection made from a test company takes the mapping of the codes with the
+	# same name (Set up production).
+	from quickbooks_integration.setup.finish import copy_tax_maps
+
+	copy_tax_maps(connection)
 
 
 def clear_unmapped_defaults(connection) -> None:

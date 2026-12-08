@@ -59,3 +59,131 @@ class TestMonitor(HistoryTestCase):
 			self.assertTrue(review["rows"])
 			with self.assertRaises(frappe.PermissionError):
 				page.retry_rows(self.connection.name, "[]")
+
+
+class TestSyncPageRows(HistoryTestCase):
+	"""UX rules of the QuickBooks Sync page that need the recorded rows."""
+
+	def setUp(self):
+		super().setUp()
+		# The class transaction keeps rows between tests: each test undoes its own changes.
+		frappe.db.savepoint("qms_sync_page")
+		self.addCleanup(frappe.db.rollback, save_point="qms_sync_page")
+
+	def export_sheet(self, **filters):
+		page.export_rows(self.connection.name, **filters)
+		return list(load_workbook(io.BytesIO(frappe.response["filecontent"])).active.values)
+
+	def test_the_export_is_the_table_in_the_words_of_the_page(self):
+		"""The export has the page's columns and words: plain types, directions, and status labels,
+		never a raw QuickBooks entity name, a stored origin, or a 0/1 flag."""
+		from quickbooks_integration.engine.monitor_types import TYPE_LABELS
+
+		header, *lines = self.export_sheet()
+		self.assertEqual(
+			header,
+			(
+				"Date",
+				"Document",
+				"Type",
+				"Direction",
+				"Amount",
+				"Currency",
+				"Status",
+				"Reason",
+				"QuickBooks ID",
+			),
+		)
+		self.assertTrue(lines)
+		raw = {entity for entity, words in TYPE_LABELS.items() if entity != words}
+		self.assertFalse({line[2] for line in lines} & raw)
+		self.assertLessEqual({line[3] for line in lines}, {"To QuickBooks", "From QuickBooks", None})
+		self.assertLessEqual(
+			{line[6] for line in lines},
+			{
+				"Synced",
+				"Queued",
+				"Failed",
+				"In review",
+				"Conflict",
+				"Excluded",
+				"Cancelled",
+				"Failed to cancel",
+				"Not sent",
+			},
+		)
+
+	def test_the_export_is_named_after_the_company_and_the_tab(self):
+		"""Two files in one folder say which is which."""
+		page.export_rows(self.connection.name, tab="failed")
+		self.assertEqual(
+			frappe.response["filename"], f"QuickBooks Sync - {self.connection.company} - Failed.xlsx"
+		)
+
+	def test_the_export_limit_comes_with_the_data_and_the_server_keeps_it(self):
+		"""The page knows the limit before the press; an export over it is refused with a title."""
+		from unittest import mock
+
+		from quickbooks_integration.engine import monitor_rows
+
+		self.assertEqual(page.get_monitor(self.connection.name)["export_limit"], monitor_rows.EXPORT_LIMIT)
+		with mock.patch.object(monitor_rows, "EXPORT_LIMIT", 1):
+			with self.assertRaises(frappe.ValidationError):
+				page.export_rows(self.connection.name)
+
+	def test_a_page_past_the_end_shows_the_last_page(self):
+		"""After a retry empties the last page, the page shows the new last page, not an empty table."""
+		total = page.get_monitor(self.connection.name)["total"]
+		data = page.get_monitor(self.connection.name, start=total + 100, page_length=20)
+		self.assertTrue(data["rows"])
+		self.assertEqual(data["start"], (total - 1) // 20 * 20)
+
+	def test_a_row_in_review_links_its_review_item(self):
+		"""The hover card of a row in review opens the review item, where the user fixes it."""
+		name = frappe.get_all(
+			"QuickBooks Record Map",
+			filters={"connection": self.connection.name, "status": "In Review"},
+			pluck="name",
+			limit=1,
+		)[0]
+		item = frappe.get_doc(
+			{
+				"doctype": "QuickBooks Review Item",
+				"connection": self.connection.name,
+				"record_map": name,
+				"category": "Total Mismatch",
+				"status": "Open",
+				"summary": "QMS-TEST sample",
+			}
+		).insert(ignore_permissions=True)
+		data = page.get_monitor(self.connection.name, tab="in_review", page_length=100)
+		row = next(r for r in data["rows"] if r.name == name)
+		self.assertEqual(row["review_item"], item.name)
+
+	def test_retry_counts_only_the_rows_it_can_retry(self):
+		"""Of the ticked rows, only a failure and a queued push with no job are sent; the toast count
+		is that number."""
+		from unittest import mock
+
+		from frappe.utils import add_to_date, now_datetime
+
+		names = frappe.get_all(
+			"QuickBooks Record Map", filters={"connection": self.connection.name}, pluck="name", limit=3
+		)
+		failed, stale, synced = names
+		old = add_to_date(now_datetime(), hours=-2)
+		frappe.db.set_value("QuickBooks Record Map", failed, "status", "Failed", update_modified=False)
+		frappe.db.set_value(
+			"QuickBooks Record Map",
+			stale,
+			{"status": "Queued", "pending_operation": "create", "modified": old},
+			update_modified=False,
+		)
+		frappe.db.set_value("QuickBooks Record Map", synced, "status", "Synced", update_modified=False)
+		with mock.patch.object(frappe, "enqueue") as enqueue:
+			result = page.retry_rows(self.connection.name, names)
+		self.assertEqual(result, {"queued": 2})
+		self.assertEqual(sorted(enqueue.call_args.kwargs["names"]), sorted([failed, stale]))
+		rows = page.get_monitor(self.connection.name, tab="queued", page_length=100)["rows"]
+		row = next(r for r in rows if r.name == stale)
+		self.assertEqual((row["label"], row["can_retry"]), ("Not sent", True))

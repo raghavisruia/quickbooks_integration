@@ -72,9 +72,9 @@ def journal(
 	if currency != ctx.currency:
 		raise ReviewNeeded(
 			UNSUPPORTED,
-			_("A journal in the second currency {0} has no ERPNext mapping, so post it by hand.").format(
-				currency
-			),
+			_(
+				"The journal entry is in the second currency {0}, which the app does not post, so post it by hand."
+			).format(currency),
 		)
 	doc = {
 		"doctype": "Journal Entry",
@@ -121,7 +121,10 @@ def deposit(ctx, record: dict):
 	"""A deposit moves payments out of Undeposited Funds, and other lines from their accounts."""
 	bank = ledger_account(ctx, record.get("DepositToAccountRef"))
 	if (record.get("TxnTaxDetail") or {}).get("TotalTax"):
-		raise ReviewNeeded(UNSUPPORTED, _("A deposit line with tax has no ERPNext mapping."))
+		raise ReviewNeeded(
+			UNSUPPORTED,
+			_("A deposit line has tax, which the app does not post, so post the deposit by hand."),
+		)
 	rows = [line(ctx, bank, flt(record.get("TotalAmt")), record=record)]
 	for qbo_line in record.get("Line") or []:
 		detail = qbo_line.get("DepositLineDetail") or {}
@@ -159,7 +162,10 @@ def purchase_entry(ctx, record: dict):
 			item = ctx.require("Item", detail.get("ItemRef"))
 			if frappe.get_cached_value("Item", item, "is_stock_item"):
 				raise ReviewNeeded(
-					UNSUPPORTED, _("A purchase of a stock item with no vendor has no ERPNext mapping.")
+					UNSUPPORTED,
+					_(
+						"The expense buys a stock item with no supplier, which the app does not post, so post it by hand."
+					),
 				)
 			account = item_expense_account(ctx, item)
 		else:
@@ -262,7 +268,12 @@ def inventory_adjustment(ctx, record: dict):
 		]
 		new_qty = flt(qty) + flt(detail.get("QtyDiff"))
 		if new_qty < 0:
-			raise ReviewNeeded(UNSUPPORTED, _("The adjustment takes {0} below zero in ERPNext.").format(item))
+			raise ReviewNeeded(
+				UNSUPPORTED,
+				_(
+					"The adjustment takes {0} below zero in ERPNext, so check the stock of the item, then try again."
+				).format(item),
+			)
 		rows.append(
 			{
 				"item_code": item,

@@ -53,7 +53,7 @@ class TestMastersRules(MastersTestCase):
 		reason = frappe.db.get_value(
 			"QuickBooks Record Map", {"connection": connection.name, "qbo_id": "QMS-I1"}, "reason"
 		)
-		self.assertIn("not migrated yet", reason)
+		self.assertIn("is not in ERPNext yet", reason)
 		category = {**META, "Id": "QMS-CAT9", "Name": "QMS-TEST Rules Category", "Type": "Category"}
 		second = run_entity(self.ctx(connection), registry.get("Item"), [category, child])
 		self.assertEqual((second.records_created, second.records_failed), (2, 0))

@@ -25,66 +25,99 @@ FIELD_NAMES = (
 	"qbo_last_synced",
 )
 
-READ_ONLY = {"read_only": 1, "no_copy": 1, "allow_on_submit": 1}
+# print_hide: the standard print format prints each field with a value, and a customer has no use
+# for a QuickBooks ID or sync status on an invoice.
+READ_ONLY = {"read_only": 1, "no_copy": 1, "allow_on_submit": 1, "print_hide": 1}
+# The status, the reason, and the time are hidden on the form. The sidebar row shows the status in
+# one place, from the record map, with the reason on hover (W10). Hidden fields stay in the list
+# filters and in reports.
+STATUS_COPY = {**READ_ONLY, "hidden": 1}
 
 
 def get_custom_fields() -> dict:
 	fields = [
 		{
 			"fieldname": "qbo_section",
-			"fieldtype": "Section Break",
+			# A tab of its own after the document's tabs: the IDs are for look-up, and the sidebar
+			# row shows the status (Phase 12, W10). Frappe moves a custom Section Break forward to
+			# the next Section Break, also past a Tab Break, so a section cannot end the last tab.
+			"fieldtype": "Tab Break",
 			"label": "QuickBooks",
-			# Folded: the sidebar row shows the status (Phase 12, W10). An empty rule replaces the old
-			# one on the sites that have the field already (round 3).
-			"collapsible": 1,
+			"collapsible": 0,
 			"collapsible_depends_on": "",
 			"depends_on": "eval:doc.qbo_connection || doc.qbo_sync_status",
+			"print_hide": 1,
 		},
 		{
 			"fieldname": "qbo_connection",
 			"fieldtype": "Link",
-			"label": "QuickBooks Connection",
+			# The tab is "QuickBooks", so its labels do not say it again.
+			"label": "Connection",
 			"options": "QuickBooks Connection",
 			"search_index": 1,
 			**READ_ONLY,
 		},
-		# The opening steps and the sync find their documents by these keys.
+		# The ID and the number sit in the second column, so the tab uses its width.
+		{"fieldname": "qbo_column", "fieldtype": "Column Break"},
+		# The opening steps and the sync find their documents by these keys. The form badge script
+		# links the ID to the record in QuickBooks.
 		{
 			"fieldname": "qbo_id",
 			"fieldtype": "Data",
-			"label": "QuickBooks ID",
+			"label": "ID",
 			"search_index": 1,
 			**READ_ONLY,
 		},
 		{
 			"fieldname": "qbo_doc_number",
 			"fieldtype": "Data",
-			"label": "QuickBooks Document Number",
+			"label": "Doc Number",
 			**READ_ONLY,
 		},
-		{"fieldname": "qbo_column", "fieldtype": "Column Break"},
-		{"fieldname": "qbo_sync_status", "fieldtype": "Data", "label": "QuickBooks Sync Status", **READ_ONLY},
+		{
+			"fieldname": "qbo_sync_status",
+			"fieldtype": "Data",
+			"label": "QuickBooks Sync Status",
+			**STATUS_COPY,
+		},
 		{
 			"fieldname": "qbo_sync_reason",
 			"fieldtype": "Small Text",
 			"label": "QuickBooks Sync Reason",
-			**READ_ONLY,
+			**STATUS_COPY,
 		},
 		{
 			"fieldname": "qbo_last_synced",
 			"fieldtype": "Datetime",
 			"label": "QuickBooks Last Synced",
-			**READ_ONLY,
+			**STATUS_COPY,
 		},
 	]
-	for index, field in enumerate(fields):
-		field["insert_after"] = fields[index - 1]["fieldname"] if index else None
-	result = {doctype: [dict(field) for field in fields] for doctype in SYNCED_DOCTYPES}
+	result = {doctype: placed(doctype, fields) for doctype in SYNCED_DOCTYPES}
 	result.update(MASTER_FIELDS)
 	return result
 
 
-# A QBO sub-customer keeps its parent (SPEC 6.1). ERPNext Customer has no parent field.
+def placed(doctype: str, fields: list) -> list:
+	"""The fields in a chain after the last field of the form. With no anchor, Frappe puts the
+	QuickBooks fields first, before the document's own first fields."""
+	chain = [dict(field) for field in fields]
+	for index, field in enumerate(chain):
+		field["insert_after"] = chain[index - 1]["fieldname"] if index else last_field(doctype)
+	return chain
+
+
+def last_field(doctype: str) -> str:
+	"""The last field of the DocType that this app did not add. A Tab Break at the end opens a
+	tab of its own (Connections, for example), so the QuickBooks tab goes before it."""
+	fields = [df for df in frappe.get_meta(doctype).fields if df.fieldname not in FIELD_NAMES]
+	while len(fields) > 1 and fields[-1].fieldtype == "Tab Break":
+		fields.pop()
+	return fields[-1].fieldname
+
+
+# A QBO sub-customer keeps its parent (SPEC 6.1). ERPNext Customer has no parent field. Only the
+# inbound mapping writes it, so the field is read-only, and it shows only on a sub-customer.
 MASTER_FIELDS = {
 	"Customer": [
 		{
@@ -94,6 +127,8 @@ MASTER_FIELDS = {
 			"options": "Customer",
 			"insert_after": "customer_group",
 			"no_copy": 1,
+			"read_only": 1,
+			"depends_on": "eval:doc.qbo_parent_customer",
 		}
 	]
 }

@@ -60,6 +60,6 @@ class TestSetup(IntegrationTestCase):
 		self.assertEqual(len(rows), 8)
 		for row in rows:
 			self.assertTrue(row.fieldname.startswith("qbo_"))
-			if row.fieldtype not in ("Section Break", "Column Break"):
+			if row.fieldtype not in ("Tab Break", "Section Break", "Column Break"):
 				self.assertTrue(row.read_only, row.fieldname)
 				self.assertTrue(row.no_copy, row.fieldname)

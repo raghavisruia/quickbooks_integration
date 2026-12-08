@@ -7,7 +7,7 @@ date (SPEC 7.5). The invoices and bills of those rows are read for their lines.
 """
 
 from quickbooks_integration.api.query import select_where
-from quickbooks_integration.api.reports import aging_detail, inventory_valuation, trial_balance
+from quickbooks_integration.api.reports import aging_detail, inventory_report, trial_balance
 
 
 def read_opening(client, opening_date: str, year_start: str) -> dict:
@@ -25,11 +25,16 @@ def read_opening(client, opening_date: str, year_start: str) -> dict:
 		),
 	}
 	found = query_many(client, specs)
+	# The same call order as before: the trial balance, then the inventory report.
+	balances = trial_balance(client, year_start, opening_date)
+	inventory, item_names = inventory_report(client, opening_date)
 	return {
 		"opening_date": opening_date,
 		"year_start": year_start,
-		"trial_balance": trial_balance(client, year_start, opening_date),
-		"inventory": inventory_valuation(client, opening_date),
+		"trial_balance": balances,
+		"inventory": inventory,
+		# The names of the report rows: a stock row in review names its item, not its QBO id.
+		"inventory_names": item_names,
 		"receivable": receivable,
 		"payable": payable,
 		**{

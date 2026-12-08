@@ -14,7 +14,10 @@ required_apps = ["frappe/erpnext"]
 add_to_apps_screen = [
 	{
 		"name": app_name,
-		"logo": "/assets/quickbooks_integration/images/quickbooks-logo.svg",
+		# A rounded square: the desk draws this logo on a square tile in the apps screen and in the
+		# sidebar header, where a round mark leaves the corners of the tile showing. The form row keeps
+		# the round mark (quickbooks-logo.svg).
+		"logo": "/assets/quickbooks_integration/images/quickbooks-app-logo.svg",
 		# The tile has room for one word; the app keeps its full name elsewhere.
 		"title": "QuickBooks",
 		"route": "/desk/quickbooks",
@@ -35,7 +38,10 @@ add_to_apps_screen = [
 # ------------------
 
 # The "Other" group of the QuickBooks sidebar closes again after the user leaves its pages.
-app_include_js = ["/assets/quickbooks_integration/js/desk_sidebar.js"]
+app_include_js = ["/assets/quickbooks_integration/js/desk_sidebar.js", "quickbooks_integration.bundle.js"]
+# The table, the summary strip, the tabs and the pages of the Sync and Review pages (the same
+# components and styles as the TaxJar Transaction Sync page).
+app_include_css = ["quickbooks_integration.bundle.css"]
 
 # include js, css files in header of desk.html
 
@@ -48,10 +54,14 @@ app_include_js = ["/assets/quickbooks_integration/js/desk_sidebar.js"]
 # include js in page
 page_js = {
 	"quickbooks-setup": [
+		# The radio card, the card box and the History timeline: the three parts of the design
+		# that the component explorer has no component for.
+		"public/js/quickbooks_setup/setup_components.js",
 		"public/js/quickbooks_setup/steps_setup.js",
+		"public/js/quickbooks_setup/steps_fields.js",
+		"public/js/quickbooks_setup/steps_history.js",
 		"public/js/quickbooks_setup/steps_mapping.js",
 		"public/js/quickbooks_setup/steps_migrate.js",
-		"public/js/quickbooks_setup/steps_go_live.js",
 		"public/js/quickbooks_setup/steps_summary.js",
 	]
 }

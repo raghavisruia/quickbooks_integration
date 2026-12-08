@@ -115,7 +115,7 @@ The app sends the ERPNext tax amounts to QuickBooks as an override, so QuickBook
 
 **What does not go to QuickBooks Online:**
 
-- A document made before you turned on Two-way Sync. The field **Two-way Sync Enabled On** on the connection form keeps that time. The QuickBooks Sync page shows such a document as **Excluded**, with the reason.
+- A document made before you turned on Two-way Sync. The field **Two-way Sync Enabled On** on the connection form keeps that time. The Activity page shows such a document as **Excluded**, with the reason.
 - A document type with no QuickBooks form and no ledger effect, for example a Sales Order or a Material Request. Its status is **Excluded**, with the reason.
 - A document that QuickBooks cannot represent, for example a Delivery Note or a row with a batch number. It goes to the review page. See [the limits](limits.md#what-quickbooks-online-cannot-represent).
 
@@ -140,11 +140,11 @@ A pause stops the jobs of one connection and keeps its mode.
 
 While the connection is paused:
 
-- No check of QuickBooks runs. The QuickBooks Sync page shows the alert "Sync is paused." The summary of QuickBooks Setup shows the badge **Paused**.
+- No check of QuickBooks runs. The Activity page shows the alert "Sync is paused." The card of the company on the Companies page shows **Paused**.
 - No retry runs, and the daily full pass skips the connection.
 - A document that must go to QuickBooks gets the status **Failed** with a retry. It goes after you resume.
 
-To resume, click **Resume** on the alert of the QuickBooks Sync page. You can also click **QuickBooks** > **Resume** on the connection form.
+To resume, click **Resume** on the alert of the Activity page. You can also click **QuickBooks** > **Resume** on the connection form.
 
 ## The QuickBooks row on a document
 
@@ -166,7 +166,7 @@ The row shows on these forms: Sales Invoice, Payment Entry, Quotation, Purchase 
 
 The **QuickBooks** group of the toolbar has two buttons:
 
-- **Retry**: tries a failed document again. It works only for a **Failed** status, and only for a user who can change the connection. A disabled button says why.
+- **Retry**: tries a failed document again. It shows only for a **Failed** status, and only for a user who can change the connection. Other users read "A QuickBooks Manager can try it again." in the hover card.
 - **View Log**: opens the QuickBooks API Log list of the connection.
 
 The row changes when a job changes the status. You do not reload the form.
@@ -178,7 +178,7 @@ At the end of the assessment period, ERPNext becomes the only system.
 1. Stop the recurring templates in QuickBooks Online that ERPNext must run.
 2. Open the Go live step. Under **Recurring documents**, select the matching documents.
 3. Make sure that the review page has no open item that you need.
-4. Run the check of the books with the command in the next section. Read the result in the QuickBooks Reconciliation report.
+4. Run the check of the books with the command in the next section. Read the result on the Reconciliation page.
 5. To stop the sync, turn off **Keep QuickBooks in sync**.
 6. Click **Activate**.
 7. Optional: click **QuickBooks** > **Disconnect** on the QuickBooks Connection form. The app revokes the token at Intuit and removes the saved tokens.

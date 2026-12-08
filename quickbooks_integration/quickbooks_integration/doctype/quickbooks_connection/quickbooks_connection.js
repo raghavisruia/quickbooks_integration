@@ -8,11 +8,73 @@ const STATUS_COLORS = {
 };
 
 frappe.ui.form.on("QuickBooks Connection", {
+	// Before the first render of this document, so the controls draw their help without the line.
+	onload(frm) {
+		hide_repeated_time_zones(frm);
+	},
+
 	refresh(frm) {
 		frm.trigger("show_status");
 		frm.trigger("show_intro");
 		frm.trigger("show_secret_hints");
+		frm.trigger("show_redirect_uri");
+		frm.trigger("show_features");
+		frm.trigger("show_call_budget");
 		frm.trigger("add_buttons");
+	},
+
+	monthly_call_budget(frm) {
+		frm.trigger("show_call_budget");
+	},
+
+	// The URI must be copied exactly into the Intuit portal: monospace, broken only between
+	// characters of the URI, with a copy button.
+	show_redirect_uri(frm) {
+		const field = frm.fields_dict.redirect_uri_html;
+		if (!field) return;
+		const uri = frm.doc.redirect_uri;
+		if (!uri) return field.$wrapper.empty();
+		const $box = $(`
+			<div class="form-group">
+				<div class="clearfix"><label class="control-label">${__("Redirect URI")}</label></div>
+				<div class="qbo-uri-box" style="display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border-radius: var(--radius-sm, 6px); background: var(--surface-gray-2, var(--control-bg));">
+					<code class="qbo-uri" style="flex: 1; min-width: 0; padding: 0; background: none; color: var(--ink-gray-8); font-size: var(--text-sm, 13px); line-height: 20px; overflow-wrap: anywhere;"></code>
+				</div>
+				<p class="help-box small text-extra-muted">${__("Add this URI to the Intuit app before you connect.")}</p>
+			</div>
+		`);
+		$box.find(".qbo-uri").text(uri);
+		const $copy = frappe.ui.button({
+			icon: "copy",
+			size: "sm",
+			variant: "ghost",
+			tooltip: __("Copy"),
+			onclick: () => frappe.utils.copy_to_clipboard(uri),
+		});
+		$box.find(".qbo-uri-box").append($copy);
+		field.$wrapper.empty().append($box);
+	},
+
+	// The features that QuickBooks reported for this company, as on/off badges, not raw JSON.
+	show_features(frm) {
+		const field = frm.fields_dict.enabled_features_html;
+		if (!field) return;
+		field.$wrapper.empty();
+		let features;
+		try {
+			features = JSON.parse(frm.doc.enabled_features || "null");
+		} catch (e) {
+			features = null;
+		}
+		if (!features || typeof features !== "object") return;
+		field.$wrapper.append(features_html(features));
+	},
+
+	// An Int input shows no digit grouping, so the description says the number in the format of the user.
+	show_call_budget(frm) {
+		const budget = cint(frm.doc.monthly_call_budget);
+		const text = budget > 0 ? __("{0} calls a month.", [format_number(budget, null, 0)]) : "";
+		frm.set_df_property("monthly_call_budget", "description", text);
 	},
 
 	show_status(frm) {
@@ -21,24 +83,16 @@ frappe.ui.form.on("QuickBooks Connection", {
 		frm.page.set_indicator(__(status), STATUS_COLORS[status]);
 	},
 
+	// One intro for the state of the connection, with the one next step. A step that needs a
+	// button of the QuickBooks group goes only to a user who sees that group.
 	show_intro(frm) {
-		const route = frm.is_new() ? "/desk/quickbooks/quickbooks-setup" : `/desk/quickbooks/quickbooks-setup?connection=${encodeURIComponent(frm.doc.name)}`;
-		const wizard = `<a href="${route}">${__("QuickBooks Setup")}</a>`;
-		if (frm.is_new()) {
-			frm.set_intro(__("The guided setup at {0} walks through connect, company, dates, readiness, and mapping.", [wizard]), "blue");
-		} else if (frm.doc.status === "Reconnect Needed") {
-			frm.set_intro(__("QuickBooks refused the stored token. Use Connect to QuickBooks to give consent again."), "red");
-		} else if (frm.doc.status !== "Connected") {
-			frm.set_intro(__("Add the redirect URI to the Intuit app, then use Connect to QuickBooks, or continue in {0}.", [wizard]), "blue");
-		} else if (frm.doc.paused) {
-			frm.set_intro(__("This connection is paused. No job runs until you resume it."), "orange");
-		} else {
-			frm.set_intro(__("Continue the guided setup at {0}.", [wizard]), "blue");
-		}
+		const [message, color] = intro_for(frm);
+		frm.set_intro(intro_html(message), color);
 	},
 
+	// The hints show only to a user who can change the secrets; the server gives a reader none.
 	show_secret_hints(frm) {
-		if (frm.is_new()) return;
+		if (frm.is_new() || !frm.has_perm("write")) return;
 		frm.call({ method: "get_secret_hints", doc: frm.doc }).then((r) => {
 			const hints = r.message || {};
 			set_hint(frm, "client_secret", hints.client_secret);
@@ -70,6 +124,100 @@ frappe.ui.form.on("QuickBooks Connection", {
 		if (["Connected", "Reconnect Needed"].includes(frm.doc.status)) add(__("Disconnect"), () => disconnect(frm));
 	},
 });
+
+// The intro sets the text and the colour of the message; the desk draws its close button over the
+// right end of the text, so the text keeps clear of it.
+function intro_html(message) {
+	return message ? `<div style="padding-right: var(--padding-md, 16px);">${message}</div>` : message;
+}
+
+// The words of the intro and its color. A link to the guided setup ends in "→", outside the
+// translated text, and goes only to a user who can open that page (the same roles that can write
+// the connection). "Review" when setup is done: the setup page then opens on the summary. The link
+// is bold and underlined in the colour of the message, so it does not read as plain text, and it
+// does not wrap, so the arrow stays with its words.
+function intro_for(frm) {
+	const doc = frm.doc;
+	const writer = frm.has_perm("write");
+	// `step` opens that step of the setup page, for example "connect" for a fix that needs consent.
+	const setup = (label, step) => {
+		if (!writer) return "";
+		const query = frm.is_new() ? "" : `?connection=${encodeURIComponent(doc.name)}${step ? `&step=${step}` : ""}`;
+		return ` <a href="/desk/quickbooks/quickbooks-setup${query}" style="color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap;">${label} →</a>`;
+	};
+	if (frm.is_new()) return [__("Add a QuickBooks company in the guided setup.") + setup(__("Go to guided setup")), "blue"];
+	if (doc.status === "Reconnect Needed") {
+		if (!writer) return [`${__("QuickBooks refused the stored sign-in, so no job runs.")} ${__("A QuickBooks Manager can connect it again.")}`, "red"];
+		return [__("QuickBooks refused the stored sign-in, so no job runs.") + setup(__("Connect again"), "connect"), "red"];
+	}
+	if (doc.status !== "Connected") {
+		// The reason of the last failed sign-in, for example after the return from Intuit.
+		if (doc.last_error) return [frappe.utils.escape_html(doc.last_error) + setup(__("Connect again"), "connect"), "orange"];
+		return [__("This connection is not connected to QuickBooks.") + setup(__("Connect to QuickBooks"), "connect"), "blue"];
+	}
+	if (doc.paused) {
+		const fix = writer ? __("Click QuickBooks > Resume to run the jobs again.") : __("A QuickBooks Manager can resume it.");
+		return [`${__("This connection is paused, so no job runs.")} ${fix}`, "orange"];
+	}
+	if (doc.setup_complete) return [__("QuickBooks Integration is set up.") + setup(__("Review configuration")), "green"];
+	return [__("The guided setup of this connection is not finished.") + setup(__("Continue the guided setup")), "blue"];
+}
+
+// The desk adds the time zone under each Datetime field. When the user and the site share the time
+// zone, that line says nothing new, and on the read-only times of this form it repeats under each
+// one, or reads as part of the field's own sentence. A user in another time zone keeps it.
+function hide_repeated_time_zones(frm) {
+	if (!frappe.datetime.is_system_time_zone()) return;
+	frm.meta.fields.forEach((df) => {
+		if (df.fieldtype !== "Datetime" || !df.read_only) return;
+		// The form draws each field from its copy of the field for this document.
+		const copy = frappe.meta.get_docfield(frm.doctype, df.fieldname, frm.docname);
+		if (copy) copy.hide_timezone = 1;
+	});
+}
+
+const QBC_FEATURE_LABELS = {
+	sales_tax: __("Sales tax"),
+	inventory: __("Inventory"),
+	item_categories: __("Item categories"),
+	payroll: __("Payroll"),
+	multi_currency: __("Multi-currency"),
+	class_tracking: __("Class tracking"),
+	department_tracking: __("Location tracking"),
+};
+
+function feature_label(key) {
+	return QBC_FEATURE_LABELS[key] || frappe.utils.to_title_case(key.replace(/_/g, " "));
+}
+
+// On first, then off: green badges for what the company uses, gray for the rest. The other facts
+// follow as label and value rows.
+function features_html(features) {
+	const flags = Object.entries(features).filter(([, value]) => typeof value === "boolean");
+	const badges = (on) =>
+		flags
+			.filter(([, value]) => value === on)
+			.map(([key]) => frappe.ui.badge.html({ label: feature_label(key), theme: on ? "green" : "gray" }))
+			.join("");
+	const facts = [];
+	if ("fiscal_year_start_month" in features) facts.push([__("Fiscal year starts in"), features.fiscal_year_start_month ? __(features.fiscal_year_start_month) : "—"]);
+	if ("book_close_date" in features) facts.push([__("Books closed until"), features.book_close_date ? frappe.datetime.str_to_user(features.book_close_date) : __("Not set")]);
+	if (Array.isArray(features.custom_fields)) facts.push([__("Custom fields"), String(features.custom_fields.length)]);
+	const row = (label, content) => `
+		<div style="display: flex; gap: 8px; align-items: baseline;">
+			<span class="text-muted" style="flex: 0 0 136px;">${frappe.utils.escape_html(label)}</span>
+			<span style="display: flex; flex-wrap: wrap; gap: 4px; min-width: 0;">${content}</span>
+		</div>`;
+	return `
+		<div class="form-group">
+			<div class="clearfix"><label class="control-label">${__("Enabled QuickBooks Features")}</label></div>
+			<div style="display: flex; flex-direction: column; gap: 8px; font-size: var(--text-sm, 13px);">
+				${row(__("On"), badges(true) || "—")}
+				${row(__("Off"), badges(false) || "—")}
+				${facts.map(([label, value]) => row(label, frappe.utils.escape_html(value))).join("")}
+			</div>
+		</div>`;
+}
 
 function set_hint(frm, fieldname, hint) {
 	const text = hint ? __("Stored value ends with {0}.", [hint.slice(-4)]) : __("No value stored.");
@@ -115,7 +263,7 @@ function set_paused(frm, paused) {
 
 function disconnect(frm) {
 	if (!require_saved(frm)) return;
-	frappe.confirm(__("Disconnect from QuickBooks? The stored tokens are removed and sync stops."), () => {
+	frappe.confirm(__("Disconnect from QuickBooks? The stored sign-in is removed and sync stops."), () => {
 		frm.call({ method: "disconnect", doc: frm.doc, freeze: true }).then((r) => {
 			if (r.message && r.message.revoked === false) {
 				// The tokens are gone here, but the grant may still be active at Intuit.

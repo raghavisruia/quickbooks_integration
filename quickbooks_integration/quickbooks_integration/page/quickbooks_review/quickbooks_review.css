@@ -1,6 +1,50 @@
-.qbs-review-row { padding: var(--padding-md); margin-bottom: var(--margin-sm); }
-.qbs-review-head { display: flex; gap: var(--margin-sm); align-items: center; margin-bottom: var(--margin-xs); }
-.qbs-review-summary { margin-bottom: var(--margin-xs); }
-.qbs-review-actions { display: flex; flex-wrap: wrap; gap: var(--margin-xs); margin-top: var(--margin-sm); }
-.qbs-review-tabs { margin: var(--margin-md) 0; }
-.qbs-review-pager { display: flex; gap: var(--margin-sm); align-items: center; justify-content: flex-end; }
+/* Errors (design of 4 Dec 2026): the layout around the desk components (buttons, avatars,
+   dropdowns, alerts, dialogs, empty states). The grouped list is the page's own component
+   (owner decision of 4 Dec 2026): a heading with the cause and its fix, then a bordered box with
+   one row for each record. Espresso tokens and the 4px grid. */
+
+/* Wide enough for the six columns of the error tables. */
+.qbs-errors { max-width: 1200px; margin: 0 auto; padding: 32px 40px 80px; display: flex; flex-direction: column; gap: 32px; }
+.qbs-errors-state { padding-top: 40px; }
+.qbs-errors-head, .qbs-errors-picker { display: flex; align-items: center; gap: 8px; }
+.qbs-errors-title { display: flex; align-items: baseline; gap: 8px; }
+.qbs-errors-title h2 { margin: 0; font-size: var(--text-2xl, 20px); font-weight: 600; color: var(--ink-gray-9, var(--text-color)); }
+.qbs-errors-total { font-size: var(--text-base); color: var(--ink-gray-4, var(--text-muted)); }
+
+/* One cause: the title with its count and why, and its fix on the right. */
+.qbs-errors-group { display: flex; flex-direction: column; gap: 16px; }
+.qbs-errors-group-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.qbs-errors-group-text { flex: 1; min-width: 260px; }
+.qbs-errors-group-title { display: flex; align-items: center; gap: 8px; font-size: var(--text-lg, 15px); font-weight: 600; color: var(--ink-gray-9, var(--text-color)); }
+.qbs-errors-why { display: inline-flex; cursor: help; --icon-stroke: var(--ink-gray-4, var(--text-muted)); }
+.qbs-errors-why .icon { margin: 0; }
+.qbs-errors-group-head > .es-button { flex: none; }
+
+/* The table of a group: Activity, Record, Transaction ID, Amount, Reason, and Actions. */
+.qbs-errors-box { border: 1px solid var(--outline-gray-1, var(--border-color)); border-radius: var(--radius-lg, 12px); overflow: hidden; }
+.qbs-errors-row {
+	display: grid; grid-template-columns: 192px 64px 160px 88px minmax(0, 1fr) auto; gap: 16px; align-items: center;
+	padding: 16px 16px 16px 20px; font-size: var(--text-sm); color: var(--ink-gray-8, var(--text-color));
+}
+.qbs-errors-row + .qbs-errors-row { border-top: 1px solid var(--outline-gray-1, var(--border-color)); }
+.qbs-errors-row:not(.qbs-errors-head):hover { background: var(--surface-gray-1, var(--subtle-fg)); }
+.qbs-errors-head { padding-top: 12px; padding-bottom: 12px; font-size: var(--text-xs); color: var(--ink-gray-5, var(--text-muted)); background: var(--surface-gray-1, var(--subtle-fg)); }
+.qbs-errors-row > span { min-width: 0; overflow-wrap: anywhere; }
+.qbs-errors-activity { color: var(--ink-gray-6, var(--text-muted)); }
+.qbs-errors-id { font-weight: 500; color: var(--ink-gray-9, var(--text-color)); }
+.qbs-errors-amount { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-gray-6, var(--text-muted)); }
+.qbs-errors-detail { color: var(--ink-gray-7, var(--text-color)); line-height: 1.5; }
+.qbs-errors-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px; min-width: 128px; }
+.qbs-review-acts { display: flex; align-items: center; gap: 4px; }
+
+.qbs-errors-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: var(--text-base); }
+.qbs-review-dialog-text { margin: 0; }
+
+@media (max-width: 767px) {
+	.qbs-errors { padding: 16px; }
+	/* A phone: each row stacks its cells; the head row goes. */
+	.qbs-errors-head { display: none; }
+	.qbs-errors-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+	.qbs-errors-amount { text-align: left; }
+	.qbs-errors-actions { justify-content: flex-start; }
+}

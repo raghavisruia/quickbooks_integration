@@ -7,6 +7,8 @@ from frappe.utils import now_datetime
 from quickbooks_integration.engine import record_map
 from quickbooks_integration.engine.review_actions import TRY_AGAIN, act
 
+BULK_DONE = "qbo_review_bulk_done"
+
 
 def run_many(names: list[str], action: str, reason: str | None = None) -> list[dict]:
 	"""Job: run the action on each item. An error of one item stays on that item. "Try again" holds
@@ -37,8 +39,26 @@ def run_many(names: list[str], action: str, reason: str | None = None) -> list[d
 			frappe.get_doc("QuickBooks Review Item", name).add_comment(
 				"Comment", _("{0} failed: {1}").format(_(action), frappe.utils.strip_html(str(e))[:300])
 			)
-			results.append({"item": name, "error": str(e)})
+			results.append({"item": name, "error": frappe.utils.strip_html(str(e))})
+	# The page that started the job shows the result, so nobody has to refresh to learn it.
+	frappe.publish_realtime(BULK_DONE, outcome(action, results), user=frappe.session.user, after_commit=True)
 	return results
+
+
+def outcome(action: str, results: list[dict]) -> dict:
+	"""The counts of a bulk job: closed, queued for QuickBooks, still open, and failed."""
+	failed = [r for r in results if r.get("error")]
+	done = [r for r in results if not r.get("error")]
+	closed = [r for r in done if r.get("status") != "Open"]
+	queued = [r for r in done if r.get("status") == "Open" and r.get("result") == "Queued"]
+	return {
+		"action": action,
+		"closed": len(closed),
+		"queued": len(queued),
+		"open": len(done) - len(closed) - len(queued),
+		"failed": len(failed),
+		"error": failed[0]["error"][:300] if failed else None,
+	}
 
 
 def try_again(item, token: str | None = None, **_kwargs) -> dict:

@@ -55,7 +55,7 @@ def record_failure(connection_name: str) -> None:
 	failed = item(
 		CHECK_FAILED,
 		"action",
-		_("The readiness check failed"),
+		_("The check of your data failed"),
 		_("The check could not read QuickBooks. See the Error Log, then run the check again."),
 	)
 	frappe.db.set_value("QuickBooks Connection", connection_name, "readiness_report", json.dumps([failed]))
@@ -149,7 +149,7 @@ def stock_tolerance(data: dict) -> dict:
 		"warning" if tracked else "info",
 		_("Stock value tolerance"),
 		_(
-			"{0} items track quantity. QuickBooks reports a rounded stock value, so set the tolerance for the value check."
+			"{0} items track quantity. QuickBooks reports a rounded stock value, so set Stock value tolerance under More options on the Map taxes step."
 		).format(len(tracked)),
 		len(tracked),
 		tracked,
@@ -239,7 +239,7 @@ def collision_item(name: str, kinds: set) -> dict:
 		"name_collision",
 		"action",
 		_("Name collision: {0}").format(name),
-		_("{0} exists as {1}. Rename one side or link them in the match step.").format(
+		_("{0} exists as {1}. Rename one of them in QuickBooks or in ERPNext.").format(
 			name, ", ".join(sorted(kind_label(k) for k in kinds))
 		),
 		1,

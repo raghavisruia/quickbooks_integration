@@ -1,0 +1,406 @@
+// The desk styles of the QuickBooks Sync and QuickBooks Review pages. They are a copy of the styles
+// of the TaxJar Transaction Sync page (taxjar_integration.bundle.scss and taxjar_transactions.css),
+// so the pages of the two apps look the same. hooks.py loads this file on each desk page.
+
+// ── Filter row ────────────────────────────────────────────────────────────
+
+.qbs-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+	padding: 15px 15px 0;
+
+	.frappe-control {
+		width: 180px;
+	}
+
+	// The company or the connection: a longer name than a date.
+	.frappe-control:first-child {
+		width: 240px;
+	}
+}
+
+// ── Data table ────────────────────────────────────────────────────────────
+
+.qbs-datatable {
+	--dt-row-height: 34px;
+
+	width: 100%;
+	padding: 12px 15px 15px;
+
+	.datatable {
+		width: 100%;
+
+		// DataTableManager.fit_height() sets the height. The table has pages, so it does not scroll.
+		.dt-scrollable {
+			overflow-y: hidden;
+			// The fluid layout writes overflow-x: hidden inline. A narrow window must still reach
+			// each column, and only !important wins over an inline style.
+			overflow-x: auto !important;
+			// The fluid layout makes the row 2px narrower than the header for each column. The
+			// inline width would make the header wider than the body.
+			width: 100% !important;
+		}
+
+		// Only the last header cell has a right border in the library, so a body row is 1px short.
+		.dt-row .dt-cell:last-child {
+			border-right: 1px solid var(--dt-border-color);
+		}
+
+		// A row can grow for wrapped text. The filter row cannot.
+		.dt-row {
+			height: unset;
+		}
+
+		.dt-row-filter {
+			height: var(--dt-row-height);
+
+			.dt-cell {
+				max-height: var(--dt-row-height);
+			}
+		}
+
+		// The filter box of a column that the server cannot search.
+		.dt-filter.qbs-filter-off {
+			visibility: hidden;
+		}
+	}
+}
+
+// ── Summary strip ─────────────────────────────────────────────────────────
+
+.qbs-summary-strip {
+	display: flex;
+	align-items: stretch;
+	border-bottom: 1px solid var(--border-color);
+	// One row. The desk .report-summary gives each card 160px and 20px margins, so it wraps.
+	flex-wrap: nowrap;
+	overflow-x: auto;
+
+	.qbs-summary-group {
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		padding: 16px 0 20px;
+		flex: 0 1 auto;
+	}
+
+	.qbs-summary-group + .qbs-summary-group {
+		border-left: 1px solid var(--border-color);
+	}
+
+	// The caption of a group is a heading, not one more card label.
+	.qbs-summary-group-label {
+		text-align: center;
+		font-size: var(--text-xs);
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+		border-bottom: 1px solid var(--border-color);
+		padding-bottom: 8px;
+		margin-bottom: 12px;
+	}
+
+	.report-summary {
+		border-bottom: 0;
+		margin: 0;
+		padding: 0;
+		gap: 0;
+		flex-wrap: nowrap;
+		justify-content: space-around;
+	}
+
+	// Cells of the same width, so the rules and the numbers stay in line.
+	.summary-item {
+		flex: 1 1 0;
+		min-width: 0;
+		max-width: none;
+		margin: 0;
+		padding: 0 14px;
+	}
+
+	.summary-item + .summary-item {
+		border-left: 1px solid var(--border-color);
+	}
+
+	// The desk centres the label but not the value.
+	.summary-value {
+		text-align: center;
+	}
+
+	// The desk has no orange value. "In review" uses the amber step of its badge.
+	.summary-value.orange {
+		color: var(--ink-amber-8);
+	}
+}
+
+// The whole card is the target. On hover the number gets darker.
+.qbs-summary-clickable {
+	cursor: pointer;
+
+	.summary-value {
+		transition: color 100ms ease-in-out;
+	}
+
+	&:hover .summary-value {
+		color: var(--heading-color);
+
+		&.green {
+			color: var(--green-700);
+		}
+
+		&.blue {
+			color: var(--blue-700);
+		}
+
+		&.red {
+			color: var(--red-700);
+		}
+
+		&.orange {
+			color: var(--ink-amber-9);
+		}
+	}
+
+	&:focus-visible {
+		outline: 1px solid var(--primary);
+		outline-offset: -2px;
+	}
+
+	// The card of the open tab stays bold, so the user sees why the table shows a part.
+	&[aria-pressed="true"] .summary-value {
+		font-weight: 800;
+	}
+}
+
+// The dark palette moves the whole scale darker, so the hover step goes lighter there.
+[data-theme="dark"] .qbs-summary-clickable:hover .summary-value {
+	&.green {
+		color: var(--green-300);
+	}
+
+	&.blue {
+		color: var(--blue-300);
+	}
+
+	&.red {
+		color: var(--red-300);
+	}
+}
+
+// ── Disabled page buttons ─────────────────────────────────────────────────
+// No pointer-events: none. The tooltip and the tab focus must stay.
+
+.es-button.qbs-bulk-action[data-disabled],
+.es-button.qbs-export[data-disabled] {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+// ── Tab row ───────────────────────────────────────────────────────────────
+
+.qbs-page-tabs {
+	.es-tabs__list {
+		padding-left: 15px;
+	}
+
+	// The rule between two groups of tabs, under the rule between two groups of the strip. A
+	// pseudo-element in the margin, because the component sizes the underline from offsetWidth.
+	.es-tabs__tab.qbs-tab-group-start {
+		position: relative;
+		margin-left: calc(var(--spacing) * 5);
+
+		&::before {
+			content: "";
+			position: absolute;
+			left: calc(var(--spacing) * -5);
+			top: calc(var(--spacing) * 1);
+			bottom: calc(var(--spacing) * 1);
+			border-left: 1px solid var(--outline-gray-1);
+		}
+	}
+
+	// In the table wrapper, directly above the rows that it acts on.
+	.qbs-tab-actions {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 12px;
+		margin-bottom: 10px;
+	}
+
+	.qbs-selection-actions {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.qbs-selection-count {
+		font-size: var(--text-sm);
+		color: var(--text-muted);
+		white-space: nowrap;
+	}
+}
+
+// ── Paginator ─────────────────────────────────────────────────────────────
+
+.qbs-paginator {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	// The table wrapper gives the side padding.
+	padding: 14px 0 0;
+
+	.qbs-paginator-nav {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-left: auto;
+	}
+
+	.qbs-paginator-status {
+		font-size: var(--text-sm);
+		color: var(--text-muted);
+		white-space: nowrap;
+	}
+
+	.qbs-paginator-pages {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+}
+
+// ── Status pill and its popover ───────────────────────────────────────────
+
+// cursor: help puts a question mark beside the pointer, so the trigger uses pointer.
+.qbs-status-trigger {
+	cursor: pointer;
+}
+
+.qbs-status-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-left: 6px;
+	padding: 0;
+	border: none;
+	background: none;
+	color: var(--text-muted);
+	vertical-align: middle;
+
+	&:hover {
+		color: var(--text-color);
+	}
+}
+
+// On <body>, outside the table, so the table does not cut it. position: fixed uses the viewport.
+.qbs-status-pop {
+	position: fixed;
+	z-index: 1000;
+	width: max-content;
+	max-width: 260px;
+	padding: 4px;
+	border-radius: var(--radius-md);
+	background: var(--fg-color);
+	border: 1px solid var(--border-color);
+	box-shadow: var(--shadow-md);
+	font-size: var(--text-sm);
+	color: var(--text-color);
+
+}
+
+// ── Panel in place of the strip and the tabs ──────────────────────────────
+
+.qbs-page-panel {
+	padding: 15px;
+}
+
+.qbs-page-alerts {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 15px 15px 0;
+
+	&:empty {
+		display: none;
+	}
+}
+
+/* The activity of a record: the two product marks with an arrow, then its fixed words. */
+.qbs-activity { display: inline-flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; vertical-align: middle; --icon-stroke: var(--ink-gray-5, var(--text-muted)); }
+/* In a table cell the marks sit on the middle of the row, with the text of the other cells. */
+.dt-cell__content .qbs-activity { display: flex; justify-content: center; height: 100%; }
+.qbs-activity .icon { margin: 0; flex: none; }
+.qbs-activity-logo { flex: none; width: 16px; height: 16px; border-radius: 4px; }
+.qbs-activity-words { margin-left: 4px; overflow: hidden; text-overflow: ellipsis; }
+
+// The hover cards of a status (the Activity table and the QuickBooks row of a form): the status
+// line, then one menu row for each place to go, as the rows of a desk dropdown.
+.qbs-status-text {
+	padding: 4px 8px;
+	color: var(--ink-gray-6, var(--text-muted));
+	line-height: 1.4;
+}
+
+.qbs-status-links {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.qbs-status-text + .qbs-status-links {
+	padding-top: 4px;
+	border-top: 1px solid var(--border-color);
+}
+
+// One row of a desk dropdown: the icon or the logo, the label, and the external icon.
+.qbs-status-link {
+	display: flex;
+	width: 100%;
+	box-sizing: border-box;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 8px;
+	border-radius: var(--radius-sm, 6px);
+	color: var(--ink-gray-8, var(--text-color));
+	text-decoration: none;
+	white-space: nowrap;
+	--icon-stroke: var(--ink-gray-6, var(--text-muted));
+
+	&:hover,
+	&:focus-visible {
+		background: var(--surface-gray-2, var(--subtle-accent));
+		text-decoration: none;
+	}
+
+	.icon {
+		margin: 0;
+	}
+}
+
+// The icon and the logo sit in the same 16px box, so every label starts at the same edge.
+.qbs-card-mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 16px;
+	height: 16px;
+}
+
+.qbs-status-logo {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	padding: 1px;
+}
+
+.qbs-status-ext {
+	display: inline-flex;
+	margin-left: auto;
+}
+

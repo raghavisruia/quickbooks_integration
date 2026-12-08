@@ -14,8 +14,10 @@ import frappe
 from frappe import _
 from frappe.utils import flt
 
+from quickbooks_integration.api.errors import failure_reason
 from quickbooks_integration.engine import record_map
 from quickbooks_integration.engine.mapper import mark_inbound
+from quickbooks_integration.engine.monitor_types import type_label
 from quickbooks_integration.engine.review import send_to_review
 from quickbooks_integration.migrate.opening_base import amounts, log_fault, money, party_of, review_detail
 
@@ -102,13 +104,13 @@ def post_all(ctx, kind: str, max_records: int | None = None) -> list[str]:
 			# A fault of the app, not of the record, keeps its traceback (phase 10 review).
 			log_fault(e)
 			frappe.db.rollback(save_point="qbo_opening_invoice")
-			reason = f"{type(e).__name__}: {frappe.utils.strip_html(str(e))}"[:300]
+			reason = failure_reason(e)[:300]
 			# The amount in review is in the home currency, with a debit as a positive value.
 			detail = review_detail(
 				ctx, party_entity, party_type, row.get("party_id"), sign * row["open_balance"]
 			)
 			summary = _("Opening {0} {1} could not post: {2}").format(
-				entity, row.get("number") or row["type_id"], reason
+				type_label(entity).lower(), row.get("number") or row["type_id"], reason
 			)
 			send_to_review(ctx.connection.name, entity, row["type_id"], summary, row["open_balance"], detail)
 			record_map.store(ctx.connection.name, entity, record, "In Review", reason=reason)

@@ -64,7 +64,7 @@ def check_step_fields(connection) -> None:
 	for field in STEP_FIELDS:
 		if _comparable(connection, field) != _comparable(before, field):
 			frappe.throw(
-				_("{0} changes only through QuickBooks Setup, so use the matching step there.").format(
+				_("{0} changes only through the company setup, so use the matching step on the Companies page.").format(
 					_(connection.meta.get_label(field))
 				),
 				title=_("Field Set by Setup"),
@@ -85,7 +85,7 @@ def check_region_module(connection) -> None:
 	if not connection.country:
 		frappe.throw(
 			_(
-				"The QuickBooks company is not read yet, so read it in QuickBooks Setup before you select a region."
+				"The QuickBooks company is not read yet, so read it on the Connect step of the company setup before you select a region."
 			),
 			title=_("Profile Missing"),
 		)

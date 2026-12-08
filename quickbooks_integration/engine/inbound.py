@@ -150,8 +150,11 @@ def process(ctx, entity: str, record: dict, sync: bool = False, apply_held: bool
 	except ReviewNeeded as e:
 		frappe.db.rollback(save_point="qbo_txn")
 		known = open_review(ctx.connection.name, entity, record["Id"])
+		currency = (record.get("CurrencyRef") or {}).get("value")
 		detail = {
 			**review_detail(ctx, entity, record),
+			# The Review page shows the QuickBooks total in the currency of the record.
+			**({"currency": currency} if currency else {}),
 			**e.detail,
 			"scope": "history",
 			"date": record.get("TxnDate"),
@@ -196,7 +199,9 @@ def hold_edit(ctx, entity: str, record: dict, row) -> str:
 def fail(ctx, entity: str, record: dict, row, error: Exception) -> None:
 	"""Store the failure with its reason. A failed edit keeps the link to the old document, so a
 	later run cancels it before it posts the new one. A retryable failure gets the retry job."""
-	reason = f"{type(error).__name__}: {frappe.utils.strip_html(str(error))}"[:500]
+	from quickbooks_integration.api.errors import failure_reason
+
+	reason = failure_reason(error)
 	retryable = int(is_retryable(error))
 	if row:
 		row.db_set(

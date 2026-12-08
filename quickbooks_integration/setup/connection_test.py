@@ -5,7 +5,7 @@ from frappe import _
 from frappe.utils.synchronization import filelock
 
 from quickbooks_integration.api.client import QuickBooksAuthError, QuickBooksClient
-from quickbooks_integration.api.errors import KIND_AUTH, QuickBooksAPIError
+from quickbooks_integration.api.errors import KIND_AUTH, QuickBooksAPIError, action_message
 from quickbooks_integration.api.token_store import TokenStore
 from quickbooks_integration.api.transport import TransportError
 from quickbooks_integration.auth.base import get_provider
@@ -50,7 +50,7 @@ def run_connection_test(connection, client_id: str | None = None, client_secret:
 		return _result(False, KIND_NO_NETWORK, _("QuickBooks is not reachable, so check the network."))
 	except QuickBooksAPIError as e:
 		kind = KIND_WRONG_KEYS if e.info.kind == KIND_AUTH else "error"
-		return _result(False, kind, e.info.message)
+		return _result(False, kind, action_message(e))
 	return _result(
 		True,
 		"ok",
@@ -93,7 +93,7 @@ def refused_result(error: QuickBooksAuthError) -> dict:
 	return _result(
 		False,
 		KIND_TOKEN_REFUSED,
-		_("QuickBooks refused the stored token, so use Connect to QuickBooks again."),
+		_("QuickBooks refused the stored sign-in, so connect to QuickBooks again."),
 	)
 
 

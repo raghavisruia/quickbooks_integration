@@ -66,8 +66,11 @@ def fault_error(fault: dict) -> QuickBooksAPIError:
 	status = 401 if code in AUTH_CODES else 429 if code in THROTTLE_CODES else 400
 	error = QuickBooksAPIError(Response(status=status, text=json.dumps({"Fault": fault})), "POST batch")
 	if status == 400:
-		error.info.message = _("QuickBooks refused a read of the migration: {0}").format(
-			((fault.get("Error") or [{}])[0]).get("Message") or code or _("no reason given")
+		reason = ((fault.get("Error") or [{}])[0]).get("Message") or code
+		error.info.message = (
+			_("QuickBooks refused a read for the migration ({0}), so try again later.").format(reason)
+			if reason
+			else _("QuickBooks refused a read for the migration, so try again later.")
 		)
 	return error
 

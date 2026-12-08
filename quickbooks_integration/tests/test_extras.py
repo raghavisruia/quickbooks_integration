@@ -154,10 +154,11 @@ class TestExtras(HistoryTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			enable(self.connection, ["QMS-NOT-OURS"])
 
-	def test_p11_s14_go_live_shows_the_recurring_documents_and_activate_enables_the_selected(self):
-		"""P11-S14: the Go live step lists the recurring documents only when templates exist, and
-		"Activate" enables the selected ones and marks the setup complete."""
-		from quickbooks_integration.setup.go_live import go_live_state, save_go_live
+	def test_p11_s14_finish_shows_the_recurring_documents_and_enables_the_selected(self):
+		"""P11-S14: the end of Move data lists the recurring documents only when templates exist, and
+		"Finish" enables the selected ones and marks the setup complete."""
+		from quickbooks_integration.setup.finish import finish_setup as save_go_live
+		from quickbooks_integration.setup.finish import finish_state as go_live_state
 
 		frappe.db.savepoint("qms_go_live")
 		self.addCleanup(frappe.db.rollback, save_point="qms_go_live")
@@ -173,7 +174,7 @@ class TestExtras(HistoryTestCase):
 		self.assertTrue(party)
 		shown = next(r for r in go_live_state(connection)["auto_repeats"] if r.name == first.name)
 		self.assertEqual(shown.title, party)
-		result = save_go_live(connection, 0, None, {}, [rows[0].name])
+		result = save_go_live(connection, [rows[0].name])
 		self.assertEqual(result["enabled"], 1)
 		self.assertEqual(frappe.db.get_value("Auto Repeat", rows[0].name, "disabled"), 0)
 		self.assertEqual(frappe.db.get_value("Auto Repeat", rows[1].name, "disabled"), 1)

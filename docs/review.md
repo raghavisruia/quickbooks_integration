@@ -1,26 +1,35 @@
 # Review page
 
-The app never posts a record that the other system cannot represent. The record goes to the QuickBooks Review page as a review item. This page tells you how to find the cause of each item and which action fixes it. It also describes the QuickBooks Sync page, which shows the sync status of each record.
+The app never posts a record that the other system cannot represent. The record goes to the QuickBooks Review page as a review item. This page tells you how to find the cause of each item and which action fixes it. It also describes the Activity page, which shows the sync status of each record.
 
-Open **Review** from the **Sync** group of the QuickBooks sidebar. You need the role QuickBooks Manager or System Manager to run an action. An Accounts Manager sees the items but not the actions.
+Open **Errors** in the QuickBooks sidebar. You need the role QuickBooks Manager or System Manager to run an action. An Accounts Manager sees the items but not the actions. A blue alert says so.
 
 ## Use the review page
 
 1. Select the connection in the **Connection** field.
-2. Select a category tab. Each tab shows its count of open items.
-3. Read the **Summary** of the item. It names the cause in one sentence.
-4. Compare **QuickBooks Total** and **ERPNext Total** when the item has them.
-5. Click the action that fits the cause.
+2. Select a category tab. Each tab shows its count of open items. A tab shows only when its category has open items.
+3. Read the **Summary** of the item. It names the cause in one sentence. Hold the pointer on a cut summary to read all of it.
+4. Open the record from the **Document** column. It links the ERPNext document, the QuickBooks record, or both.
+5. Compare **QuickBooks Total** and **ERPNext Total**. A dash means that the item has no such total.
+6. Click the action that fits the cause.
 
-Each action records the user and the time. A closed item leaves the list.
+Each action records the user and the time. A toast tells you the result. For example, "The record is still in review." shows the new summary. A closed item leaves the list. While the page is visible, it reads the items again every 30 seconds.
 
-To act on many items, select the rows and click **Ignore selected** or **Try selected again**. The app checks your permission on each row first. Then the action runs as a background job. Click **Refresh** to see the result.
+To act on many items:
 
-A yellow alert at the top lists each custom field that does not sync. To sync one, add a QuickBooks Field Map row for it.
+1. Tick the rows.
+2. Click **Ignore selected** or **Try selected again** above the table.
+3. Confirm. The question gives the number of rows that take the action. A ticked row that does not take the action is left out.
+
+The app checks your permission on each row first. Then the action runs as a background job. When the job ends, a toast gives the counts, for example "2 items went through. 1 item failed.", and the page reads the items again. Each failure also adds a comment to its review item.
+
+The form of a review item has the button **Open in QuickBooks Review**. It opens the page on that one item. Click **Show all items** to see the rest.
+
+A yellow alert at the top counts the custom fields that do not sync. Click **Show the fields** to list them. To sync one, click **Map fields**. It opens the custom fields of the Company step, where **Map** opens the dialog for that field.
 
 ## The actions
 
-The row shows only the actions that fit the item.
+The row shows only the actions that fit the item. The buttons **Link…** and **Ignore…** open a dialog first. **Keep QuickBooks** and **Keep ERPNext** ask you to confirm, because each one replaces the change of the other system.
 
 | Action | What it does | Use it when |
 | :- | :- | :- |
@@ -33,18 +42,20 @@ The row shows only the actions that fit the item.
 
 Which actions show:
 
-- An inbound item (a QuickBooks record): **Post as Journal Entry**, **Link**, **Ignore**, and **Try again**.
-- An outbound item (an ERPNext document): **Ignore** and **Try again**.
+- An inbound item (a QuickBooks record): **Ignore**, and each of **Try again**, **Post as Journal Entry**, and **Link** that the rules below allow.
+- An outbound item (an ERPNext document): **Try again** and **Ignore**.
 - A Conflict item: **Keep QuickBooks** and **Keep ERPNext**. Decide each conflict on its own. A bulk action does not accept them.
 
 Rules of the actions:
 
-- **Link** accepts the document type of the record, a Journal Entry, or a Payment Entry. The document must be submitted, in the connection company, and not mapped to another QuickBooks record. **Link** is refused for an Edit Held item, for an item of an opening document, and for a budget, a recurring template, or an attachment.
+- **Link** accepts the document type of the record, a Journal Entry, or a Payment Entry. Opening stock accepts a Stock Reconciliation or a Journal Entry. The dialog lists only these types. The document must be submitted, in the connection company, and not mapped to another QuickBooks record. **Link** is refused for an Edit Held item, for an item of an opening document, and for a budget, a recurring template, or an attachment.
 - **Try again** works only for a transaction. An opening item cannot be tried again. Use **Post as Journal Entry** for it.
-- **Post as Journal Entry** does not post opening stock. Enter the stock in a Stock Reconciliation, then link it. It also refuses an account in another currency. Post that item by hand.
+- **Post as Journal Entry** shows only when the item has amounts that balance. It does not post opening stock. Enter the stock in a Stock Reconciliation, then link it. It also refuses an account in another currency. Post that item by hand.
 - A budget, a recurring template, or an attachment links to no posting. Make it by hand, then ignore the item.
 
 ## Unsupported Structure
+
+The page calls this category **Cannot copy as is**. The review item form shows **Unsupported Structure**.
 
 **Cause:** The record has a structure that the other system cannot hold. The summary names the structure. Examples from QuickBooks Online:
 
@@ -78,6 +89,8 @@ Examples from ERPNext, in Two-way Sync:
 
 ## Tax Not Mapped
 
+The page calls this category **Tax code not mapped**. The review item form shows **Tax Not Mapped**.
+
 **Cause:** The record uses a tax code or a tax rate with no mapping. The app holds the record until you map the tax. Summaries:
 
 - "The QuickBooks tax code {0} has no mapping, so map it in the Map taxes step."
@@ -92,9 +105,11 @@ In these summaries, "the Mapping step" is the **Map taxes** step of QuickBooks S
 2. Click **Load again** if the code is new.
 3. Select the templates for the tax code. For a rate, make sure that the template has a row with the account of the rate.
 4. Click **Save & continue**.
-5. On the review page, select the items and click **Try selected again**.
+5. On the review page, tick the items and click **Try selected again**.
 
 ## Total Mismatch
+
+The page calls this category **Totals differ**. The review item form shows **Total Mismatch**.
 
 **Cause:** The total of the document differs between the two systems after the app built it. The app never posts a rounding difference. The item shows the two totals.
 
@@ -104,20 +119,26 @@ A Total Mismatch from the opening balances means that QuickBooks holds more on a
 
 - For a transaction, find the line that rounds. For example, a price with more decimals than ERPNext keeps. Post the document by hand with the QuickBooks total, then click **Link to an existing document**.
 - For an ERPNext document, correct the amount in QuickBooks Online by hand. Then click **Ignore with a reason**.
-- For an opening difference, post the amount with a party or a stock document. Then click **Ignore with a reason**. **Post as Journal Entry** refuses this item.
+- For an opening difference, post the amount with a party or a stock document. Then click **Ignore with a reason**. This item does not show **Post as Journal Entry**.
 
 ## Conflict
 
+The page calls this category **Changed on both sides**. The review item form shows **Conflict**.
+
 **Cause:** One record changed in QuickBooks Online and in ERPNext after the last sync. The conflict rule decides which version stays. The app makes a Conflict item for each conflict. Only the rule **Hold for manual review** leaves the item open.
+
+The summary of an open Conflict item: "{0} {1} changed in QuickBooks and in ERPNext, so keep one of the two versions." A closed item names the rule and its result, for example "QuickBooks wins: The QuickBooks version stays, and the ERPNext change is replaced."
 
 **Fix:**
 
-1. Compare the two versions. Open the ERPNext document and the QuickBooks record.
+1. Compare the two versions. Open the ERPNext document and the QuickBooks record from the **Document** column.
 2. Click **Keep QuickBooks** or **Keep ERPNext**.
 
 While a conflict is open, the record does not sync in either direction.
 
 ## Edit Held
+
+The page calls this category **Changed after posting**. The review item form shows **Edit Held**.
 
 **Cause:** A synced QuickBooks transaction changed, and the app did not apply the edit. Summaries:
 
@@ -134,6 +155,8 @@ While a conflict is open, the record does not sync in either direction.
 
 ## Closed Period
 
+The page calls this category **Closed period**. The review item form shows **Closed Period**.
+
 **Cause:** The date of the record is in a closed period. Summaries:
 
 - "The date {0} is in a closed ERPNext period, so the document cannot post." A period is closed on or before the frozen date of the company. It is also closed on or before the last Period Closing Voucher, and in a closed Accounting Period.
@@ -147,6 +170,8 @@ While a conflict is open, the record does not sync in either direction.
 
 ## Missing Mapping
 
+The page calls this category **Account not mapped**. The review item form shows **Missing Mapping**.
+
 **Cause:** An ERPNext document refers to a record that has no QuickBooks record. This category is for Two-way Sync. Summaries:
 
 - "{0} {1} is not in QuickBooks yet, so the payment waits for it."
@@ -155,13 +180,15 @@ While a conflict is open, the record does not sync in either direction.
 
 **Fix:**
 
-1. Make sure that the referenced document goes to QuickBooks. Find its row on the [QuickBooks Sync page](#the-quickbooks-sync-page), and fix its own review item or failure first.
+1. Make sure that the referenced document goes to QuickBooks. Find its row on the [Activity page](#the-activity-page), and fix its own review item or failure first.
 2. If you ignored the referenced customer, supplier, item, or account, it stays out of QuickBooks. Post the document in QuickBooks by hand, then click **Ignore with a reason**.
 3. When the referenced record is in QuickBooks, click **Try again**.
 
 ## Region Limit
 
-**Cause:** QuickBooks keeps the record type only for US companies. Version 1 has one such case: an InventoryAdjustment in a company outside the US. Summary: "Region Limit: QuickBooks keeps {0} for US companies only, so post it by hand."
+The page calls this category **Not supported in this country**. The review item form shows **Region Limit**.
+
+**Cause:** QuickBooks keeps the record type only for US companies. Version 1 has one such case: an InventoryAdjustment in a company outside the US. Summary: "The app posts a {0} only for a US QuickBooks company, so post this one in ERPNext by hand."
 
 **Fix:**
 
@@ -192,21 +219,21 @@ Set the edit rule in **Sync rules** on the Go live step of QuickBooks Setup, as 
 
 With each rule, these edits go to review: an edit in a closed ERPNext period, an edit of an invoice with payments, and an edit of a document that other documents link to. Under each rule, a void or a delete in QuickBooks cancels the document, except in a closed ERPNext period.
 
-## The QuickBooks Sync page
+## The Activity page
 
-The QuickBooks Sync page shows the sync status of each record of one QuickBooks company. Use it to find a failed record, read its reason, and try it again.
+The Activity page shows the sync status of each record of one QuickBooks company. Use it to find a failed record, read its reason, and try it again.
 
-Open **QuickBooks Sync** from the **Sync** group of the QuickBooks sidebar. Each user who can read a QuickBooks Connection can open the page. To retry or resume, you need the permission to change the connection, for example the role QuickBooks Manager.
+Open **Activity** in the QuickBooks sidebar. Each user who can read a QuickBooks Connection can open the page. To retry or resume, you need the permission to change the connection, for example the role QuickBooks Manager.
 
 While the page is open, it reads the data again every 30 seconds.
 
 ### The head
 
 - "Checked" and a time: the last successful check of QuickBooks. Before the first check, the head says "Not checked yet".
-- **Check again**: reads the page data again.
-- **Export**: downloads an Excel file with each row that matches the filters and the tab, on all pages.
+- **Refresh** (the icon): reads the page data again.
+- **Export**: downloads an Excel file with each row that matches the filters and the tab, on all pages. The file has the page columns, and also Currency, Reason, and QuickBooks ID. Its name is "QuickBooks Sync - {company} - {tab}.xlsx". One export holds at most 10,000 rows. With more rows, **Export** is disabled, and its tooltip says "This tab holds {n} records. One export holds at most 10,000. Narrow the filters first." With no rows, it says "There is nothing here to export."
 
-The page menu also holds **Check again** and **Export**, because a phone hides the head buttons. It also links the lists behind the page: **Record Map**, **Sync Runs**, **Review Items**, **Webhook Events**, **Tax Maps**, and **Connections**. Each list except **Connections** opens filtered to the connection.
+The page menu also holds **Refresh** and **Export**, because a phone hides the head buttons. It also links the lists behind the page: **Record Map**, **Sync Runs**, **Review Items**, **Webhook Events**, **Tax Maps**, and **Connections**. Each list except **Connections** opens filtered to the connection.
 
 ### The alerts
 
@@ -214,7 +241,7 @@ An alert shows only when one of these is true:
 
 | Alert | Cause | What to do |
 | :- | :- | :- |
-| "Sync is paused." | A user paused the connection. | Click **Resume**. The page says "Sync runs again." |
+| "Sync is paused." | A user paused the connection. | Click **Resume**. The page says "Sync runs again." A user who cannot change the connection sees "A QuickBooks Manager can resume it." instead of the button. |
 | "The last check of QuickBooks failed:" and the reason | The last check of QuickBooks did not end. | Read the reason. If QuickBooks refused the access, click **Reconnect**. It opens the Connect step of QuickBooks Setup. Then click **Connect again**. |
 | "You used {n}% of this month's QuickBooks limit. ERPNext now checks QuickBooks less often." | The QuickBooks calls of this month are above 90 % of the budget. | Wait for the next month, or set a higher **Monthly Call Budget** on the QuickBooks Connection form. |
 
@@ -234,7 +261,7 @@ The stat cards show the number of records for each status, in four groups. Click
 | Group | Cards |
 | :- | :- |
 | **All** | **All** |
-| **Needs you** | **Failed**, **In review** |
+| **Needs attention** | **Failed**, **In review** |
 | **In progress** | **Queued** |
 | **Done** | **Synced**, **Excluded** |
 
@@ -251,32 +278,38 @@ The tabs are **All**, **Failed**, **In review**, **Queued**, **Synced**, and **E
 | **Type** | The record type in plain words. |
 | **Direction** | **→ QB** for a record that goes to QuickBooks. **← QB** for a record that comes from QuickBooks. |
 | **Amount** | The total of the document, in its currency. |
-| **Status** | **Synced**, **Queued**, **Failed**, **In review**, **Conflict**, or **Excluded**. |
+| **Status** | **Synced**, **Queued**, **Failed**, **In review**, **Conflict**, **Excluded**, **Cancelled**, **Failed to cancel**, or **Not sent**. |
+
+**Cancelled** and **Failed to cancel** use the same words as the status row on the document form. **Not sent** (orange) is a queued record that waits longer than a sync takes, so its sync job is not running. Select it and click **Retry**.
 
 ### The hover card
 
 Hold the pointer on the status of a row. The hover card shows:
 
 - The reason of the status. A synced row shows "Synced" and the time.
+- **Open the review item**: for a record in review. It opens the review item. Its form has the button **Open in QuickBooks Review**.
 - **Activity log**: opens the QuickBooks API Log of the connection, filtered to the time around the last sync.
 - **Open in QuickBooks**: opens the record in QuickBooks Online.
 
-### Retry selected
+### Retry
 
-**Retry selected** shows on the tabs **All** and **Failed**.
+**Retry** shows above the table, on the tabs **All** and **Failed**. Beside it, "{n} selected" counts the ticked rows.
 
-1. Select the failed rows.
-2. Click **Retry selected**.
+1. Tick the failed rows.
+2. Click **Retry**.
+3. Confirm "Retry {n} records with QuickBooks?". The count is the number of rows that can be tried again, not the number of ticks.
 
-The page says "QuickBooks tries {n} records again." The app tries only the rows with the status **Failed**. With no failed row selected, the page says "Select a failed record first."
+The page says "QuickBooks tries {n} records again." With no row ticked, the tooltip of **Retry** says "Select the failed records to retry." When no ticked row can be tried again, it says "Only a failed record can be tried again."
 
 ### Paging
 
-The foot of the table has **Rows** with **20**, **50**, or **100**. It also has the page numbers and the arrows for the previous and the next page.
+The foot of the table has **Rows** with **20**, **50**, or **100**. It also has "Page {x} of {y}" and the arrows for the previous and the next page.
 
 ### Empty and error states
 
+- "No records yet": the **All** tab has no row and no filter is set. Each record shows here after its first sync.
 - "Nothing failed": the **Failed** tab has no row.
+- "Nothing to review": the **In review** tab has no row. No record waits for your decision.
 - "No records here": no row matches the filters and the tab. Click **Show all records** to clear the filters.
 - "No QuickBooks company yet", or "{company} has no QuickBooks connection": click **Open QuickBooks Setup**.
 - "The page could not load": read the message, then click **Try again**.

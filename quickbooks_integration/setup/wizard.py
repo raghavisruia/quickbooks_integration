@@ -14,7 +14,7 @@ from quickbooks_integration.setup.failures import plain_failure, tax_failure
 from quickbooks_integration.setup.profile import PROFILE_FIELDS, read_company_profile
 from quickbooks_integration.setup.readiness import CHECK_FAILED, run_readiness_check
 from quickbooks_integration.setup.step_errors import quickbooks_errors
-from quickbooks_integration.setup.step_list import STEPS, step_list
+from quickbooks_integration.setup.step_list import STEPS, phase_labels, step_list
 from quickbooks_integration.setup.taxes import load_and_map, tax_codes_loaded, tax_map_rows
 
 MAPPING_FIELDS = (
@@ -33,16 +33,29 @@ def step_status(connection) -> dict:
 	"""Which steps are complete. Computed from data, so a step can run again safely."""
 	status = connection.token_store().read().get("status") or connection.status
 	tax_maps = frappe.get_all("QuickBooks Tax Map", filters={"connection": connection.name}, pluck="status")
-	return {
-		# The checklist step is complete once the connection exists.
-		"start": True,
-		"connect": status == "Connected",
-		"company": bool(connection.company) and bool(connection.cutover_date),
-		"taxes": bool(connection.temporary_opening_account)
+	company = bool(connection.company)
+	taxes = (
+		bool(connection.temporary_opening_account)
 		and bool(tax_codes_loaded(connection))
-		and all(s != "Needs Mapping" for s in tax_maps),
-		"migrate": bool(cint(connection.migration_complete)) and bool(connection.last_reconciliation_result),
-		"go_live": bool(cint(connection.setup_complete)),
+		and all(s != "Needs Mapping" for s in tax_maps)
+	)
+	return {
+		# The welcome and the choice of books are complete once the connection exists.
+		"start": True,
+		"environment": True,
+		"app": bool(connection.client_id) and bool(connection.get_secret("client_secret")),
+		# The sign-in is complete when QuickBooks gave access and ERPNext read the company.
+		"connect": status == "Connected" and bool(connection.home_currency),
+		"company": company,
+		# The sync choice has a default on each field, so it is complete with the company.
+		"sync": company,
+		"history": bool(connection.cutover_date),
+		"taxes": taxes,
+		# The custom fields are optional: the screen is complete when the user can reach it.
+		"fields": taxes,
+		"review": migration_started(connection),
+		# The move is the last screen: it is complete when its Finish button ran.
+		"migrate": bool(cint(connection.setup_complete)),
 	}
 
 
@@ -71,12 +84,13 @@ def setup_state(connection_name: str | None = None, with_companies: bool = True)
 	state = {
 		"connections": connections,
 		"steps": step_list(),
+		"phases": phase_labels(),
 		"connection": None,
 		# A new connection shows the redirect URI on the first step, before any save (P11-S01).
 		"redirect_uri": get_redirect_uri(),
 		"setup_complete": False,
 	}
-	from quickbooks_integration.setup.go_live import company_cards
+	from quickbooks_integration.setup.finish import company_cards, direction_of, sync_options, taxjar_values
 
 	# One card for each QuickBooks company on the summary.
 	# The cards cost queries for each connection, so a poll of one step leaves them out.
@@ -91,10 +105,14 @@ def setup_state(connection_name: str | None = None, with_companies: bool = True)
 	for secret in ("client_secret", "access_token", "refresh_token", "webhook_verifier_token"):
 		doc.pop(secret, None)
 	doc.update(connection.mirror_values())
-	doc["secret_hints"] = connection.get_secret_hints()
+	# Only a user who can change the secrets gets their last four characters. For a reader, no
+	# secret is decrypted.
+	doc["secret_hints"] = connection.get_secret_hints() if connection.has_permission("write") else {}
 	doc["tax_codes_loaded_on"] = tax_codes_loaded(connection)
 	# The company and the dates are fixed once the migration wrote a document (connection_rules).
 	doc["migration_started"] = migration_started(connection)
+	# The sync choice of the Company step, in the words of its cards.
+	doc["direction"] = direction_of(connection)
 	# The country name for the screen; an unknown code shows as it is.
 	doc["country_name"] = (
 		frappe.db.get_value("Country", {"code": (connection.country or "").lower()}, "name")
@@ -115,6 +133,9 @@ def setup_state(connection_name: str | None = None, with_companies: bool = True)
 			"last_failure": plain_failure(last_failure(connection.name)),
 			# Only a later load of the tax codes clears a failure of the tax job.
 			"tax_failure": tax_failure(connection.name),
+			"sync_options": sync_options(connection),
+			# Empty when TaxJar is not installed: Map taxes then shows no TaxJar options.
+			"taxjar": taxjar_values(connection),
 		}
 	)
 	return state
@@ -252,14 +273,42 @@ def save_company(
 	cutover_date=None,
 	history_start_date=None,
 	with_dates: bool = False,
+	sync: dict | None = None,
 ) -> dict:
-	"""The company and the dates in one call (P11-S05). The page always saves the dates, so an
-	empty start date gets the "Start Date Missing" message (round 1 of phase 11)."""
-	result = set_company(connection, path, company, company_name, abbr)
+	"""The company and the sync choice of the Company step. The dates are on the History step;
+	an old caller can still send them here (P11-S05)."""
+	from quickbooks_integration.setup.finish import save_sync
+
+	# After the migration starts, the company stays fixed: only the sync choice can change.
+	result = {} if migration_started(connection) else set_company(connection, path, company, company_name, abbr)
+	connection.reload()
+	if sync is not None:
+		save_sync(
+			connection,
+			sync.get("direction"),
+			sync.get("speed"),
+			sync.get("rules"),
+			sync.get("webhook_verifier_token"),
+		)
+		connection.save()
 	if with_dates or cutover_date:
 		connection.reload()
 		result.update(save_dates(connection, cutover_date, history_start_date))
 	return result
+
+
+def save_history(connection, history_start_date, cutover_date) -> dict:
+	"""The History step: copy QuickBooks transactions from one date, and go live on another. The
+	QuickBooks totals of the day before the first date become the opening balances. The same date
+	twice copies no transactions: the opening balances are of the day before the go-live date."""
+	if history_start_date and cutover_date and getdate(history_start_date) > getdate(cutover_date):
+		frappe.throw(
+			_("The copy date is after the go-live date, so select an earlier copy date."),
+			title=_("Dates in the Wrong Order"),
+		)
+	if history_start_date and cutover_date and getdate(history_start_date) == getdate(cutover_date):
+		history_start_date = None
+	return save_dates(connection, cutover_date, history_start_date)
 
 
 def save_dates(connection, cutover_date, history_start_date) -> dict:
@@ -287,11 +336,14 @@ def accept_readiness(connection, stock_value_tolerance) -> dict:
 	report = json.loads(connection.readiness_report or "[]")
 	if not report:
 		frappe.throw(
-			_("No readiness report exists yet, so run the readiness check first."),
-			title=_("Readiness Not Run"),
+			_("Your data is not checked yet, so click Check again on the Move data step."),
+			title=_("Data Not Checked"),
 		)
 	if any(item.get("key") == CHECK_FAILED for item in report):
-		frappe.throw(_("The readiness check failed, so run it again."), title=_("Readiness Failed"))
+		frappe.throw(
+			_("The check of your data failed, so click Check again on the Move data step."),
+			title=_("Data Check Failed"),
+		)
 	connection.db_set({"readiness_accepted": 1, "stock_value_tolerance": flt(stock_value_tolerance)})
 	return {"readiness_accepted": 1}
 
@@ -314,7 +366,13 @@ def load_tax_codes(connection) -> list[dict]:
 
 
 def save_mapping(connection, values: dict, tax_maps: list[dict]) -> dict:
+	from quickbooks_integration.setup.finish import taxjar_values
+
 	clean = {field: values.get(field) for field in MAPPING_FIELDS if field in values}
+	# The TaxJar options of "More options", only where TaxJar is installed.
+	for field in taxjar_values(connection):
+		if values.get(field) is not None:
+			connection.set(field, cint(values[field]))
 	for field in (
 		"default_warehouse",
 		"temporary_opening_account",

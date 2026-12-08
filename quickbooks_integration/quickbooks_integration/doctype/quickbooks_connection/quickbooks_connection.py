@@ -26,7 +26,9 @@ from quickbooks_integration.setup.connection_rules import (
 
 SECRET_FIELDS = ("client_secret", "access_token", "refresh_token", "webhook_verifier_token")
 SYNC_MODES = ("One-way Sync", "Two-way Sync")
-# The state values that the connection row mirrors for the list view and the form.
+# The state values that the connection row mirrors for the list view and the form. The call counter
+# changes with each call, so its two fields are virtual on the connection: the form shows them from
+# the state row, and a save never stores them, so no counter change lands in the timeline.
 MIRRORED_FIELDS = (
 	"status",
 	"last_error",
@@ -41,6 +43,10 @@ class QuickBooksConnection(Document):
 	def onload(self):
 		# The form shows the committed state, not the copy on the row.
 		self.update(self.mirror_values())
+		from quickbooks_integration.integrations import taxjar
+
+		# The Tax tab holds the TaxJar rules, so it shows only where TaxJar is installed (SPEC 7.2).
+		self.set_onload("taxjar_installed", taxjar.installed())
 
 	def validate(self):
 		# An empty Data value must be NULL, so the unique index ignores it.
@@ -181,9 +187,12 @@ class QuickBooksConnection(Document):
 	def get_secret_hints(self) -> dict:
 		"""Return the last four characters of each stored secret for the form.
 
-		POST is allowed because frm.call sends a doc method as POST. The method writes nothing.
+		Only a user who can change the secrets sees their hints; a reader gets none. POST is allowed
+		because frm.call sends a doc method as POST. The method writes nothing.
 		"""
 		self.check_permission("read")
+		if not self.has_permission("write"):
+			return {}
 		hints = {}
 		for fieldname in ("client_secret", "webhook_verifier_token"):
 			value = self.get_secret(fieldname)

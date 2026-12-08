@@ -4,6 +4,8 @@ The row shows one status in plain words with a color, a sentence for the hover c
 No row shows when the company has no connection, or when the connection is in Migrate mode.
 """
 
+from urllib.parse import urlencode
+
 import frappe
 from frappe import _
 
@@ -19,6 +21,7 @@ ROW_FIELDS = [
 	"last_synced",
 	"retryable",
 	"pending_operation",
+	"modified",
 ]
 NO_SYNC_MODES = ("Not Started", "Migrate")
 THEMES = {
@@ -77,7 +80,28 @@ def document_status(doctype: str, name: str) -> dict | None:
 				"text": _("Submit this document to sync it with QuickBooks."),
 			}
 		return None
-	return {**row_status(row, docstatus, connection.mode), **row_links(connection, row)}
+	status = {**row_status(row, docstatus, connection.mode), **row_links(connection, row)}
+	if is_stuck(row):
+		status.update(not_sent(status))
+	return status
+
+
+def is_stuck(row) -> bool:
+	"""A queued push that waits longer than a sync takes: no job sends it (a worker stopped)."""
+	from frappe.utils import add_to_date, now_datetime
+
+	from quickbooks_integration.engine.monitor_rows import STALE_MINUTES, is_stale
+
+	return is_stale(row, add_to_date(now_datetime(), minutes=-STALE_MINUTES))
+
+
+def not_sent(status: dict) -> dict:
+	""" "Queued" promises a job that is not there, so the form says "Not sent" in orange, with the
+	words of the sync page. A retry sends it again."""
+	from quickbooks_integration.engine.monitor_rows import not_sent as page_words
+
+	can_write = bool(frappe.has_permission("QuickBooks Connection", "write", status["connection"]))
+	return {**page_words(can_write), "can_retry": can_write}
 
 
 def row_status(row, docstatus: int, mode: str | None = None) -> dict:
@@ -108,7 +132,10 @@ def row_status(row, docstatus: int, mode: str | None = None) -> dict:
 		"Conflict": _("Conflict"),
 		"Excluded": _("Excluded"),
 	}
-	texts = {"Queued": _("Waiting to sync with QuickBooks.")}
+	texts = {
+		"Queued": _("Waiting to sync with QuickBooks."),
+		"Excluded": _("The app keeps this document out of QuickBooks."),
+	}
 	return {
 		"label": labels.get(status, status),
 		"theme": THEMES.get(status, "gray"),
@@ -132,7 +159,8 @@ def row_links(connection, row) -> dict:
 		if item and frappe.has_permission("QuickBooks Review Item", "read", item):
 			links["link"] = {
 				"label": _("Open the review item"),
-				"url": f"/desk/quickbooks-review-item/{item}",
+				# The Review page opens on this one item, with its actions (the form has none).
+				"url": f"/desk/quickbooks-review?{urlencode({'connection': row.connection, 'item': item})}",
 			}
 			return links
 	if row.qbo_id:

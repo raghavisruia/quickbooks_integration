@@ -177,8 +177,8 @@ class TestWizard(WizardTestCase):
 		wizard.read_profile(connection)
 		existing = self.usd_company
 		wizard.save_company(connection, "Existing Company", existing, None, None)
-		# Phase 11: the Company step holds the start date too, so it stays open without one.
-		self.assertEqual(wizard.setup_state(connection.name)["current_step"], "company")
+		# The dates are on the History step (design of 4 Dec 2026), so it opens next.
+		self.assertEqual(wizard.setup_state(connection.name)["current_step"], "history")
 		wizard.save_dates(connection, "2025-12-31", None)
 		wizard.save_dates(connection, "2025-12-31", None)
 		# Phase 11: the readiness check moved into the Move data step, after Map taxes.

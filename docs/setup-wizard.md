@@ -1,73 +1,79 @@
 # Setup wizard
 
-QuickBooks Setup is the guided setup of one QuickBooks company. It has six steps and a summary. This page tells you what each step shows, what to do, and what each message means.
+QuickBooks Setup is the guided setup of one QuickBooks company. It has six steps and a company list. This page tells you what each step shows, what to do, and what each message means.
 
-Open **QuickBooks Setup** from the **Setup** group of the QuickBooks sidebar. The route is `/desk/quickbooks/quickbooks-setup`. To save a step, you need the role QuickBooks Manager or System Manager.
+Open **Setup** in the QuickBooks sidebar. The route is `/desk/quickbooks/quickbooks-setup`. To save a step, you need the role QuickBooks Manager or System Manager.
 
 ## How the setup works
 
-- The head of the page has a progress bar and six captions: **Before you start**, **Connect**, **Company**, **Map taxes**, **Move data**, and **Go live**.
+- The page head shows **QuickBooks Setup** on the company list, and **QuickBooks Setup / {company}** on a step. Click **QuickBooks Setup** to open the company list.
+- A progress bar in six parts is at the top of each step. Under each part is its caption: **Before you start**, **Connect**, **Company**, **History**, **Map taxes**, and **Move data**.
 - Click a caption to open its step. A later step stays disabled until the earlier steps are complete. Its tooltip says "Complete the earlier steps first."
-- Each step has a title, one sentence, one or more cards, and a footer. The footer has **Back** on the left and one button on the right.
-- When a step is not ready, the button on the right stays clickable. A click shows an orange message that says what is missing.
+- Each step has a title, one sentence, its fields, and a footer. The footer has **Back** on the left and one button on the right.
+- When a step is not ready, the button on the right looks inactive but stays clickable. A click shows an orange message that says what is missing.
 - Each step saves its own values. You can open a step again and save it again. A second save does not make a second copy of a record.
 - The tax code load, the check of your data, and the migration run as background jobs. The step reads the state again until the job ends. You can leave the page while a job runs.
-- When one or more companies are set up, the head also shows **All companies** and the name of the QuickBooks company. **All companies** opens the summary.
+- The address of the page holds the company and the step. When you reload the page, the same step opens again.
 
 If the page cannot read the setup state, it shows "The setup could not load". Read the message, then click **Try again**.
 
 ## Before you start
 
-**Title:** "Move your books from QuickBooks to ERPNext"
+**Title:** "Before you start"
 
-The step shows four things to do before you connect:
+**What are you connecting?** Select one card:
 
-1. **Create an Intuit developer account**. The link opens the Intuit Developer portal.
-2. **Create an app and copy its Client ID and Client Secret**. The link opens the app list of the portal. Create an app for QuickBooks Online with the scope `com.intuit.quickbooks.accounting`.
-3. **Add this redirect URI to the app**. The step shows the redirect URI of your site. Click **Copy**, then add the URI to the Intuit app.
-4. **Choose the date you start in ERPNext**. This is usually the last day of your last closed year.
+| Card | Use |
+| :- | :- |
+| **A test company** | An Intuit sandbox. Use the development keys of your Intuit app. |
+| **My real books** | Your live QuickBooks company. Use the production keys of your Intuit app. |
+
+Start with a test company. When you are ready, **Set up production** on the Connect step copies your settings to a production setup. After the first save, a company keeps its environment, and the other card is disabled.
+
+**You'll need:**
+
+- Admin access to your QuickBooks company.
+- An Intuit developer app (Client ID and Secret). Create an app for QuickBooks Online with the scope `com.intuit.quickbooks.accounting`. The row shows the redirect URI of your site. Click **Copy**, then add the URI to the Intuit app. **Open Intuit Developer** opens your workspaces on the Intuit Developer portal, where your apps and their keys are.
+- The date you want to start working in ERPNext.
 
 Click **Continue** to open the Connect step. The step saves nothing.
 
-If the site has no host name, the step shows "The site has no host name yet." instead of the redirect URI. Set the host name of the site first.
+If the site has no host name, the row shows "The site has no host name yet." instead of the redirect URI. Set the host name of the site first.
 
 ## Connect
 
 **Title:** "Connect your QuickBooks account"
 
+A card at the top shows the QuickBooks company: its name, the environment, the country, and the currency. Before the first connection it shows "Not connected yet".
+
 **What you enter:**
 
 | Field | Value |
 | :- | :- |
-| **Environment** | **Sandbox** or **Production**. The environment stays the same after the first save. Use the development keys of the Intuit app with Sandbox. |
 | **Client ID** | The Client ID of the Intuit app. |
-| **Client Secret** | The Client Secret of the Intuit app. When a secret is saved, the field says "The saved secret ends with" and the last four characters. Keep the field empty to keep the saved secret. |
-| **Live updates from QuickBooks** | Optional. When it is on, QuickBooks tells ERPNext about each change at once. ERPNext also checks QuickBooks at an interval, so sync works with this switch off. |
-| **Webhook verifier token** | Shows only when **Live updates from QuickBooks** is on. Copy it from the Webhooks page of your Intuit app. |
+| **Client Secret** | The Client Secret of the Intuit app. When a secret is saved, the empty field shows its last four characters after a mask, for example "••••••••4f2a". Keep the field empty to keep the saved secret. |
 
 **What to do:**
 
-1. Select the environment.
-2. Enter the Client ID and the Client Secret.
-3. Click **Connect to QuickBooks**. ERPNext saves the keys and opens the Intuit page.
-4. On the Intuit page, select your QuickBooks company and give consent.
-5. Intuit opens the Connect step again. Wait until the card shows **Connected** with the company name, the country, and the currency.
-6. Click **Save & continue**.
+1. Enter the Client ID and the Client Secret.
+2. Click **Connect to QuickBooks** on the card. ERPNext saves the keys and opens the Intuit page.
+3. On the Intuit page, select your QuickBooks company and give consent.
+4. Intuit opens the Connect step again. Wait until the card shows the company name, the country, and the currency.
+5. Click **Continue**.
 
-While ERPNext reads your QuickBooks company, the card shows "Reading your QuickBooks company…".
+While ERPNext reads your QuickBooks company, the card shows "Reading your QuickBooks company…". After the first connection, the button on the card is **Reconnect**. Use it when QuickBooks refuses the saved access.
 
-After the first connection, the button is **Connect again**. Use it when QuickBooks refuses the saved access.
-
-**What the button does:** **Save & continue** saves the environment, the keys, and the webhook token, and shows "Connection saved". Then the Company step opens.
+**Set up production:** a test company shows "This is a test company". Click **Set up production**, and enter the name of the new ERPNext company. ERPNext makes a new production setup, and copies these settings from the test company: the sync direction and speed, the sync rules, the attachment settings, the TaxJar options, and the defaults of Map taxes. When the tax codes of the production company load, each code takes the mapping of the test code with the same name, if its template belongs to the new company. The keys, the ERPNext company, the dates, and the data start fresh. The test company stays as it is.
 
 **Messages on this step:**
 
-- "Enter the Client ID first." You clicked **Connect to QuickBooks** with no Client ID.
-- "Connect to QuickBooks first." You clicked **Save & continue** before the connection.
+- "Enter the Client ID first." or "Enter the Client Secret first." You clicked **Connect to QuickBooks** with an empty key.
+- "Connect to QuickBooks first." You clicked **Continue** before the connection.
+- "Click Reconnect first." QuickBooks refused the saved access.
 - "Wait until ERPNext reads your QuickBooks company." The read of the company is not complete.
-- "QuickBooks did not connect", with the reason. Check the keys and the environment. Development keys work only with Sandbox. Then click **Connect again**.
-- "Connect again to give ERPNext access to QuickBooks." QuickBooks refused the saved access. Click **Connect again**.
-- "ERPNext could not read your QuickBooks company". Click **Try again**.
+- "Click Try again to read your QuickBooks company." The read of the company failed. Click **Try again** on the card.
+- "QuickBooks did not connect", with the reason. Check the keys and the environment. Development keys work only with a test company. Then click **Reconnect**.
+- "ERPNext could not read your QuickBooks company". The background job did not answer in two minutes. Make sure that the background workers of the site run, then click **Try again**.
 
 ## Company
 
@@ -75,25 +81,100 @@ After the first connection, the button is **Connect again**. Use it when QuickBo
 
 Your QuickBooks books go into one ERPNext company. One ERPNext company has one QuickBooks company.
 
-**What you enter:**
+**ERPNext company:**
 
 | Field | Value |
 | :- | :- |
 | **ERPNext company** | **Create new** (default) or **Use existing**. |
 | **Company name** | Shows with **Create new**. ERPNext makes this company with the QuickBooks country and currency, and with the QuickBooks chart of accounts. The default is the QuickBooks company name. |
-| **Company** | Shows with **Use existing**. The company must use the QuickBooks currency. The Move data step then finds the records with the same name in the two systems. |
-| **Start date in ERPNext** | Required. ERPNext takes your balances on this date. The QuickBooks balances on this date become the opening balances in ERPNext. The default is the last day of the last closed fiscal year. |
-| **Bring older transactions** | Optional. When it is on, ERPNext also copies the invoices, bills, and other transactions from the **From** date. Each one becomes a real ERPNext document. |
-| **From** | Shows only when **Bring older transactions** is on. The first date of the older transactions. |
+| **Company** | Shows with **Use existing**. The list shows only the companies that use the QuickBooks currency and have no QuickBooks company yet. The Move data step then finds the records with the same name in the two systems. |
 
-The opening balances are on the opening date:
+**Where will your team work after the move?** This decides what happens to new entries from your go-live date. Select one card:
 
-- Without older transactions, the opening date is the start date.
-- With older transactions, the opening date is the day before the **From** date.
+| Choice | What happens | Mode after Finish |
+| :- | :- | :- |
+| **QuickBooks → ERPNext** (default) | Keep working in QuickBooks. New entries copy into ERPNext. | One-way Sync |
+| **ERPNext → QuickBooks** | Disabled. This direction comes in a later version. Choose **Both ways** to send ERPNext documents to QuickBooks. | — |
+| **Both ways** | Work in either. Changes copy across in both directions. | Two-way Sync |
+| **Don't sync** | Stop using QuickBooks. It stays as a read-only archive. | Migrate |
 
-**What the button does:** **Save & continue** saves the company and the dates in one save, and shows "Company saved". Then the Map taxes step opens. When **Bring older transactions** is off, the save clears the **From** date.
+The choice waits on the connection. The **Finish** button of Move data turns on the sync, but only when the books match. Read [the modes](modes.md) before you select a direction.
 
-**After the migration starts:** the company and the dates stay the same. The step shows **ERPNext company**, **Start date in ERPNext**, and **Older transactions from**. It says "The company and the dates stay the same after the migration starts." The button is **Continue**.
+**Sync speed:**
+
+| Speed | Meaning |
+| :- | :- |
+| **Every 15 minutes** (default) | ERPNext checks QuickBooks four times an hour. |
+| **Instantly** | QuickBooks tells ERPNext about each change at once. ERPNext also checks QuickBooks every 5 minutes, as a backup. It needs the **Webhook verifier token**: copy it from the Webhooks page of your Intuit app. |
+
+**What syncs** lists the record types that sync, with the direction of each.
+
+**More options:**
+
+| Rule | Value |
+| :- | :- |
+| **When both systems change a record** | Shows with **Both ways**. The conflict rule. See [the conflict rules](review.md#conflict-rules-d17). |
+| **When a synced document changes in QuickBooks** | The edit rule. See [the edit rule](review.md#edit-rule-d18). |
+
+**Custom fields:** copy the values of your own fields between QuickBooks and ERPNext. One list shows three kinds of rows:
+
+- A field map: the QuickBooks field and its record, an arrow for the direction, and the ERPNext field and its document. The **⋯** menu has **Edit** and **Remove**.
+- A QuickBooks custom field that is on and has no map, with **Map**.
+- An ERPNext custom field of a synced document that has no map, with **Map**.
+
+**Map** and **Map a field** open the dialog **Map a field**:
+
+| Field | Value |
+| :- | :- |
+| **QuickBooks record** | The record type, for example Invoice. A row with no map fills it in. |
+| **ERPNext document** | Shows only when the record goes into more than one document type, for example a sales receipt. |
+| **QuickBooks field** | A custom field of the QuickBooks company, or **Another field (by name)**. QuickBooks has custom fields only on sales forms and purchase orders, and they hold text. |
+| **Field path** and **Value type** | Show with **Another field (by name)**. The path is the name of the field in the QuickBooks record, for example DocNumber or BillAddr.City. |
+| **ERPNext field** | Only the fields that a person can fill in and that can hold the value type. |
+| **Copy** | **Into ERPNext**, **Into QuickBooks**, or **Both ways**. |
+
+Each map saves at once, and the next sync uses it. It does not wait for **Continue**. **Remove** asks first. The values that were already copied stay. **Map fields** on the [Errors page](review.md) opens this section.
+
+**What the button does:** **Continue** saves the company and the sync choice. Then the History step opens.
+
+**After the migration starts:** the company stays the same. The step shows the company as text, with "The company stays the same after the migration starts." The sync choice stays open.
+
+**Messages on this step:**
+
+- "Select where your team works after the move."
+- "Enter the webhook verifier token of your Intuit app, or select Every 15 minutes."
+
+## History
+
+**Title:** "What comes over from QuickBooks"
+
+Choose how much history to copy and when you go live.
+
+A timeline shows three parts. It changes when you change a date:
+
+| Part | What comes over |
+| :- | :- |
+| **Before {copy date}** | The QuickBooks totals become the opening balances. |
+| **{copy date} – {day before go-live}** | Each QuickBooks transaction is copied over. Each one becomes a real ERPNext document. |
+| **From {go-live date}** | The sync of the Company step runs. |
+
+**What you enter:**
+
+| Field | Value |
+| :- | :- |
+| **Copy QuickBooks transactions from** | Optional. The first date of the transactions to copy. Leave it empty, or the same as the go-live date, to copy no transactions. Then the timeline has two parts. |
+| **Go-live date** | Required. The default is the day after the last closed fiscal year. |
+
+The opening balances are on the opening date: the day before the copy date. With no copy date, it is the day before the go-live date.
+
+**What the button does:** **Continue** saves the two dates. Then the Map taxes step opens.
+
+**After the migration starts:** the dates are locked. The step says "These dates are locked, because data started moving."
+
+**Messages on this step:**
+
+- "The start date is empty, so select one." The go-live date is empty.
+- "The copy date is after the go-live date, so select an earlier copy date."
 
 ## Map taxes
 
@@ -101,21 +182,15 @@ The opening balances are on the opening date:
 
 Each QuickBooks tax code becomes an ERPNext tax template.
 
-When the step opens the first time, ERPNext loads the tax codes from QuickBooks by itself. The card shows "ERPNext reads your tax codes from QuickBooks…" until the load ends.
+When the step opens the first time, ERPNext loads the tax codes from QuickBooks by itself. The step shows "ERPNext reads your tax codes from QuickBooks…" until the load ends.
+
+The step is one table: **QuickBooks tax code** on the left, an arrow, and **ERPNext template** on the right.
 
 **What you enter:**
 
-1. For each tax code, select a template, or select **— Do not map —**. A code for sales and purchases has two fields, **Sales** and **Purchase**.
-2. Make sure that **Opening balance account** has a value. The opening entries post against this account. Its balance is zero after the migration. The default is the Temporary account of the company.
+1. For each tax code, select a template, or select **— Do not map —**. A code for sales and purchases has two fields, **Sales** and **Purchase**. A code with no template stops the step.
+2. Make sure that the last row, **Opening balances**, has an account. The opening entries post against this account. Its balance is zero after the migration. The default is the Temporary account of the company.
 3. Optional: click **More options** to change the other defaults.
-
-The badge on each tax code shows its state:
-
-| Badge | Meaning |
-| :- | :- |
-| **Mapped** | Each field of the code has a template. |
-| **To map** | A field has no template. The step does not continue. |
-| **Not mapped** | You selected **— Do not map —**. A document with this code goes to the review page. |
 
 **More options:**
 
@@ -126,18 +201,20 @@ The badge on each tax code shows its state:
 | **QuickBooks classes become** | **Cost Center** (default), **Accounting Dimension**, or **Project**. |
 | **QuickBooks locations become** | **Accounting Dimension** (default), **Cost Center**, or **Project**. |
 | **Stock value tolerance** | The largest stock value difference that is allowed when ERPNext checks the books. |
+| **Keep the QuickBooks tax on documents from QuickBooks** | Shows only when TaxJar Integration is installed. |
+| **Send documents from QuickBooks to TaxJar for filing** | Shows only when TaxJar Integration is installed. |
 
-Click **Load again** on the card to read the tax codes from QuickBooks again, for example after you add a tax code in QuickBooks.
+Click **Reload** above the table to read the tax codes from QuickBooks again, for example after you add a tax code in QuickBooks.
 
-**What the button does:** **Save & continue** saves the tax map and the defaults, and shows "Taxes saved". Then the Move data step opens.
+**What the button does:** **Move data** saves the tax map and the defaults. Then the Move data step opens. While a code has no template, the button looks inactive, and a click names the first code to map.
 
 **Messages on this step:**
 
-- "Select a template for {code}, or select Do not map." A tax code shows **To map**.
+- "Select a template for {code}, or select Do not map."
 - "Wait until the tax codes load." The load runs.
 - "The tax codes did not load", with the reason. Click **Try again**.
 - "The tax codes are not loaded". Click **Load tax codes**.
-- "No tax codes". QuickBooks has no tax code for this company, so there is nothing to map. You can continue.
+- "No tax codes". QuickBooks has no tax code for this company, so there is nothing to map. You can continue. Click **Load again** after you add a tax code in QuickBooks.
 
 ## Move data
 
@@ -147,7 +224,7 @@ ERPNext copies your records and balances, then checks that the books match.
 
 ### Before the migration
 
-When the step opens the first time, ERPNext checks your data by itself. The card **Check your data** shows "ERPNext reads your QuickBooks lists. This takes a minute." until the check ends.
+When the step opens the first time, ERPNext checks your data by itself. The card **Check your data** shows "ERPNext reads your QuickBooks lists…" until the check ends.
 
 The card then shows:
 
@@ -159,14 +236,14 @@ To run the check again, click **Check again** at the top of the card.
 
 **Existing company only:** the card **Records that are already in ERPNext** shows. ERPNext looks for customers, suppliers, items, and accounts with the same name in the two systems.
 
-1. Click **Find matching records**. The result shows on the card.
+1. Click **Find matching records**. While the search runs, the card shows "ERPNext looks for matching records…". Then the result shows on the card.
 2. Click **Review pairs**.
 3. In the dialog, select the pairs that are the same record.
 4. Click **Use selected pairs**. ERPNext links these pairs and makes each other record new. The card shows **Reviewed**.
 
 If no record matches, the card says "No QuickBooks record matches an ERPNext record. ERPNext makes each record new."
 
-**What the button does:** **Start migration** starts the migration and shows "The migration started."
+**What the button does:** **Start migration** starts the migration. The step then shows the four rows below.
 
 ### During the migration
 
@@ -183,10 +260,12 @@ If a job stops, a red alert "The migration stopped" shows the reason. The button
 
 ### After the migration
 
-A card shows the result of the check:
+Under the checklist, one row shows the result of the check:
 
-- **Books match**: "ERPNext agrees with QuickBooks on the opening date". With older transactions, the check also runs on the day of the check.
-- **Books do not match**: "Some values in ERPNext differ from QuickBooks". The card lists each check that differs, with its number of differences.
+- **Books match on {opening date} and {today}**: ERPNext agrees with QuickBooks. Without older transactions, the check runs on the opening date only.
+- **Books do not match on …**: the rows under it name each check that differs, with its number of differences.
+
+Click **See check** to open the full check, with each row of each check.
 
 ERPNext does these checks:
 
@@ -197,11 +276,18 @@ ERPNext does these checks:
 - The opening balance account is zero.
 - A second run makes no new documents.
 
-The card also says how many records need review. Click **Open review** to open the [review page](review.md). Click **See the full check** to open the QuickBooks Reconciliation report with each row of each check.
+When records need review, a yellow alert says how many, for example "4 records need review." Click **Review** to open the [review page](review.md). A record that ERPNext cannot post goes to the review page. It does not stop the migration.
 
-A record that ERPNext cannot post goes to the review page. It does not stop the migration.
+**More options** before the start: **Copy attachments** and **Largest attachment (MB)**. The migration copies the attachments of the documents it makes.
 
-**What the button does:** **Continue** opens the Go live step.
+**More options** at the end: shows only when QuickBooks has recurring templates. The migration made each QuickBooks recurring template a draft document with a disabled Auto Repeat. Select the templates that ERPNext runs from now on. Stop the template in QuickBooks first. If the two systems run the same template, both make the same documents.
+
+**What the button does:** the last button finishes the setup.
+
+- **Finish and start syncing**: the Company step chose a sync, and the books match. Finish sets the mode of that choice.
+- **Finish**: the Company step chose **Don't sync**, or the books do not match. The mode is Migrate. When the books do not match, the step shows "Sync stays off for now": fix the differences, run the check again, then open the setup and finish again.
+
+Finish also turns on the selected recurring documents and completes the setup. Then the company list opens. With recurring documents selected, a dialog asks "Stop these {n} templates in QuickBooks first. Turn them on in ERPNext now?" first.
 
 **Messages on this step:**
 
@@ -209,70 +295,31 @@ A record that ERPNext cannot post goes to the review page. It does not stop the 
 - "Your data is not checked yet". Click **Check my data**.
 - "The check of your data did not end". ERPNext could not read QuickBooks. Click **Try again**.
 - "Find the matching records first." or "Review the pairs first." Existing company only.
+- "Wait until the search for matching records ends." Existing company only.
 - "A job of this step stopped", with the reason. Fix the cause, then try again.
 - "Wait until the migration ends."
 - "Wait until the tax codes load. Then resume." A tax code load runs.
 
-## Go live
+## The company list
 
-**Title:** "Choose how you work after the move"
+When a setup is complete, the **Companies** page opens on the company list. It has no progress bar and no footer. **Add company** in the page head starts a new setup at the Before you start step.
 
-Keep QuickBooks in sync, or work in ERPNext only.
+**Connected & syncing** has one card for each company with a complete setup, and the count of these companies:
 
-**What you enter:**
+- The QuickBooks and ERPNext marks, with the sync direction between them.
+- The QuickBooks company name and a dot for the environment: a dashed grey ring for Sandbox, a green dot for Production. Hold the pointer on the dot to read it.
+- The sync: **Not syncing**, **Syncing from QuickBooks**, **Syncing both ways**, or **Paused**. When QuickBooks refused the saved access, "access expired" follows in red, and the card shows **Reconnect**. **Reconnect** opens the Connect step.
+- **Settings**. It opens the Company step of that company, where the sync choice and the custom fields are.
+- The chevron opens the details. A card with expired access opens by itself.
 
-| Field | Value |
-| :- | :- |
-| **Keep QuickBooks in sync** | On: changes move between the two systems. Off: you work in ERPNext only. Before the books match, the switch is read-only and says "Sync can start only when the books match." |
-| **Direction** | Shows when sync is on. **QuickBooks → ERPNext** or **Both ways**. Both ways also sends new ERPNext documents to QuickBooks. |
-| **Sync rules** | Optional. Click to open the rules. |
-| **Recurring documents** | Shows only when QuickBooks has recurring templates. Select the templates that ERPNext runs from now on. |
+The details have two parts:
 
-**Sync rules:**
+- What to review, with the count. One row for each cause, each with the action that fixes it: "The books do not match" (**See check**), "{n} records failed to sync" (**Open**, the Failed tab of Activity), a tax code with no mapping (**Map**, the Map taxes step), and the other causes of the [Errors page](review.md) (**Review**). With nothing to review, the part says "Nothing to review."
+- The counts: **Invoices** and **Bills** that synced, **Accounts mapped** ("91 of 91"), and **Live since**, the date the setup finished.
 
-| Rule | Value |
-| :- | :- |
-| **When both systems change a record** | The conflict rule. See [the conflict rules](review.md#conflict-rules-d17). |
-| **When a synced document changes in QuickBooks** | The edit rule. See [the edit rule](review.md#edit-rule-d18). |
-| **Check QuickBooks every (minutes)** | The interval of the check for changes. |
-| **Copy attachments** | Copy the attachments of synced documents. |
-| **Largest attachment (MB)** | The size limit of one attachment. |
-| **Keep the QuickBooks tax on documents from QuickBooks** | Shows only when TaxJar Integration is installed. |
-| **Send documents from QuickBooks to TaxJar for filing** | Shows only when TaxJar Integration is installed. |
+**Finish setting up** has one row for each unfinished setup: the name and the environment dot, the currency and when the setup started, the step it is at ("Step 3 of 6 · Company") over a progress bar, and **Continue**.
 
-The choice sets the mode of the connection:
-
-| Choice | Mode |
-| :- | :- |
-| **Keep QuickBooks in sync** off | Migrate |
-| **QuickBooks → ERPNext** | One-way Sync |
-| **Both ways** | Two-way Sync |
-
-Read [the modes](modes.md) before you select a direction.
-
-**Recurring documents:** the migration made each QuickBooks recurring template a draft document with a disabled Auto Repeat. Stop the template in QuickBooks first. If the two systems run the same template, both make the same documents.
-
-**What the button does:** **Activate** saves the mode and the sync rules, turns on the selected recurring documents, and completes the setup. Then the summary opens. With recurring documents selected, a dialog asks "Stop these {n} templates in QuickBooks first. Turn them on in ERPNext now?" first.
-
-## The summary
-
-When a setup is complete, QuickBooks Setup opens on the summary. The summary has no progress bar and no footer.
-
-- The head says **QuickBooks is connected**. If no setup is complete yet, it says **Your QuickBooks companies**.
-- **Add another company** starts a new setup at the Before you start step.
-- The card **Companies** lists each QuickBooks company, with the count at the top.
-
-Each row of a complete setup shows:
-
-- The QuickBooks company name.
-- The environment, the sync, and when ERPNext last checked QuickBooks. The sync is **Sync is off**, **QuickBooks → ERPNext**, or **Both ways**.
-- A badge: **Connected**, **Paused**, or **Books do not match**.
-- The number of records to review, for example "3 to review". Click it to open the review page.
-- **Edit**. It opens the Connect step of that company. Each step is open, so you can change each setting.
-
-A row of an unfinished setup shows the environment and the next step, for example "Next step: Company". Click **Continue setup** to open that step.
-
-With no QuickBooks company, the summary shows "No QuickBooks company yet" and **Start setup**.
+With no QuickBooks company, the page shows "Connect your first QuickBooks company" and **Add company**.
 
 ## Messages of the setup
 
@@ -293,7 +340,7 @@ The server shows these message titles. The [messages page](messages.md) has the 
 | **Company Fixed** | Company | The migration started, so the company stays the same. |
 | **Country Missing** | Company | Connect again, so ERPNext reads the QuickBooks company again. |
 | **Unknown Country** | Company | Select **Use existing** and select a company. |
-| **Start Date Missing** | Company | Select a start date. |
+| **Start Date Missing** | History | Select a go-live date. |
 | **Invalid History Start Date** | Company | Move the **From** date to the start date or before. |
 | **Company Missing** | Map taxes | Complete the Company step first. |
 | **Migration Running** | Map taxes | Load the tax codes after the migration ends. |
@@ -305,7 +352,10 @@ The server shows these message titles. The [messages page](messages.md) has the 
 | **No Matches** | Move data | Click **Find matching records** first. |
 | **Review the Matching Records** | Move data | Click **Review pairs** and select the pairs. |
 | **Records Not Moved** | Move data | Some customers, suppliers, or items are not in ERPNext. Read the reason, then click **Resume**. |
-| **Sync Running** | Move data | The connection syncs. Turn off **Keep QuickBooks in sync** on the Go live step, then resume. |
-| **Migration Not Complete** | Move data, Go live | Complete the Move data step first. |
-| **Direction Missing** | Go live | Select a direction. |
-| **Unknown Auto Repeat** | Go live | Open the step again and select the recurring documents again. |
+| **Sync Running** | Move data | The connection syncs. Select **Don't sync** on the Company step, finish, then resume. |
+| **Migration Not Complete** | Move data | Wait until the migration ends, then click **Finish**. |
+| **Sync Choice Missing** | Company | Select where your team works after the move. |
+| **Webhook Token Missing** | Company | Enter the webhook verifier token, or select **Every 15 minutes**. |
+| **Dates in the Wrong Order** | History | Select a copy date before the go-live date. |
+| **Not a Test Company** | Connect | Only a test company can be copied to production. |
+| **Unknown Auto Repeat** | Move data | Open the step again and select the recurring documents again. |

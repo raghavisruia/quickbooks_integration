@@ -13,7 +13,13 @@ from frappe import _
 from frappe.utils import cint, flt, now_datetime
 
 from quickbooks_integration.api import attachments as api
-from quickbooks_integration.api.errors import KIND_AUTH, KIND_NOT_FOUND, KIND_THROTTLE, QuickBooksAPIError
+from quickbooks_integration.api.errors import (
+	KIND_AUTH,
+	KIND_NOT_FOUND,
+	KIND_THROTTLE,
+	QuickBooksAPIError,
+	failure_reason,
+)
 from quickbooks_integration.engine import record_map
 
 ENTITY = "Attachable"
@@ -123,7 +129,12 @@ def import_all(connection, records: list[dict], client=None) -> dict:
 			status = import_attachable(connection, record, client)
 		except Exception as e:
 			frappe.db.rollback(save_point="qbo_attachable")
-			reason = f"{type(e).__name__}: {frappe.utils.strip_html(str(e))}"[:500]
+			reason = failure_reason(e)
+			frappe.log_error(
+				title=_("QuickBooks attachment import failed"),
+				reference_doctype="QuickBooks Connection",
+				reference_name=connection.name,
+			)
 			row = record_map.store(connection.name, ENTITY, record, FAILED, reason=reason)
 			row.db_set("retry_count", cint(row.retry_count) + 1)
 			status = FAILED

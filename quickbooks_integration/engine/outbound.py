@@ -60,9 +60,12 @@ def hook_failed(doc, error: Exception) -> None:
 	if not connection:
 		return
 	row = row_of(connection.name, doc)
-	reason = _("The QuickBooks step failed, so it runs again: {0}").format(
-		str(error)[:300] or type(error).__name__
-	)
+	from quickbooks_integration.api.errors import failure_reason, fault_reason, retry_message
+
+	# The retry job runs the hook work again; the Error Log has the traceback of a fault.
+	reason = failure_reason(error)
+	if reason == fault_reason():
+		reason = retry_message("prepare")
 	row = set_status(connection, doc, row, QUEUED, None)
 	row.db_set({"status": FAILED, "reason": reason, "retryable": 1})
 	mark_form(doc, connection.name, FAILED, reason)
@@ -218,12 +221,10 @@ def entity_name(doc) -> str:
 
 def mark_form(doc, connection: str, status: str, reason: str | None, qbo_id: str | None = None) -> None:
 	"""The status on the form (D23). The connection field shows the form badge (SPEC 8)."""
-	values = {
-		"qbo_connection": connection,
-		"qbo_sync_status": status,
-		"qbo_sync_reason": reason,
-		"qbo_last_synced": now_datetime(),
-	}
+	values = {"qbo_connection": connection, "qbo_sync_status": status, "qbo_sync_reason": reason}
+	if status == SYNCED:
+		# "Last synced" is the time of a sync that worked, not of a failure or a review.
+		values["qbo_last_synced"] = now_datetime()
 	if qbo_id:
 		values["qbo_id"] = qbo_id
 	values = {k: v for k, v in values.items() if doc.meta.has_field(k)}

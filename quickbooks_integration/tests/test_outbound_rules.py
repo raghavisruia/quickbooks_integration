@@ -199,7 +199,7 @@ class TestOutboundRules(OutboundTestCase):
 			# Round 1 of phase 7: the failure shows on the row and the form, and the retry job runs it.
 			row = row_of(self.connection.name, other)
 			self.assertEqual((row.status, row.retryable), ("Failed", 1))
-			self.assertIn("boom", row.reason)
+			self.assertIn("could not prepare the document", row.reason)
 			self.assertEqual(frappe.db.get_value("Sales Invoice", other.name, "qbo_sync_status"), "Failed")
 
 	def test_p7_s25_a_stale_token_causes_one_read_and_one_new_attempt(self):

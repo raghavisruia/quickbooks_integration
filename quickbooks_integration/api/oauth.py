@@ -8,7 +8,7 @@ from frappe import _
 from frappe.utils import now_datetime
 
 from quickbooks_integration.api.constants import OAUTH_STATE_TTL_SECONDS
-from quickbooks_integration.api.errors import QuickBooksAPIError
+from quickbooks_integration.api.errors import QuickBooksAPIError, action_message
 from quickbooks_integration.api.token_store import DUMMY
 from quickbooks_integration.api.transport import TransportError
 from quickbooks_integration.auth.base import get_provider
@@ -45,12 +45,14 @@ def pop_state(state: str | None) -> dict:
 	# state (phase 10 review).
 	removed = frappe.cache.delete(frappe.cache.make_key(key)) if entry else 0
 	if not entry or not removed or entry.get("user") != frappe.session.user:
-		frappe.throw(
-			_("The state value of this callback is unknown, so start the connection again from the form."),
-			frappe.PermissionError,
-			title=_("Invalid OAuth State"),
-		)
+		frappe.throw(state_refusal(), frappe.PermissionError, title=_("Sign-in Link Expired"))
 	return entry
+
+
+def state_refusal() -> str:
+	"""One sentence for an old, used, or foreign sign-in link. The form and the setup page both
+	have Connect to QuickBooks, so the fix fits either start."""
+	return _("This sign-in link is old or was used already, so click Connect to QuickBooks again.")
 
 
 @frappe.whitelist(methods=["GET"])
@@ -58,7 +60,21 @@ def callback(
 	code: str | None = None, state: str | None = None, realmId: str | None = None, error: str | None = None
 ):
 	"""Intuit redirects here. Exchange the code, store the tokens, and open the connection form."""
-	entry = pop_state(state)
+	try:
+		entry = pop_state(state)
+	except frappe.PermissionError:
+		# A plain page in place of the raw error page of a refused request (the browser came here
+		# from Intuit). Nothing is stored.
+		frappe.clear_messages()
+		frappe.respond_as_web_page(
+			_("Sign-in Link Expired"),
+			frappe.utils.escape_html(state_refusal()),
+			http_status_code=403,
+			indicator_color="orange",
+			primary_action=SETUP_ROUTE,
+			primary_label=_("Open Companies"),
+		)
+		return
 	connection = frappe.get_doc("QuickBooks Connection", entry["connection"])
 	connection.check_permission("write")
 	connected = False
@@ -110,8 +126,7 @@ def _finish_connect(connection, code: str, realm_id: str | None) -> bool:
 	try:
 		tokens = get_provider(connection).exchange_code(connection, code)
 	except (QuickBooksAPIError, TransportError) as e:
-		message = e.info.message if isinstance(e, QuickBooksAPIError) else str(e)
-		connection.set_last_error(message)
+		connection.set_last_error(action_message(e))
 		return False
 	connection.store_tokens(
 		tokens.access_token, tokens.refresh_token, tokens.expires_in, tokens.refresh_expires_in
@@ -134,17 +149,17 @@ def realm_refusal(connection, realm_id: str | None) -> str | None:
 		return None
 	if connection.realm_id and realm_id != connection.realm_id and has_realm_setup(connection):
 		# The profile, readiness, company, and tax maps describe the old realm.
-		return _("This connection is set up for realm {0}, so create a new connection for realm {1}.").format(
-			connection.realm_id, realm_id
-		)
+		return _(
+			"This connection is set up for the QuickBooks company {0}, so make a new connection for the company {1}."
+		).format(connection.realm_id, realm_id)
 	other = frappe.db.get_value(
 		"QuickBooks Connection",
 		{"environment": connection.environment, "realm_id": realm_id, "name": ("!=", connection.name)},
 	)
 	if other:
-		return _("Realm {0} is already linked to connection {1}, so disconnect it there first.").format(
-			realm_id, other
-		)
+		return _(
+			"The QuickBooks company {0} is linked to the connection {1} already, so disconnect it there first."
+		).format(realm_id, other)
 	return None
 
 

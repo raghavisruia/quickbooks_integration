@@ -182,7 +182,9 @@ def bundle(ctx, record: dict) -> Outcome:
 		if not code:
 			return Outcome(
 				EXCLUDED,
-				reason=_("Bundle line item {0} is not migrated.").format(ref_value(line.get("ItemRef"))),
+				reason=_("The bundle line item {0} is not in ERPNext yet.").format(
+					ref_value(line.get("ItemRef"))
+				),
 			)
 		rows.append({"item_code": code, "qty": flt(line.get("Qty")) or 1})
 	if not rows:

@@ -19,6 +19,7 @@
   "client_secret",
   "conn_col_2",
   "redirect_uri",
+  "redirect_uri_html",
   "webhook_verifier_token",
   "tokens_section",
   "realm_id",
@@ -37,10 +38,13 @@
   "home_currency",
   "multi_currency_enabled",
   "enabled_features",
+  "enabled_features_html",
   "mode_tab",
   "mode",
   "paused",
   "two_way_enabled_on",
+  "sync_after_move",
+  "sync_speed",
   "mode_col_1",
   "cutover_date",
   "history_start_date",
@@ -50,10 +54,12 @@
   "company_path",
   "readiness_accepted",
   "readiness_report",
-  "setup_complete",
-  "mode_col_2",
   "migration_complete",
   "reconciled",
+  "setup_complete",
+  "live_since",
+  "new_company_name",
+  "copied_from",
   "rules_tab",
   "conflict_rule",
   "edit_rule",
@@ -93,7 +99,7 @@
    "label": "Connection"
   },
   {
-   "description": "The ERPNext company of this connection. The Company step of QuickBooks Setup sets it.",
+   "description": "The ERPNext company of this connection. The Company step of the company setup sets it.",
    "fieldname": "company",
    "fieldtype": "Link",
    "ignore_user_permissions": 1,
@@ -168,8 +174,14 @@
    "description": "Add this URI to the Intuit app before you connect.",
    "fieldname": "redirect_uri",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "Redirect URI",
    "read_only": 1
+  },
+  {
+   "fieldname": "redirect_uri_html",
+   "fieldtype": "HTML",
+   "label": "Redirect URI"
   },
   {
    "fieldname": "webhook_verifier_token",
@@ -282,9 +294,15 @@
   {
    "fieldname": "enabled_features",
    "fieldtype": "Small Text",
+   "hidden": 1,
    "label": "Enabled QuickBooks Features",
    "no_copy": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "enabled_features_html",
+   "fieldtype": "HTML",
+   "label": "Enabled QuickBooks Features"
   },
   {
    "fieldname": "mode_tab",
@@ -306,12 +324,28 @@
    "label": "Paused"
   },
   {
+   "description": "Only documents made after this time go to QuickBooks.",
    "fieldname": "two_way_enabled_on",
    "fieldtype": "Datetime",
    "label": "Two-way Sync Enabled On",
-   "read_only": 1,
    "no_copy": 1,
-   "description": "Only documents made after this time go to QuickBooks."
+   "read_only": 1
+  },
+  {
+   "fieldname": "sync_after_move",
+   "fieldtype": "Select",
+   "label": "Sync After the Move",
+   "options": "One-way Sync\nTwo-way Sync\nMigrate",
+   "default": "One-way Sync",
+   "description": "The setup sets this mode when the migration ends and the books match. Migrate: no sync."
+  },
+  {
+   "fieldname": "sync_speed",
+   "fieldtype": "Select",
+   "label": "Sync Speed",
+   "options": "Every 15 minutes\nInstantly",
+   "default": "Every 15 minutes",
+   "description": "Instantly: QuickBooks webhooks, with the poll as a backup. It needs the webhook verifier token."
   },
   {
    "fieldname": "mode_col_1",
@@ -342,6 +376,7 @@
   {
    "fieldname": "setup_step",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "Setup Step",
    "read_only": 1
   },
@@ -369,16 +404,6 @@
    "read_only": 1
   },
   {
-   "fieldname": "setup_complete",
-   "fieldtype": "Check",
-   "label": "Setup Complete",
-   "read_only": 1
-  },
-  {
-   "fieldname": "mode_col_2",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "migration_complete",
    "fieldtype": "Check",
    "label": "Migration Complete",
@@ -391,6 +416,35 @@
    "label": "Reconciled",
    "no_copy": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "setup_complete",
+   "fieldtype": "Check",
+   "label": "Setup Complete",
+   "read_only": 1
+  },
+  {
+   "description": "When the setup finished. The company list shows it as \"Live since\".",
+   "fieldname": "live_since",
+   "fieldtype": "Datetime",
+   "label": "Live Since",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "new_company_name",
+   "fieldtype": "Data",
+   "label": "Planned Company Name",
+   "read_only": 1,
+   "description": "The name of the ERPNext company that the Company step suggests (Set up production)."
+  },
+  {
+   "fieldname": "copied_from",
+   "fieldtype": "Link",
+   "label": "Copied From",
+   "options": "QuickBooks Connection",
+   "read_only": 1,
+   "description": "The test connection whose settings and tax mapping this connection copied."
   },
   {
    "fieldname": "rules_tab",
@@ -514,6 +568,7 @@
    "read_only": 1
   },
   {
+   "depends_on": "eval:doc.__onload && doc.__onload.taxjar_installed && [\"US\", \"USA\"].includes(doc.country)",
    "fieldname": "tax_tab",
    "fieldtype": "Tab Break",
    "label": "Tax"
@@ -556,12 +611,14 @@
    "fieldname": "calls_month",
    "fieldtype": "Data",
    "hidden": 1,
+   "is_virtual": 1,
    "label": "Calls Month",
    "read_only": 1
   },
   {
    "fieldname": "calls_used_this_month",
    "fieldtype": "Int",
+   "is_virtual": 1,
    "label": "Calls Used This Month",
    "read_only": 1
   },
@@ -569,7 +626,7 @@
    "fieldname": "last_reconciliation_result",
    "fieldtype": "Select",
    "label": "Last Reconciliation Result",
-   "options": "\nPASS\nFAIL",
+   "options": "\nPass\nFail",
    "read_only": 1
   },
   {
@@ -580,7 +637,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-22 19:00:00.000000",
+ "modified": "2026-12-04 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "QuickBooks Integration",
  "name": "QuickBooks Connection",

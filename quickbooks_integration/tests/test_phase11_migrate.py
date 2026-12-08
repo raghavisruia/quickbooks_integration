@@ -305,7 +305,7 @@ class TestPhase11Migrate(Phase11TestCase):
 			self.assertEqual(page.get_migrate_state(connection.name)["failure"], shown, repr(error))
 		# A job does not run a call again: the text asks the user to try again (round 4).
 		network = TransportError("timeout", "HTTPSConnectionPool(host=x): Read timed out.")
-		self.assertEqual(jobs.error_text(network), "QuickBooks did not complete the request. Try again.")
+		self.assertEqual(jobs.error_text(network), "QuickBooks did not answer in time, so try again.")
 		self.assertEqual(
 			migration.plain_error("QuickBooksReportBasisError: Set the report basis to Accrual."),
 			"Set the report basis to Accrual.",

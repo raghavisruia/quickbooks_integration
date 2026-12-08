@@ -60,11 +60,13 @@ def act(
 		result = {POST_JOURNAL: post_journal, LINK: link, IGNORE: ignore, TRY_AGAIN: try_again}[action](
 			item, reason=reason, doctype=doctype, docname=docname, token=token
 		)
-	return {
-		"item": item.name,
-		"status": frappe.db.get_value("QuickBooks Review Item", item.name, "status"),
-		**result,
-	}
+	after = frappe.db.get_value("QuickBooks Review Item", item.name, ["status", "summary"], as_dict=True)
+	# The page says what happened: the new summary of an item that stays open, or the reason of a
+	# record that failed again.
+	outcome = {"item": item.name, "status": after.status, "summary": after.summary, **result}
+	if result.get("result") == "Failed":
+		outcome["reason"] = failure_reason(item)
+	return outcome
 
 
 def act_many(names: list[str], action: str, reason: str | None = None) -> dict:
@@ -73,11 +75,20 @@ def act_many(names: list[str], action: str, reason: str | None = None) -> dict:
 	from quickbooks_integration.engine.outbound_actions import check_action
 
 	items = [frappe.get_doc("QuickBooks Review Item", name) for name in names]
+	if action not in ACTIONS:
+		frappe.throw(_("{0} is not a review action.").format(action), title=_("Unknown Action"))
 	for item in items:
 		check(item)
 		check_action(item, action, bulk=True)
-	if action not in ACTIONS:
-		frappe.throw(_("{0} is not a review action.").format(action), title=_("Unknown Action"))
+		# The page sends only the rows that take the action; a row that changed since is refused
+		# before any row changes.
+		if action not in actions_of(item):
+			frappe.throw(
+				_("{0} does not fit the item {1}, so clear its tick and try again.").format(
+					_(action), item.name
+				),
+				title=_("Action Does Not Fit"),
+			)
 	if action == IGNORE and not (reason or "").strip():
 		frappe.throw(_("Enter a reason to ignore the item."), title=_("Reason Missing"))
 	frappe.enqueue(
@@ -91,6 +102,65 @@ def act_many(names: list[str], action: str, reason: str | None = None) -> dict:
 		reason=reason,
 	)
 	return {"queued": len(items)}
+
+
+def actions_of(item, detail: dict | None = None) -> list[str]:
+	"""The actions that fit the item, in the order the row shows them. act() refuses each other action
+	with a message, so the page offers no press that can only fail."""
+	from quickbooks_integration.engine.outbound_actions import CONFLICT, is_outbound
+	from quickbooks_integration.engine.registry import registry
+
+	if item.category == CONFLICT:
+		return [KEEP_QBO, KEEP_ERPNEXT]
+	if is_outbound(item):
+		return [TRY_AGAIN, IGNORE]
+	if detail is None:
+		detail = frappe.parse_json(item.detail or "{}")
+	entry = registry.get(item.qbo_entity)
+	actions = []
+	if (
+		entry
+		and entry.kind == "transaction"
+		and detail.get("scope") == "history"
+		and not detail.get("opening")
+	):
+		actions.append(TRY_AGAIN)
+	if journal_fits(detail):
+		actions.append(POST_JOURNAL)
+	if item.category != "Edit Held" and not detail.get("opening") and item.qbo_entity not in NOT_LINKED:
+		actions.append(LINK)
+	return [*actions, IGNORE]
+
+
+def journal_fits(detail: dict) -> bool:
+	"""The rules of post_journal that the detail alone decides."""
+	if detail.get("qbo_item") or detail.get("ledger_difference"):
+		return False
+	accounts = detail.get("accounts") or {}
+	if accounts:
+		return abs(sum(flt(v) for v in accounts.values())) <= 0.005
+	return bool(detail.get("account") and flt(detail.get("amount")))
+
+
+def link_doctypes(item, detail: dict) -> list[str]:
+	"""The document types that "Link to an existing document" accepts for the item. Opening stock
+	posts with a Stock Reconciliation (a Journal Entry where stock is not perpetual), and a master's
+	own form has no submitted state."""
+	from quickbooks_integration.engine.registry import registry
+
+	if detail.get("qbo_item"):
+		return ["Stock Reconciliation", "Journal Entry"]
+	entry = registry.get(item.qbo_entity)
+	own = entry.doctype if entry and entry.kind == "transaction" else None
+	return list(dict.fromkeys(d for d in (own, "Journal Entry", "Payment Entry") if d))
+
+
+def failure_reason(item) -> str | None:
+	name = item.record_map or frappe.db.get_value(
+		"QuickBooks Record Map",
+		{"connection": item.connection, "qbo_entity": item.qbo_entity, "qbo_id": item.qbo_id},
+	)
+	return name and frappe.db.get_value("QuickBooks Record Map", name, "reason")
 
 
 def keep_side(item, action: str) -> dict:

@@ -55,7 +55,10 @@ class TestPhase12Sync(HistoryTestCase):
 		js = source(BADGE_JS)
 		# The sidebar of this form, not of a hidden form (round 1 of phase 12).
 		self.assertIn('$(frm.page.sidebar).find(".sidebar-meta-details").first().after($section)', js)
-		self.assertIn('width="20" height="20"', js)
+		# W-25: the logo has the 16px size of the native row icons, and the row uses their markup.
+		self.assertIn('width="16" height="16"', js)
+		self.assertIn('<span class="form-sidebar-label">', js)
+		self.assertNotIn("font-weight: 600", js)
 		self.assertIn('__("QuickBooks")', js)
 
 	def test_p12_s02_a_draft_in_two_way_sync_shows_submit_to_sync_and_migrate_mode_shows_nothing(self):
@@ -74,8 +77,8 @@ class TestPhase12Sync(HistoryTestCase):
 		self.assertIsNone(document_sync.get_document_sync("Sales Invoice", source_name))
 
 	def test_p12_s03_a_failed_document_shows_its_reason_and_retry_is_in_the_toolbar(self):
-		"""P12-S03: a failed document gives its reason for the hover card; Retry and View Log are in
-		the QuickBooks toolbar group."""
+		"""P12-S03: a failed document gives its reason for the hover card. Retry is one toolbar button,
+		not a menu of one, and the log link is in the hover card."""
 		row = self.invoice_row()
 		frappe.get_doc("QuickBooks Record Map", row.name).db_set(
 			{"status": "Failed", "reason": "QuickBooks refused it."}
@@ -86,8 +89,9 @@ class TestPhase12Sync(HistoryTestCase):
 		)
 		self.assertTrue(status["can_retry"])
 		js = source(BADGE_JS)
-		self.assertIn('frm.add_custom_button(__("Retry")', js)
-		self.assertIn('frm.add_custom_button(__("View Log")', js)
+		self.assertIn('frm.add_custom_button(__("Retry QuickBooks Sync")', js)
+		self.assertNotIn('__("View Log")', js)
+		self.assertIn('__("Activity log")', js)
 		self.assertNotIn('add_custom_button(__("Open in QuickBooks")', js)
 
 	def test_p12_s04_cancelled_and_failed_to_cancel(self):
@@ -147,7 +151,7 @@ class TestPhase12Sync(HistoryTestCase):
 		self.assertIn("frappe.realtime.on(QBS_SYNC_EVENT", source(BADGE_JS))
 
 	def test_p12_s06_the_summary_gives_the_four_groups_and_a_card_selects_its_tab(self):
-		"""P12-S06: monitor.summary gives All, Needs you, In progress, and Done; a card click selects
+		"""P12-S06: monitor.summary gives All, Needs attention, In progress, and Done; a card click selects
 		its tab."""
 		summary = monitor.summary(self.connection.name)
 		counts, groups = summary["counts"], summary["groups"]
@@ -156,7 +160,7 @@ class TestPhase12Sync(HistoryTestCase):
 		self.assertEqual(groups["in_progress"], counts["Queued"])
 		self.assertEqual(groups["done"], counts["Synced"] + counts["Excluded"])
 		self.assertTrue(groups["needs_you"], "the recorded data has rows in review")
-		self.assertIn("onclick: () => this.select_tab(key)", source(PAGE_JS))
+		self.assertIn("on_select: (card) => this.on_summary_select(card)", source(PAGE_JS))
 		in_review = page.get_monitor(self.connection.name, tab="in_review")
 		self.assertEqual({r.status for r in in_review["rows"]} - {"In Review", "Conflict"}, set())
 		self.assertEqual(in_review["total"], summary["tabs"]["in_review"])
@@ -228,8 +232,8 @@ class TestPhase12Sync(HistoryTestCase):
 		self.assertTrue(row["qbo_url"].startswith(f"{base}/"), row["qbo_url"])
 		self.assertTrue(row["log_from"] < row["log_to"])
 		js = source(PAGE_JS)
-		self.assertIn('text(`${__("Activity log")} →`)', js)
-		self.assertIn('text(`${__("Open in QuickBooks")} →`)', js)
+		self.assertIn('__("Activity log"))', js)
+		self.assertIn('__("Open in QuickBooks"), true)', js)
 		self.assertIn("row.reason ||", js)
 
 	def test_p12_s05_no_event_in_migrate_mode(self):
@@ -272,7 +276,10 @@ class TestPhase12Sync(HistoryTestCase):
 			}
 		).insert(ignore_permissions=True)
 		link = document_sync.get_document_sync("Sales Invoice", row.document_name)["link"]
-		self.assertEqual(link["url"], f"/desk/quickbooks-review-item/{item.name}")
+		from urllib.parse import urlencode
+
+		query = urlencode({"connection": self.connection.name, "item": item.name})
+		self.assertEqual(link["url"], f"/desk/quickbooks-review?{query}")
 		ensure_user("qms-p12-accounts@example.com", ["Accounts User"])
 		with set_user("qms-p12-accounts@example.com"):
 			self.assertFalse(frappe.has_permission("QuickBooks Review Item", "read", item.name))
