@@ -83,10 +83,10 @@ class QuickBooksSetupFirstSteps {
 		const env = qbs_radio_cards(this.$body, {
 			label: __("Which books are we connecting?"),
 			css_class: "qbs-radio-cards-2",
-			value: doc.environment || this.env || "Sandbox",
+			value: doc.environment || this.env || "Production",
 			options: [
-				{ value: "Sandbox", icon: "flask-conical", title: __("Sandbox"), description: __("Try the move on an Intuit test company."), details: [__("Development keys"), __("Safe to redo")], disabled_reason: fixed && doc.environment !== "Sandbox" ? fixed : null },
 				{ value: "Production", icon: "building-2", title: __("Production"), description: __("Move your live QuickBooks company."), details: [__("Production keys"), __("Your real records")], disabled_reason: fixed && doc.environment !== "Production" ? fixed : null },
+				{ value: "Sandbox", icon: "flask-conical", title: __("Sandbox"), description: __("Try the move on an Intuit test company."), details: [__("Development keys"), __("Safe to redo")], disabled_reason: fixed && doc.environment !== "Sandbox" ? fixed : null },
 			],
 			on_change: (value) => (this.env = value),
 		});
@@ -98,7 +98,7 @@ class QuickBooksSetupFirstSteps {
 
 	render_app() {
 		const doc = this.doc();
-		const environment = doc.environment || this.env || "Sandbox";
+		const environment = doc.environment || this.env || "Production";
 		const uri = this.state.redirect_uri || "";
 		const $uri = qbs_box(this.$body, { css_class: "qbs-app-box" });
 		const $head = $('<div class="qbs-app-head"></div>').appendTo($uri);
