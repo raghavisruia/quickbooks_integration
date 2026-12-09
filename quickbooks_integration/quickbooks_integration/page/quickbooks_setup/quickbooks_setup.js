@@ -17,6 +17,8 @@
 
 const SETUP_METHOD = "quickbooks_integration.quickbooks_integration.page.quickbooks_setup.quickbooks_setup";
 const SETUP_EVENT = "qbo_setup_progress";
+// The Intuit tab sends this when the sign-in ends (SIGNIN_CHANNEL in api/oauth.py).
+const SIGNIN_CHANNEL = "quickbooks_signin";
 const SUMMARY = "summary";
 // The screens before the connection exists: they keep their answers on the page until the keys save.
 const BEFORE_CONNECTION = ["start", "environment", "app"];
@@ -58,6 +60,7 @@ class QuickBooksSetup {
 		this.save_step = null;
 		this.build_shell();
 		this.watch_progress();
+		this.watch_signin();
 	}
 
 	build_shell() {
@@ -144,6 +147,17 @@ class QuickBooksSetup {
 			const step = data.step === "migrate" && this.cur === "review" ? "review" : data.step;
 			if (step === this.cur && refresh) refresh.call(this);
 		});
+	}
+
+	// The sign-in runs in an Intuit tab. When it ends, that tab sends the connection here, and the
+	// Connect step reads the result. Another open page of the desk ignores it.
+	watch_signin() {
+		if (!window.BroadcastChannel) return;
+		new BroadcastChannel(SIGNIN_CHANNEL).onmessage = ({ data }) => {
+			if (!data || data.connection !== this.connection || frappe.get_route()[0] !== "quickbooks-setup") return;
+			this.cur = "connect";
+			this.load("connect");
+		};
 	}
 
 	// ------------------------------------------------------------ state

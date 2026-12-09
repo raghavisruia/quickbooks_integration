@@ -6,11 +6,14 @@ const STATUS_COLORS = {
 	"Reconnect Needed": "red",
 	Disconnected: "orange",
 };
+// The Intuit tab sends this when the sign-in ends (SIGNIN_CHANNEL in api/oauth.py).
+const SIGNIN_CHANNEL = "quickbooks_signin";
 
 frappe.ui.form.on("QuickBooks Connection", {
 	// Before the first render of this document, so the controls draw their help without the line.
 	onload(frm) {
 		hide_repeated_time_zones(frm);
+		watch_signin(frm);
 	},
 
 	refresh(frm) {
@@ -231,12 +234,33 @@ function require_saved(frm) {
 	return false;
 }
 
+// Intuit opens in a new tab. The tab opens before the call, because a browser blocks a tab that
+// opens after a wait. When the browser blocks it, this tab goes to Intuit.
 function start_connect(frm) {
 	if (!require_saved(frm)) return;
-	frm.call({ method: "get_connect_url", doc: frm.doc, freeze: true, freeze_message: __("Opening Intuit...") }).then((r) => {
-		if (!r.message) return;
-		window.location.href = r.message;
-	});
+	const tab = window.open("", "_blank");
+	if (tab) tab.opener = null;
+	frm.call({ method: "get_connect_url", doc: frm.doc, args: { new_tab: !!tab }, freeze: true, freeze_message: __("Opening Intuit...") })
+		.then((r) => {
+			if (!r.message) return tab && tab.close();
+			if (!tab) {
+				window.location.href = r.message;
+				return;
+			}
+			tab.location.href = r.message;
+			frappe.show_alert({ message: __("Sign in to Intuit in the new tab. This form shows the result."), indicator: "blue" });
+		})
+		.catch(() => tab && tab.close());
+}
+
+// When the Intuit tab ends the sign-in, the open form of that connection reads it again. The desk
+// keeps one form object for the doctype, so one channel is enough.
+function watch_signin(frm) {
+	if (frm.qbo_signin_channel || !window.BroadcastChannel) return;
+	frm.qbo_signin_channel = new BroadcastChannel(SIGNIN_CHANNEL);
+	frm.qbo_signin_channel.onmessage = ({ data }) => {
+		if (data && !frm.is_new() && data.connection === frm.doc.name) frm.reload_doc();
+	};
 }
 
 function test_connection(frm) {

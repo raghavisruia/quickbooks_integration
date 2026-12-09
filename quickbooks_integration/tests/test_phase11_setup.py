@@ -95,6 +95,25 @@ class TestPhase11Setup(Phase11TestCase):
 		connection.reload()
 		self.assertEqual(connection.get_secret("client_secret"), "second-secret")
 
+	def test_a_sign_in_in_a_new_tab_tells_the_first_tab_and_closes(self):
+		"""With new_tab, the callback answers with a page that sends the connection on the sign-in
+		channel and closes the tab, and that page links to the Connect step."""
+		connection = self.us_connection()
+		state = parse_qs(urlsplit(oauth.start_connect(connection, return_to="setup", new_tab=True)).query)["state"][0]
+		add_synthetic(self.transport, "POST", TOKEN_PATH, "oauth", "code_exchange")
+		with mock.patch.object(frappe, "enqueue"), mock.patch.object(frappe, "respond_as_web_page") as page:
+			oauth.callback(code="auth-code", state=state, realmId=connection.realm_id or "9341458749322711")
+		self.assertNotEqual(frappe.local.response.get("type"), "redirect")
+		title, html = page.call_args.args
+		self.assertEqual(title, "Signed in to QuickBooks")
+		self.assertIn(f'BroadcastChannel("{oauth.SIGNIN_CHANNEL}")', html)
+		self.assertIn(json.dumps(connection.name), html)
+		self.assertIn("window.close()", html)
+		self.assertEqual(
+			page.call_args.kwargs["primary_action"],
+			f"/desk/quickbooks/quickbooks-setup?connection={connection.name}&step=connect",
+		)
+
 	def test_the_sign_in_writes_no_virtual_field_on_the_connection_row(self):
 		"""The call counter fields are virtual on the connection: a new site has no column for them,
 		so the row copy that the callback writes leaves them out."""

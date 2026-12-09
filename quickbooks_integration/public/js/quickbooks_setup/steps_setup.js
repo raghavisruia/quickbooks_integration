@@ -250,14 +250,24 @@ class QuickBooksSetupFirstSteps {
 			.catch(() => this.load("connect"));
 	}
 
-	// Intuit uses the saved keys of the Intuit app screen. The return from Intuit opens this screen.
+	// Intuit uses the saved keys of the Intuit app screen. Intuit opens in a new tab, and this screen
+	// reads the result when that tab ends the sign-in. The tab opens before the call, because a
+	// browser blocks a tab that opens after a wait. When the browser blocks it, this tab goes to Intuit.
 	connect(doc) {
-		return this.call("connect_url", { connection: doc.name, environment: doc.environment, client_id: doc.client_id, client_secret: null })
+		const tab = window.open("", "_blank");
+		if (tab) tab.opener = null;
+		return this.call("connect_url", { connection: doc.name, environment: doc.environment, client_id: doc.client_id, client_secret: null, new_tab: !!tab })
 			.then((r) => {
 				this.connection = r.connection;
-				if (r.url) window.location.href = r.url;
+				if (!r.url) return tab && tab.close();
+				if (!tab) {
+					window.location.href = r.url;
+					return;
+				}
+				tab.location.href = r.url;
+				frappe.ui.toast({ message: __("Sign in to Intuit in the new tab. This screen shows the result.") });
 			})
-			.catch(() => {});
+			.catch(() => tab && tab.close());
 	}
 
 	// Set up production: a new Production connection with the settings of this test company.
