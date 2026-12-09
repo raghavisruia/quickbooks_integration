@@ -163,7 +163,7 @@ class QuickBooksSetupFirstSteps {
 
 	// The gate of the Sign in screen, from the state of the connection.
 	connect_gate(doc) {
-		if (doc.status === "Reconnect Needed") return __("Sign in with Intuit again first.");
+		if (doc.status === "Reconnect Needed" || this.signin_unfinished(doc)) return __("Sign in with Intuit again first.");
 		if (doc.status !== "Connected") return __("Sign in with Intuit first.");
 		if (doc.home_currency) return null;
 		if (doc.last_error) return __("Click Try again to read your QuickBooks company.");
@@ -181,6 +181,14 @@ class QuickBooksSetupFirstSteps {
 		const meta = (text) => $('<div class="qbs-box-meta"></div>').text(text).appendTo($text);
 		const sign_in = (label, variant) => $state.append(frappe.ui.button({ label, icon_right: "external-link", variant, onclick: () => this.connect(doc) }));
 		const env = environment === "Production" ? __("Production") : __("Sandbox");
+		// Only a new sign-in gives the realm, so this state has the sign-in button and no Try again.
+		if (this.signin_unfinished(doc)) {
+			this.paint_signin_logos("error");
+			title(__("The sign-in did not finish"));
+			meta(__("Sign in again to give ERPNext access to QuickBooks."));
+			sign_in(__("Sign in with Intuit"), "solid");
+			return;
+		}
 		// A connected company with an old error shows as connected (round 1 of phase 11).
 		if (doc.last_error && !(doc.status === "Connected" && doc.home_currency)) {
 			this.paint_signin_logos("error");
@@ -229,6 +237,12 @@ class QuickBooksSetupFirstSteps {
 			$state.append(frappe.ui.button({ label: __("Try again"), variant: "outline", onclick: () => this.read_profile_again() }));
 			this.set_gate(__("Click Try again to read your QuickBooks company."));
 		}
+	}
+
+	// QuickBooks gave tokens, but the return from Intuit failed before it stored the realm: the
+	// tokens commit on their own (token_store.py). No company can be read without the realm.
+	signin_unfinished(doc) {
+		return doc.status === "Connected" && !doc.realm_id;
 	}
 
 	refresh_connect() {
