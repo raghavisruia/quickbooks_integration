@@ -23,12 +23,16 @@ class TestSetupPage(ReplayTestCase):
 		self.assertEqual(doc["name"], connection.name)
 		for secret in ("client_secret", "access_token", "refresh_token", "webhook_verifier_token"):
 			self.assertNotIn(secret, doc)
-		self.assertEqual(state["current_step"], "company")
+		# The sign-in is complete only when ERPNext has read the company (design of 4 Dec 2026).
+		self.assertEqual(state["current_step"], "connect")
+		connection.db_set("home_currency", "USD")
+		self.assertEqual(page.get_setup_state(connection.name)["current_step"], "company")
 		self.assertEqual(state["connections"][0]["name"], state["connections"][0]["name"])
-		# Phase 11: no step is locked for a later version; the six steps come from the server.
+		# Phase 11: no step is locked for a later version; the steps come from the server.
 		self.assertNotIn("locked_steps", state)
 		self.assertEqual(
-			[s["key"] for s in state["steps"]], ["start", "connect", "company", "history", "taxes", "migrate"]
+			[s["key"] for s in state["steps"]],
+			["start", "environment", "app", "connect", "company", "sync", "history", "taxes", "fields", "review", "migrate"],
 		)
 
 	def test_p1_s13_reader_can_read_the_state_and_cannot_run_a_write_step(self):

@@ -173,8 +173,11 @@ class TestWizard(WizardTestCase):
 		first = state["connections"][0]["name"] if state["connections"] else None
 		self.assertEqual((state["connection"] or {}).get("name"), first)
 		connection = self.us_connection()
-		self.assertEqual(wizard.setup_state(connection.name)["current_step"], "company")
+		# The sign-in is complete only when ERPNext has read the company (design of 4 Dec 2026).
+		connection.db_set("home_currency", None)
+		self.assertEqual(wizard.setup_state(connection.name)["current_step"], "connect")
 		wizard.read_profile(connection)
+		self.assertEqual(wizard.setup_state(connection.name)["current_step"], "company")
 		existing = self.usd_company
 		wizard.save_company(connection, "Existing Company", existing, None, None)
 		# The dates are on the History step (design of 4 Dec 2026), so it opens next.
