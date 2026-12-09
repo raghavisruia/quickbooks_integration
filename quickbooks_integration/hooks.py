@@ -10,6 +10,9 @@ app_license = "mit"
 
 required_apps = ["frappe/erpnext"]
 
+# A new site (as in CI) gets the ERPNext setup before the tests run.
+before_tests = "quickbooks_integration.tests.bootstrap.before_tests"
+
 # Each item in the list will be shown as an app in the apps page
 add_to_apps_screen = [
 	{
