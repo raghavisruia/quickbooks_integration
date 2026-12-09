@@ -95,6 +95,28 @@ class TestPhase11Setup(Phase11TestCase):
 		connection.reload()
 		self.assertEqual(connection.get_secret("client_secret"), "second-secret")
 
+	def test_the_sign_in_writes_no_virtual_field_on_the_connection_row(self):
+		"""The call counter fields are virtual on the connection: a new site has no column for them,
+		so the row copy that the callback writes leaves them out."""
+		connection = self.us_connection()
+		state = parse_qs(urlsplit(oauth.start_connect(connection, return_to="setup")).query)["state"][0]
+		add_synthetic(self.transport, "POST", TOKEN_PATH, "oauth", "code_exchange")
+		meta = frappe.get_meta("QuickBooks Connection")
+		virtual = {f.fieldname for f in meta.fields if f.is_virtual}
+		self.assertIn("calls_month", virtual)
+		written = []
+		real_set_value = frappe.db.set_value
+
+		def spy(doctype, name, field, *args, **kwargs):
+			if doctype == "QuickBooks Connection" and isinstance(field, dict):
+				written.extend(field)
+			return real_set_value(doctype, name, field, *args, **kwargs)
+
+		with mock.patch.object(frappe, "enqueue"), mock.patch.object(frappe.db, "set_value", spy):
+			oauth.callback(code="auth-code", state=state, realmId=connection.realm_id or "9341458749322711")
+		self.assertIn("access_token", written)
+		self.assertFalse(virtual & set(written))
+
 	def test_p11_s03_the_callback_queues_the_profile_read_and_opens_the_new_route(self):
 		"""P11-S03: after OAuth, the callback queues the profile read as a short job and redirects to
 		/desk/quickbooks/quickbooks-setup. The job reads the profile, so the Connect step shows the

@@ -134,9 +134,13 @@ def _finish_connect(connection, code: str, realm_id: str | None) -> bool:
 	if realm_id:
 		# A step field: update modified, so a form open in another tab gets the normal stale refusal.
 		connection.db_set({"realm_id": realm_id, "connected_on": now_datetime()})
-	mirror = {}
 	# This is a short request, so the row copy of the state is written here (see token_store.py).
-	mirror.update(connection.mirror_values())
+	# The call counter fields are virtual on the connection and have no column, so they stay out.
+	mirror = {
+		field: value
+		for field, value in connection.mirror_values().items()
+		if not connection.meta.get_field(field).is_virtual
+	}
 	# The row keeps a dummy value; the tokens are in the token store (see token_store.py).
 	mirror.update({"access_token": DUMMY, "refresh_token": DUMMY})
 	connection.db_set(mirror, update_modified=False)
