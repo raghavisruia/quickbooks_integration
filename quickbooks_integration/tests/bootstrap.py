@@ -21,9 +21,9 @@ def before_tests():
 		{
 			"currency": "USD",
 			"full_name": "Test User",
-			"company_name": "QMS Test Co",
+			"company_name": "QBCI Test Co",
 			"timezone": "America/New_York",
-			"company_abbr": "QMST",
+			"company_abbr": "QBCI",
 			"industry": "Services",
 			"country": "United States",
 			"fy_start_date": f"{year}-01-01",
