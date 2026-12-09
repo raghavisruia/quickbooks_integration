@@ -65,16 +65,17 @@ def connect_url(
 	environment: str | None = None,
 	client_id: str | None = None,
 	client_secret: str | None = None,
+	new_tab: bool = False,
 ) -> dict:
 	"""Save the keys on the screen, then give the Intuit authorize URL (P11-S02). Intuit uses the
-	saved keys, so a changed secret is saved first."""
+	saved keys, so a changed secret is saved first. With `new_tab`, Intuit opens in a new tab."""
 	from quickbooks_integration.api.oauth import start_connect
 
 	frappe.has_permission("QuickBooks Connection", "write", throw=True)
 	saved = wizard.save_connect(connection, environment, client_id, client_secret, None)
 	return {
 		"connection": saved["connection"],
-		"url": start_connect(_connection(saved["connection"]), "setup"),
+		"url": start_connect(_connection(saved["connection"]), "setup", new_tab=new_tab),
 	}
 
 

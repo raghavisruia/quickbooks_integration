@@ -3,8 +3,8 @@
 // through page_js. The radio cards, the card box and the logos are in setup_components.js;
 // everything else is a desk component.
 
-// The Intuit developer workspaces, where the apps and their keys are.
-const INTUIT_APPS = "https://developer.intuit.com/workspaces";
+// The Intuit developer homepage. From there, My Hub > Workspaces opens the apps and their keys.
+const INTUIT_APPS = "https://developer.intuit.com/app/developer/homepage";
 // The YouTube id of the setup walkthrough on the Welcome screen, as on the TaxJar setup. With no
 // id, the screen shows no video tile: a play button that opens nothing is worse than none.
 // For now it is the TaxJar setup video (owner decision of 4 Dec 2026), until a QuickBooks one exists.
@@ -23,8 +23,8 @@ class QuickBooksSetupFirstSteps {
 		// open is one link, with the external icon after its title.
 		const $list = $('<ul class="qbs-check"></ul>').appendTo(this.$body);
 		[
-			{ title: __("Sign in to QuickBooks"), href: "https://app.qbo.intuit.com/app/homepage" },
-			{ title: __("Create an Intuit developer app"), href: INTUIT_APPS, sub: [__("Client ID"), __("Client Secret")] },
+			{ title: __("Sign in to QuickBooks"), href: "https://qbo.intuit.com/app/" },
+			{ title: __("Create an Intuit developer app"), href: INTUIT_APPS, note: __("Then click My Hub > Workspaces."), sub: [__("Client ID"), __("Client Secret")] },
 			{ title: __("Choose your go-live date") },
 		].forEach((item, i) => {
 			const $li = $("<li></li>").appendTo($list);
@@ -34,6 +34,7 @@ class QuickBooksSetupFirstSteps {
 			const $text = $('<span class="qbs-check-text"></span>').appendTo($card);
 			$('<span class="qbs-check-title"></span>').text(item.title).appendTo($text);
 			if (item.href) $text.find(".qbs-check-title").append(frappe.utils.icon("external-link", "xs"));
+			if (item.note) $('<span class="qbs-check-note"></span>').text(item.note).appendTo($text);
 			if (item.sub) {
 				const $sub = $('<ul class="qbs-check-sub"></ul>').appendTo($text);
 				item.sub.forEach((line) => $("<li></li>").text(line).appendTo($sub));
@@ -82,10 +83,10 @@ class QuickBooksSetupFirstSteps {
 		const env = qbs_radio_cards(this.$body, {
 			label: __("Which books are we connecting?"),
 			css_class: "qbs-radio-cards-2",
-			value: doc.environment || this.env || "Sandbox",
+			value: doc.environment || this.env || "Production",
 			options: [
-				{ value: "Sandbox", icon: "flask-conical", title: __("Sandbox"), description: __("Try the move on an Intuit test company."), details: [__("Development keys"), __("Safe to redo")], disabled_reason: fixed && doc.environment !== "Sandbox" ? fixed : null },
 				{ value: "Production", icon: "building-2", title: __("Production"), description: __("Move your live QuickBooks company."), details: [__("Production keys"), __("Your real records")], disabled_reason: fixed && doc.environment !== "Production" ? fixed : null },
+				{ value: "Sandbox", icon: "flask-conical", title: __("Sandbox"), description: __("Try the move on an Intuit test company."), details: [__("Development keys"), __("Safe to redo")], disabled_reason: fixed && doc.environment !== "Sandbox" ? fixed : null },
 			],
 			on_change: (value) => (this.env = value),
 		});
@@ -97,7 +98,7 @@ class QuickBooksSetupFirstSteps {
 
 	render_app() {
 		const doc = this.doc();
-		const environment = doc.environment || this.env || "Sandbox";
+		const environment = doc.environment || this.env || "Production";
 		const uri = this.state.redirect_uri || "";
 		const $uri = qbs_box(this.$body, { css_class: "qbs-app-box" });
 		const $head = $('<div class="qbs-app-head"></div>').appendTo($uri);
@@ -162,7 +163,7 @@ class QuickBooksSetupFirstSteps {
 
 	// The gate of the Sign in screen, from the state of the connection.
 	connect_gate(doc) {
-		if (doc.status === "Reconnect Needed") return __("Sign in with Intuit again first.");
+		if (doc.status === "Reconnect Needed" || this.signin_unfinished(doc)) return __("Sign in with Intuit again first.");
 		if (doc.status !== "Connected") return __("Sign in with Intuit first.");
 		if (doc.home_currency) return null;
 		if (doc.last_error) return __("Click Try again to read your QuickBooks company.");
@@ -180,6 +181,14 @@ class QuickBooksSetupFirstSteps {
 		const meta = (text) => $('<div class="qbs-box-meta"></div>').text(text).appendTo($text);
 		const sign_in = (label, variant) => $state.append(frappe.ui.button({ label, icon_right: "external-link", variant, onclick: () => this.connect(doc) }));
 		const env = environment === "Production" ? __("Production") : __("Sandbox");
+		// Only a new sign-in gives the realm, so this state has the sign-in button and no Try again.
+		if (this.signin_unfinished(doc)) {
+			this.paint_signin_logos("error");
+			title(__("The sign-in did not finish"));
+			meta(__("Sign in again to give ERPNext access to QuickBooks."));
+			sign_in(__("Sign in with Intuit"), "solid");
+			return;
+		}
 		// A connected company with an old error shows as connected (round 1 of phase 11).
 		if (doc.last_error && !(doc.status === "Connected" && doc.home_currency)) {
 			this.paint_signin_logos("error");
@@ -230,6 +239,12 @@ class QuickBooksSetupFirstSteps {
 		}
 	}
 
+	// QuickBooks gave tokens, but the return from Intuit failed before it stored the realm: the
+	// tokens commit on their own (token_store.py). No company can be read without the realm.
+	signin_unfinished(doc) {
+		return doc.status === "Connected" && !doc.realm_id;
+	}
+
 	refresh_connect() {
 		return this.read_state()
 			.then((state) => {
@@ -249,14 +264,24 @@ class QuickBooksSetupFirstSteps {
 			.catch(() => this.load("connect"));
 	}
 
-	// Intuit uses the saved keys of the Intuit app screen. The return from Intuit opens this screen.
+	// Intuit uses the saved keys of the Intuit app screen. Intuit opens in a new tab, and this screen
+	// reads the result when that tab ends the sign-in. The tab opens before the call, because a
+	// browser blocks a tab that opens after a wait. When the browser blocks it, this tab goes to Intuit.
 	connect(doc) {
-		return this.call("connect_url", { connection: doc.name, environment: doc.environment, client_id: doc.client_id, client_secret: null })
+		const tab = window.open("", "_blank");
+		if (tab) tab.opener = null;
+		return this.call("connect_url", { connection: doc.name, environment: doc.environment, client_id: doc.client_id, client_secret: null, new_tab: !!tab })
 			.then((r) => {
 				this.connection = r.connection;
-				if (r.url) window.location.href = r.url;
+				if (!r.url) return tab && tab.close();
+				if (!tab) {
+					window.location.href = r.url;
+					return;
+				}
+				tab.location.href = r.url;
+				frappe.ui.toast({ message: __("Sign in to Intuit in the new tab. This screen shows the result.") });
 			})
-			.catch(() => {});
+			.catch(() => tab && tab.close());
 	}
 
 	// Set up production: a new Production connection with the settings of this test company.

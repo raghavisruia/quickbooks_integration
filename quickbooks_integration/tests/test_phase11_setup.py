@@ -71,13 +71,14 @@ class Phase11TestCase(WizardTestCase):
 
 class TestPhase11Setup(Phase11TestCase):
 	def test_p11_s01_a_new_connection_opens_on_before_you_start_with_the_redirect_uri(self):
-		"""P11-S01: with no connection, the state names the first step "Before you start" and gives
-		the redirect URI; the step shows it with a Copy button."""
+		"""P11-S01: with no connection, the first step is "Welcome" in the phase "Before you start",
+		and the state gives the redirect URI; the step shows it with a Copy button."""
 		with mock.patch.object(frappe, "get_list", return_value=[]):
 			state = wizard.setup_state(None)
 		self.assertIsNone(state["connection"])
 		self.assertEqual(state["steps"][0]["key"], "start")
-		self.assertEqual(state["steps"][0]["label"], "Before you start")
+		self.assertEqual(state["steps"][0]["label"], "Welcome")
+		self.assertEqual(state["phases"]["start"], "Before you start")
 		self.assertIn("/api/method/quickbooks_integration", state["redirect_uri"])
 		source = js_source("public/js/quickbooks_setup/steps_setup.js")
 		self.assertIn("copy_to_clipboard(uri)", source)
@@ -94,6 +95,47 @@ class TestPhase11Setup(Phase11TestCase):
 		page.connect_url(connection.name, "Sandbox", "QMS-TEST-client", "second-secret")
 		connection.reload()
 		self.assertEqual(connection.get_secret("client_secret"), "second-secret")
+
+	def test_a_sign_in_in_a_new_tab_tells_the_first_tab_and_closes(self):
+		"""With new_tab, the callback answers with a page that sends the connection on the sign-in
+		channel and closes the tab, and that page links to the Connect step."""
+		connection = self.us_connection()
+		state = parse_qs(urlsplit(oauth.start_connect(connection, return_to="setup", new_tab=True)).query)["state"][0]
+		add_synthetic(self.transport, "POST", TOKEN_PATH, "oauth", "code_exchange")
+		with mock.patch.object(frappe, "enqueue"), mock.patch.object(frappe, "respond_as_web_page") as page:
+			oauth.callback(code="auth-code", state=state, realmId=connection.realm_id or "9341458749322711")
+		self.assertNotEqual(frappe.local.response.get("type"), "redirect")
+		title, html = page.call_args.args
+		self.assertEqual(title, "Signed in to QuickBooks")
+		self.assertIn(f'BroadcastChannel("{oauth.SIGNIN_CHANNEL}")', html)
+		self.assertIn(json.dumps(connection.name), html)
+		self.assertIn("window.close()", html)
+		self.assertEqual(
+			page.call_args.kwargs["primary_action"],
+			f"/desk/quickbooks/quickbooks-setup?connection={connection.name}&step=connect",
+		)
+
+	def test_the_sign_in_writes_no_virtual_field_on_the_connection_row(self):
+		"""The call counter fields are virtual on the connection: a new site has no column for them,
+		so the row copy that the callback writes leaves them out."""
+		connection = self.us_connection()
+		state = parse_qs(urlsplit(oauth.start_connect(connection, return_to="setup")).query)["state"][0]
+		add_synthetic(self.transport, "POST", TOKEN_PATH, "oauth", "code_exchange")
+		meta = frappe.get_meta("QuickBooks Connection")
+		virtual = {f.fieldname for f in meta.fields if f.is_virtual}
+		self.assertIn("calls_month", virtual)
+		written = []
+		real_set_value = frappe.db.set_value
+
+		def spy(doctype, name, field, *args, **kwargs):
+			if doctype == "QuickBooks Connection" and isinstance(field, dict):
+				written.extend(field)
+			return real_set_value(doctype, name, field, *args, **kwargs)
+
+		with mock.patch.object(frappe, "enqueue"), mock.patch.object(frappe.db, "set_value", spy):
+			oauth.callback(code="auth-code", state=state, realmId=connection.realm_id or "9341458749322711")
+		self.assertIn("access_token", written)
+		self.assertFalse(virtual & set(written))
 
 	def test_p11_s03_the_callback_queues_the_profile_read_and_opens_the_new_route(self):
 		"""P11-S03: after OAuth, the callback queues the profile read as a short job and redirects to

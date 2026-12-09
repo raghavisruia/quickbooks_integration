@@ -237,12 +237,13 @@ class QuickBooksConnection(Document):
 		return revoke_connection(self.stored())
 
 	@frappe.whitelist(methods=["POST"])
-	def get_connect_url(self) -> str:
-		"""Start the OAuth flow. Return the Intuit authorize URL for this connection."""
+	def get_connect_url(self, new_tab: bool = False) -> str:
+		"""Start the OAuth flow. Return the Intuit authorize URL for this connection. With
+		`new_tab`, Intuit opens in a new tab."""
 		self.check_permission("write")
 		from quickbooks_integration.api.oauth import start_connect
 
-		return start_connect(self.stored())
+		return start_connect(self.stored(), new_tab=new_tab)
 
 
 def get_redirect_uri() -> str:

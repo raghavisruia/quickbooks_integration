@@ -1,5 +1,6 @@
 """OAuth 2.0 connect flow. The state value binds the callback to one connection and one user."""
 
+import json
 import re
 from urllib.parse import quote
 
@@ -16,12 +17,17 @@ from quickbooks_integration.auth.base import get_provider
 STATE_CACHE_PREFIX = "qbo_oauth_state"
 # The setup page in the QuickBooks sidebar (Phase 11).
 SETUP_ROUTE = "/desk/quickbooks/quickbooks-setup"
+# The browser channel that tells the setup page and the form that a sign-in in another tab ended.
+# The same name is in steps_setup.js and quickbooks_connection.js.
+SIGNIN_CHANNEL = "quickbooks_signin"
 
 
-def start_connect(connection, return_to: str | None = None) -> str:
+def start_connect(connection, return_to: str | None = None, new_tab: bool = False) -> str:
 	"""Store a state value for ten minutes and return the Intuit authorize URL.
 
 	`return_to` is "setup" when the wizard starts the flow, so the callback opens the wizard again.
+	`new_tab` is true when Intuit opens in a new tab: the callback then tells the first tab and
+	closes the new one.
 	"""
 	if not connection.client_id or not connection.get_secret("client_secret"):
 		frappe.throw(
@@ -31,7 +37,12 @@ def start_connect(connection, return_to: str | None = None) -> str:
 	state = frappe.generate_hash(length=32)
 	frappe.cache.set_value(
 		f"{STATE_CACHE_PREFIX}:{state}",
-		{"connection": connection.name, "user": frappe.session.user, "return_to": return_to},
+		{
+			"connection": connection.name,
+			"user": frappe.session.user,
+			"return_to": return_to,
+			"new_tab": bool(new_tab),
+		},
 		expires_in_sec=OAUTH_STATE_TTL_SECONDS,
 	)
 	return get_provider(connection).authorize_url(connection, state)
@@ -107,12 +118,42 @@ def callback(
 		queue_profile(connection)
 	# A GET does not commit on its own. The tokens must survive this request.
 	frappe.local.flags.commit = True
-	frappe.local.response["type"] = "redirect"
-	frappe.local.response["location"] = (
-		# Both answers open the Connect step: it shows "Connected" or the reason of the failure.
+	setup = entry.get("return_to") == "setup"
+	# Both answers open the Connect step: it shows "Connected" or the reason of the failure.
+	route = (
 		f"{SETUP_ROUTE}?connection={quote(connection.name)}&step=connect"
-		if entry.get("return_to") == "setup"
+		if setup
 		else f"/desk/quickbooks-connection/{quote(connection.name)}"
+	)
+	if entry.get("new_tab"):
+		_close_signin_tab(connection.name, connected, route, setup)
+		return
+	frappe.local.response["type"] = "redirect"
+	frappe.local.response["location"] = route
+
+
+def _close_signin_tab(connection: str, connected: bool, route: str, setup: bool) -> None:
+	"""The Intuit tab: tell the first tab that the sign-in ended, then close this tab.
+
+	The first tab shows the result. When the browser keeps this tab open, the page says where the
+	result is, and its button opens it.
+	"""
+	# The name goes into a script, so "</" cannot end the script early.
+	name = json.dumps(connection).replace("</", "<\\/")
+	channel = json.dumps(SIGNIN_CHANNEL)
+	script = (
+		"<script>(function () {"
+		f"try {{ const c = new BroadcastChannel({channel}); c.postMessage({{ connection: {name} }}); c.close(); }} catch (e) {{}}"
+		"window.close();"
+		"})();</script>"
+	)
+	frappe.respond_as_web_page(
+		_("Signed in to QuickBooks") if connected else _("QuickBooks Did Not Connect"),
+		frappe.utils.escape_html(_("You can close this tab. The QuickBooks tab in ERPNext shows the result."))
+		+ script,
+		indicator_color="green" if connected else "orange",
+		primary_action=route,
+		primary_label=_("Open Companies") if setup else _("Open Connection"),
 	)
 
 
@@ -134,9 +175,13 @@ def _finish_connect(connection, code: str, realm_id: str | None) -> bool:
 	if realm_id:
 		# A step field: update modified, so a form open in another tab gets the normal stale refusal.
 		connection.db_set({"realm_id": realm_id, "connected_on": now_datetime()})
-	mirror = {}
 	# This is a short request, so the row copy of the state is written here (see token_store.py).
-	mirror.update(connection.mirror_values())
+	# The call counter fields are virtual on the connection and have no column, so they stay out.
+	mirror = {
+		field: value
+		for field, value in connection.mirror_values().items()
+		if not connection.meta.get_field(field).is_virtual
+	}
 	# The row keeps a dummy value; the tokens are in the token store (see token_store.py).
 	mirror.update({"access_token": DUMMY, "refresh_token": DUMMY})
 	connection.db_set(mirror, update_modified=False)
