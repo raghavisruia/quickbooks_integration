@@ -3,8 +3,8 @@
 // through page_js. The radio cards, the card box and the logos are in setup_components.js;
 // everything else is a desk component.
 
-// The Intuit developer workspaces, where the apps and their keys are.
-const INTUIT_APPS = "https://developer.intuit.com/workspaces";
+// The Intuit developer homepage. From there, My Hub > Workspaces opens the apps and their keys.
+const INTUIT_APPS = "https://developer.intuit.com/app/developer/homepage";
 // The YouTube id of the setup walkthrough on the Welcome screen, as on the TaxJar setup. With no
 // id, the screen shows no video tile: a play button that opens nothing is worse than none.
 // For now it is the TaxJar setup video (owner decision of 4 Dec 2026), until a QuickBooks one exists.
@@ -23,8 +23,8 @@ class QuickBooksSetupFirstSteps {
 		// open is one link, with the external icon after its title.
 		const $list = $('<ul class="qbs-check"></ul>').appendTo(this.$body);
 		[
-			{ title: __("Sign in to QuickBooks"), href: "https://app.qbo.intuit.com/app/homepage" },
-			{ title: __("Create an Intuit developer app"), href: INTUIT_APPS, sub: [__("Client ID"), __("Client Secret")] },
+			{ title: __("Sign in to QuickBooks"), href: "https://qbo.intuit.com/app/" },
+			{ title: __("Create an Intuit developer app"), href: INTUIT_APPS, note: __("Then click My Hub > Workspaces."), sub: [__("Client ID"), __("Client Secret")] },
 			{ title: __("Choose your go-live date") },
 		].forEach((item, i) => {
 			const $li = $("<li></li>").appendTo($list);
@@ -34,6 +34,7 @@ class QuickBooksSetupFirstSteps {
 			const $text = $('<span class="qbs-check-text"></span>').appendTo($card);
 			$('<span class="qbs-check-title"></span>').text(item.title).appendTo($text);
 			if (item.href) $text.find(".qbs-check-title").append(frappe.utils.icon("external-link", "xs"));
+			if (item.note) $('<span class="qbs-check-note"></span>').text(item.note).appendTo($text);
 			if (item.sub) {
 				const $sub = $('<ul class="qbs-check-sub"></ul>').appendTo($text);
 				item.sub.forEach((line) => $("<li></li>").text(line).appendTo($sub));

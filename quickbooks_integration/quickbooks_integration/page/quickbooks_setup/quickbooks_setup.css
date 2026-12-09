@@ -405,6 +405,7 @@ a.qbs-check-link:hover { background: var(--surface-gray-1, var(--control-bg)); t
 .qbs-check-title { font-size: var(--text-base); color: var(--ink-gray-9, var(--text-color)); }
 /* The icon sits right after the title, not at the far edge. */
 .qbs-check-title .icon { margin: 0 0 0 4px; vertical-align: -2px; --icon-stroke: var(--ink-gray-5, var(--text-muted)); }
+.qbs-check-note { display: block; margin-top: 4px; font-size: var(--text-sm); color: var(--ink-gray-5, var(--text-muted)); }
 .qbs-check-sub { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .qbs-check-sub li { position: relative; padding-left: 16px; font-size: var(--text-sm); color: var(--ink-gray-5, var(--text-muted)); }
 .qbs-check-sub li::before { content: "–"; position: absolute; left: 0; }
