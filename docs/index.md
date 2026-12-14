@@ -10,7 +10,7 @@ These pages are for the person who sets up the connection and runs the migration
 
 ## Do a task
 
-- [Setup wizard](setup-wizard.md): the six steps of QuickBooks Setup and the summary, what to enter, and what each message means.
+- [Setup wizard](setup-wizard.md): the eleven screens of the setup and the company list, what to enter, and what each message means.
 - [Review page](review.md): each review category, what causes it, and which action fixes it. Also the Activity page.
 
 ## Understand the app
@@ -28,7 +28,7 @@ The sidebar of the QuickBooks workspace has three groups, the same as the cards 
 
 | Screen | Sidebar | Use |
 | :- | :- | :- |
-| Connections | **Connections** | The company list, and the guided setup in six steps, from **Before you start** to **Move data**. The Company step also has the custom fields. |
+| Connections | **Connections** | The company list, and the guided setup in six phases, from **Before you start** to **Move data**. |
 | Activity | **Activity** | The sync status and the reason of each record, the alerts, and **Retry**. |
 | Exceptions | **Exceptions** | The records that the app did not post, grouped by cause, with the fix of each group. |
 | Reconciliation | **Reconciliation** | Does ERPNext agree with QuickBooks? The verdict, then one tab for each group of checks: the QuickBooks value, the ERPNext value, and the difference of each row. **Check again** runs the check again. |
