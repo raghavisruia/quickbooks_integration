@@ -70,6 +70,7 @@ def setup_state(connection_name: str | None = None, with_companies: bool = True)
 	"""Everything the wizard page needs to render."""
 	from quickbooks_integration.quickbooks_integration.doctype.quickbooks_connection.quickbooks_connection import (
 		get_redirect_uri,
+		get_webhook_url,
 	)
 
 	connections = frappe.get_list(
@@ -88,6 +89,7 @@ def setup_state(connection_name: str | None = None, with_companies: bool = True)
 		"connection": None,
 		# A new connection shows the redirect URI on the first step, before any save (P11-S01).
 		"redirect_uri": get_redirect_uri(),
+		"webhook_url": get_webhook_url(),
 		"setup_complete": False,
 	}
 	from quickbooks_integration.setup.finish import company_cards, direction_of, sync_options, taxjar_values

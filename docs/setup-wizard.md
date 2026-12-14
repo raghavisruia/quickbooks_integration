@@ -52,7 +52,7 @@ A card at the top shows the QuickBooks company: its name, the environment, the c
 | :- | :- |
 | **Client ID** | The Client ID of the Intuit app. |
 | **Client Secret** | The Client Secret of the Intuit app. When a secret is saved, the empty field shows its last four characters after a mask, for example "••••••••4f2a". Keep the field empty to keep the saved secret. |
-| **Webhook Verifier Token** | Optional. The token of the Webhooks page of the Intuit app. With it, changes in QuickBooks come in at once, and ERPNext also checks QuickBooks every 6 hours as a safety net. Without it, ERPNext checks QuickBooks every 15 minutes. Keep the field empty to keep the saved token. |
+| **Webhook Verifier Token** | Optional. In the box **3. Set up webhooks**, copy the Endpoint URL of your site, for example `https://example.com/api/method/quickbooks_integration.api.webhooks.receive`. Paste it on the Webhooks page of the Intuit app, select the events, and save. Then turn on **Show verifier token** on that page and copy the token here. With it, changes in QuickBooks come in at once, and ERPNext also checks QuickBooks every 6 hours as a safety net. Without it, ERPNext checks QuickBooks every 15 minutes. Keep the field empty to keep the saved token. |
 
 **What to do:**
 

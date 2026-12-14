@@ -72,7 +72,8 @@ class Phase11TestCase(WizardTestCase):
 class TestPhase11Setup(Phase11TestCase):
 	def test_p11_s01_a_new_connection_opens_on_before_you_start_with_the_redirect_uri(self):
 		"""P11-S01: with no connection, the first step is "Welcome" in the phase "Before you start",
-		and the state gives the redirect URI; the step shows it with a Copy button."""
+		and the state gives the redirect URI and the webhook endpoint URL; the Intuit app step shows
+		each with a Copy button."""
 		with mock.patch.object(frappe, "get_list", return_value=[]):
 			state = wizard.setup_state(None)
 		self.assertIsNone(state["connection"])
@@ -81,7 +82,9 @@ class TestPhase11Setup(Phase11TestCase):
 		self.assertEqual(state["phases"]["start"], "Before you start")
 		self.assertIn("/api/method/quickbooks_integration", state["redirect_uri"])
 		source = js_source("public/js/quickbooks_setup/steps_setup.js")
-		self.assertIn("copy_to_clipboard(uri)", source)
+		self.assertTrue(state["webhook_url"].endswith("/api/method/quickbooks_integration.api.webhooks.receive"))
+		self.assertIn("copy_to_clipboard(url)", source)
+		self.assertIn("this.copy_row($hooks, this.state.webhook_url", source)
 		self.assertIn('__("Copy")', source)
 
 	def test_p11_s02_connect_saves_the_keys_and_returns_the_intuit_url(self):

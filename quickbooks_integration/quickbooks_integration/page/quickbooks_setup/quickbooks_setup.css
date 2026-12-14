@@ -20,12 +20,12 @@
 .qbs-head { padding: 24px 0 28px; }
 /* The rail of the TaxJar setup, copied as it is (taxjar_setup.css: .ts-rail, .ts-steps,
    .ts-step-btn), so the two setups look the same. */
-.qbs-rail { margin-bottom: 14px; }
+.qbs-rail { margin-bottom: 12px; }
 .qbs-rail-captions { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
 .qbs-rail-captions li { flex: 1 1 0; min-width: 0; }
 .qbs-rail-caption {
 	display: block; width: 100%; border: 0; background: none; padding: 2px 0; cursor: pointer;
-	text-align: center; font-size: 12.5px; color: var(--ink-gray-5, var(--text-muted));
+	text-align: center; font-size: var(--text-xs); color: var(--ink-gray-5, var(--text-muted));
 	white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .qbs-rail-caption:disabled { cursor: default; opacity: 0.6; }
@@ -155,9 +155,8 @@
 [data-theme="dark"] .qbs-card-h { border-bottom-color: var(--outline-gray-2, var(--border-color)); }
 
 @media (max-width: 768px) {
-	/* A phone shows one line under the bar, "Step 3 of 6 · Map taxes", instead of the captions. */
 	.qbs-wizard { padding: 0 16px; }
-	/* A phone has no room for six captions: only the open one shows. */
+	/* A phone has no room for six captions: only the open one shows under the bar. */
 	.qbs-rail-captions li:not(:has(.active)) { display: none; }
 	.qbs-rail-caption { text-align: left; }
 	.qbs-company-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -245,7 +244,7 @@
 .qbs-sync-settings { display: flex; flex-direction: column; gap: 12px; }
 /* The "API Mode" card of the TaxJar setup, copied as it is (taxjar_setup.css: .ts-card,
    .ts-card-b, .ts-mode-row), so the two setups look the same. */
-.qbs-mode-card { display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 1px solid var(--border-color); border-radius: var(--radius-lg, 12px); }
+.qbs-mode-card { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-lg, 12px); }
 .qbs-mode-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .qbs-mode-row > label.control-label { margin: 0; font-weight: 600; font-size: var(--text-base); color: var(--ink-gray-7); }
 .qbs-token .frappe-control { margin-bottom: 0; }
@@ -373,10 +372,10 @@
 /* The walkthrough tile of the TaxJar setup: the thumbnail beside its text, the width of the page. */
 .qbs-video { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px; border: 1px solid var(--outline-gray-1, var(--border-color)); border-radius: var(--radius-lg, 12px); }
 .qbs-video-play {
-	flex: none; position: relative; overflow: hidden; width: 168px; height: 96px; padding: 1px; cursor: pointer;
+	flex: none; position: relative; overflow: hidden; width: 168px; height: 96px; cursor: pointer;
 	display: flex; align-items: flex-end; justify-content: flex-end;
 	/* Fixed dark: it stands in for a video frame while the thumbnail loads. */
-	background: #0f0f0f; background-clip: content-box;
+	background: #0f0f0f;
 	border: 1px solid var(--outline-gray-2, var(--border-color)); border-radius: var(--radius-md, 8px);
 }
 .qbs-video-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -384,7 +383,7 @@
 	position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 8px;
 	border-radius: 50%; background: rgba(0, 0, 0, 0.62); backdrop-filter: blur(2px);
 }
-.qbs-video-mark svg { width: 12px; height: 12px; margin-left: 1px; fill: #fff; }
+.qbs-video-mark svg { width: 12px; height: 12px; transform: translateX(1px); fill: #fff; }
 .qbs-video-play:hover .qbs-video-mark { background: rgba(0, 0, 0, 0.8); }
 .qbs-video-text { flex: 1; min-width: 200px; }
 .qbs-video-title { margin: 0 0 4px; font-size: var(--text-md, 14px); font-weight: 600; color: var(--ink-gray-9, var(--text-color)); }
@@ -432,6 +431,7 @@ a.qbs-check-link:hover { background: var(--surface-gray-1, var(--control-bg)); t
 .qbs-app-head .qbs-label, .qbs-app-box > .qbs-label { margin-top: 0; }
 .qbs-app-box .qbs-uri-row { padding: 8px 12px; border-radius: var(--radius-md, 8px); background: var(--surface-gray-1, var(--subtle-fg)); justify-content: space-between; flex-wrap: nowrap; }
 .qbs-app-box .frappe-control { margin-bottom: 0; }
+.qbs-app-note { margin: 0; font-size: var(--text-sm); color: var(--ink-gray-6, var(--text-muted)); }
 .qbs-signin { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 32px 24px; text-align: center; }
 .qbs-signin-state { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .qbs-signin-state .qbs-box-title { justify-content: center; }

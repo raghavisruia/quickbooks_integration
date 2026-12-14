@@ -127,7 +127,7 @@ class TestSetupUXRules(ReplayTestCase):
 		"""After the first save the other environment card is disabled, and its tooltip says why
 		and names the way out: Set up production."""
 		source = js_source(CONNECT)
-		self.assertIn("A saved company keeps its environment. To move to your real books, use Set up production on the Connect step.", source)
+		self.assertIn("A saved company keeps its environment. To move to your real books, use Set up production on the Sign in screen.", source)
 		self.assertIn("disabled_reason: fixed && doc.environment", source)
 		self.assertIn('frappe.ui.tooltip($card, { text: option.disabled_reason });', js_source(COMPONENTS))
 
@@ -251,7 +251,8 @@ class TestSetupUXRules(ReplayTestCase):
 
 	def test_a_phone_shows_one_step_line_and_full_width_rows(self):
 		css = js_source(SETUP_CSS)
-		self.assertIn('__("Step {0} of {1} · {2}"', js_source(SHELL))
+		# Only the caption of the open step shows under the bar.
+		self.assertIn(".qbs-rail-captions li:not(:has(.active)) { display: none; }", css)
 		self.assertIn(".qbs-live-head .qbs-box-text { flex-basis: 100%; order: 2; }", css)
 		self.assertIn(".qbs-setting-input { width: 100%; max-width: none; }", css)
 

@@ -6,7 +6,7 @@ from frappe.model.document import Document
 from frappe.utils import add_days, cint, get_datetime, getdate, now_datetime
 from frappe.utils.password import get_decrypted_password
 
-from quickbooks_integration.api.constants import OAUTH_CALLBACK_PATH, TOKEN_REFRESH_MARGIN_SECONDS
+from quickbooks_integration.api.constants import OAUTH_CALLBACK_PATH, TOKEN_REFRESH_MARGIN_SECONDS, WEBHOOK_PATH
 from quickbooks_integration.api.token_store import (
 	DUMMY,
 	STATUS_CONNECTED,
@@ -250,6 +250,10 @@ class QuickBooksConnection(Document):
 
 def get_redirect_uri() -> str:
 	return frappe.utils.get_url(OAUTH_CALLBACK_PATH)
+
+
+def get_webhook_url() -> str:
+	return frappe.utils.get_url(WEBHOOK_PATH)
 
 
 def on_doctype_update():

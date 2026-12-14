@@ -13,6 +13,8 @@ BASE_URLS = {
 }
 
 OAUTH_CALLBACK_PATH = "/api/method/quickbooks_integration.api.oauth.callback"
+# The Endpoint URL to paste on the Webhooks page of the Intuit app.
+WEBHOOK_PATH = "/api/method/quickbooks_integration.api.webhooks.receive"
 OAUTH_STATE_TTL_SECONDS = 600
 
 REQUEST_TIMEOUT_SECONDS = 120

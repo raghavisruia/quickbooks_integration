@@ -118,8 +118,11 @@ class QuickBooksSetup {
 			const first = steps.find((s) => s.phase === phase).key;
 			const $btn = $('<button type="button" class="qbs-rail-caption"></button>').text(labels[phase] || phase);
 			$btn.on("click", () => this.go(this.step_keys().indexOf(first)));
-			$("<li></li>").append($btn).appendTo($captions);
-			return { phase, first, $btn };
+			// A disabled button gets no pointer events, so the desk tooltip is on the list item.
+			// paint_phases gives it text only while the step is locked: an empty tooltip shows nothing.
+			const $li = $("<li></li>").append($btn).appendTo($captions);
+			frappe.ui.tooltip($li, { text: __("Complete the earlier steps first.") });
+			return { phase, first, $btn, tooltip: $li.data("es-tooltip") };
 		});
 		this.rail = { progress, captions };
 		this.progress = true;
@@ -132,7 +135,9 @@ class QuickBooksSetup {
 		this.rail.progress.set_value(((open + 1) / this.rail.captions.length) * 100);
 		this.rail.captions.forEach((c, n) => {
 			c.$btn.toggleClass("filled", n <= open).toggleClass("active", n === open);
-			c.$btn.prop("disabled", this.is_locked(this.step_keys().indexOf(c.first)));
+			const locked = this.is_locked(this.step_keys().indexOf(c.first));
+			c.$btn.prop("disabled", locked);
+			c.tooltip.set_text(locked ? __("Complete the earlier steps first.") : "");
 			if (n === open) c.$btn.attr("aria-current", "step");
 			else c.$btn.removeAttr("aria-current");
 		});
@@ -451,10 +456,11 @@ class QuickBooksSetup {
 		return $section.appendTo($parent);
 	}
 
-	// A choice that cannot change: the desk badge with the lock icon and "Locked". The reason is in
-	// the desk tooltip, on hover and on focus. The word gets an underline on hover.
+	// A choice that cannot change: the desk badge "Locked", with no icon, as every status badge of
+	// the setup. The reason is in the desk tooltip, on hover and on focus. The word gets an
+	// underline on hover.
 	locked_mark($parent, reason) {
-		const $badge = frappe.ui.badge({ label: __("Locked"), icon: "lock", theme: "gray", variant: "ghost", css_class: "qbs-locked", attrs: { tabindex: "0", "aria-label": `${__("Locked")}. ${reason}` } });
+		const $badge = frappe.ui.badge({ label: __("Locked"), theme: "gray", variant: "ghost", css_class: "qbs-locked", attrs: { tabindex: "0", "aria-label": `${__("Locked")}. ${reason}` } });
 		frappe.ui.tooltip($badge, { text: reason });
 		return $('<div class="qbs-lock-note"></div>').append($badge).appendTo($parent);
 	}
