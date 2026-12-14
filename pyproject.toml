@@ -15,7 +15,7 @@ dependencies = [
 requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"
 
-# The develop branch is for version 16 for now: bench and Frappe Cloud check these ranges.
+# This app supports Frappe and ERPNext version 16. Bench and Frappe Cloud check these ranges.
 [tool.bench.frappe-dependencies]
 frappe = ">=16.0.0,<17.0.0"
 erpnext = ">=16.0.0,<17.0.0"
