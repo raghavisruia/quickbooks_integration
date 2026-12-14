@@ -235,12 +235,16 @@ scheduler_events = {
 	},
 	"daily_long": [
 		"quickbooks_integration.tasks.daily_log_cleanup",
-		# SPEC section 9: a token refresh for each connection with no activity.
+		# SPEC section 9: a token refresh for each connection with no calls for 30 days.
 		"quickbooks_integration.tasks.daily_token_refresh",
-		"quickbooks_integration.engine.poll.daily_full_pass",
 		# D30: the attachments that QBO changed after the migration.
 		"quickbooks_integration.engine.attachments.pull_daily",
 		"quickbooks_integration.api.webhooks.cleanup_events",
+	],
+	# The full pass reads whole lists, for what the change feed misses. Weekly is enough: the
+	# change feed reports deletes, and webhooks bring each change (14 Dec 2026).
+	"weekly_long": [
+		"quickbooks_integration.engine.poll.daily_full_pass",
 	],
 }
 

@@ -64,7 +64,7 @@ def check_step_fields(connection) -> None:
 	for field in STEP_FIELDS:
 		if _comparable(connection, field) != _comparable(before, field):
 			frappe.throw(
-				_("{0} changes only through the company setup, so use the matching step on the Companies page.").format(
+				_("{0} changes only through the company setup, so use the matching step on the Connections page.").format(
 					_(connection.meta.get_label(field))
 				),
 				title=_("Field Set by Setup"),

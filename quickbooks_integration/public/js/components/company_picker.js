@@ -1,19 +1,20 @@
 frappe.provide("quickbooks_integration");
 
-// The company selector of the QuickBooks pages (Activity, Errors, Reconciliation). It is always the
-// first item on the right of the page head, so it is in the same place on every page: a subtle
+// The company selector of the QuickBooks pages (Activity, Exceptions, Reconciliation). It sits in
+// the page body, below the main heading, on the left (owner decision of 14 Dec 2026): a subtle
 // button with the company name, and the desk dropdown of the other companies. With one company,
 // the button names it and has no chevron.
 quickbooks_integration.CompanyPicker = class CompanyPicker {
 	// options: page (the desk page), on_change(connection).
-	constructor({ page, on_change }) {
+	constructor({ on_change }) {
 		this.on_change = on_change;
-		this.$el = $('<div class="qbs-company-picker"></div>').prependTo($(page.custom_actions).removeClass("hide"));
+		this.$el = $('<div class="qbs-company-picker"></div>');
 	}
 
-	// Show the company of `connection`, and offer the others.
-	set(connection) {
-		if (connection === this.connection && this.$el.children().length) return;
+	// Show the company of `connection` in `$parent`, and offer the others. A page empties its body
+	// on each render, which drops the button and its events, so each call builds it again.
+	set(connection, $parent) {
+		if ($parent) this.$el.appendTo($parent);
 		this.connection = connection;
 		frappe.db.get_list("QuickBooks Connection", { fields: ["name", "qbo_company_name", "company"], order_by: "creation asc", limit: 50 }).then((rows) => {
 			const label = (c) => c.qbo_company_name || c.company || c.name;

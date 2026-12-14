@@ -4,7 +4,6 @@
 
 /* The desk puts its own margin (--margin-sm) before each head button: no second gap here. */
 .qbs-sync-head { display: flex; align-items: center; }
-.qbs-sync-checked { font-size: var(--text-sm); }
 
 /* A read that the user started dims the old content until the new rows arrive. */
 .qbs-sync.is-loading .qbs-sync-summary, .qbs-sync.is-loading .qbs-page-tabs { opacity: 0.6; transition: opacity 0.15s; }
@@ -12,3 +11,7 @@
 @media (max-width: 768px) {
 	.qbs-sync .qbs-filters .frappe-control { width: 100%; }
 }
+/* The marks of the Activity column: each one opens its record. A mark with no record is faint. */
+.qbs-open-link, .qbs-open-off { display: inline-flex; width: 16px; height: 16px; }
+.qbs-open-link:hover .qbs-activity-logo, .qbs-open-link:focus-visible .qbs-activity-logo { box-shadow: 0 0 0 2px var(--outline-gray-3, var(--border-color)); }
+.qbs-open-off { opacity: 0.4; }

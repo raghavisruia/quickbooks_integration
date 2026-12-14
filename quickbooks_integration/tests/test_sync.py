@@ -183,7 +183,8 @@ class TestSync(SyncTestCase):
 		self.run_changes({"Invoice": [voided, next(r for r in self.changes["Invoice"] if r["Id"] == "167")]})
 		for qbo_id, name in docs.items():
 			self.assertEqual(frappe.db.get_value("Sales Invoice", name, "docstatus"), 2, qbo_id)
-			self.assertEqual(self.row("Invoice", qbo_id).status, "Excluded")
+			# The cancel reached ERPNext: Synced, as TaxJar keeps a cancel it sent (14 Dec 2026).
+			self.assertEqual(self.row("Invoice", qbo_id).status, "Synced")
 
 	def test_p6_s07_a_deactivated_master_disables_the_erpnext_master(self):
 		"""P6-S07 (a changed copy): the sandbox masters stay as recorded, so the test sets Active to

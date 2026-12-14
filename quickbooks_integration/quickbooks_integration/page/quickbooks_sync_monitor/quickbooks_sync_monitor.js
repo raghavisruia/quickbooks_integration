@@ -2,7 +2,7 @@
 // The layout and the components are the same as the TaxJar Transaction Sync page: a row of
 // labelled filters, a summary strip in captioned groups, the desk tabs, and on each tab a table
 // (DataTableManager) with the selection, Retry and Export above it and the pages under it.
-// The head has "Checked {time}" and a refresh icon. Alerts show only when sync is paused, when the
+// The head has only the title, as on TaxJar; "Checked {time}" is next to Resync and Export. Alerts show only when sync is paused, when the
 // last check failed, or when the call budget is above 90 %. The server gives the status words, the
 // same words as the document form. The page reads the data again every 30 seconds while it is
 // visible, and when a retry job ends.
@@ -13,21 +13,24 @@ const QBS_SYNC_PAGE_EVENT = "qbo_sync_monitor_update";
 // The same labels as TAB_LABELS in engine/monitor_rows.py (a test keeps them equal). The tabs and
 // the cards of the strip have the same order and the same groups, so a card is above its tab.
 const QBS_SYNC_TABS = [
-	{ key: "all", label: __("All") },
+	{ key: "all", label: __("All Records") },
 	{ key: "failed", label: __("Failed"), group_start: true },
-	{ key: "in_review", label: __("In review") },
-	{ key: "queued", label: __("Queued"), group_start: true },
-	{ key: "synced", label: __("Synced"), group_start: true },
-	{ key: "excluded", label: __("Excluded") },
+	{ key: "in_review", label: __("In Review") },
+	{ key: "queued", label: __("Queued") },
+	{ key: "synced", label: __("Synced") },
+	{ key: "excluded", label: __("Excluded"), group_start: true },
 ];
 // The colour of a count: the colour of its status badge.
 const QBS_SYNC_INDICATORS = { failed: "red", in_review: "orange", queued: "blue", synced: "green" };
+// Three groups, as on the TaxJar page (All Transactions, In scope, Out of scope).
 const QBS_SYNC_GROUPS = [
-	{ label: __("All"), keys: ["all"] },
-	{ label: __("Needs attention"), keys: ["failed", "in_review"] },
-	{ label: __("In progress"), keys: ["queued"] },
-	{ label: __("Done"), keys: ["synced", "excluded"] },
+	{ label: __("All Records"), keys: ["all"] },
+	{ label: __("In Scope"), keys: ["failed", "in_review", "queued", "synced"] },
+	{ label: __("Out of Scope"), keys: ["excluded"] },
 ];
+// The badge colour of the Transaction Status column, as on the TaxJar page. The server sends the
+// translated word, so the keys are translated too.
+const QBS_DOC_THEMES = { [__("Submitted")]: "blue", [__("Cancelled")]: "red", [__("Draft")]: "gray" };
 // The activity of a record, in the fixed words of the Errors page.
 const QBS_ACTIVITY = { ERPNext: __("Send to QuickBooks"), QuickBooks: __("Copy to ERPNext") };
 const QBS_SYNC_FILTERS = ["from_date", "to_date", "record_type", "direction"];
@@ -66,40 +69,9 @@ class QuickBooksSync {
 	}
 
 	make_head() {
-		const $actions = $(this.page.custom_actions).removeClass("hide");
-		// The shared company selector: the first item on the right of the page head, as on Errors and
-		// Reconciliation. It replaces the Company filter, which stays hidden and holds no value.
-		this.picker = new quickbooks_integration.CompanyPicker({
-			page: this.page,
-			on_change: async (c) => {
-				this.connection = c.name;
-				await this.quietly(() => this.filters.company.set_value(""));
-				this.reset();
-			},
-		});
-		this.$checked = $('<span class="qbs-sync-checked text-muted"></span>');
-		// The icon reads the page again; it does not start a check of QuickBooks.
-		const $refresh = frappe.ui.button({ icon: "refresh-cw", tooltip: __("Refresh"), variant: "ghost", size: "sm", onclick: () => this.refresh() });
-		$actions.append($('<div class="qbs-sync-head"></div>').append(this.$checked, $refresh));
-		// A phone hides the head actions; the page menu holds them too.
-		this.page.add_menu_item(__("Refresh"), () => this.refresh());
-		this.page.add_menu_item(__("Export"), () => this.export_button.download());
-		// The records behind this page, and the API log: not in the sidebar, so the menu links them.
-		[
-			["QuickBooks Record Map", __("Record Map")],
-			["QuickBooks Sync Run", __("Sync Runs")],
-			["QuickBooks Review Item", __("Review Items")],
-			["QuickBooks Webhook Event", __("Webhook Events")],
-			["QuickBooks Tax Map", __("Tax Maps")],
-			["QuickBooks Connection", __("Connections")],
-			["QuickBooks API Log", __("API log")],
-		].forEach(([doctype, label]) => {
-			// The connection list has no connection field; the other lists filter on it.
-			const filter = () => (this.connection && doctype !== "QuickBooks Connection" ? { connection: this.connection } : {});
-			this.page.add_menu_item(label, () => frappe.set_route("List", doctype, filter()), false, null, true, __("Lists"));
-		});
-		// The log settings (how long the API log keeps its rows): no longer in the sidebar.
-		if (frappe.model.can_read("QuickBooks Settings")) this.page.add_menu_item(__("Log settings"), () => frappe.set_route("Form", "QuickBooks Settings"));
+		// The head has only the title, and no menu, as on TaxJar (14 Dec 2026). The Company filter
+		// picks the connection. The page reads its data again every 30 seconds and when a Resync job
+		// ends, so it has no refresh button and shows no check time.
 	}
 
 	// Labelled controls, as on the TaxJar page: page.add_field() shows a placeholder only.
@@ -111,8 +83,8 @@ class QuickBooksSync {
 			return control;
 		};
 		this.filters = {
-			// Kept for links that name a company; the company selector of the head replaces it.
-			company: field({ fieldtype: "Link", fieldname: "company", label: __("Company"), options: "Company", hidden: 1 }),
+			// The first filter, as on TaxJar: the ERPNext company of a connection.
+			company: field({ fieldtype: "Link", fieldname: "company", label: __("Company"), options: "Company", get_query: () => ({ filters: { name: ["in", this.companies || []] } }) }),
 			from_date: field({ fieldtype: "Date", fieldname: "from_date", label: __("From Date") }),
 			to_date: field({ fieldtype: "Date", fieldname: "to_date", label: __("To Date") }),
 			record_type: field({ fieldtype: "Select", fieldname: "record_type", label: __("Type"), options: [{ label: __("All"), value: "" }] }),
@@ -131,7 +103,14 @@ class QuickBooksSync {
 
 	// The desk tabs. Each tab has its own table, built on the first visit to the tab.
 	make_tabs() {
-		quickbooks_integration.activity_tooltips(this.$body, QBS_ACTIVITY);
+		// The marks of the Activity column: the desk tooltip with the name of each record. The table draws
+		// its rows again as it scrolls, so each icon gets its tooltip on the first hover.
+		this.$body.on("pointerover focusin", ".qbs-open-link, .qbs-record-type", (e) => {
+			const el = e.currentTarget;
+			if (el.qbs_tooltip) return;
+			el.qbs_tooltip = new frappe.ui.Tooltip(el, { text: el.getAttribute("aria-label") || el.dataset.qboType });
+			el.qbs_tooltip.onenter();
+		});
 		this.$tabs = $('<div class="qbs-page-tabs"></div>').appendTo(this.$body);
 		this.panels = {};
 		this.tables = {};
@@ -168,7 +147,9 @@ class QuickBooksSync {
 		this.$tab_actions = $('<div class="qbs-tab-actions"></div>');
 		this.$selection = $('<div class="qbs-selection-actions"></div>').appendTo(this.$tab_actions);
 		this.$selected = $('<span class="qbs-selection-count"></span>').appendTo(this.$selection);
-		this.retry_button = new quickbooks_integration.ActionButton({ $wrapper: this.$selection, label: __("Retry"), icon: "rotate-ccw" });
+		// The app's own sync mark (the icon of the QuickBooks sidebar header), as TaxJar's Resync uses
+		// its sync mark: the refresh icon next to it reloads the page, so the two must not look alike.
+		this.retry_button = new quickbooks_integration.ActionButton({ $wrapper: this.$selection, label: __("Resync"), icon: "arrow-left-right" });
 		this.retry_button.set_action(() => this.retry());
 		this.export_button = new quickbooks_integration.ExportButton({
 			$wrapper: this.$tab_actions,
@@ -187,6 +168,15 @@ class QuickBooksSync {
 			// A link names the connection: it wins over the company filter (round 1 of phase 12).
 			this.connection = options.connection;
 			await this.quietly(() => this.filters.company.set_value(""));
+			this.follow_connection = true;
+		}
+		// The last 30 days by default, as on TaxJar. A link with its own dates wins.
+		if (!this.dates_set) {
+			this.dates_set = true;
+			await this.quietly(async () => {
+				await this.filters.from_date.set_value(options.from_date || frappe.datetime.add_days(frappe.datetime.get_today(), -30));
+				await this.filters.to_date.set_value(options.to_date || frappe.datetime.get_today());
+			});
 		}
 		if (QBS_SYNC_TABS.some((t) => t.key === options.tab)) this.go_to_tab(options.tab);
 		frappe.route_options = null;
@@ -214,7 +204,8 @@ class QuickBooksSync {
 	args() {
 		const values = { connection: this.connection || null, tab: this.tab, start: (this.page_no - 1) * this.page_length, page_length: this.page_length, search: this.search_args() };
 		Object.entries(this.filters).forEach(([key, control]) => (values[key] = control.get_value() || null));
-		if (values.company) values.connection = null;
+		// A link that names the connection wins once; after that the Company filter decides.
+		if (values.company && !this.follow_connection) values.connection = null;
 		return values;
 	}
 
@@ -260,7 +251,10 @@ class QuickBooksSync {
 		this.data = data;
 		if (!data.connection) return this.render_empty_page(this.filters.company.get_value());
 		this.connection = data.connection;
-		this.picker.set(data.connection);
+		this.follow_connection = false;
+		this.companies = data.companies || this.companies;
+		// The Company filter shows the company of the connection on the page.
+		if (data.company && this.filters.company.get_value() !== data.company) await this.quietly(() => this.filters.company.set_value(data.company));
 		// The server gives the last page when the asked page is past the end (after a retry).
 		if (data.start != null) this.page_no = Math.floor(data.start / this.page_length) + 1;
 		await this.quietly(async () => {
@@ -285,7 +279,7 @@ class QuickBooksSync {
 		this.$summary.hide();
 		this.$tabs.hide();
 		this.$alerts.empty();
-		this.$checked.text("");
+
 		this.$panel.empty().append(frappe.ui.empty_state(state)).show();
 	}
 
@@ -307,13 +301,12 @@ class QuickBooksSync {
 
 	render_empty_page(company) {
 		const title = company ? __("{0} has no QuickBooks connection", [company]) : __("No QuickBooks company yet");
-		this.show_panel({ icon: "plug", title, description: __("Set up QuickBooks first. Then the sync of each record shows here."), actions: [{ label: __("Add company"), variant: "solid", onclick: () => frappe.set_route("quickbooks-setup") }] });
+		this.show_panel({ icon: "plug", title, description: __("Set up QuickBooks first. Then the sync of each record shows here."), actions: [{ label: __("Add connection"), variant: "solid", onclick: () => frappe.set_route("quickbooks-setup") }] });
 	}
 
 	render(data, keep_table) {
 		this.hide_panel();
 		const summary = data.summary;
-		this.$checked.text(summary.last_poll ? __("Checked {0}", [qbs_when(summary.last_poll)]) : __("Not checked yet"));
 		this.render_alerts(summary.alerts || []);
 		this.render_summary(summary.tabs || {});
 		this.export_button.set_state(data);
@@ -350,7 +343,8 @@ class QuickBooksSync {
 			cards: group.keys.map((key) => {
 				const count = tabs[key] || 0;
 				// The All group has one card, and its caption names it.
-				return { label: key === "all" ? "" : label(key), value: count, value_key: key, indicator: count > 0 ? QBS_SYNC_INDICATORS[key] : null };
+				// Each status keeps its colour, also at zero, as on TaxJar.
+				return { label: key === "all" ? "" : label(key), value: count, value_key: key, indicator: QBS_SYNC_INDICATORS[key] || null };
 			}),
 		}));
 		if (!this.summary) {
@@ -385,18 +379,23 @@ class QuickBooksSync {
 
 	// ------------------------------------------------------------ table
 
+	// Each column has a default width. The table uses the "ratio" layout, where a width is a share
+	// of the page width, so the columns keep these shares and still fill the row.
 	get_columns() {
 		const dash = '<span class="text-muted">-</span>';
 		const esc = frappe.utils.escape_html;
 		return [
-			{ label: __("Date"), fieldname: "last_synced", _html: (value) => (value ? esc(frappe.datetime.str_to_user(value.slice(0, 10))) : dash) },
+			{ label: __("Date"), fieldname: "last_synced", width: 110, _html: (value) => (value ? esc(frappe.datetime.str_to_user(value.slice(0, 10))) : dash) },
 			// The activity right after the date: when, then which way, then what. A narrow column of
 			// the two marks and the arrow, centred; the words are in the desk tooltip.
-			{ label: __("Activity"), fieldname: "origin", fixed: true, align: "center", _html: (value) => (QBS_ACTIVITY[value] ? quickbooks_integration.activity_html(value, QBS_ACTIVITY[value], true) : dash) },
-			{ label: __("Record"), fieldname: "type", _html: (value) => esc(value || "") },
-			{ label: __("Transaction ID"), fieldname: "document", _html: (value, row) => this.document_cell(row) },
-			{ label: __("Amount"), fieldname: "amount", align: "right", _html: (value, row) => (value == null ? dash : esc(format_currency(value, row.currency))) },
-			{ label: __("Status"), fieldname: "status", _html: (value, row) => this.status_cell(row) },
+			{ label: __("Activity"), fieldname: "origin", width: 80, fixed: true, align: "center", _html: (value, row) => this.activity_cell(row) },
+			// The ERPNext type on every row; the tooltip gives the QuickBooks words.
+			{ label: __("Type"), fieldname: "type", width: 150, _html: (value, row) => `<span class="qbs-record-type" tabindex="0" data-qbo-type="${esc(__("QuickBooks: {0}", [row.qbo_type || ""]))}">${esc(value || "")}</span>` },
+			{ label: __("Party"), fieldname: "party", width: 180, _html: (value) => (value ? esc(value) : dash) },
+			{ label: __("Amount"), fieldname: "amount", width: 110, align: "right", _html: (value, row) => (value == null ? dash : esc(format_currency(value, row.currency))) },
+			// The state of the ERPNext document, then the state of its sync, as on TaxJar.
+			{ label: __("Transaction Status"), fieldname: "doc_status", width: 150, _html: (value) => (value ? frappe.ui.badge.html({ label: value, theme: QBS_DOC_THEMES[value] || "gray" }) : dash) },
+			{ label: __("Sync Status"), fieldname: "status", width: 130, _html: (value, row) => this.status_cell(row) },
 		];
 	}
 
@@ -411,11 +410,14 @@ class QuickBooksSync {
 				columns: this.get_columns(),
 				data: this.rows,
 				// Each column has a search box; the server searches each one (monitor.search_of).
-				searchable: ["last_synced", "origin", "type", "document", "amount", "status"],
-				fit: true,
+				// A search box on every column, as on TaxJar; the server searches each one, also Party and
+				// Transaction Status, which come from the documents (monitor.search_of).
+				searchable: ["last_synced", "origin", "type", "party", "amount", "doc_status", "status"],
+				// No `fit`: the columns share the width of the page, as on the TaxJar page.
 				options: {
 					// The ticks show only where Retry can act on them.
 					checkboxColumn: this.can_retry_here(),
+					layout: "ratio",
 					noDataMessage: __("No records found"),
 				},
 				on_check_row: () => this.update_selection(),
@@ -438,27 +440,44 @@ class QuickBooksSync {
 		return this.tables[this.tab];
 	}
 
-	document_cell(row) {
+	// The Activity column (owner decision of 14 Dec 2026): the two marks in the order of the sync,
+	// with the arrow. Each mark opens the record in its own system, and its tooltip names the record.
+	// A mark whose system does not have the record yet is not a link.
+	activity_cell(row) {
 		const esc = frappe.utils.escape_html;
-		if (row.document_name) return `<a href="/desk/${frappe.router.slug(row.document_type)}/${encodeURIComponent(row.document_name)}">${esc(row.document_label || row.document_name)}</a>`;
-		// A record with no ERPNext document: its type and QuickBooks number (UX round 2). It opens
-		// QuickBooks in a new tab, so it has the arrow.
-		const label = row.qbo_id ? __("{0} #{1} in QuickBooks", [row.type, row.qbo_id]) : __("{0} in QuickBooks", [row.type]);
-		return `<a href="${esc(row.qbo_url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+		if (!QBS_ACTIVITY[row.origin]) return '<span class="text-muted">-</span>';
+		const mark = (system) => {
+			const erpnext = system === "ERPNext";
+			const logo = erpnext ? "/assets/erpnext/images/erpnext-logo.svg" : "/assets/quickbooks_integration/images/quickbooks-logo.svg";
+			const img = `<img class="qbs-activity-logo" src="${logo}" alt="">`;
+			const href = erpnext ? row.document_name && `/desk/${frappe.router.slug(row.document_type)}/${encodeURIComponent(row.document_name)}` : row.qbo_url;
+			if (!href) return `<span class="qbs-open-off">${img}</span>`;
+			const label = erpnext
+				? __("Open {0} {1} in ERPNext", [__(row.document_type), row.document_label || row.document_name])
+				: row.qbo_id
+					? __("Open {0} {1} in QuickBooks", [row.qbo_type, row.qbo_id])
+					: __("Open {0} in QuickBooks", [row.qbo_type]);
+			return `<a class="qbs-open-link" href="${esc(href)}" ${erpnext ? "" : 'target="_blank" rel="noopener noreferrer"'} aria-label="${esc(label)}">${img}</a>`;
+		};
+		const [from, to] = row.origin === "ERPNext" ? ["ERPNext", "QuickBooks"] : ["QuickBooks", "ERPNext"];
+		return `<span class="qbs-activity qbs-activity-links">${mark(from)}${frappe.utils.icon("arrow-right", "xs")}${mark(to)}</span>`;
 	}
+
+
 
 	// The pill, and an info icon where a reason waits behind the status. A synced row opens its
 	// time on the pill itself. A row with nothing to say has no popover.
 	status_cell(row) {
 		const index = row._index;
 		if (!this.has_card(row)) return frappe.ui.badge.html({ label: row.label, theme: row.theme });
-		if (!row.reason) return frappe.ui.badge.html({ label: row.label, theme: row.theme, css_class: "qbs-status-trigger", attrs: { "data-row": index } });
+		// The icon follows the Sync Status (server: show_info), so two rows in one state look the same.
+		if (!row.show_info) return frappe.ui.badge.html({ label: row.label, theme: row.theme, css_class: "qbs-status-trigger", attrs: { "data-row": index } });
 		const pill = frappe.ui.badge.html({ label: row.label, theme: row.theme });
 		return `${pill}<button type="button" class="qbs-status-icon qbs-status-trigger" data-row="${index}" aria-label="${frappe.utils.escape_html(__("Details"))}">${frappe.utils.icon("info", "sm")}</button>`;
 	}
 
 	has_card(row) {
-		return !!(row.reason || row.text || row.last_synced || row.review_item || row.qbo_id);
+		return !!(row.reason || row.text || row.last_synced || row.review_item || row.qbo_id || (row.api_logs || []).length);
 	}
 
 	bind_popover($panel) {
@@ -490,7 +509,12 @@ class QuickBooksSync {
 		const icon = (name) => $('<span class="qbs-card-mark"></span>').html(frappe.utils.icon(name, "xs"));
 		// A row in review is fixed on its review item: that link comes first.
 		if (row.review_item) link(`/desk/quickbooks-review-item/${encodeURIComponent(row.review_item)}`, __("Open the review item"), icon("circle-alert"));
-		if (row.log_from) link(`/desk/quickbooks-api-log?connection=${encodeURIComponent(this.connection)}&creation=${encodeURIComponent(JSON.stringify(["between", [row.log_from, row.log_to]]))}`, __("API log"), icon("scroll-text"));
+		// The calls of this record only (14 Dec 2026): one call opens its log, more open the list of
+		// those calls. A record with no call of its own has no link: the list of every call around
+		// the sync was not about it.
+		const logs = row.api_logs || [];
+		if (logs.length === 1) link(`/desk/quickbooks-api-log/${encodeURIComponent(logs[0])}`, __("API log"), icon("scroll-text"));
+		else if (logs.length) link(`/desk/quickbooks-api-log?name=${encodeURIComponent(JSON.stringify(["in", logs]))}`, __("API log ({0})", [logs.length]), icon("scroll-text"));
 		if (row.qbo_id && row.qbo_url) link(row.qbo_url, __("Open in QuickBooks"), $('<img class="qbs-status-logo" alt="">').attr("src", "/assets/quickbooks_integration/images/quickbooks-logo.svg"), true);
 		if (!$links.children().length) $links.remove();
 		return $card;

@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"qbo_guided_setup_alert\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"QuickBooks Guided Setup Alert\", \"col\": 12}}, {\"id\": \"qbo_card_sync\", \"type\": \"card\", \"data\": {\"card_name\": \"Sync\", \"col\": 4}}, {\"id\": \"qbo_card_setup\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "content": "[{\"id\": \"qbo_guided_setup_alert\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"QuickBooks Guided Setup Alert\", \"col\": 12}}, {\"id\": \"qbo_card_manage\", \"type\": \"card\", \"data\": {\"card_name\": \"Manage\", \"col\": 4}}, {\"id\": \"qbo_card_reports\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"qbo_card_other\", \"type\": \"card\", \"data\": {\"card_name\": \"Other\", \"col\": 4}}]",
  "creation": "2026-11-21 09:00:00.000000",
  "custom_blocks": [
   {
@@ -20,8 +20,41 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Sync",
-   "link_count": 3,
+   "label": "Manage",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break",
+   "link_to": null,
+   "link_type": null,
+   "description": null
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Connections",
+   "link_count": 0,
+   "link_to": "quickbooks-setup",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link",
+   "description": "Connect and set up your QuickBooks connections."
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Exceptions",
+   "link_count": 0,
+   "link_to": "quickbooks-review",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link",
+   "description": "Records that did not sync, and how to fix them."
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 2,
    "onboard": 0,
    "type": "Card Break",
    "link_to": null,
@@ -42,17 +75,6 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Errors",
-   "link_count": 0,
-   "link_to": "quickbooks-review",
-   "link_type": "Page",
-   "onboard": 0,
-   "type": "Link",
-   "description": "Records that did not sync, and how to fix them."
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Reconciliation",
    "link_count": 0,
    "link_to": "quickbooks-books-check",
@@ -64,8 +86,8 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Setup",
-   "link_count": 1,
+   "label": "Other",
+   "link_count": 3,
    "onboard": 0,
    "type": "Card Break",
    "link_to": null,
@@ -75,16 +97,38 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Companies",
+   "label": "API Logs",
    "link_count": 0,
-   "link_to": "quickbooks-setup",
-   "link_type": "Page",
+   "link_to": "QuickBooks API Log",
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Link",
-   "description": "Connect and set up your QuickBooks companies."
+   "description": "Each call to the QuickBooks API."
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sync Runs",
+   "link_count": 0,
+   "link_to": "QuickBooks Sync Run",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "description": "Each run of the sync, with its counts."
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Webhook Events",
+   "link_count": 0,
+   "link_to": "QuickBooks Webhook Event",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "description": "Each change that QuickBooks sent."
   }
  ],
- "modified": "2026-12-04 16:00:00.000000",
+ "modified": "2026-12-14 17:30:00.000000",
  "modified_by": "Administrator",
  "module": "QuickBooks Integration",
  "name": "QuickBooks",

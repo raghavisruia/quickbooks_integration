@@ -86,7 +86,6 @@ The app shows these messages when it refuses an action or stops a step. They are
 | **Start Date Missing**: The start date is empty, so select one. | The History step has no go-live date. | Select the go-live date. |
 | **Dates in the Wrong Order**: The copy date is after the go-live date, so select an earlier copy date. | On the History step, the copy date is after the go-live date. | Select a copy date on or before the go-live date. |
 | **Sync Choice Missing**: Select where your team works after the move. | The Company step has no sync choice. | Select a card, or **Don't sync**. |
-| **Webhook Token Missing**: Enter the webhook verifier token of your Intuit app, or select Every 15 minutes. | **Instantly** needs the webhook verifier token. | Copy the token from the Webhooks page of your Intuit app, or select **Every 15 minutes**. |
 | **Not a Test Company**: Only a test company can be copied to production. | **Set up production** runs only on a test (Sandbox) company. | Start a new setup with **My real books**. |
 | **Stock Item**: Opening stock posts with a Stock Reconciliation, so enter it there and link it. | **Post as Journal Entry** cannot post opening stock. | Make a Stock Reconciliation on the opening date. Then use **Link to an existing document**. |
 | **Sync Not Available**: The migration is not complete and reconciled, so the mode cannot change to {0} yet. | You selected a sync mode before the migration was complete and reconciled. | Complete the Migrate and Reconcile steps. |
@@ -140,7 +139,7 @@ A review item has a one-sentence summary. These are the main summaries. See [the
 
 ## Sync errors
 
-A failed record shows one sentence on its form and on the Activity page. The QuickBooks API Log keeps the full answer of QuickBooks a few minutes later. A sentence that ends with "the app tries again later" is temporary: the retry job tries the record again each 15 minutes, up to 5 times. After the last try, the sentence ends with "click Retry".
+A failed record shows one sentence on its form and on the Activity page. The QuickBooks API Log keeps the full answer of QuickBooks a few minutes later. A sentence that ends with "the app tries again later" is temporary: the retry job tries the record again up to 5 times, with a longer wait after each try: 5 minutes, 30 minutes, 2 hours, 6 hours, and a day. After the last try, the sentence ends with "click Retry".
 
 | Message | Cause | Fix |
 | :- | :- | :- |

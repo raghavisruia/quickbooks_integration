@@ -162,12 +162,15 @@ class TestPhase11Setup(Phase11TestCase):
 			(US_COMPANY_NAME, "United States", "USD"),
 		)
 
-	def test_p11_s04_the_webhook_token_shows_only_with_live_updates_on(self):
-		"""P11-S04: the token field shows only when the sync speed is "Instantly"; the old Connect
-		save with live updates off still clears the stored token."""
+	def test_p11_s04_the_webhook_token_is_on_the_intuit_app_screen(self):
+		"""P11-S04: the token field is on the Intuit app screen with the keys, and no screen offers a
+		choice of speed (owner decision of 14 Dec 2026); the old Connect save with live updates off
+		still clears the stored token."""
 		source = js_source("public/js/quickbooks_setup/steps_setup.js")
-		self.assertIn('{ label: __("Instantly"), value: "Instantly" }', source)
-		self.assertIn("$token.toggle(instant);", source)
+		app = source[source.index("	render_app() {") : source.index("	render_connect() {")]
+		self.assertIn('fieldname: "webhook_verifier_token"', app)
+		self.assertIn("webhook_verifier_token: token.get_value()", app)
+		self.assertNotIn('value: "Instantly"', source)
 		connection = self.us_connection()
 		wizard.save_connect(connection.name, None, None, None, "QMS-TEST-token", 1)
 		self.assertEqual(

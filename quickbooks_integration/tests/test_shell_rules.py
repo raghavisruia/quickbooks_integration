@@ -56,26 +56,25 @@ class TestShellRules(IntegrationTestCase):
 			self.assertIn(f'id="icon-{name}"', sprite, name)
 
 	def test_a_navigation_label_is_the_title_of_the_page_it_opens(self):
-		"""The sidebar and the cards name a page by its title without the "QuickBooks" in front: the
-		sidebar header and the workspace already say QuickBooks (visual polish W-11). A doctype list may
-		be plural."""
+		"""The sidebar and the cards name a page by its title, with or without the "QuickBooks" in
+		front (owner decision of 11 Dec 2026: "QuickBooks API Logs", as the TaxJar sidebar has
+		"TaxJar API Logs"). A doctype list may be plural."""
 
-		def short(title: str) -> str:
-			return title.removeprefix("QuickBooks ")
+		def names(title: str) -> tuple:
+			short = title.removeprefix("QuickBooks ")
+			return (title, short, title + "s", short + "s")
 
 		links = [i for i in fixture(SIDEBAR_FILE)["items"] if i["type"] == "Link" and i["label"] != "Home"]
 		for item in links:
-			title = short(nav_title(item["link_type"], item["link_to"]))
-			self.assertFalse(item["label"].startswith("QuickBooks"), item["label"])
+			title = nav_title(item["link_type"], item["link_to"])
 			if item["link_type"] == "DocType":
-				self.assertIn(item["label"], (title, title + "s"), item["label"])
+				self.assertIn(item["label"], names(title), item["label"])
 			else:
-				self.assertEqual(item["label"], title)
+				self.assertIn(item["label"], names(title)[:2], item["label"])
 		ws = fixture(WORKSPACE_FILE)
 		for link in (l for l in ws["links"] if l["type"] == "Link"):
-			self.assertFalse(link["label"].startswith("QuickBooks"), link["label"])
 			if link["link_type"] == "DocType":
-				self.assertIn(link["label"], (short(link["link_to"]), short(link["link_to"]) + "s"))
+				self.assertIn(link["label"], names(link["link_to"]), link["label"])
 
 	def test_the_workspace_shows_to_the_page_roles_only(self):
 		"""Workspace roles are the union of the roles of its pages and report. An empty roles table
@@ -281,4 +280,6 @@ class TestShellRules(IntegrationTestCase):
 			)
 		self.assertEqual(meta.get_field("error").depends_on, "eval:doc.error")
 		self.assertEqual(meta.get_field("al_body_section").label, "Request and Response")
-		self.assertEqual(meta.title_field, "entity")
+		# The list leads with the connection (owner decision of 14 Dec 2026); the entity is a column.
+		self.assertEqual(meta.title_field, "connection")
+		self.assertTrue(meta.get_field("entity").in_list_view)

@@ -1,6 +1,8 @@
 """The CDC poll of a connection (SPEC 7.4 inbound flow, D15, D16, D18, D24, section 9).
 
-A scheduler job queues a poll for each connection in a sync mode, at the poll interval. The poll
+A scheduler job queues a poll for each connection in a sync mode, at the poll interval
+(sync_health.py: every 6 hours while webhooks work, else the interval of the connection, longer
+after failed polls, and none while QuickBooks refuses the sign-in). The poll
 reads the changes since the cursor, maps the masters first and then the transactions in date
 order, and moves the cursor only after the whole batch is committed. A cursor older than the CDC
 look-back reads with queries and keeps a warning. At 90% of the monthly call budget the interval
@@ -52,14 +54,22 @@ def not_polling(connection) -> str | None:
 		return _("The connection is not in a sync mode.")
 	if cint(connection.paused):
 		return _("The connection is paused.")
+	from quickbooks_integration.engine.sync_health import sign_in_stopped
+
+	if stopped := sign_in_stopped(connection.name):
+		return stopped
 	if get_budget_state(connection)["ratio"] >= STOP:
 		return _("The monthly call budget is used up, so polling stops until next month or a larger budget.")
 	return None
 
 
 def interval_minutes(connection) -> int:
-	"""The poll interval. It doubles at 90% of the call budget (D16)."""
-	minutes = cint(connection.poll_interval_minutes) or DEFAULT_INTERVAL
+	"""The poll interval (14 Dec 2026): the safety net while webhooks work, else the interval of the
+	connection; longer after failed polls in a row; doubled at 90% of the call budget (D16)."""
+	from quickbooks_integration.engine.sync_health import SAFETY_NET_MINUTES, backoff, poll_failures, webhooks_work
+
+	minutes = SAFETY_NET_MINUTES if webhooks_work(connection) else cint(connection.poll_interval_minutes) or DEFAULT_INTERVAL
+	minutes = backoff(minutes, poll_failures(connection.name))
 	return minutes * 2 if get_budget_state(connection)["ratio"] >= SLOW_DOWN else minutes
 
 
@@ -155,14 +165,21 @@ def poll_locked(connection, full: bool) -> dict:
 			warning = _("The last poll is more than 30 days old, so the poll read the changes with queries.")
 		else:
 			changes, server_time = read_changes(client, poll_entities(), qbo_time(since))
+			if not full:
+				from quickbooks_integration.engine.sync_health import judge_webhooks
+
+				judge_webhooks(connection, changes, since)
 		future_after = frappe.db.get_default(future_key(connection.name))
 		if future_after:
 			from quickbooks_integration.migrate.history_data import add_future
 
 			changes, future_warnings = add_future(client, changes, future_after)
 			warning = " ".join(text for text in [warning, *future_warnings] if text) or None
-		run = start_run(connection.name, sum(len(rows) for rows in changes.values()), warning, full)
-		apply_changes(connection, changes, run)
+		read = sum(len(rows) for rows in changes.values())
+		# An empty poll writes no Sync Run row (14 Dec 2026): it would only fill the list.
+		run = start_run(connection.name, read, warning, full) if (read or full or warning) else None
+		if run:
+			apply_changes(connection, changes, run)
 		if full:
 			from quickbooks_integration.setup.taxes import sync_tax_maps
 
@@ -175,9 +192,15 @@ def poll_locked(connection, full: bool) -> dict:
 		# The cursor does not move, so the next poll reads the same changes again.
 		frappe.db.rollback(save_point="qbo_poll")
 		failed_run(connection.name, full, e)
+		from quickbooks_integration.engine.sync_health import poll_failed
+
+		poll_failed(connection.name)
 		frappe.log_error(title=f"QuickBooks poll of {connection.name} failed")
 		return {"error": failure_reason(e)}
-	return {"run": run.name, "warning": warning}
+	from quickbooks_integration.engine.sync_health import poll_worked
+
+	poll_worked(connection.name)
+	return {"run": run.name if run else None, "warning": warning}
 
 
 def future_key(connection_name: str) -> str:
@@ -258,10 +281,11 @@ def finish_run(run, connection_name: str, server_time: str) -> None:
 	"""The cursor moves only after the batch is committed (SPEC 7.4 step 8)."""
 	from quickbooks_integration.reconcile.run import set_connection_values
 
-	run.status = "Completed"
-	run.ended_at = now_datetime()
-	run.cursor_after = server_time
-	run.save(ignore_permissions=True)
+	if run:
+		run.status = "Completed"
+		run.ended_at = now_datetime()
+		run.cursor_after = server_time
+		run.save(ignore_permissions=True)
 	values = {"cdc_cursor": system_time(server_time), "last_successful_poll": now_datetime()}
 	if frappe.flags.in_test:
 		set_connection_values(connection_name, values)

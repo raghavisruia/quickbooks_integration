@@ -1,6 +1,6 @@
 """The QuickBooks workspace and sidebar (Phase 13, wireframe W9).
 
-The workspace has two standard link cards (Sync, Setup) and, above them, the setup alert: blue "Set
+The workspace has three standard link cards (Manage, Reports, Other), as the TaxJar workspace has, and, above them, the setup alert: blue "Set
 up QuickBooks Integration · Go to guided setup →" until a connection has a finished setup, then
 green "QuickBooks Integration is set up · Review configuration →". The alert is a Custom HTML
 Block. The app keeps the blocks, their place in the workspace, and the workspace roles on each
@@ -114,10 +114,10 @@ CARDS_ROLES = ("System Manager", "QuickBooks Manager", "Accounts Manager")
 # The roles of the workspace: the roles of its pages. Each can read the data of those pages.
 WORKSPACE_ROLES = CARDS_ROLES
 # The link cards, in the order of the workspace, with their block ids. Their links are in the
-# workspace file. Each link is a page of the app; the raw lists are in the menu of Activity.
-CARDS = {"Sync": "qbo_card_sync", "Setup": "qbo_card_setup"}
-# The cards of phase 13. A migrate removes them from the workspace.
-OLD_CARDS = ("Reports", "Other", "Daily work", "Setup & checks")
+# workspace file. "Other" has the raw lists: API logs, sync runs and webhook events.
+CARDS = {"Manage": "qbo_card_manage", "Reports": "qbo_card_reports", "Other": "qbo_card_other"}
+# The cards of earlier versions. A migrate removes them from the workspace.
+OLD_CARDS = ("Sync", "Setup", "Report", "Daily work", "Setup & checks")
 
 
 def ensure_blocks() -> None:

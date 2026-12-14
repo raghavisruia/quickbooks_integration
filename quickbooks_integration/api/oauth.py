@@ -83,7 +83,7 @@ def callback(
 			http_status_code=403,
 			indicator_color="orange",
 			primary_action=SETUP_ROUTE,
-			primary_label=_("Open Companies"),
+			primary_label=_("Open Connections"),
 		)
 		return
 	connection = frappe.get_doc("QuickBooks Connection", entry["connection"])
@@ -153,7 +153,7 @@ def _close_signin_tab(connection: str, connected: bool, route: str, setup: bool)
 		+ script,
 		indicator_color="green" if connected else "orange",
 		primary_action=route,
-		primary_label=_("Open Companies") if setup else _("Open Connection"),
+		primary_label=_("Open Connections") if setup else _("Open Connection"),
 	)
 
 

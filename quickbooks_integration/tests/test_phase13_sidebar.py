@@ -13,21 +13,27 @@ from quickbooks_integration.setup import workspace
 from quickbooks_integration.tests.utils import ensure_user, make_connection
 
 APP = Path(frappe.get_app_path("quickbooks_integration"))
-# The flat sidebar of 4 Dec 2026: one link for each task, no groups, and no raw list. Each label is
-# the title of its page; no label repeats the "QuickBooks" of the sidebar header.
+# The grouped sidebar of 14 Dec 2026, in the layout of the TaxJar app: Home, then the groups Manage,
+# Reports and Other, the same as the workspace cards. "Other" has the raw lists and starts closed.
 W9 = [
 	("Link", "Home"),
-	("Link", "Companies"),
+	("Section Break", "Manage"),
+	("Link", "Connections"),
+	("Link", "Exceptions"),
+	("Section Break", "Reports"),
 	("Link", "Activity"),
-	("Link", "Errors"),
-	("Link", "Books check"),
+	("Link", "Reconciliation"),
+	("Section Break", "Other"),
+	("Link", "API Logs"),
+	("Link", "Sync Runs"),
+	("Link", "Webhook Events"),
 ]
-ICONS = {"Home": "house", "Companies": "building-2", "Activity": "arrow-left-right", "Errors": "circle-alert", "Books check": "scale"}
+ICONS = {"Home": "house", "Manage": "settings", "Reports": "file-text", "Other": "ellipsis"}
 PAGES = {
-	"Companies": "quickbooks-setup",
+	"Connections": "quickbooks-setup",
 	"Activity": "quickbooks-sync-monitor",
-	"Errors": "quickbooks-review",
-	"Books check": "quickbooks-books-check",
+	"Exceptions": "quickbooks-review",
+	"Reconciliation": "quickbooks-books-check",
 }
 REMOVED = (
 	"QuickBooks Record Map",
@@ -60,20 +66,21 @@ class TestPhase13Sidebar(IntegrationTestCase):
 		items = json.loads(source("quickbooks_integration/sidebar/quickbooks/quickbooks.json"))["items"]
 		self.assertEqual([(i["type"], i["label"]) for i in items], W9)
 		for item in items:
-			self.assertEqual(item.get("icon"), ICONS[item["label"]], item["label"])
+			self.assertEqual(item.get("icon"), ICONS.get(item["label"]), item["label"])
 		links = {r.label: r.link_to for r in sidebar_rows() if r.type == "Link"}
 		for label, route in PAGES.items():
 			self.assertEqual(links[label], route)
 			# The label is the title of the page, so the sidebar and the page head agree.
 			self.assertEqual(frappe.db.get_value("Page", route, "title"), label)
-		# No raw list: the menu of Activity links them.
-		self.assertFalse([r for r in sidebar_rows() if r.link_to and r.link_to.startswith("QuickBooks ")])
+		# The raw lists are only in "Other".
+		other = [r.label for r in sidebar_rows()][[r.label for r in sidebar_rows()].index("Other") + 1 :]
+		self.assertEqual(other, ["API Logs", "Sync Runs", "Webhook Events"])
 
 	def test_p13_s02_other_is_closed_and_closes_again_after_its_pages(self):
 		"""P13-S02: "Other" is the one group marked closed; the desk script closes it again when the
 		route leaves its pages; a click that opens it lasts while the route stays. The screen check proves the browser part."""
 		closed = [r.label for r in sidebar_rows() if r.keep_closed]
-		self.assertEqual(closed, [])
+		self.assertEqual(closed, ["Other"])
 		hooks = frappe.get_hooks("app_include_js", app_name="quickbooks_integration")
 		self.assertIn("/assets/quickbooks_integration/js/desk_sidebar.js", hooks)
 		js = source("public/js/desk_sidebar.js")
@@ -101,7 +108,13 @@ class TestPhase13Sidebar(IntegrationTestCase):
 			self.assertIn(("Card Break", title), links)
 		for title in PAGES:
 			self.assertIn(("Link", title), links)
-		self.assertFalse([l for l in ws.links if l.link_type == "DocType"])
+		# Only the card "Other" has raw lists.
+		card, in_other = None, []
+		for row in ws.links:
+			card = row.label if row.type == "Card Break" else card
+			if row.link_type == "DocType":
+				in_other.append(card)
+		self.assertEqual(set(in_other), {"Other"})
 		block = frappe.get_doc("Custom HTML Block", workspace.ALERT_BLOCK)
 		self.assertIn("Set up QuickBooks Integration", block.html)
 		self.assertIn("Go to guided setup", block.html)
@@ -226,11 +239,13 @@ class TestPhase13Sidebar(IntegrationTestCase):
 			self.assertIn(step["label"], start, step["label"])
 
 	def test_p13_s06_the_removed_doctypes_stay_reachable_by_search_and_by_page_links(self):
-		"""P13-S06: the records that left the sidebar stay in search (a normal doctype that a
-		QuickBooks Manager can read) and in the menu of the sync page."""
-		js = source("quickbooks_integration/page/quickbooks_sync_monitor/quickbooks_sync_monitor.js")
+		"""P13-S06: the raw records stay in search (a normal doctype that a QuickBooks Manager can
+		read). The Activity page has no menu since 14 Dec 2026, so API Logs, Sync Runs and Webhook
+		Events are in the sidebar group Other."""
 		for doctype in REMOVED:
 			meta = frappe.get_meta(doctype)
 			self.assertFalse(meta.istable or meta.issingle, doctype)
 			self.assertIn("QuickBooks Manager", {p.role for p in meta.permissions if p.read}, doctype)
-			self.assertIn(f'"{doctype}"', js, doctype)
+		links = {r.link_to for r in sidebar_rows() if r.type == "Link"}
+		for doctype in ("QuickBooks API Log", "QuickBooks Sync Run", "QuickBooks Webhook Event"):
+			self.assertIn(doctype, links)

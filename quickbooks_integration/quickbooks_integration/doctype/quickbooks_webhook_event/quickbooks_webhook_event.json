@@ -114,7 +114,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-21 06:30:00.000000",
+ "modified": "2026-12-14 17:00:00.000000",
  "modified_by": "Administrator",
  "module": "QuickBooks Integration",
  "name": "QuickBooks Webhook Event",
@@ -155,5 +155,6 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "connection"
 }

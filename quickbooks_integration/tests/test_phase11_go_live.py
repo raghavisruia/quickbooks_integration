@@ -41,22 +41,53 @@ class TestPhase11GoLive(Phase11TestCase):
 		self.assertFalse(finish.finish_state(connection)["will_sync"])
 		self.assertEqual(finish.finish_setup(connection, [])["mode"], "Migrate")
 
-	def test_instantly_needs_the_webhook_token_and_every_15_minutes_clears_it(self):
-		"""The speed that the Company step shows is true: "Instantly" needs the webhook verifier
-		token, and "Every 15 minutes" clears it, so QuickBooks webhooks are refused."""
+	def test_after_the_setup_the_sync_choice_sets_the_mode_at_once(self):
+		"""After a finished setup, a change of the sync choice changes the mode with the same save:
+		"Don't sync" stops the sync. A sync choice with books that do not match keeps sync off (D2)."""
+		connection = self.us_connection()
+		connection.db_set({"migration_complete": 1, "reconciled": 1, "setup_complete": 1, "mode": "Two-way Sync"})
+		connection.reload()
+		for direction, mode in (("none", "Migrate"), ("qb", "One-way Sync"), ("both", "Two-way Sync")):
+			finish.save_sync(connection, direction, "Every 15 minutes", {})
+			connection.save()
+			self.assertEqual(frappe.db.get_value("QuickBooks Connection", connection.name, "mode"), mode, direction)
+		connection.db_set("reconciled", 0)
+		connection.reload()
+		finish.save_sync(connection, "qb", "Every 15 minutes", {})
+		connection.save()
+		self.assertEqual(frappe.db.get_value("QuickBooks Connection", connection.name, "mode"), "Migrate")
+
+	def test_the_token_sets_the_speed(self):
+		"""The screen has no choice of speed: with the webhook verifier token the sync is instant
+		(a safety-net check every 6 hours), and without it ERPNext checks every 15 minutes. The
+		Intuit app screen saves the token, and its save also sets the speed."""
 		connection = self.us_connection()
 		connection.webhook_verifier_token = None
 		connection.save()
 		connection.reload()
-		with self.assertRaises(frappe.ValidationError):
-			finish.save_sync(connection, "qb", "Instantly", {})
-		finish.save_sync(connection, "qb", "Instantly", {}, "QMS-TEST-token")
+		finish.save_sync(connection, "qb", None, {})
 		connection.save()
-		self.assertEqual((connection.sync_speed, connection.poll_interval_minutes), ("Instantly", 5))
-		finish.save_sync(connection, "qb", "Every 15 minutes", {})
+		self.assertEqual((connection.sync_speed, connection.poll_interval_minutes), ("Every 15 minutes", 15))
+		finish.save_sync(connection, "qb", None, {}, "QMS-TEST-token")
 		connection.save()
+		# 15 minutes is the poll when the webhooks miss changes; while they work, the poll is a
+		# safety net every 6 hours (engine/sync_health.py, 14 Dec 2026).
+		self.assertEqual((connection.sync_speed, connection.poll_interval_minutes), ("Instantly", 15))
+		# A later save with no new token keeps the stored token, and the speed stays instant.
 		connection.reload()
-		self.assertFalse(connection.get_password("webhook_verifier_token", raise_exception=False))
+		finish.save_sync(connection, "qb", None, {})
+		connection.save()
+		self.assertEqual(connection.sync_speed, "Instantly")
+		self.assertTrue(connection.get_password("webhook_verifier_token", raise_exception=False))
+		# The Intuit app screen: a token saved with the keys makes a 15-minute connection instant.
+		other = self.us_connection()
+		other.webhook_verifier_token = None
+		other.save()
+		finish.save_sync(other, "qb", None, {})
+		other.save()
+		self.assertEqual(other.sync_speed, "Every 15 minutes")
+		wizard.save_connect(other.name, None, None, None, "QMS-TEST-token-2")
+		self.assertEqual(frappe.db.get_value("QuickBooks Connection", other.name, "sync_speed"), "Instantly")
 
 	def test_set_up_production_copies_the_settings_and_not_the_keys(self):
 		"""Set up production: a new Production connection with the sync choice and the rules of the

@@ -65,13 +65,33 @@ def type_label(entity: str | None) -> str:
 	return _(english)
 
 
+def erpnext_type(entity: str | None) -> str | None:
+	"""The ERPNext DocType that a QuickBooks entity maps to, from the mapper registry."""
+	from quickbooks_integration.engine.registry import registry
+
+	entry = registry.get(entity) if entity else None
+	return entry.doctype if entry else None
+
+
+def record_type(row) -> str:
+	"""The Record column (owner decision of 14 Dec 2026): always the ERPNext DocType, the one of the
+	row's document, or the one that its QuickBooks entity maps to. The QuickBooks words go to the
+	tooltip."""
+	doctype = row.get("document_type") or erpnext_type(row.get("qbo_entity"))
+	return _(doctype) if doctype else type_label(row.get("qbo_entity"))
+
+
 def type_options() -> list[dict]:
-	"""The choices of the Type filter, in plain words."""
-	return [{"value": label, "label": _(label)} for label in sorted(set(TYPE_LABELS.values()))]
+	"""The choices of the Type filter: the ERPNext DocTypes of the entities, as the Record column."""
+	doctypes = {erpnext_type(entity) for entity in TYPE_LABELS} - {None}
+	return [{"value": doctype, "label": _(doctype)} for doctype in sorted(doctypes)]
 
 
 def entities_of(label: str) -> list[str]:
-	return [entity for entity, words in TYPE_LABELS.items() if words == label]
+	"""The entities of a Type: those that map to the DocType, or, for an old link, those with the
+	QuickBooks words."""
+	by_doctype = [entity for entity in TYPE_LABELS if erpnext_type(entity) == label]
+	return by_doctype or [entity for entity, words in TYPE_LABELS.items() if words == label]
 
 
 def add_labels(rows: list) -> None:

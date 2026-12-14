@@ -107,10 +107,11 @@ def not_sent(status: dict) -> dict:
 def row_status(row, docstatus: int, mode: str | None = None) -> dict:
 	"""The label, the color, and the sentence of a record map row (W10)."""
 	status = row.status
-	# A void that QuickBooks took makes the row Excluded (push_cancel); both read as Cancelled. Only
-	# Two-way Sync sends the cancel to QuickBooks (round 4 of phase 12).
+	# A cancel that reached the other system is Synced with its reason (a void, a delete, or the
+	# ERPNext cancel text; 14 Dec 2026). A Synced row with no reason was cancelled in ERPNext only:
+	# only Two-way Sync sends the cancel to QuickBooks (round 4 of phase 12).
 	if status in ("Synced", "Excluded") and docstatus == 2:
-		both = status == "Excluded" or mode == "Two-way Sync"
+		both = bool(row.get("reason")) or mode == "Two-way Sync"
 		return {
 			"label": _("Cancelled"),
 			"theme": "gray",
@@ -128,7 +129,7 @@ def row_status(row, docstatus: int, mode: str | None = None) -> dict:
 		"Synced": _("Synced"),
 		"Queued": _("Queued"),
 		"Failed": _("Failed"),
-		"In Review": _("In review"),
+		"In Review": _("In Review"),
 		"Conflict": _("Conflict"),
 		"Excluded": _("Excluded"),
 	}

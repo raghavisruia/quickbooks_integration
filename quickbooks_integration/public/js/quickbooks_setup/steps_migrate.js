@@ -1,4 +1,4 @@
-// Companies: the screens of the Move phase (design "QuickBooks Migration v2", 4 Dec 2026). Loaded
+// Connections: the screens of the Move phase (design "QuickBooks Migration v2", 4 Dec 2026). Loaded
 // through page_js.
 // - Review ("Ready when you are"): one row for each answer of the flow, each with Edit. Under it, the
 //   check of the data runs by itself; a row that needs the user shows there. Matching existing
@@ -11,7 +11,6 @@
 
 const CHECKLIST_ICON = { done: "circle-check", running: "loader", waiting: "circle", failed: "circle-x", skipped: "minus" };
 
-const REVIEW_DIRECTIONS = { qb: __("Sync QuickBooks to ERPNext"), both: __("Sync both ways"), none: __("No sync") };
 
 class QuickBooksSetupMigrateStep {
 	// ------------------------------------------------------------ Review
@@ -25,60 +24,61 @@ class QuickBooksSetupMigrateStep {
 		return this.refresh_migrate();
 	}
 
-	// The answers as the cards of the TaxJar configured page: one card for each system, a header band
-	// with its name and one fact, then rows of a label and a value. Each row has an Edit link that
-	// shows on hover and on focus, and opens the screen of that answer.
+	// The answers as one card (owner decision of 14 Dec 2026): the head shows the move, from the
+	// QuickBooks company to the ERPNext company, and the rows list the answers in the order of the
+	// steps. Each row has an Edit link that shows on hover and on focus, and opens its step.
 	render_answers() {
 		const doc = this.doc();
 		const date = (d) => (d ? frappe.datetime.str_to_user(d) : "—");
-		const speed = doc.sync_speed === "Instantly" ? __("Instantly") : __("Every 15 minutes");
+		const direction = doc.direction || "qb";
+		const after = {
+			qb: __("Sync QuickBooks to ERPNext, keep working in QuickBooks"),
+			both: __("Sync both ways, work in either system"),
+			none: __("No sync, work only in ERPNext"),
+		}[direction];
+		const speed = doc.sync_speed === "Instantly" ? __("changes come in at once") : __("ERPNext checks every 15 minutes");
+		const company = doc.company_path === "Existing Company" ? __("Use existing: {0}", [doc.company || ""]) : __("Create new: {0}", [doc.company || doc.new_company_name || ""]);
 		const maps = (this.state.tax_maps || []).filter((t) => t.status === "Mapped" || t.status === "Ignored").length;
-		const cards = [
-			{
-				logo: ["/assets/quickbooks_integration/images/quickbooks-logo.svg", "QuickBooks"],
-				name: doc.qbo_company_name || __("QuickBooks"),
-				fact: doc.environment === "Production" ? __("Production") : __("Sandbox"),
-				edit: "connect",
-				rows: [
-					["sync", __("Sync"), REVIEW_DIRECTIONS[doc.direction] || REVIEW_DIRECTIONS.qb],
-					...(doc.direction === "none" ? [] : [["sync", __("Frequency"), speed]]),
-					["history", __("Go-live"), date(doc.cutover_date)],
-					["history", __("History"), doc.history_start_date ? __("Transactions from {0}", [date(doc.history_start_date)]) : __("Balances only")],
-				],
-			},
-			{
-				logo: ["/assets/erpnext/images/erpnext-logo.svg", "ERPNext", "square"],
-				name: doc.company || __("ERPNext"),
-				fact: doc.home_currency || "",
-				edit: "company",
-				rows: [
-					["taxes", __("Taxes"), maps === 1 ? __("1 code mapped") : __("{0} codes mapped", [maps])],
-					["fields", __("Custom fields"), "…"],
-				],
-			},
+		const rows = [
+			["company", __("Company"), company],
+			["sync", __("After the move"), direction === "none" ? after : `${after} · ${speed}`],
+			["history", __("Go-live date"), date(doc.cutover_date)],
+			["history", __("History"), doc.history_start_date ? __("Transactions from {0}", [date(doc.history_start_date)]) : __("Balances only")],
+			["taxes", __("Taxes"), maps === 1 ? __("1 tax code mapped") : __("{0} tax codes mapped", [maps])],
+			["fields", __("Custom fields"), "…"],
 		];
 		const go = (key) => () => this.go(this.step_keys().indexOf(key));
 		const edit = (key, label) => $('<button type="button" class="qbs-sum-edit"></button>').text(__("Edit")).attr("aria-label", __("Edit {0}", [label])).on("click", go(key));
-		const $grid = $('<div class="qbs-sum-grid"></div>').appendTo(this.$body);
-		cards.forEach((card) => {
-			const $card = $('<div class="qbs-sum-card"></div>').appendTo($grid);
-			const $head = $('<div class="qbs-sum-head"></div>').appendTo($card);
-			$head.append(frappe.ui.avatar({ image: card.logo[0], label: card.logo[1], size: "md", shape: card.logo[2] }));
-			$('<b class="qbs-sum-name"></b>').text(card.name).appendTo($head);
-			$('<span class="qbs-sum-fact"></span>').text(card.fact).appendTo($head);
-			$head.append(edit(card.edit, card.logo[1]));
-			const $rows = $('<dl class="qbs-sum-rows"></dl>').appendTo($card);
-			card.rows.forEach(([key, label, value]) => {
-				const $row = $('<div class="qbs-sum-row"></div>').attr("data-key", key).appendTo($rows);
-				$("<dt></dt>").text(label).appendTo($row);
-				$("<dd></dd>").text(value).appendTo($row);
-				$row.append(edit(key, label));
-			});
+
+		const $card = $('<div class="qbs-sum-card qbs-sum-move"></div>').appendTo(this.$body);
+		const $flow = $('<div class="qbs-sum-flow"></div>').appendTo($card);
+		const side = (logo, label, shape, name, fact) => {
+			const $side = $('<div class="qbs-sum-side"></div>');
+			$side.append(frappe.ui.avatar({ image: logo, label, size: "md", shape }));
+			const $text = $('<div class="qbs-sum-side-text"></div>').appendTo($side);
+			$('<b class="qbs-sum-name"></b>').text(name).appendTo($text);
+			$('<span class="qbs-sum-fact"></span>').text(fact).appendTo($text);
+			return $side;
+		};
+		$flow.append(
+			side("/assets/quickbooks_integration/images/quickbooks-logo.svg", "QuickBooks", undefined, doc.qbo_company_name || __("QuickBooks"), [__("QuickBooks"), doc.environment === "Production" ? __("Production") : __("Sandbox")].join(" · ")),
+			// The move always goes into ERPNext; "Sync both ways" also sends changes back.
+			$('<span class="qbs-sum-arrow" role="img"></span>')
+				.attr("aria-label", direction === "both" ? __("Both ways") : __("Into ERPNext"))
+				.html(frappe.utils.icon(direction === "both" ? "arrow-left-right" : "arrow-right", "md")),
+			side("/assets/erpnext/images/erpnext-logo.svg", "ERPNext", "square", doc.company || doc.new_company_name || __("ERPNext"), [__("ERPNext"), doc.home_currency].filter(Boolean).join(" · "))
+		);
+		const $rows = $('<dl class="qbs-sum-rows"></dl>').appendTo($card);
+		rows.forEach(([key, label, value]) => {
+			const $row = $('<div class="qbs-sum-row"></div>').attr("data-key", key).appendTo($rows);
+			$("<dt></dt>").text(label).appendTo($row);
+			$("<dd></dd>").text(value).appendTo($row);
+			$row.append(edit(key, label));
 		});
 		// The count of the maps comes from its own read.
 		frappe.xcall(`${FIELD_METHOD}.get_field_maps`, { connection: this.connection }).then((state) => {
 			const n = (state.maps || []).length;
-			$grid.find('[data-key="fields"] dd').text(n ? (n === 1 ? __("1 field mapped") : __("{0} fields mapped", [n])) : __("None"));
+			$rows.find('[data-key="fields"] dd').text(n ? (n === 1 ? __("1 field mapped") : __("{0} fields mapped", [n])) : __("None mapped"));
 		});
 	}
 
@@ -389,7 +389,7 @@ class QuickBooksSetupMigrateStep {
 			this.$root.find(".qbs-title").text(view.result.match ? __("Your books are in ERPNext") : __("Your records are in ERPNext"));
 			this.$root.find(".qbs-lede").text("").addClass("hide");
 			const $video = $('<div class="qbs-done-video"></div>').prependTo($holder);
-			this.video_tile($video, { video_id: QBS_DONE_VIDEO_ID, title: __("Working with the sync"), description: __("A short tour of Activity, Errors, and Reconciliation.") });
+			this.video_tile($video, { video_id: QBS_DONE_VIDEO_ID, title: __("Working with the sync"), description: __("A short tour of Activity, Exceptions, and Reconciliation.") });
 			return;
 		}
 		const $head = $('<div class="qbs-move-head"></div>').prependTo($holder);

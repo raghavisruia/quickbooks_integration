@@ -28,7 +28,7 @@ def phase_labels() -> dict:
 		"start": _("Before you start"),
 		"connect": _("Connect"),
 		"company": _("Company"),
-		"history": _("History"),
+		"history": _("Migration"),
 		"taxes": _("Taxes & fields"),
 		"move": _("Move data"),
 	}

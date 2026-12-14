@@ -1,9 +1,14 @@
 """The retry job (SPEC 7.4 outbound/inbound flow, P6-S13): each 15 minutes, each retryable failure is
-read from QBO and mapped again, up to 5 times, under the sync lock of the connection."""
+read from QBO and mapped again, up to 5 times, under the sync lock of the connection.
+
+As in TaxJar (14 Dec 2026), only a failure that a later try can clear is tried again, and only up to
+5 times; after that a person retries from the Exceptions or Activity page. The wait between two
+tries grows (BACKOFF_MINUTES), so a long outage does not use up the tries in one hour, and one run
+tries at most RETRIES_PER_RUN rows of a connection."""
 
 import frappe
 from frappe import _
-from frappe.utils import cint
+from frappe.utils import add_to_date, cint, get_datetime, now_datetime
 
 from quickbooks_integration.api.errors import failure_reason
 from quickbooks_integration.engine import inbound
@@ -33,6 +38,17 @@ def retry_failures() -> None:
 			release_after_commit(name, token)
 
 
+# The wait before the try after the n-th failure: 5 minutes, 30 minutes, 2 hours, 6 hours, a day.
+BACKOFF_MINUTES = (5, 30, 120, 360, 1440)
+RETRIES_PER_RUN = 50
+
+
+def due(row, now=None) -> bool:
+	"""A failure is due for its next try when its wait is over. The wait grows with each try."""
+	wait = BACKOFF_MINUTES[min(cint(row.retry_count), len(BACKOFF_MINUTES) - 1)]
+	return not row.modified or get_datetime(row.modified) <= add_to_date(now or now_datetime(), minutes=-wait)
+
+
 def retry_connection(connection) -> int:
 	rows = frappe.get_all(
 		"QuickBooks Record Map",
@@ -42,8 +58,10 @@ def retry_connection(connection) -> int:
 			"retryable": 1,
 			"retry_count": ("<", MAX_RETRIES),
 		},
-		fields=["name", "qbo_entity", "qbo_id", "retry_count", "origin", "pending_operation"],
+		fields=["name", "qbo_entity", "qbo_id", "retry_count", "origin", "pending_operation", "modified"],
+		order_by="modified asc",
 	)
+	rows = [row for row in rows if due(row)][:RETRIES_PER_RUN]
 	for row in rows:
 		frappe.db.set_value("QuickBooks Record Map", row.name, "retry_count", cint(row.retry_count) + 1)
 		retry_row(connection, row)

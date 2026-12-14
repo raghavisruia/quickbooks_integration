@@ -18,7 +18,9 @@ DIRECTIONS = {"qb": "One-way Sync", "both": "Two-way Sync", "none": "Migrate"}
 SYNC_MODES = ("One-way Sync", "Two-way Sync")
 SPEEDS = ("Every 15 minutes", "Instantly")
 # The poll interval of each speed. With webhooks the poll stays, as a backup.
-POLL_MINUTES = {"Every 15 minutes": 15, "Instantly": 5}
+# The poll interval when webhooks do not bring the changes. While they work, the poll is a safety
+# net every 6 hours (engine/sync_health.py, 14 Dec 2026).
+POLL_MINUTES = {"Every 15 minutes": 15, "Instantly": 15}
 RULE_FIELDS = ("conflict_rule", "edit_rule")
 ATTACHMENT_FIELDS = ("attachments_enabled", "attachment_size_limit_mb")
 TAXJAR_FIELDS = ("taxjar_keep_qbo_tax", "taxjar_file_inbound")
@@ -55,29 +57,47 @@ def sync_options(connection) -> dict:
 	return {field: (meta.get_field(field).options or "").split("\n") for field in RULE_FIELDS}
 
 
-def save_sync(connection, direction, speed, rules: dict | None, webhook_verifier_token=None) -> None:
-	"""The sync choice of the Company step. "Instantly" needs the webhook verifier token, because
-	without it QuickBooks webhooks are refused and changes would come only with the poll."""
+def save_sync(connection, direction, speed=None, rules: dict | None = None, webhook_verifier_token=None) -> None:
+	"""The sync choice of the Company step. The screen has no choice of speed (owner decision of
+	14 Dec 2026): with the webhook verifier token the sync is instant, and without it ERPNext checks
+	QuickBooks every 15 minutes. `speed` is kept for old callers and is not read."""
 	if direction not in DIRECTIONS:
 		frappe.throw(_("Select where your team works after the move."), title=_("Sync Choice Missing"))
 	connection.sync_after_move = DIRECTIONS[direction]
+	new_token = (webhook_verifier_token or "").strip()
+	if new_token:
+		connection.webhook_verifier_token = new_token
 	if connection.sync_after_move in SYNC_MODES:
-		speed = speed if speed in SPEEDS else SPEEDS[0]
-		connection.sync_speed = speed
-		connection.poll_interval_minutes = POLL_MINUTES[speed]
-		if webhook_verifier_token and webhook_verifier_token.strip():
-			connection.webhook_verifier_token = webhook_verifier_token.strip()
-		if speed == "Instantly" and not connection.get_password("webhook_verifier_token", raise_exception=False):
-			frappe.throw(
-				_("Enter the webhook verifier token of your Intuit app, or select Every 15 minutes."),
-				title=_("Webhook Token Missing"),
-			)
-		if speed != "Instantly":
-			# No token: QuickBooks webhooks are refused, so the speed that the screen says is true.
-			connection.webhook_verifier_token = None
+		apply_speed(connection)
 	for field, value in (rules or {}).items():
 		if field in RULE_FIELDS and value:
 			connection.set(field, value)
+	if cint(connection.setup_complete):
+		# After the setup, the choice is the mode at once: "No sync" stops the sync. A sync mode
+		# starts only when the books match, as on the Finish button (D2).
+		connection.mode = connection.sync_after_move if sync_allowed(connection) else "Migrate"
+		# The app sets the mode, so a move to Two-way Sync keeps its new start time.
+		connection.flags.qbo_step = True
+
+
+def apply_speed(connection) -> None:
+	"""The speed follows the webhook verifier token (owner decision of 14 Dec 2026): with it,
+	QuickBooks calls ERPNext at each change and a check every 5 minutes is the backup; without it,
+	ERPNext checks QuickBooks every 15 minutes. A token set on the row and not saved yet counts."""
+	token = connection.get("webhook_verifier_token")
+	if token and set(str(token)) == {"*"}:
+		# The masked value of a stored password: read the stored one.
+		token = None
+	has_token = bool(token) or bool(
+		not connection.is_new() and connection.get_password("webhook_verifier_token", raise_exception=False)
+	)
+	speed = "Instantly" if has_token else "Every 15 minutes"
+	connection.sync_speed = speed
+	connection.poll_interval_minutes = POLL_MINUTES[speed]
+
+
+def sync_allowed(connection) -> bool:
+	return connection.sync_after_move in SYNC_MODES and bool(cint(connection.reconciled))
 
 
 def direction_of(connection) -> str:
@@ -89,7 +109,7 @@ def direction_of(connection) -> str:
 
 def finish_state(connection) -> dict:
 	"""What the Finish button does: the mode it sets, and the recurring documents that wait."""
-	will_sync = connection.sync_after_move in SYNC_MODES and bool(cint(connection.reconciled))
+	will_sync = sync_allowed(connection)
 	return {
 		"sync_after_move": connection.sync_after_move,
 		"will_sync": will_sync,

@@ -15,6 +15,7 @@ from frappe.tests import IntegrationTestCase
 from quickbooks_integration.api import errors, retry_texts
 from quickbooks_integration.api.transport import Response, TransportError
 from quickbooks_integration.engine import record_map
+from quickbooks_integration.engine import retry as retry_engine
 from quickbooks_integration.tests.test_errors import response_for
 from quickbooks_integration.tests.test_gate import load_script
 from quickbooks_integration.tests.utils import make_connection
@@ -125,6 +126,10 @@ class TestMessageRules(IntegrationTestCase):
 
 	def test_a_retry_promise_ends_after_the_last_automatic_try(self):
 		"""After the fifth try, "the app tries again later" is no longer true: the row asks for Retry."""
+		# This test is about the tries, not the wait between them (14 Dec 2026).
+		skip_wait = mock.patch.object(retry_engine, "due", return_value=True)
+		skip_wait.start()
+		self.addCleanup(skip_wait.stop)
 		later = retry_texts.retry_message("timeout")
 		self.assertIn("tries again later", later)
 		stopped = retry_texts.stopped_reason(later, 5)

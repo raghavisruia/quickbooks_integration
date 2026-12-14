@@ -1,4 +1,4 @@
-// Companies: the company list, and the setup flow of one company (design "QuickBooks Migration v2",
+// Connections: the company list, and the setup flow of one company (design "QuickBooks Migration v2",
 // 4 Dec 2026). The flow asks one thing on each screen. Its 11 screens are in three groups:
 // Connect (Welcome, Books, Intuit app, Sign in), Set up (Company, After the move, History, Taxes,
 // Custom fields), and Move (Review, Move). The head shows six big steps, as on the TaxJar setup.
@@ -12,8 +12,8 @@
 //
 // The screen list comes from the server (setup/step_list.py). The page has no copy of it.
 //
-// The page head is the desk breadcrumb bar: "Companies" on the list, and "Companies / <company>" in
-// the flow, where the first crumb opens the list. On the list, "Add company" is the primary action.
+// The page head is the desk breadcrumb bar: "Connections" on the list, and "Connections / <company>" in
+// the flow, where the first crumb opens the list. On the list, "Add connection" is the primary action.
 
 const SETUP_METHOD = "quickbooks_integration.quickbooks_integration.page.quickbooks_setup.quickbooks_setup";
 const SETUP_EVENT = "qbo_setup_progress";
@@ -32,7 +32,7 @@ function qbs_add_steps(steps_class) {
 }
 
 frappe.pages["quickbooks-setup"].on_page_load = function (wrapper) {
-	const page = frappe.ui.make_app_page({ parent: wrapper, title: __("Companies"), single_column: true });
+	const page = frappe.ui.make_app_page({ parent: wrapper, title: __("Connections"), single_column: true });
 	wrapper.qbs = new QuickBooksSetup(page);
 };
 
@@ -335,18 +335,20 @@ class QuickBooksSetup {
 		return this.load("sync");
 	}
 
-	// The page head: the breadcrumbs, and "Add company" on the list only.
+	// The page head: the breadcrumbs, and "Add connection" on the list only.
 	set_head() {
 		const list = this.cur === SUMMARY;
 		const doc = this.doc();
-		const root = { label: __("Companies") };
+		const root = { label: __("Connections") };
 		if (list) {
 			this.page.set_breadcrumbs([root]);
-			this.page.set_primary_action(__("Add company"), () => this.start_new(), "plus");
+			// An empty list has its own "Add connection": one solid button on the screen.
+			if ((this.state && this.state.companies || []).length) this.page.set_primary_action(__("Add connection"), () => this.start_new(), "plus");
+			else this.page.clear_primary_action();
 			return;
 		}
 		this.page.clear_primary_action();
-		const name = doc.qbo_company_name || doc.company || (this.connection ? this.connection : __("New company"));
+		const name = doc.qbo_company_name || doc.company || (this.connection ? this.connection : __("New connection"));
 		// The first crumb opens the list only when there is a list to open.
 		this.page.set_breadcrumbs([this.has_overview() ? { ...root, onclick: () => this.show_summary() } : root, { label: name }]);
 	}

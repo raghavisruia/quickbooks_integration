@@ -58,7 +58,7 @@ const QBS_ACTION_LABELS = {
 const QBS_ERRORS_PAGE_LENGTH = 500;
 
 frappe.pages["quickbooks-review"].on_page_load = function (wrapper) {
-	const page = frappe.ui.make_app_page({ parent: wrapper, title: __("Errors"), single_column: true });
+	const page = frappe.ui.make_app_page({ parent: wrapper, title: __("Exceptions"), single_column: true });
 	wrapper.qbs_review = new QuickBooksReview(page);
 	$(wrapper).on("hide", () => wrapper.qbs_review.on_hide());
 };
@@ -83,8 +83,8 @@ class QuickBooksReview {
 			},
 		};
 		const $head = $('<div class="qbs-errors-head"></div>').appendTo($(page.custom_actions).removeClass("hide"));
-		// The shared company selector: the first item on the right of the page head.
-		this.picker = new quickbooks_integration.CompanyPicker({ page, on_change: (c) => this.connection.set_value(c.name) });
+		// The shared company selector: in the body, below the heading.
+		this.picker = new quickbooks_integration.CompanyPicker({ on_change: (c) => this.connection.set_value(c.name) });
 		$head.append(frappe.ui.button({ icon: "refresh-cw", tooltip: __("Refresh"), variant: "ghost", size: "sm", onclick: () => this.refresh() }));
 		this.$body = $('<div class="qbs-errors"></div>').appendTo(page.main);
 		this.$body.on("click", ".qbs-review-more", (e) => this.open_more(e.currentTarget));
@@ -126,7 +126,7 @@ class QuickBooksReview {
 	async refresh(quiet) {
 		if (!this.connection.get_value()) await this.pick_connection();
 		const connection = this.connection.get_value();
-		if (!connection) return this.render_state({ icon: "plug", title: __("No QuickBooks company yet"), description: __("Set up QuickBooks first. Then the records that need you show here."), actions: [{ label: __("Add company"), variant: "solid", onclick: () => frappe.set_route("quickbooks-setup") }] });
+		if (!connection) return this.render_state({ icon: "plug", title: __("No QuickBooks company yet"), description: __("Set up QuickBooks first. Then the records that need you show here."), actions: [{ label: __("Add connection"), variant: "solid", onclick: () => frappe.set_route("quickbooks-setup") }] });
 		if (quiet && window.cur_dialog?.display) return;
 		const request = (this.request = (this.request || 0) + 1);
 		let data;
@@ -155,16 +155,14 @@ class QuickBooksReview {
 
 	render() {
 		const data = this.data;
-		this.page.set_breadcrumbs([{ label: __("QuickBooks"), onclick: () => frappe.set_route("quickbooks") }, { label: __("Errors") }]);
-		this.render_picker();
+		this.page.set_breadcrumbs([{ label: __("QuickBooks"), onclick: () => frappe.set_route("quickbooks") }, { label: __("Exceptions") }]);
 		this.$body.empty();
-		const total = data.counts.All || 0;
-		$('<div class="qbs-errors-title"></div>')
-			.append($("<h2></h2>").text(__("Errors")), $('<span class="qbs-errors-total"></span>').text(total ? __("{0} to fix", [total]) : ""))
-			.appendTo(this.$body);
+		// The company selector first, then the heading with no count (owner decision of 14 Dec 2026).
+		this.render_picker();
+		$('<div class="qbs-errors-title"></div>').append($("<h2></h2>").text(__("Exceptions"))).appendTo(this.$body);
 		this.render_notes(data);
 		if (!data.rows.length) {
-			return this.$body.append(frappe.ui.empty_state({ icon: "circle-check", title: __("Nothing to fix"), description: __("Each record went through, or its item is closed."), actions: [{ label: __("Open QuickBooks Sync"), variant: "outline", onclick: () => frappe.set_route("quickbooks-sync-monitor", { connection: this.connection.get_value() }) }] }));
+			return this.$body.append(frappe.ui.empty_state({ icon: "circle-check", title: __("Nothing to fix"), description: __("Each record went through, or its item is closed."), actions: [{ label: __("Open Activity"), variant: "outline", onclick: () => frappe.set_route("quickbooks-sync-monitor", { connection: this.connection.get_value() }) }] }));
 		}
 		QBS_GROUP_ORDER.forEach((category) => {
 			const rows = data.rows.filter((r) => r.category === category);
@@ -177,7 +175,7 @@ class QuickBooksReview {
 	}
 
 	render_picker() {
-		this.picker.set(this.connection.get_value());
+		this.picker.set(this.connection.get_value(), $('<div class="qbs-page-company"></div>').appendTo(this.$body));
 	}
 
 	render_notes(data) {

@@ -108,7 +108,7 @@ class TestOutboundRound1(OutboundTestCase):
 		self.realm.add_record("Invoice", self.change("Invoice", "165"))
 		doc = frappe.get_doc(row.document_type, row.document_name)
 		doc.cancel()
-		self.assertEqual(push.push(row.name, "cancel"), "Excluded")
+		self.assertEqual(push.push(row.name, "cancel"), "Synced")
 		self.assertEqual(self.realm.records[("Invoice", "165")]["TotalAmt"], 0)
 
 	def test_a_payment_with_a_deduction_goes_to_review(self):

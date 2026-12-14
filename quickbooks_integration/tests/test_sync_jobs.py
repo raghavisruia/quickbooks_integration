@@ -102,6 +102,10 @@ class TestSyncJobs(ReplayTestCase):
 	def test_p6_s13_a_retryable_failure_is_tried_up_to_5_times(self):
 		"""P6-S13: the retry job takes a retryable failure until its count is 5. A failure that is not
 		retryable is not tried again."""
+		# This test is about the tries, not the wait between them (14 Dec 2026).
+		skip_wait = mock.patch.object(retry, "due", return_value=True)
+		skip_wait.start()
+		self.addCleanup(skip_wait.stop)
 		from quickbooks_integration.engine import record_map
 
 		rows = {}
@@ -158,6 +162,10 @@ class TestSyncJobs(ReplayTestCase):
 
 	def test_a_retry_of_a_record_that_qbo_no_longer_has_is_not_retried(self):
 		"""Round 1 I3: a 404 on a retry stays on that row, which is then not retryable."""
+		# This test is about the tries, not the wait between them (14 Dec 2026).
+		skip_wait = mock.patch.object(retry, "due", return_value=True)
+		skip_wait.start()
+		self.addCleanup(skip_wait.stop)
 		from quickbooks_integration.engine import record_map
 
 		row = record_map.store(self.connection.name, "Invoice", {"Id": "QMS-GONE"}, "Failed", reason="test")

@@ -1,8 +1,8 @@
-// Companies: the screen "Bring your custom fields along" (design "QuickBooks Migration v2",
+// Connections: the screen "Bring your custom fields along" (design "QuickBooks Migration v2",
 // 4 Dec 2026). It replaces the raw QuickBooks Field Map list. Loaded through page_js.
 //
-// One list: the maps of the company, then the QuickBooks custom fields with no map, then the
-// ERPNext custom fields of the synced documents with no map. A map row has a ⋯ menu (Edit, Remove);
+// Two sections, "Fields in ERPNext" and "Fields in QuickBooks": the custom fields of each system,
+// each with its map or "Not mapped". A map row has a ⋯ menu (Edit, Remove);
 // a row with no map has "Map". "Map a field" opens the same dialog empty. Each change saves at once,
 // so the section does not wait on the Continue of the step. The dialog offers only the choices that
 // the server accepts; the server checks them again.
@@ -47,38 +47,68 @@ class QuickBooksSetupFieldSteps {
 			.catch(() => this.$fields.empty().append($('<div class="qbs-fieldnote"></div>').text(__("The custom fields could not load. Open the step again."))));
 	}
 
+	// Two sections, one for each system: its custom fields, each with the field of the other system
+	// that it maps to, or "Not mapped" (owner decision of 14 Dec 2026). A map joins one field of each
+	// system, so it shows in both sections. The arrow points the way that the values go.
 	paint_fields() {
 		const state = this.field_state;
 		const can_write = !!state.can_write;
 		this.$fields.empty();
-		const rows = [
-			...state.maps.map((m) => ({ kind: "map", map: m })),
-			...state.qbo_unmapped.map((f) => ({ kind: "qbo", field: f })),
-			...state.erpnext_unmapped.map((f) => ({ kind: "erpnext", field: f })),
-		];
-		if (rows.length) {
-			const $list = $('<div class="qbs-box qbs-field-list" role="table"></div>').appendTo(this.$fields);
-			const $head = $('<div class="qbs-field-row qbs-field-head" role="row"></div>').appendTo($list);
-			$head.append($("<span></span>").text(__("QuickBooks")), $("<span></span>"), $("<span></span>").text(__("ERPNext")), $("<span></span>"));
-			rows.forEach((row) => this.field_row($list, row, can_write));
-		} else {
-			$('<div class="qbs-fieldnote"></div>').text(__("Neither system has a custom field to map yet.")).appendTo(this.$fields);
-		}
+		const maps = state.maps.map((m) => ({ kind: "map", map: m }));
+		this.field_section({
+			title: __("Fields in ERPNext"),
+			own: __("ERPNext field"),
+			other: __("QuickBooks field"),
+			side: "erpnext",
+			rows: [...maps, ...state.erpnext_unmapped.map((f) => ({ kind: "erpnext", field: f }))],
+			empty: __("The synced documents have no ERPNext custom field."),
+			can_write,
+		});
+		this.field_section({
+			title: __("Fields in QuickBooks"),
+			own: __("QuickBooks field"),
+			other: __("ERPNext field"),
+			side: "qbo",
+			rows: [...maps, ...state.qbo_unmapped.map((f) => ({ kind: "qbo", field: f }))],
+			empty: __("QuickBooks has no custom field on its sales or purchase forms."),
+			can_write,
+		});
 		if (can_write) {
 			this.$fields.append(frappe.ui.button({ label: __("Map another field"), icon: "plus", variant: "subtle", onclick: () => this.field_dialog({}) }));
 		}
 	}
 
-	field_row($list, row, can_write) {
+	field_section({ title, own, other, side, rows, empty, can_write }) {
+		const $section = $('<div class="qbs-field-section"></div>').appendTo(this.$fields);
+		$('<h3 class="qbs-field-section-title"></h3>').text(title).appendTo($section);
+		if (!rows.length) {
+			$('<div class="qbs-fieldnote"></div>').text(empty).appendTo($section);
+			return;
+		}
+		const $list = $('<div class="qbs-box qbs-field-list" role="table"></div>').appendTo($section);
+		const $head = $('<div class="qbs-field-row qbs-field-head" role="row"></div>').appendTo($list);
+		$head.append($("<span></span>").text(own), $("<span></span>"), $("<span></span>").text(other), $("<span></span>"));
+		rows.forEach((row) => this.field_row($list, row, side, can_write));
+	}
+
+	// One row: the field of this section's system, the arrow of the copy, the field of the other
+	// system or "Not mapped", and the action.
+	field_row($list, row, side, can_write) {
 		const $row = $('<div class="qbs-field-row" role="row"></div>').appendTo($list);
 		const cell = (main, sub) => $('<span class="qbs-field-cell"></span>').append($('<span class="qbs-field-main"></span>').text(main), sub ? $('<span class="qbs-field-sub"></span>').text(sub) : null);
-		const none = () => $('<span class="qbs-field-cell qbs-field-none"></span>').text(__("No map"));
+		const none = () => $('<span class="qbs-field-cell qbs-field-none"></span>').text(__("Not mapped"));
 		if (row.kind === "map") {
 			const m = row.map;
 			const direction = FIELD_DIRECTIONS[m.direction] || FIELD_DIRECTIONS.Both;
-			const $arrow = $('<span class="qbs-field-arrow" role="img"></span>').attr("aria-label", direction.label).html(frappe.utils.icon(direction.icon, "sm"));
+			// The icons point left to right for QuickBooks → ERPNext. The ERPNext section has ERPNext
+			// on the left, so its one-way arrows turn round.
+			const turn = { "arrow-right": "arrow-left", "arrow-left": "arrow-right" };
+			const icon = side === "erpnext" ? turn[direction.icon] || direction.icon : direction.icon;
+			const $arrow = $('<span class="qbs-field-arrow" role="img"></span>').attr("aria-label", direction.label).html(frappe.utils.icon(icon, "sm"));
 			frappe.ui.tooltip($arrow, { text: direction.label });
-			$row.append(cell(m.qbo_label, m.entity_label), $arrow, cell(m.field_label, __(m.document_type)));
+			const qbo = cell(m.qbo_label, m.entity_label);
+			const erpnext = cell(m.field_label, __(m.document_type));
+			$row.append(side === "erpnext" ? erpnext : qbo, $arrow, side === "erpnext" ? qbo : erpnext);
 			if (!m.enabled) $row.addClass("is-off");
 			const $menu = $('<span class="qbs-field-actions"></span>').appendTo($row);
 			if (!can_write) return;
@@ -94,14 +124,9 @@ class QuickBooksSetupFieldSteps {
 			$trigger.on("click", () => dropdown.open());
 			return;
 		}
-		const $empty = $('<span class="qbs-field-arrow"></span>');
-		if (row.kind === "qbo") {
-			const f = row.field;
-			$row.append(cell(f.label, f.side === "purchase" ? __("Purchase orders") : __("Sales forms")), $empty, none());
-		} else {
-			const f = row.field;
-			$row.append(none(), $empty, cell(__(f.label), __(f.document_type)));
-		}
+		const f = row.field;
+		const label = row.kind === "qbo" ? cell(f.label, f.side === "purchase" ? __("Purchase orders") : __("Sales forms")) : cell(__(f.label), __(f.document_type));
+		$row.append(label, $('<span class="qbs-field-arrow"></span>'), none());
 		const $actions = $('<span class="qbs-field-actions"></span>').appendTo($row);
 		if (can_write) $actions.append(frappe.ui.button({ label: __("Map"), variant: "outline", size: "sm", onclick: () => this.field_dialog(this.prefill_of(row)) }));
 	}

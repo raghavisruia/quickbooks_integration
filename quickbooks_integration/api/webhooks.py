@@ -3,8 +3,9 @@
 Intuit sends CloudEvents in a JSON array, with the HMAC-SHA256 of the raw body under the
 connection's verifier token in the header `intuit-signature` (base64). A wrong signature gets
 401 and stores nothing. A right one stores each event once (the event ID is unique), queues
-the processing, and returns 200 before any API call. A webhook is only a signal to poll sooner;
-a merge event also moves the record map row of the removed record (SPEC 7.4 "Merges").
+the processing, and returns 200 before any API call. The job reads only the records that the
+events name (14 Dec 2026); the poll is the safety net. A merge event also moves the record map row
+of the removed record (SPEC 7.4 "Merges").
 """
 
 import base64
@@ -118,21 +119,75 @@ def event_time(value: str | None):
 	return system_time(value) if value else now_datetime()
 
 
-def process_events(connection_name: str) -> None:
-	"""Job: apply the merge events, mark the others processed, and queue a poll (the signal). It
-	reads again until no event waits: an event stored while the job runs gets no job of its own,
-	because the job id is taken (phase 10 review)."""
-	from quickbooks_integration.engine.poll import queue_poll
+# The events that one batch reads, and the batches that one job runs; the rest wait for the next job.
+EVENTS_PER_BATCH = 100
+BATCHES_PER_JOB = 10
 
-	while events := frappe.get_all(
-		"QuickBooks Webhook Event",
-		filters={"connection": connection_name, "status": "Received"},
-		fields=["name", "entity", "operation", "qbo_id", "deleted_id"],
-		order_by="event_time asc",
-		limit=500,
-	):
+
+def process_events(connection_name: str) -> None:
+	"""Job: apply the merge events, then read from QuickBooks only the records that the other events
+	name, and map them (webhook-first, 14 Dec 2026). The poll of the connection stays the safety
+	net. It reads again until no event waits: an event stored while the job runs gets no job of
+	its own, because the job id is taken (phase 10 review)."""
+	for _batch in range(BATCHES_PER_JOB):
+		events = frappe.get_all(
+			"QuickBooks Webhook Event",
+			filters={"connection": connection_name, "status": "Received"},
+			fields=["name", "entity", "operation", "qbo_id", "deleted_id"],
+			order_by="event_time asc",
+			limit=EVENTS_PER_BATCH,
+		)
+		if not events:
+			return
 		process_some(connection_name, events)
-	queue_poll(connection_name)
+		apply_events(connection_name, [event for event in events if not event.deleted_id])
+	# More events wait than one job reads: the sweep job of the scheduler queues the next job.
+
+
+def apply_events(connection_name: str, events: list) -> None:
+	"""Read the named records by ID and map them, as a poll maps its changes. Anything that keeps
+	this from running (another sync job, a paused connection, an error) leaves the work to the
+	poll, which reads the same changes from its cursor."""
+	from quickbooks_integration.api.client import QuickBooksClient
+	from quickbooks_integration.api.query import BODY_KEYS
+	from quickbooks_integration.engine.poll import apply_changes, not_polling, queue_poll, start_run
+	from quickbooks_integration.engine.sync_lock import release_after_commit, take_sync_lock
+
+	targets = {}
+	for event in events:
+		entity = entity_name(event.entity)
+		if entity and event.qbo_id and registry.get(entity):
+			targets[(entity, str(event.qbo_id))] = (event.operation or "").lower() == "deleted"
+	if not targets:
+		return
+	connection = frappe.get_doc("QuickBooks Connection", connection_name)
+	if not_polling(connection):
+		return
+	token = take_sync_lock(connection_name)
+	if not token:
+		queue_poll(connection_name)
+		return
+	frappe.db.savepoint("qbo_webhook_apply")
+	try:
+		client = QuickBooksClient(connection)
+		changes = {}
+		for (entity, qbo_id), deleted in targets.items():
+			if deleted:
+				record = {"Id": qbo_id, "status": "Deleted"}
+			else:
+				record = client.get(entity, qbo_id)[BODY_KEYS.get(entity, entity)]
+			changes.setdefault(entity, []).append(record)
+		run = start_run(connection_name, len(targets), None)
+		run.db_set("run_type", "Webhook")
+		apply_changes(connection, changes, run)
+		run.db_set({"status": "Completed", "ended_at": now_datetime()})
+	except Exception:
+		frappe.db.rollback(save_point="qbo_webhook_apply")
+		frappe.log_error(title=f"QuickBooks webhook records of {connection_name} failed")
+		# The poll reads the same changes from its cursor.
+		queue_poll(connection_name)
+	finally:
+		release_after_commit(connection_name, token)
 
 
 def sweep_events() -> None:
@@ -151,23 +206,24 @@ def sweep_events() -> None:
 
 
 def cleanup_events() -> int:
-	"""Daily: delete the processed events older than the log retention days."""
-	from frappe.utils import add_days, cint, nowdate
+	"""Daily: delete the processed events of each connection that are older than its log
+	retention days."""
+	from quickbooks_integration.api.log import cutoff_filters, retention_cutoffs
 
-	from quickbooks_integration.quickbooks_integration.doctype.quickbooks_settings.quickbooks_settings import (
-		get_settings,
-	)
-
-	cutoff = add_days(nowdate(), -(cint(get_settings().log_retention_days) or 30))
-	names = frappe.get_all(
-		"QuickBooks Webhook Event",
-		filters={"status": ("!=", "Received"), "creation": ("<", cutoff)},
-		pluck="name",
-		limit=5000,
-	)
-	for name in names:
-		frappe.delete_doc("QuickBooks Webhook Event", name, ignore_permissions=True, force=True)
-	return len(names)
+	cutoffs = retention_cutoffs()
+	known = [name for name, _cutoff in cutoffs if name]
+	total = 0
+	for connection, cutoff in cutoffs:
+		filters = {**cutoff_filters(connection, cutoff, known), "status": ("!=", "Received")}
+		groups = [filters]
+		if not connection:
+			groups.append({"connection": ("is", "not set"), "creation": filters["creation"], "status": ("!=", "Received")})
+		for group in groups:
+			names = frappe.get_all("QuickBooks Webhook Event", filters=group, pluck="name", limit=5000)
+			for name in names:
+				frappe.delete_doc("QuickBooks Webhook Event", name, ignore_permissions=True, force=True)
+			total += len(names)
+	return total
 
 
 def process_some(connection_name: str, events: list) -> None:

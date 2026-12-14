@@ -7,7 +7,7 @@ import frappe
 from frappe import _
 from frappe.utils import now_datetime
 
-from quickbooks_integration.engine.outbound import EXCLUDED, set_status
+from quickbooks_integration.engine.outbound import EXCLUDED, SYNCED, set_status
 
 VOID_PARAMS = {
 	"Invoice": {"operation": "void"},
@@ -39,8 +39,8 @@ def cancel(connection, doc, row) -> str:
 			raise
 		# QBO has no record any more: the cancel is done (phase 10 review).
 		row.db_set({"pending_operation": None, "pending_fields": None})
-		set_status(connection, doc, row, EXCLUDED, _("Deleted in QuickBooks."))
-		return EXCLUDED
+		set_status(connection, doc, row, SYNCED, _("Deleted in QuickBooks."))
+		return SYNCED
 	stub = {"Id": row.qbo_id, "SyncToken": current["SyncToken"]}
 	if entity in VOID_PARAMS:
 		record = client.write(entity, {**stub, "sparse": True}, params=VOID_PARAMS[entity], reference=doc)[
@@ -63,8 +63,10 @@ def cancel(connection, doc, row) -> str:
 			"pending_fields": None,
 		}
 	)
-	set_status(connection, doc, row, EXCLUDED, reason)
-	return EXCLUDED
+	# The cancel reached QuickBooks: Synced, as TaxJar keeps a cancel it sent (14 Dec 2026). The
+	# cancelled document stops any later push.
+	set_status(connection, doc, row, SYNCED, reason)
+	return SYNCED
 
 
 def close_outbound_items(doc, reason: str | None = None) -> None:

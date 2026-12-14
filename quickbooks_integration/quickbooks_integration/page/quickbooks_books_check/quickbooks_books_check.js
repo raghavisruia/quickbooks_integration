@@ -1,7 +1,7 @@
 // Reconciliation (the "Books check" design of 4 Dec 2026): does ERPNext agree with QuickBooks? It replaces the
 // QuickBooks Reconciliation report. Desk components only, except the grouped comparison list,
 // which the component explorer does not have (approved by the owner on 4 Dec 2026):
-// - the page head: breadcrumbs "Companies / Reconciliation", and "Check again" as the primary
+// - the page head: breadcrumbs "Connections / Reconciliation", and "Check again" as the primary
 //   action;
 // - two pickers (subtle buttons with a desk dropdown): the company and the stored run;
 // - the verdict: a desk alert, green or yellow, with the two counts in its footer;
@@ -36,8 +36,8 @@ class QuickBooksBooksCheck {
 		this.only_diff = false;
 		this.show_empty = false;
 		this.$body = $('<div class="qbs-books"></div>').appendTo(page.main);
-		// The shared company selector: the first item on the right of the page head.
-		this.picker = new quickbooks_integration.CompanyPicker({ page, on_change: (c) => this.open({ connection: c.name, run: null }) });
+		// The shared company selector: at the top of the body, next to the run picker.
+		this.picker = new quickbooks_integration.CompanyPicker({ on_change: (c) => this.open({ connection: c.name, run: null }) });
 	}
 
 	on_show() {
@@ -63,11 +63,11 @@ class QuickBooksBooksCheck {
 	render() {
 		const data = this.data;
 		// After the desk sets the page title, so the crumb of the setup stays.
-		this.page.set_breadcrumbs([{ label: __("Companies"), onclick: () => frappe.set_route("quickbooks-setup") }, { label: __("Reconciliation") }]);
+		this.page.set_breadcrumbs([{ label: __("Connections"), onclick: () => frappe.set_route("quickbooks-setup") }, { label: __("Reconciliation") }]);
 		this.$body.empty();
 		this.page.clear_primary_action();
 		if (!data.connection) {
-			return this.render_state({ icon: "plug", title: __("No QuickBooks company yet"), description: __("Set up QuickBooks first. Then the reconciliation shows here."), actions: [{ label: __("Add company"), variant: "solid", onclick: () => frappe.set_route("quickbooks-setup") }] });
+			return this.render_state({ icon: "plug", title: __("No QuickBooks company yet"), description: __("Set up QuickBooks first. Then the reconciliation shows here."), actions: [{ label: __("Add connection"), variant: "solid", onclick: () => frappe.set_route("quickbooks-setup") }] });
 		}
 		// "Check again" needs a finished migration and the right to change the connection.
 		if (data.can_write && data.migration_complete) this.page.set_primary_action(__("Check again"), () => this.check_again(), "refresh-cw");
@@ -85,13 +85,13 @@ class QuickBooksBooksCheck {
 		this.$body.append($('<div class="qbs-books-state"></div>').append(frappe.ui.empty_state(state)));
 	}
 
-	// The run picker of the body: a subtle button that opens a desk dropdown. The company selector is
-	// in the page head.
+	// The pickers of the body: the company, then the run. Each is a subtle button that opens a desk
+	// dropdown.
 	render_pickers() {
 		const data = this.data;
 		const $row = $('<div class="qbs-books-pickers"></div>').appendTo(this.$body);
-		this.picker.set(data.connection);
-		if (!data.runs.length) return $row.remove();
+		this.picker.set(data.connection, $row);
+		if (!data.runs.length) return;
 		const when = (r) => frappe.datetime.str_to_user(r.checked_on);
 		const $run = frappe.ui.button({ label: when(data.run || data.runs[0]), icon: "history", icon_right: "chevron-down", variant: "subtle", size: "sm" }).appendTo($row);
 		this.dropdown($run, data.runs.map((r) => ({ label: `${when(r)} · ${r.match ? __("Match") : __("Differs")}`, onclick: () => this.open({ run: r.name }) })));

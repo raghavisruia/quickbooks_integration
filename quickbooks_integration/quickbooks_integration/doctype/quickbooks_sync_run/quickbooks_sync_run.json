@@ -33,7 +33,6 @@
   {
    "fieldname": "connection",
    "fieldtype": "Link",
-   "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Connection",
    "options": "QuickBooks Connection",
@@ -46,7 +45,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Run Type",
-   "options": "Migration Step\nHistory Batch\nCDC Poll\nPush Batch\nReconciliation\nFull Pass\nRetry",
+   "options": "Migration Step\nHistory Batch\nCDC Poll\nPush Batch\nReconciliation\nFull Pass\nRetry\nWebhook",
    "reqd": 1
   },
   {
@@ -149,7 +148,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-21 06:30:00.000000",
+ "modified": "2026-12-14 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "QuickBooks Integration",
  "name": "QuickBooks Sync Run",
@@ -191,5 +190,6 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "connection"
 }

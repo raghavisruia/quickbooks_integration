@@ -166,13 +166,19 @@ class TestPhase12Sync(HistoryTestCase):
 		self.assertEqual(in_review["total"], summary["tabs"]["in_review"])
 
 	def test_p12_s07_the_type_column_uses_plain_words(self):
-		"""P12-S07: the Type of each row is a plain word; no raw QuickBooks entity name shows."""
+		"""P12-S07: the Record column is the ERPNext DocType on every row (owner decision of
+		14 Dec 2026), and its tooltip has the QuickBooks words; no raw QuickBooks entity name shows."""
+		from quickbooks_integration.engine.monitor_types import record_type
+
 		data = page.get_monitor(self.connection.name, page_length=100)
 		self.assertTrue(data["rows"])
 		for row in data["rows"]:
-			self.assertEqual(row["type"], type_label(row.qbo_entity))
+			self.assertEqual(row["type"], record_type(row))
+			self.assertEqual(row["qbo_type"], type_label(row.qbo_entity))
+			if row.document_type:
+				self.assertEqual(row["type"], row.document_type)
 			if row.qbo_entity in ("VendorCredit", "BillPayment", "JournalEntry", "Vendor", "CreditMemo"):
-				self.assertNotEqual(row["type"], row.qbo_entity)
+				self.assertNotEqual(row["qbo_type"], row.qbo_entity)
 		self.assertEqual(type_label("Vendor"), "Supplier")
 		self.assertEqual(words_of("RecurringTransaction"), "Recurring transaction")
 		self.assertTrue(all(" " not in key for key in TYPE_LABELS))

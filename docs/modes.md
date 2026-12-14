@@ -71,9 +71,12 @@ One-way Sync is Migrate, plus each change in QuickBooks Online comes into ERPNex
 
 **How the app finds a change:**
 
-- The app reads the QuickBooks change feed at the interval of the rule **Check QuickBooks every (minutes)**. The default is 5 minutes.
-- With **Live updates from QuickBooks** on, a webhook from Intuit makes the next check start sooner. The app works without webhooks.
-- A daily full pass reads the lists that the change feed does not carry, for example the tax codes and the tax rates.
+- **With webhooks** (the Webhook Verifier Token is entered): QuickBooks tells ERPNext about each change, and ERPNext reads only that record, at once. ERPNext also reads the QuickBooks change feed every 6 hours, as a safety net.
+- **If the webhooks miss changes:** when the safety net finds a change that no webhook announced, ERPNext reads the change feed every 15 minutes, and the Activity page shows an alert, until the webhooks bring each change again.
+- **Without webhooks:** ERPNext reads the change feed every 15 minutes.
+- **After a failed check**, the next check waits longer: the wait doubles after each failed check, up to 6 hours.
+- **If QuickBooks refuses the sign-in**, no check and no retry runs until you connect to QuickBooks again. The Activity page shows one alert with **Reconnect**.
+- A weekly full pass reads the lists that the change feed does not carry, for example the tax codes and the tax rates.
 - **QuickBooks** > **Sync Now** on the QuickBooks Connection form starts a check at once.
 
 **What happens to each change:**
@@ -98,7 +101,7 @@ Under each edit rule, these edits go to review: an edit in a closed ERPNext peri
 - It sends nothing to QuickBooks Online. A document that a user makes in ERPNext stays in ERPNext.
 - It does not post or amend a record dated on or before the opening date. The opening balances hold those records. A change to one goes to review.
 
-A failed record that QuickBooks marks as temporary, for example a throttle, gets up to 5 retries. The retry job runs every 15 minutes.
+A failed record that QuickBooks marks as temporary, for example a throttle, gets up to 5 retries, with a longer wait after each try: 5 minutes, 30 minutes, 2 hours, 6 hours, and a day. One run tries at most 50 records of a connection. After the fifth try, a person clicks **Resync** or **Try again**.
 
 ## Two-way Sync
 
@@ -140,8 +143,8 @@ A pause stops the jobs of one connection and keeps its mode.
 
 While the connection is paused:
 
-- No check of QuickBooks runs. The Activity page shows the alert "Sync is paused." The card of the company on the Companies page shows **Paused**.
-- No retry runs, and the daily full pass skips the connection.
+- No check of QuickBooks runs. The Activity page shows the alert "Sync is paused." The card of the company on the Connections page shows **Paused**.
+- No retry runs, and the weekly full pass skips the connection.
 - A document that must go to QuickBooks gets the status **Failed** with a retry. It goes after you resume.
 
 To resume, click **Resume** on the alert of the Activity page. You can also click **QuickBooks** > **Resume** on the connection form.

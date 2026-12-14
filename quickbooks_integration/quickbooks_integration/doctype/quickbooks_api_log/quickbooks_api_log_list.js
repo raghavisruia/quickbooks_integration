@@ -1,4 +1,5 @@
-// QuickBooks API Log list. The title is the entity ("cdc", "Invoice", "oauth.refresh"), and the
+// QuickBooks API Log list. The title is the connection, shown by its company name; the entity
+// ("cdc", "Invoice", "oauth.refresh") is a column. The
 // Endpoint column shows the path only: the host and the company part are the same on every row, and
 // they filled the column so that the path never showed.
 

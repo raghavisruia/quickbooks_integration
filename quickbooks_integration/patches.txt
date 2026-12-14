@@ -15,3 +15,6 @@ quickbooks_integration.patches.v1.set_live_since
 quickbooks_integration.patches.v1.flat_navigation
 quickbooks_integration.patches.v1.rename_reconciliation_link
 quickbooks_integration.patches.v1.workspace_card_names
+quickbooks_integration.patches.v1.grouped_navigation
+quickbooks_integration.patches.v1.connection_log_settings
+quickbooks_integration.patches.v1.cancel_synced

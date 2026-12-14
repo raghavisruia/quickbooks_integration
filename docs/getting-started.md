@@ -31,15 +31,15 @@ The install adds the role QuickBooks Manager, the `qbo_` custom fields on the sy
 ## 2. Open QuickBooks Setup
 
 1. On the apps screen, click **QuickBooks**. The QuickBooks workspace opens with the blue banner **Set up QuickBooks Integration**.
-2. In the banner, click **Go to guided setup**. You can also click **Companies** in the sidebar.
+2. In the banner, click **Go to guided setup**. You can also click **Connections** in the sidebar.
 
 The setup opens on the step **Before you start**.
 
 ## 3. Do the six steps
 
 1. **Before you start**: select **A test company**. Create the Intuit app for QuickBooks Online with the scope `com.intuit.quickbooks.accounting`. Click **Copy** to copy the redirect URI, and add it to the Intuit app. Then click **Continue**.
-2. **Connect**: enter the development **Client ID** and **Client Secret** of the Intuit app. Click **Connect to QuickBooks**, select the sandbox company on the Intuit page, and give consent. When the card shows the company name, click **Continue**.
-3. **Company**: keep **Create new**. Keep **QuickBooks → ERPNext** and **Every 15 minutes**. Click **Continue**.
+2. **Connect**: enter the development **Client ID** and **Client Secret** of the Intuit app. Leave **Webhook Verifier Token** empty: ERPNext then checks QuickBooks every 15 minutes. Click **Connect to QuickBooks**, select the sandbox company on the Intuit page, and give consent. When the card shows the company name, click **Continue**.
+3. **Company**: keep **Create new**. Keep **QuickBooks → ERPNext**. Click **Continue**.
 4. **History**: keep the default **Go-live date**, and leave **Copy QuickBooks transactions from** empty. Click **Continue**.
 5. **Map taxes**: wait until the tax codes load. Select a template for each tax code, or select **— Do not map —**. Keep the default account of **Opening balances**. Click **Move data**.
 6. **Move data**: wait until the check of your data ends. Read each row. Click **Start migration**, and wait until the step shows **Books match**. Then click **Finish and start syncing**.
@@ -63,11 +63,11 @@ If the step shows **Books do not match**, click **See check** to see the rows th
 ## 4. See the first sync
 
 1. In the QuickBooks sandbox company, make an invoice dated today for a customer that the migration moved.
-2. Open the QuickBooks Connection form, and click **QuickBooks** > **Sync Now**. Without this click, ERPNext finds the change at the next check. The default interval is 5 minutes.
+2. Open the QuickBooks Connection form, and click **QuickBooks** > **Sync Now**. Without this click, ERPNext finds the change at the next check: at once with webhooks, else within 15 minutes.
 3. In the sidebar, open **Activity**.
 4. Wait one or two minutes. The page reads the data again every 30 seconds. To read it now, click the refresh icon (**Refresh**) at the top of the page.
 
-The Invoice row shows the status **Synced** and a link to the new ERPNext Sales Invoice. If the row shows **In review**, open the [review page](review.md) and read the summary of the item.
+The Invoice row shows the status **Synced** and a link to the new ERPNext Sales Invoice. If the row shows **In Review**, open the [review page](review.md) and read the summary of the item.
 
 Open the Sales Invoice. The sidebar of the form shows the **QuickBooks** row with the badge **Synced**. Hold the pointer on the badge to see when it synced, and to open the invoice in QuickBooks.
 

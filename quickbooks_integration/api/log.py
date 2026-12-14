@@ -69,11 +69,7 @@ def redact_headers(headers: dict | None) -> dict:
 
 def log_call(entry: LogEntry) -> None:
 	"""Store the entry. Error rows survive a rollback through deferred insert."""
-	from quickbooks_integration.quickbooks_integration.doctype.quickbooks_settings.quickbooks_settings import (
-		get_settings,
-	)
-
-	if entry.ok and not cint(get_settings().enable_api_log):
+	if entry.ok and not log_enabled(entry.connection):
 		return
 	row = _build_row(entry)
 	if entry.ok:
@@ -124,21 +120,57 @@ def describe_request(
 	)
 
 
-def cleanup_old_logs() -> int:
-	"""Daily job. Delete API Log rows older than the retention days. Return the count."""
-	from quickbooks_integration.quickbooks_integration.doctype.quickbooks_settings.quickbooks_settings import (
-		get_settings,
+def log_enabled(connection: str | None) -> bool:
+	"""The switch of the connection. A call with no connection, for example a token call before
+	the first save, is logged."""
+	if not connection:
+		return True
+	value = frappe.get_cached_value("QuickBooks Connection", connection, "enable_api_log")
+	return value is None or bool(cint(value))
+
+
+def retention_cutoffs() -> list[tuple[str | None, str]]:
+	"""(connection, cutoff date) for each connection, and (None, the default cutoff) for the rows of
+	no connection or of a deleted one."""
+	from quickbooks_integration.quickbooks_integration.doctype.quickbooks_connection.quickbooks_connection import (
+		DEFAULT_LOG_RETENTION_DAYS,
 	)
 
-	days = cint(get_settings().log_retention_days) or 30
-	cutoff = add_days(nowdate(), -days)
+	rows = frappe.get_all("QuickBooks Connection", fields=["name", "log_retention_days"])
+	cutoffs = [(row.name, add_days(nowdate(), -(cint(row.log_retention_days) or DEFAULT_LOG_RETENTION_DAYS))) for row in rows]
+	return [*cutoffs, (None, add_days(nowdate(), -DEFAULT_LOG_RETENTION_DAYS))]
+
+
+def cutoff_filters(connection: str | None, cutoff: str, known: list[str]) -> dict:
+	if connection:
+		return {"connection": connection, "creation": ("<", cutoff)}
+	# The rows of no connection, or of a connection that is gone.
+	if known:
+		return {"connection": ("not in", known), "creation": ("<", cutoff)}
+	return {"creation": ("<", cutoff)}
+
+
+def cleanup_old_logs() -> int:
+	"""Daily job. Delete the API Log rows of each connection that are older than its retention
+	days. Return the count."""
 	table = frappe.qb.DocType("QuickBooks API Log")
+	cutoffs = retention_cutoffs()
+	known = [name for name, _cutoff in cutoffs if name]
+	total = 0
+	for connection, cutoff in cutoffs:
+		filters = cutoff_filters(connection, cutoff, known)
+		if not connection:
+			# A row with no connection has a NULL value, which "not in" does not match.
+			total += _delete_in_parts(table, {"connection": ("is", "not set"), "creation": filters["creation"]})
+		total += _delete_in_parts(table, filters)
+	return total
+
+
+def _delete_in_parts(table, filters: dict) -> int:
 	# In parts, so one large delete does not lock the table (phase 10 review).
 	total = 0
 	while True:
-		names = frappe.get_all(
-			"QuickBooks API Log", filters={"creation": ("<", cutoff)}, pluck="name", limit=5000
-		)
+		names = frappe.get_all("QuickBooks API Log", filters=filters, pluck="name", limit=5000)
 		if not names:
 			return total
 		frappe.qb.from_(table).delete().where(table.name.isin(names)).run()

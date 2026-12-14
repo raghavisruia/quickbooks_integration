@@ -2,7 +2,7 @@
 
 The app never posts a record that the other system cannot represent. The record goes to the QuickBooks Review page as a review item. This page tells you how to find the cause of each item and which action fixes it. It also describes the Activity page, which shows the sync status of each record.
 
-Open **Errors** in the QuickBooks sidebar. You need the role QuickBooks Manager or System Manager to run an action. An Accounts Manager sees the items but not the actions. A blue alert says so.
+Open **Exceptions** in the QuickBooks sidebar. You need the role QuickBooks Manager or System Manager to run an action. An Accounts Manager sees the items but not the actions. A blue alert says so.
 
 ## Use the review page
 
@@ -256,31 +256,33 @@ An alert shows only when one of these is true:
 
 ### The stat cards
 
-The stat cards show the number of records for each status, in four groups. Click a card to open its tab.
+The stat cards show the number of records for each status, in three groups, as on the TaxJar Transaction Sync page. Click a card to open its tab. Each status keeps its color, also at zero.
 
 | Group | Cards |
 | :- | :- |
-| **All** | **All** |
-| **Needs attention** | **Failed**, **In review** |
-| **In progress** | **Queued** |
-| **Done** | **Synced**, **Excluded** |
+| **All Records** | **All Records** |
+| **In Scope** | **Failed**, **In Review**, **Queued**, **Synced** |
+| **Out of Scope** | **Excluded** |
 
 ### The tabs
 
-The tabs are **All**, **Failed**, **In review**, **Queued**, **Synced**, and **Excluded**. Each tab shows its count. The **In review** tab also holds each record with the status **Conflict**.
+The tabs are **All Records**, **Failed**, **In Review**, **Queued**, **Synced**, and **Excluded**. The **In Review** tab also holds each record with the status **Conflict**.
 
 ### The columns
+
+Each column has a search box.
 
 | Column | Content |
 | :- | :- |
 | **Date** | The date of the last sync. |
-| **Document** | A link to the ERPNext document. A record with no ERPNext document links to QuickBooks, for example "Invoice #608 in QuickBooks". |
-| **Type** | The record type in plain words. |
-| **Direction** | **→ QB** for a record that goes to QuickBooks. **← QB** for a record that comes from QuickBooks. |
+| **Activity** | The two logos with an arrow, in the direction of the sync. A logo opens the record in its system; a faint logo means that the record is not in that system yet. |
+| **Type** | The ERPNext type of the record, for example **Sales Invoice**. Hold the mouse on it to see the QuickBooks type. |
+| **Party** | The customer, the supplier, or the employee. |
 | **Amount** | The total of the document, in its currency. |
-| **Status** | **Synced**, **Queued**, **Failed**, **In review**, **Conflict**, **Excluded**, **Cancelled**, **Failed to cancel**, or **Not sent**. |
+| **Transaction Status** | **Draft**, **Submitted**, or **Cancelled**: the state of the ERPNext document. |
+| **Sync Status** | **Synced**, **Queued**, **Failed**, **In Review**, **Conflict**, **Excluded**, **Not synced**, **Failed to cancel**, **Not sent**, or **Submit to Sync**. |
 
-**Cancelled** and **Failed to cancel** use the same words as the status row on the document form. **Not sent** (orange) is a queued record that waits longer than a sync takes, so its sync job is not running. Select it and click **Retry**.
+A cancelled document that reached the other system shows **Synced**. **Not sent** (orange) is a queued record that waits longer than a sync takes, so its sync job is not running. Select it and click **Resync**.
 
 ### The hover card
 
@@ -309,7 +311,7 @@ The foot of the table has **Rows** with **20**, **50**, or **100**. It also has 
 
 - "No records yet": the **All** tab has no row and no filter is set. Each record shows here after its first sync.
 - "Nothing failed": the **Failed** tab has no row.
-- "Nothing to review": the **In review** tab has no row. No record waits for your decision.
+- "Nothing to review": the **In Review** tab has no row. No record waits for your decision.
 - "No records here": no row matches the filters and the tab. Click **Show all records** to clear the filters.
 - "No QuickBooks company yet", or "{company} has no QuickBooks connection": click **Open QuickBooks Setup**.
 - "The page could not load": read the message, then click **Try again**.

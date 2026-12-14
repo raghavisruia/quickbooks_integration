@@ -53,7 +53,7 @@ def row(**values):
 
 
 class TestSyncPageRules(IntegrationTestCase):
-	def decorate(self, rows, docstatus=0, mode="Two-way Sync"):
+	def decorate(self, rows, docstatus=1, mode="Two-way Sync"):
 		connection = frappe._dict(name=self.connection.name, mode=mode)
 		states = {(r.document_type, r.document_name): docstatus for r in rows}
 		with (
@@ -70,16 +70,31 @@ class TestSyncPageRules(IntegrationTestCase):
 
 	# ------------------------------------------------------------ one word for one state
 
-	def test_a_cancelled_row_reads_as_the_document_form_says(self):
-		"""The page uses the form's words: a cancelled synced document is "Cancelled", and a void
-		that QuickBooks refused is "Failed to cancel", not "Synced" or "Failed"."""
-		cancelled, failed = self.decorate(
-			[row(), row(name="B", status="Failed", pending_operation="cancel", reason="Refused")],
+	def test_sync_status_says_only_the_sync(self):
+		"""Sync Status says the sync and Transaction Status says the document (14 Dec 2026, as on
+		TaxJar): a cancel that went through is "Synced", a cancel in ERPNext only is "Not synced", a
+		refused void is "Failed to cancel", and a draft is "Submit to Sync"."""
+		both, voided, failed = self.decorate(
+			[
+				row(document_name="A"),
+				row(name="B", document_name="B", reason="Voided in QuickBooks."),
+				row(name="C", document_name="C", status="Failed", pending_operation="cancel", reason="Refused"),
+			],
 			docstatus=2,
 		)
-		self.assertEqual((cancelled.label, cancelled.theme), ("Cancelled", "gray"))
+		self.assertEqual((both.label, both.theme, both.doc_status), ("Synced", "green", "Cancelled"))
+		self.assertEqual((voided.label, voided.theme), ("Synced", "green"))
 		self.assertEqual((failed.label, failed.theme), ("Failed to cancel", "red"))
 		self.assertTrue(failed.can_retry)
+		(one_way,) = self.decorate([row(document_name="D")], docstatus=2, mode="One-way Sync")
+		self.assertEqual((one_way.label, one_way.theme), ("Not synced", "orange"))
+		# A cancel that reached QuickBooks keeps its reason, so it is Synced in One-way Sync too.
+		(pushed,) = self.decorate([row(document_name="F", reason="Voided in QuickBooks.")], docstatus=2, mode="One-way Sync")
+		self.assertEqual(pushed.label, "Synced")
+		(never_sent,) = self.decorate([row(document_name="G", status="Excluded")], docstatus=2)
+		self.assertEqual(never_sent.label, "Excluded")
+		(draft,) = self.decorate([row(document_name="E", status="Queued")], docstatus=0)
+		self.assertEqual((draft.label, draft.doc_status, draft.can_retry), ("Submit to Sync", "Draft", False))
 
 	def test_a_row_keeps_its_date_whatever_its_status(self):
 		"""The form's renderer clears the time of a row that is not synced; the page keeps it for
@@ -126,7 +141,7 @@ class TestSyncPageRules(IntegrationTestCase):
 		labels = dict(re.findall(r'key: "(\w+)", label: __\("([^"]+)"\)', block))
 		self.assertEqual(labels, monitor_rows.TAB_LABELS)
 		self.assertEqual(
-			monitor_rows.export_name("QMS Co", "in_review"), "QuickBooks Sync - QMS Co - In review.xlsx"
+			monitor_rows.export_name("QMS Co", "in_review"), "QuickBooks Sync - QMS Co - In Review.xlsx"
 		)
 
 	def test_the_page_listens_to_the_event_that_the_retry_job_sends(self):
@@ -194,10 +209,13 @@ class TestSyncPageRules(IntegrationTestCase):
 		self.assertNotIn(" title=", js)
 		self.assertNotIn('attr("title"', js)
 
-	def test_the_refresh_button_is_named_for_what_it_does(self):
-		"""The icon reads the page again; "Check again" next to "Checked" promised a check of QuickBooks."""
+	def test_the_check_time_is_in_the_sync_status_header(self):
+		"""No menu, no refresh button, and no check time, as on TaxJar (14 Dec 2026): the page reads its
+		data again by itself. "Check again" would promise a check of QuickBooks."""
 		js = page_js()
-		self.assertIn('tooltip: __("Refresh")', js)
+		self.assertNotIn("add_menu_item", js)
+		self.assertNotIn('icon: "refresh-cw"', js)
+		self.assertNotIn("checked_text", js)
 		self.assertNotIn('__("Check again")', js)
 
 	def test_a_relative_time_falls_back_to_the_date(self):
@@ -206,10 +224,17 @@ class TestSyncPageRules(IntegrationTestCase):
 		self.assertIn("frappe.datetime.prettyDate(datetime) || frappe.datetime.str_to_user(datetime)", js)
 		self.assertNotIn("frappe.datetime.prettyDate(summary.last_poll)", js)
 
-	def test_the_info_icon_shows_only_where_a_reason_waits(self):
-		"""An icon that promises a detail that does not exist is worse than no icon."""
+	def test_the_info_icon_follows_the_sync_status(self):
+		"""The (i) icon follows the Sync Status, as on TaxJar (14 Dec 2026): Failed, Excluded, and the
+		other words that do not say why get it; Synced, Queued, and Submit to Sync never do, and their
+		badge alone opens the hover card. A row with no detail gets no card at all."""
 		js = page_js()
-		self.assertIn("if (!row.reason) return frappe.ui.badge.html(", js)
+		self.assertIn("if (!row.show_info) return frappe.ui.badge.html(", js)
+		synced, excluded = self.decorate(
+			[row(document_name="A", reason="Deleted in QuickBooks."), row(name="B", document_name="B", status="Excluded", reason="Not supported.")]
+		)
+		self.assertFalse(synced.show_info)
+		self.assertTrue(excluded.show_info)
 		self.assertIn('selector: ".qbs-status-trigger"', js)
 		self.assertIn("if (!this.has_card(row)) return frappe.ui.badge.html(", js)
 
@@ -267,18 +292,18 @@ class TestSyncPageRules(IntegrationTestCase):
 
 	# ------------------------------------------------------------ layout rules (polish Y)
 
-	def test_a_zero_count_is_neutral_and_a_count_uses_the_badge_ink(self):
-		"""The status color shows only above zero, in an ink that reads at 4.5:1."""
+	def test_each_status_count_keeps_its_color_in_the_badge_ink(self):
+		"""Each status keeps its color, also at zero, as on the TaxJar page (owner decision of
+		14 Dec 2026), in an ink that reads at 4.5:1."""
 		js = page_js()
-		self.assertIn("indicator: count > 0 ? QBS_SYNC_INDICATORS[key] : null", js)
+		self.assertIn("indicator: QBS_SYNC_INDICATORS[key] || null", js)
 		self.assertIn("color: var(--ink-amber-8);", bundle_css())
 
-	def test_the_table_columns_fill_the_row_and_no_cell_is_cut(self):
-		"""The fluid layout measures only the header and the first row, and ignores a width. The
-		manager measures each column over all rows, shares out the free width, and uses the fixed
-		layout; a new width of the page shares it out again."""
+	def test_the_table_columns_share_the_page_width_as_on_taxjar(self):
+		"""The Activity table uses the fluid layout of the TaxJar table (14 Dec 2026): its eight
+		columns share the width of the page. The manager keeps `fit` for the other pages."""
 		table = component("data_table_manager")
-		self.assertIn("fit: true,", page_js())
+		self.assertNotIn("fit: true,", page_js())
 		self.assertIn('if (this.fit) this.options = { ...this.options, layout: "fixed" };', table)
 		self.assertIn("this.data.map((row) => (column._html", table)
 		self.assertIn("new ResizeObserver(fit)", table)
@@ -286,7 +311,13 @@ class TestSyncPageRules(IntegrationTestCase):
 	def test_each_column_has_a_search_box_that_the_server_searches(self):
 		"""A search box that does nothing does not show: each searchable column is searched on the
 		server, and the search filters the table and the export, not the cards."""
-		self.assertIn('searchable: ["last_synced", "document", "type", "origin", "amount", "status"]', page_js())
+		self.assertIn('searchable: ["last_synced", "origin", "type", "party", "amount", "doc_status", "status"]', page_js())
+		# Party and Transaction Status come from the documents; the server searches them too.
+		from quickbooks_integration.engine import monitor
+
+		filters, _or = monitor.search_of('{"party": "zz-no-such-party", "doc_status": "cancel"}')
+		self.assertEqual([f[0] for f in filters], ["document_name", "document_name"])
+		self.assertEqual(filters[0][2], [""])
 		self.assertIn("visibility: hidden;", bundle_css())
 
 	def test_the_phone_layout_scrolls_the_tabs_not_the_page(self):

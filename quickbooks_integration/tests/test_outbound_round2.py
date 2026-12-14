@@ -93,7 +93,7 @@ class TestOutboundRound2(OutboundTestCase):
 		self.run_changes({"Invoice": [changed]})
 		self.assertEqual(frappe.db.count("Sales Invoice"), before)
 		row.reload()
-		self.assertEqual(retry.retry_row(self.connection, frappe._dict(row.as_dict())), "Excluded")
+		self.assertEqual(retry.retry_row(self.connection, frappe._dict(row.as_dict())), "Synced")
 		self.assertEqual(self.realm.records[("Invoice", "165")]["TotalAmt"], 0)
 
 	def test_a_master_update_sends_only_the_changed_fields(self):

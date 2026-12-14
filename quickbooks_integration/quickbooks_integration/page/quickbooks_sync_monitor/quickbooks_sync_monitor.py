@@ -69,6 +69,10 @@ def get_monitor(
 	return {
 		"connection": connection,
 		"company": frappe.db.get_value("QuickBooks Connection", connection, "company"),
+		# The companies that the Company filter offers: those with a connection.
+		"companies": frappe.get_all(
+			"QuickBooks Connection", filters={"company": ("is", "set")}, pluck="company", order_by="creation asc"
+		),
 		"summary": summary,
 		**monitor.rows(
 			connection,

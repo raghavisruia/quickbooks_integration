@@ -69,6 +69,10 @@
   "batch_size",
   "attachments_enabled",
   "attachment_size_limit_mb",
+  "api_log_section",
+  "enable_api_log",
+  "api_log_col",
+  "log_retention_days",
   "mapping_tab",
   "default_warehouse",
   "class_target",
@@ -479,7 +483,8 @@
    "default": "400000",
    "fieldname": "monthly_call_budget",
    "fieldtype": "Int",
-   "label": "Monthly Call Budget"
+   "label": "Monthly Call Budget",
+   "description": "The monthly budget of metered QuickBooks read calls of this connection."
   },
   {
    "default": "30",
@@ -499,6 +504,29 @@
    "fieldname": "attachment_size_limit_mb",
    "fieldtype": "Int",
    "label": "Attachment Size Limit (MB)"
+  },
+  {
+   "fieldname": "api_log_section",
+   "fieldtype": "Section Break",
+   "label": "API Log"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_api_log",
+   "fieldtype": "Check",
+   "label": "Enable API Log",
+   "description": "Write one QuickBooks API Log row for each call of this connection. Error rows are always written."
+  },
+  {
+   "fieldname": "api_log_col",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "30",
+   "fieldname": "log_retention_days",
+   "fieldtype": "Int",
+   "label": "Log Retention Days",
+   "description": "A daily job deletes the API Log rows and the webhook events of this connection that are older than this number of days."
   },
   {
    "fieldname": "mapping_tab",
@@ -637,7 +665,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-04 09:00:00.000000",
+ "modified": "2026-12-14 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "QuickBooks Integration",
  "name": "QuickBooks Connection",

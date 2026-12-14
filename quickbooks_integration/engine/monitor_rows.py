@@ -18,9 +18,9 @@ EXPORT_LIMIT = 10000
 UPDATE_EVENT = "qbo_sync_monitor_update"
 # The tab labels of the page; the JS has the same labels (a test keeps them equal).
 TAB_LABELS = {
-	"all": "All",
+	"all": "All Records",
 	"failed": "Failed",
-	"in_review": "In review",
+	"in_review": "In Review",
 	"queued": "Queued",
 	"synced": "Synced",
 	"excluded": "Excluded",
@@ -28,6 +28,12 @@ TAB_LABELS = {
 # The Activity column of the page and of the export, in the fixed words of the Errors page.
 ACTIVITY_WORDS = {"ERPNext": "Send to QuickBooks", "QuickBooks": "Copy to ERPNext"}
 REVIEW_STATUSES = ("In Review", "Conflict")
+# The Transaction Status column: the state of the ERPNext document, as on TaxJar (14 Dec 2026).
+DOC_STATES = {0: "Draft", 1: "Submitted", 2: "Cancelled"}
+# The party of a document: the first of these fields that its DocType has.
+# A party record is its own party.
+PARTY_DOCTYPES = ("Customer", "Supplier", "Employee")
+PARTY_FIELDS = ("customer_name", "customer", "supplier_name", "supplier", "party_name", "party", "employee_name")
 
 
 def decorate(rows: list, connection) -> None:
@@ -36,19 +42,55 @@ def decorate(rows: list, connection) -> None:
 
 	can_write = bool(frappe.has_permission("QuickBooks Connection", "write", connection.name))
 	states = docstatus_of(rows)
+	parties = party_of(rows)
+	logs = api_logs_of(rows, connection.name)
 	items = review_items(rows)
 	stale_before = add_to_date(now_datetime(), minutes=-STALE_MINUTES)
 	for row in rows:
 		row["reason"] = clean_reason(row.get("reason"))
-		docstatus = states.get((row.get("document_type"), row.get("document_name")), 0)
+		key = (row.get("document_type"), row.get("document_name"))
+		docstatus = states.get(key, 0)
+		# A record with no submittable ERPNext document has no transaction status.
+		row["doc_status"] = _(DOC_STATES[states[key]]) if key in states else None
+		row["party"] = parties.get(key)
 		status = row_status(row, docstatus, connection.mode)
 		# The form reads the time from last_synced only for a synced row; the page keeps it for each row.
 		status.pop("last_synced", None)
 		row.update(status)
 		row["can_retry"] = row.status == "Failed"
+		if key in states:
+			row.update(sync_words(row, states[key], connection.mode))
 		if is_stale(row, stale_before):
 			row.update(not_sent(can_write))
 		row["review_item"] = items.get(row.name)
+		row["api_logs"] = logs.get(row.name) or []
+		# The (i) icon follows the Sync Status, as on TaxJar (14 Dec 2026): a word that does not say
+		# why (Failed, Excluded, …) gets the icon; Synced, Queued, and Submit to Sync say it all, and
+		# their badge alone opens the hover card.
+		row["show_info"] = row.label not in (_("Synced"), _("Queued"), _("Submit to Sync"))
+
+
+def sync_words(row, docstatus: int, mode: str | None) -> dict:
+	"""The Sync Status of the page says only the sync; the Transaction Status column says the state
+	of the document (owner decision of 14 Dec 2026, as on TaxJar). The document form keeps its own
+	words."""
+	if docstatus == 0:
+		# Nothing goes to QuickBooks before submit.
+		return {"label": _("Submit to Sync"), "theme": "orange", "can_retry": False}
+	if docstatus != 2 or row.status not in ("Synced", "Excluded"):
+		return {}
+	if row.status == "Excluded":
+		# Cancelled before it went to the other system: it stays out of the sync.
+		return {"label": _("Excluded"), "theme": "gray"}
+	# A cancel that reached the other system is Synced with its reason (push_cancel, inbound,
+	# inbound_delete); a Synced row with no reason was cancelled in ERPNext only.
+	if row.get("reason") or mode == "Two-way Sync":
+		return {"label": _("Synced"), "theme": "green"}
+	return {
+		"label": _("Not synced"),
+		"theme": "orange",
+		"text": row.get("reason") or _("Cancelled in ERPNext only. QuickBooks still has the record."),
+	}
 
 
 def is_stale(row, stale_before) -> bool:
@@ -122,11 +164,13 @@ def export(connection: str, search: str | None = None, **filters) -> list[list]:
 	header = [
 		_("Date"),
 		_("Activity"),
-		_("Record"),
-		_("Transaction ID"),
+		_("Type"),
+		_("ERPNext ID"),
+		_("Party"),
 		_("Amount"),
 		_("Currency"),
-		_("Status"),
+		_("Transaction Status"),
+		_("Sync Status"),
 		_("Reason"),
 		_("QuickBooks ID"),
 	]
@@ -138,20 +182,15 @@ def export_line(row) -> list:
 		row.last_synced,
 		_(ACTIVITY_WORDS.get(row.origin, "")) if row.origin else "",
 		row.type,
-		row.document_label or document_words(row),
+		row.document_label or "",
+		row.party or "",
 		row.amount,
 		row.currency,
+		row.doc_status or "",
 		row.label,
 		row.text or "",
 		row.qbo_id,
 	]
-
-
-def document_words(row) -> str:
-	"""A record with no ERPNext document: its type and QuickBooks number, as on the page."""
-	if row.qbo_id:
-		return _("{0} #{1} in QuickBooks").format(row.type, row.qbo_id)
-	return _("{0} in QuickBooks").format(row.type)
 
 
 def export_name(company: str | None, tab: str | None) -> str:
@@ -172,6 +211,67 @@ def docstatus_of(rows: list) -> dict:
 		for found in frappe.get_all(doctype, filters={"name": ("in", names)}, fields=["name", "docstatus"]):
 			states[(doctype, found.name)] = found.docstatus
 	return states
+
+
+def party_of(rows: list) -> dict:
+	"""The customer, the supplier, or the other party of each row's document. A master record (a
+	customer, an item) has none."""
+	by_type = {}
+	for row in rows:
+		if row.get("document_type") and row.get("document_name"):
+			by_type.setdefault(row.document_type, []).append(row.document_name)
+	parties = {}
+	for doctype, names in by_type.items():
+		if doctype in PARTY_DOCTYPES:
+			# A customer, a supplier, or an employee is its own party: the row names it here, now that
+			# the table has no Transaction ID column (14 Dec 2026).
+			for name in names:
+				parties[(doctype, name)] = name
+			continue
+		meta = frappe.get_meta(doctype)
+		field = next((f for f in PARTY_FIELDS if meta.has_field(f)), None)
+		if not field:
+			continue
+		for found in frappe.get_all(doctype, filters={"name": ("in", names)}, fields=["name", field]):
+			if found.get(field):
+				parties[(doctype, found.name)] = found.get(field)
+	return parties
+
+
+def api_logs_of(rows: list, connection: str) -> dict:
+	"""The API log rows of each record (14 Dec 2026): the calls that name its ERPNext document (a
+	push, a cancel), and the calls to its QuickBooks record (the path ends in its type and ID). A
+	regular check of QuickBooks reads all changes at once and names no record, so it is not here."""
+	if not frappe.has_permission("QuickBooks API Log", "read"):
+		return {}
+	found = {}
+	by_document = {}
+	for row in rows:
+		if row.get("document_name"):
+			by_document.setdefault((row.document_type, row.document_name), []).append(row.name)
+	if by_document:
+		for log in frappe.get_all(
+			"QuickBooks API Log",
+			filters={"connection": connection, "reference_name": ("in", [name for _t, name in by_document])},
+			fields=["name", "reference_doctype", "reference_name"],
+			order_by="creation desc",
+		):
+			for row_name in by_document.get((log.reference_doctype, log.reference_name), []):
+				found.setdefault(row_name, []).append(log.name)
+	for row in rows:
+		if row.get("qbo_entity") and row.get("qbo_id"):
+			path = f"%/{row.qbo_entity.lower()}/{row.qbo_id}"
+			for log in frappe.get_all(
+				"QuickBooks API Log",
+				filters={"connection": connection, "entity": row.qbo_entity},
+				or_filters=[["endpoint", "like", path], ["endpoint", "like", f"{path}?%"]],
+				pluck="name",
+				order_by="creation desc",
+				limit=50,
+			):
+				if log not in found.get(row.name, []):
+					found.setdefault(row.name, []).append(log)
+	return found
 
 
 def review_items(rows: list) -> dict:

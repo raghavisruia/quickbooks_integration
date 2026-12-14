@@ -89,7 +89,7 @@ class TestSyncReview(SyncTestCase):
 		edited, old = self.posted_edit()
 		self.hold()
 		voided = {**edited, "SyncToken": "9", "PrivateNote": "Voided - x", "TotalAmt": 0}
-		self.assertEqual(inbound.process(self.ctx, "Invoice", voided, sync=True), "Excluded")
+		self.assertEqual(inbound.process(self.ctx, "Invoice", voided, sync=True), "Synced")
 		self.assertEqual(frappe.db.get_value("Sales Invoice", old, "docstatus"), 2)
 
 
@@ -183,6 +183,6 @@ class TestSyncRound2(SyncTestCase):
 		)
 		self.assertEqual(
 			retry.retry_row(self.connection, frappe._dict(name=row.name, qbo_entity="Invoice", qbo_id="184")),
-			"Excluded",
+			"Synced",
 		)
 		self.assertEqual(frappe.db.get_value("Sales Invoice", name, "docstatus"), 2)

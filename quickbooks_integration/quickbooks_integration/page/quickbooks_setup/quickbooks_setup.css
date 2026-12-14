@@ -345,13 +345,16 @@
 .qbs-setup-stage-text { display: flex; gap: 4px; font-size: var(--text-sm); color: var(--ink-gray-5, var(--text-muted)); }
 .qbs-setup-stage-name { color: var(--ink-gray-9, var(--text-color)); font-weight: 500; }
 
-.qbs-first-run { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 64px 24px; border: 1px dashed var(--outline-gray-2, var(--border-color)); border-radius: var(--radius-lg, 12px); }
 
 /* Custom fields (Company step): one list of four columns, QuickBooks, direction, ERPNext, action. */
 .qbs-fields { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
 .qbs-fields-body { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .qbs-fields-loading { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 .qbs-field-list { width: 100%; padding: 0; }
+/* One section for each system: its title, then its list or a note. */
+.qbs-field-section { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.qbs-field-section-title { margin: 0; font-size: var(--text-base); font-weight: 600; color: var(--ink-gray-9, var(--text-color)); }
+.qbs-field-section + .qbs-field-section { margin-top: 12px; }
 .qbs-field-row { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 72px; align-items: center; gap: 12px; padding: 12px 16px; }
 .qbs-field-row + .qbs-field-row { border-top: 1px solid var(--outline-gray-1, var(--border-color)); }
 .qbs-field-head { padding-top: 8px; padding-bottom: 8px; font-size: var(--text-xs); color: var(--ink-gray-5, var(--text-muted)); }
@@ -443,8 +446,18 @@ a.qbs-check-link:hover { background: var(--surface-gray-1, var(--control-bg)); t
 }
 .qbs-sum-name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--text-lg); font-weight: 600; color: var(--heading-color, var(--text-color)); }
 .qbs-sum-fact { flex: none; font-size: var(--text-sm); color: var(--text-muted); }
+/* One card for the move: the two companies with the arrow of the move between them. */
+.qbs-sum-flow {
+	display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 16px 20px;
+	border-bottom: 1px solid var(--border-color); border-radius: var(--radius-lg, 12px) var(--radius-lg, 12px) 0 0; background: var(--subtle-fg, var(--fg-color));
+}
+.qbs-sum-side { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.qbs-sum-side:last-child { justify-content: flex-start; text-align: right; flex-direction: row-reverse; }
+.qbs-sum-side-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.qbs-sum-arrow { display: inline-flex; --icon-stroke: var(--ink-gray-6, var(--text-muted)); }
+.qbs-sum-arrow .icon { margin: 0; }
 .qbs-sum-rows { margin: 0; padding: 0 20px; }
-.qbs-sum-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 4px 20px; align-items: baseline; padding: 12px 0; font-size: var(--text-sm); border-top: 1px solid var(--border-color); }
+.qbs-sum-row { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; gap: 4px 20px; align-items: baseline; padding: 12px 0; font-size: var(--text-sm); border-top: 1px solid var(--border-color); }
 .qbs-sum-row:first-child { border-top: 0; padding-top: 16px; }
 .qbs-sum-row:last-child { padding-bottom: 16px; }
 .qbs-sum-row dt { font-weight: 400; color: var(--text-muted); }
@@ -472,3 +485,6 @@ a.qbs-check-link:hover { background: var(--surface-gray-1, var(--control-bg)); t
 .qbs-copy-title { display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-bottom: 4px; font-size: var(--text-sm); font-weight: 600; color: var(--ink-gray-9, var(--text-color)); --icon-stroke: currentColor; }
 .qbs-copy-title .icon { flex: none; margin: 0; }
 .qbs-copy-item { font-size: var(--text-base); color: var(--ink-gray-7, var(--text-color)); }
+
+/* The empty list: the empty state fills the page below the head, so its content is in the center. */
+.qbs-empty-page { min-height: calc(100vh - var(--navbar-height, 0px) - var(--page-head-height, 56px) - 96px); }

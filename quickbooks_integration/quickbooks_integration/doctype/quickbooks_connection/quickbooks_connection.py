@@ -24,6 +24,10 @@ from quickbooks_integration.setup.connection_rules import (
 	keep_sync_state,
 )
 
+# The defaults of a new connection (until 14 Dec 2026 in the single QuickBooks Settings).
+DEFAULT_CALL_BUDGET = 400000
+DEFAULT_LOG_RETENTION_DAYS = 30
+
 SECRET_FIELDS = ("client_secret", "access_token", "refresh_token", "webhook_verifier_token")
 SYNC_MODES = ("One-way Sync", "Two-way Sync")
 # The state values that the connection row mirrors for the list view and the form. The call counter
@@ -83,13 +87,11 @@ class QuickBooksConnection(Document):
 		self.status = self.status or STATUS_NOT_CONNECTED
 
 	def set_budget_default(self):
-		if cint(self.monthly_call_budget) > 0:
-			return
-		from quickbooks_integration.quickbooks_integration.doctype.quickbooks_settings.quickbooks_settings import (
-			get_settings,
-		)
-
-		self.monthly_call_budget = cint(get_settings().default_call_budget) or 400000
+		"""The call budget and the log retention of this connection: each at least 1."""
+		if cint(self.monthly_call_budget) < 1:
+			self.monthly_call_budget = DEFAULT_CALL_BUDGET
+		if cint(self.log_retention_days) < 1:
+			self.log_retention_days = DEFAULT_LOG_RETENTION_DAYS
 
 	def set_opening_date(self):
 		"""D5: the opening date is the day before the history start date, or the cutover date."""

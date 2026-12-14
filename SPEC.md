@@ -395,7 +395,6 @@ docs/             api-notes.md  phase-reports/  user documents (phase 10)
 
 | DocType | Type | Purpose |
 |---|---|---|
-| QuickBooks Settings | Single | Site settings: logging switch, log retention days, default call budget. |
 | QuickBooks Connection | Normal | One realm to one Company. Fields below. |
 | QuickBooks Record Map | Normal | One row for each pair of a QBO record and an ERPNext document. |
 | QuickBooks Field Map | Normal | One row maps a QBO field path to an ERPNext field, with a direction (D38). |
@@ -1049,7 +1048,7 @@ Files: `sidebar/quickbooks/quickbooks.json`, `workspace/quickbooks/quickbooks.js
 - Setup: QuickBooks Setup.
 - Sync: QuickBooks Sync, Review.
 - Reports: Reconciliation.
-- Other: QuickBooks API Logs, QuickBooks Settings, Field Maps.
+- Other: QuickBooks API Logs, Field Maps. (14 Dec 2026: the log switch, the log retention days and the call budget are fields of each QuickBooks Connection. The single QuickBooks Settings is gone.)
 
 The "Other" group is closed by default. The install step marks it `keep_closed`, as TaxJar does. `desk_sidebar.js` is a copy of the TaxJar one: it closes the group again when the user leaves its pages, unless the user clicked it.
 

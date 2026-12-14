@@ -1,4 +1,4 @@
-// Companies: the screens of the Connect phase (Welcome, Books, Intuit app, Sign in), and the
+// Connections: the screens of the Connect phase (Welcome, Books, Intuit app, Sign in), and the
 // screens Company and "After the move" (design "QuickBooks Migration v2", 4 Dec 2026). Loaded
 // through page_js. The radio cards, the card box and the logos are in setup_components.js;
 // everything else is a desk component.
@@ -24,7 +24,7 @@ class QuickBooksSetupFirstSteps {
 		const $list = $('<ul class="qbs-check"></ul>').appendTo(this.$body);
 		[
 			{ title: __("Sign in to QuickBooks"), href: "https://qbo.intuit.com/app/" },
-			{ title: __("Create an Intuit developer app"), href: INTUIT_APPS, note: __("Then click My Hub > Workspaces."), sub: [__("Client ID"), __("Client Secret")] },
+			{ title: __("Create an Intuit Developer App"), href: INTUIT_APPS, sub: [__("Client ID"), __("Client Secret")] },
 			{ title: __("Choose your go-live date") },
 		].forEach((item, i) => {
 			const $li = $("<li></li>").appendTo($list);
@@ -113,8 +113,12 @@ class QuickBooksSetupFirstSteps {
 		const cid = this.control($keys, { fieldtype: "Data", label: __("Client ID"), fieldname: "client_id", reqd: 1 }, doc.client_id);
 		const hint = doc.secret_hints && doc.secret_hints.client_secret;
 		const secret = this.secret_control($keys, { label: __("Client Secret"), fieldname: "client_secret", reqd: !hint }, hint);
+		// The token of the Webhooks page of the same Intuit app. It sets the sync speed: with it, the
+		// sync is instant; without it, ERPNext checks QuickBooks every 15 minutes.
+		const token_hint = doc.secret_hints && doc.secret_hints.webhook_verifier_token;
+		const token = this.secret_control($keys, { fieldname: "webhook_verifier_token", label: __("Webhook Verifier Token"), description: __("From the Webhooks page of your Intuit app. With it, changes in QuickBooks come in at once. Without it, ERPNext checks QuickBooks every 15 minutes.") }, token_hint);
 		this.save_step = () => {
-			const keys = { connection: doc.name || null, environment, client_id: cid.get_value(), client_secret: secret.get_value() };
+			const keys = { connection: doc.name || null, environment, client_id: cid.get_value(), client_secret: secret.get_value(), webhook_verifier_token: token.get_value() || null };
 			const missing = !keys.client_id ? __("Enter the Client ID first.") : !keys.client_secret && !hint ? __("Enter the Client Secret first.") : null;
 			if (missing) {
 				frappe.ui.toast({ message: missing, type: "warning" });
@@ -395,24 +399,8 @@ class QuickBooksSetupFirstSteps {
 		});
 
 		const $settings = $('<div class="qbs-sync-settings"></div>').appendTo(this.$body);
-		// The "API Mode" card of the TaxJar setup: the label on the left, the desk toggle on the right.
-		const $card = $('<div class="qbs-mode-card"></div>').appendTo($settings);
-		const $row = $('<div class="qbs-mode-row"></div>').appendTo($card);
-		$('<label class="control-label"></label>').text(__("Sync frequency")).appendTo($row);
-		const $speed = $('<div class="qbs-mode-toggle"></div>').appendTo($row);
-		const speed = this.toggle_buttons(
-			$speed,
-			[
-				{ label: __("Instantly"), value: "Instantly" },
-				{ label: __("Every 15 minutes"), value: "Every 15 minutes" },
-			],
-			doc.sync_speed || "Every 15 minutes",
-			() => paint()
-		);
-		// "Instantly" needs the token of the Intuit app: without it QuickBooks cannot call ERPNext.
-		const token_hint = doc.secret_hints && doc.secret_hints.webhook_verifier_token;
-		const $token = $('<div class="qbs-token"></div>').appendTo($card);
-		const token = this.secret_control($token, { fieldname: "webhook_verifier_token", label: __("Webhook verifier token"), reqd: !token_hint, description: __("From the Webhooks page of your Intuit app.") }, token_hint);
+		// No choice of speed (owner decision of 14 Dec 2026): the webhook verifier token on the Intuit
+		// app screen sets it.
 
 		const $more = this.disclosure($settings, __("More options"));
 		const options = this.state.sync_options || {};
@@ -423,16 +411,12 @@ class QuickBooksSetupFirstSteps {
 		const paint = () => {
 			const dir = directions.get_value();
 			$settings.toggle(dir !== "none");
-			const instant = speed.get_value() === "Instantly";
-			$token.toggle(instant);
 			conflict.$wrapper.toggle(dir === "both");
 		};
 		paint();
 		this.save_step = () => {
 			const sync = {
 				direction: directions.get_value(),
-				speed: speed.get_value(),
-				webhook_verifier_token: token.get_value() || null,
 				rules: { conflict_rule: conflict.get_value(), edit_rule: edit.get_value() },
 			};
 			return this.call("save_sync", { connection: this.connection, sync }).then(() => "history");

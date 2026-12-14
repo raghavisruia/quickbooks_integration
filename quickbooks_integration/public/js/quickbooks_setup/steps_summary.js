@@ -1,15 +1,15 @@
 // QuickBooks Setup: the company list (design "QuickBooks Setup", turn 2, of 4 Dec 2026). Loaded
-// through page_js. It has no step bar and no footer. "Add company" is the primary action of the
+// through page_js. It has no step bar and no footer. "Add connection" is the primary action of the
 // page head.
 //
-// - "Connected & syncing": one card for each company with a finished setup. The head has the two
+// - "Connections": one card for each company with a finished setup. The head has the two
 //   logos, the name with the state of its connection, the environment and the sync, and "Settings". A company that lost its
 //   QuickBooks access also has "Reconnect". The chevron opens the details: what to review, each
 //   row with the action that fixes it, and the counts of the company. A card with lost access
 //   opens by itself.
 // - "Finish setting up": one row for each unfinished setup: the name, the step it is at
 //   ("Step 3 of 6 · Company") over a thin desk progress bar, and "Continue".
-// - No company: one empty state with "Add company".
+// - No company: one empty state with "Add connection".
 
 const LIST_ICONS = { qb: "arrow-right", both: "arrow-left-right", none: "pause" };
 
@@ -21,29 +21,31 @@ class QuickBooksSetupSummary {
 		const drafts = companies.filter((c) => !c.setup_complete);
 		const $list = $('<div class="qbs-company-list"></div>').appendTo(this.$body);
 		if (live.length) {
-			const $section = this.list_section($list, __("Connected & syncing"), live.length);
+			const $section = this.list_section($list, __("Connections"));
 			live.forEach((c) => this.live_card($section, c));
 		}
 		if (drafts.length) {
-			const $box = $('<div class="qbs-box qbs-setup-list"></div>').appendTo(this.list_section($list, __("Finish setting up"), drafts.length));
+			const $box = $('<div class="qbs-box qbs-setup-list"></div>').appendTo(this.list_section($list, __("Finish setting up")));
 			drafts.forEach((c) => this.setup_row($box, c));
 		}
 	}
 
-	list_section($parent, title, count) {
+	list_section($parent, title) {
 		const $section = $('<section class="qbs-list-section"></section>').appendTo($parent);
-		$('<h3 class="qbs-list-title"></h3>').append($("<span></span>").text(title), $('<span class="qbs-list-count"></span>').text(count)).appendTo($section);
+		$('<h3 class="qbs-list-title"></h3>').append($("<span></span>").text(title)).appendTo($section);
 		return $section;
 	}
 
+	// The empty state of the component explorer, as it is: no card around it and no logos.
 	render_first_run() {
-		const $empty = $('<div class="qbs-first-run"></div>').appendTo(this.$body);
-		$empty.append(qbs_logos("arrow-right", "lg"));
-		$empty.append(
+		this.$body.append(
 			frappe.ui.empty_state({
+				icon: "plug",
 				title: __("Connect your first QuickBooks company"),
 				description: __("Connect QuickBooks, set up the company, choose the history, map the taxes, then move your data."),
-				actions: [{ label: __("Add company"), icon: "plus", variant: "solid", onclick: () => this.start_new() }],
+				actions: [{ label: __("Add connection"), icon: "plus", variant: "solid", onclick: () => this.start_new() }],
+				// The height of the page, so the content sits in the center.
+				css_class: "qbs-empty-page",
 			})
 		);
 	}

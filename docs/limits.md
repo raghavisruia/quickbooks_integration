@@ -16,7 +16,7 @@ Intuit sets these limits. The app works within each one.
 | Query results | 1,000 records in one response | The app reads each list page by page. |
 | Change feed (CDC) look-back | 30 days | If the last poll is older than 30 days, the app reads the changes with queries. |
 | Change feed size | 1,000 records in one response | The app reads each entity again from its newest change time. |
-| Change feed coverage | No TaxCode, TaxRate, TaxAgency, or CompanyCurrency | A daily full pass reads these lists. |
+| Change feed coverage | No TaxCode, TaxRate, TaxAgency, or CompanyCurrency | A weekly full pass reads these lists. |
 | Deletes in the change feed | A delete shows for 30 days only | Keep the poll running. A delete older than 30 days does not reach ERPNext. |
 | Voids | QuickBooks does not mark a void. The record keeps a zero total and "Voided" in its private note. | The app reads this form as a void and cancels the ERPNext document. |
 | Webhooks | IDs only, out of sequence, and no events for TaxCode, TaxRate, InventoryAdjustment, Attachable, CompanyInfo, or ExchangeRate | A webhook only makes the next poll start sooner. The app works without webhooks. |

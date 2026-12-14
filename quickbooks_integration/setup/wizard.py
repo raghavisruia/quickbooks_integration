@@ -222,6 +222,10 @@ def save_connect(
 		connection.webhook_verifier_token = None
 	elif webhook_verifier_token and webhook_verifier_token.strip():
 		connection.webhook_verifier_token = webhook_verifier_token.strip()
+	# The token is on this screen, so the speed follows it here too.
+	from quickbooks_integration.setup.finish import apply_speed
+
+	apply_speed(connection)
 	connection.save()
 	return {"connection": connection.name}
 

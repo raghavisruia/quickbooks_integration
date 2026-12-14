@@ -109,10 +109,12 @@ def process(ctx, entity: str, record: dict, sync: bool = False, apply_held: bool
 		cancelled = cancel_documents(row, _("QuickBooks changed this record.")) if editing else {}
 		if voided(record):
 			if row and row.document_name:
-				# The row keeps the link to the cancelled document, as a delete does.
+				# The row keeps the link to the cancelled document, as a delete does. The cancel
+				# reached ERPNext, so the row is Synced, as TaxJar keeps a cancel it sent (14 Dec
+				# 2026); the cancelled document stops any later change (changed_after_import).
 				row.db_set(
 					{
-						"status": EXCLUDED,
+						"status": SYNCED,
 						"last_synced": now_datetime(),
 						"reason": _("Voided in QuickBooks."),
 						"qbo_sync_token": str(record.get("SyncToken") or ""),
@@ -124,7 +126,7 @@ def process(ctx, entity: str, record: dict, sync: bool = False, apply_held: bool
 				)
 			# A record in review that QBO voids leaves no amount to subtract (D24).
 			resolve_reviews(ctx.connection.name, entity, record["Id"], _("Voided in QuickBooks."))
-			return EXCLUDED
+			return SYNCED if row and row.document_name else EXCLUDED
 		start_amend(cancelled)
 		from quickbooks_integration.engine.field_map import scope
 

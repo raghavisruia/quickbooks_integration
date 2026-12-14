@@ -41,7 +41,8 @@ class TestPhase12Outbound(OutboundTestCase):
 		doc = frappe.get_doc(row.document_type, row.document_name)
 		doc.cancel()
 		self.assertNotEqual(self.push_doc(doc, "cancel"), "Failed")
-		# The void reached QuickBooks: the row is Excluded, not a Synced row that skipped the void.
-		self.assertEqual(self.row("Invoice", "165").status, "Excluded")
+		# The void reached QuickBooks: the row is Synced with the reason of the void, as TaxJar keeps
+		# a cancel it sent (14 Dec 2026).
+		self.assertEqual(self.row("Invoice", "165").status, "Synced")
 		status = document_sync.get_document_sync(row.document_type, row.document_name)
 		self.assertEqual((status["label"], status["theme"]), ("Cancelled", "gray"))

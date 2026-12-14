@@ -7,7 +7,7 @@ Open **Setup** in the QuickBooks sidebar. The route is `/desk/quickbooks/quickbo
 ## How the setup works
 
 - The page head shows **QuickBooks Setup** on the company list, and **QuickBooks Setup / {company}** on a step. Click **QuickBooks Setup** to open the company list.
-- A progress bar in six parts is at the top of each step. Under each part is its caption: **Before you start**, **Connect**, **Company**, **History**, **Map taxes**, and **Move data**.
+- A progress bar in six parts is at the top of each step. Under each part is its caption: **Before you start**, **Connect**, **Company**, **Migration**, **Taxes & fields**, and **Move data**.
 - Click a caption to open its step. A later step stays disabled until the earlier steps are complete. Its tooltip says "Complete the earlier steps first."
 - Each step has a title, one sentence, its fields, and a footer. The footer has **Back** on the left and one button on the right.
 - When a step is not ready, the button on the right looks inactive but stays clickable. A click shows an orange message that says what is missing.
@@ -52,6 +52,7 @@ A card at the top shows the QuickBooks company: its name, the environment, the c
 | :- | :- |
 | **Client ID** | The Client ID of the Intuit app. |
 | **Client Secret** | The Client Secret of the Intuit app. When a secret is saved, the empty field shows its last four characters after a mask, for example "••••••••4f2a". Keep the field empty to keep the saved secret. |
+| **Webhook Verifier Token** | Optional. The token of the Webhooks page of the Intuit app. With it, changes in QuickBooks come in at once, and ERPNext also checks QuickBooks every 6 hours as a safety net. Without it, ERPNext checks QuickBooks every 15 minutes. Keep the field empty to keep the saved token. |
 
 **What to do:**
 
@@ -100,12 +101,7 @@ Your QuickBooks books go into one ERPNext company. One ERPNext company has one Q
 
 The choice waits on the connection. The **Finish** button of Move data turns on the sync, but only when the books match. Read [the modes](modes.md) before you select a direction.
 
-**Sync speed:**
-
-| Speed | Meaning |
-| :- | :- |
-| **Every 15 minutes** (default) | ERPNext checks QuickBooks four times an hour. |
-| **Instantly** | QuickBooks tells ERPNext about each change at once. ERPNext also checks QuickBooks every 5 minutes, as a backup. It needs the **Webhook verifier token**: copy it from the Webhooks page of your Intuit app. |
+**Sync speed:** this screen has no choice of speed. The **Webhook Verifier Token** on the Intuit app screen sets it: with the token, the sync is instant; without it, ERPNext checks QuickBooks every 15 minutes.
 
 **What syncs** lists the record types that sync, with the direction of each.
 
@@ -133,7 +129,7 @@ The choice waits on the connection. The **Finish** button of Move data turns on 
 | **ERPNext field** | Only the fields that a person can fill in and that can hold the value type. |
 | **Copy** | **Into ERPNext**, **Into QuickBooks**, or **Both ways**. |
 
-Each map saves at once, and the next sync uses it. It does not wait for **Continue**. **Remove** asks first. The values that were already copied stay. **Map fields** on the [Errors page](review.md) opens this section.
+Each map saves at once, and the next sync uses it. It does not wait for **Continue**. **Remove** asks first. The values that were already copied stay. **Map fields** on the [Exceptions page](review.md) opens this section.
 
 **What the button does:** **Continue** saves the company and the sync choice. Then the History step opens.
 
@@ -142,7 +138,6 @@ Each map saves at once, and the next sync uses it. It does not wait for **Contin
 **Messages on this step:**
 
 - "Select where your team works after the move."
-- "Enter the webhook verifier token of your Intuit app, or select Every 15 minutes."
 
 ## History
 
@@ -302,7 +297,7 @@ Finish also turns on the selected recurring documents and completes the setup. T
 
 ## The company list
 
-When a setup is complete, the **Companies** page opens on the company list. It has no progress bar and no footer. **Add company** in the page head starts a new setup at the Before you start step.
+When a setup is complete, the **Connections** page opens on the company list. It has no progress bar and no footer. **Add connection** in the page head starts a new setup at the Before you start step.
 
 **Connected & syncing** has one card for each company with a complete setup, and the count of these companies:
 
@@ -314,12 +309,12 @@ When a setup is complete, the **Companies** page opens on the company list. It h
 
 The details have two parts:
 
-- What to review, with the count. One row for each cause, each with the action that fixes it: "The books do not match" (**See check**), "{n} records failed to sync" (**Open**, the Failed tab of Activity), a tax code with no mapping (**Map**, the Map taxes step), and the other causes of the [Errors page](review.md) (**Review**). With nothing to review, the part says "Nothing to review."
+- What to review, with the count. One row for each cause, each with the action that fixes it: "The books do not match" (**See check**), "{n} records failed to sync" (**Open**, the Failed tab of Activity), a tax code with no mapping (**Map**, the Map taxes step), and the other causes of the [Exceptions page](review.md) (**Review**). With nothing to review, the part says "Nothing to review."
 - The counts: **Invoices** and **Bills** that synced, **Accounts mapped** ("91 of 91"), and **Live since**, the date the setup finished.
 
 **Finish setting up** has one row for each unfinished setup: the name and the environment dot, the currency and when the setup started, the step it is at ("Step 3 of 6 · Company") over a progress bar, and **Continue**.
 
-With no QuickBooks company, the page shows "Connect your first QuickBooks company" and **Add company**.
+With no QuickBooks company, the page shows "Connect your first QuickBooks company" and **Add connection**.
 
 ## Messages of the setup
 
@@ -355,7 +350,6 @@ The server shows these message titles. The [messages page](messages.md) has the 
 | **Sync Running** | Move data | The connection syncs. Select **Don't sync** on the Company step, finish, then resume. |
 | **Migration Not Complete** | Move data | Wait until the migration ends, then click **Finish**. |
 | **Sync Choice Missing** | Company | Select where your team works after the move. |
-| **Webhook Token Missing** | Company | Enter the webhook verifier token, or select **Every 15 minutes**. |
 | **Dates in the Wrong Order** | History | Select a copy date before the go-live date. |
 | **Not a Test Company** | Connect | Only a test company can be copied to production. |
 | **Unknown Auto Repeat** | Move data | Open the step again and select the recurring documents again. |

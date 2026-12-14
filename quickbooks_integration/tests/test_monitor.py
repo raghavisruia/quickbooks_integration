@@ -84,12 +84,14 @@ class TestSyncPageRows(HistoryTestCase):
 			header,
 			(
 				"Date",
-				"Document",
+				"Activity",
 				"Type",
-				"Direction",
+				"ERPNext ID",
+				"Party",
 				"Amount",
 				"Currency",
-				"Status",
+				"Transaction Status",
+				"Sync Status",
 				"Reason",
 				"QuickBooks ID",
 			),
@@ -97,14 +99,15 @@ class TestSyncPageRows(HistoryTestCase):
 		self.assertTrue(lines)
 		raw = {entity for entity, words in TYPE_LABELS.items() if entity != words}
 		self.assertFalse({line[2] for line in lines} & raw)
-		self.assertLessEqual({line[3] for line in lines}, {"To QuickBooks", "From QuickBooks", None})
+		self.assertLessEqual({line[1] for line in lines}, {"Send to QuickBooks", "Copy to ERPNext", "", None})
+		self.assertLessEqual({line[7] for line in lines}, {"Draft", "Submitted", "Cancelled", "", None})
 		self.assertLessEqual(
-			{line[6] for line in lines},
+			{line[8] for line in lines},
 			{
 				"Synced",
 				"Queued",
 				"Failed",
-				"In review",
+				"In Review",
 				"Conflict",
 				"Excluded",
 				"Cancelled",

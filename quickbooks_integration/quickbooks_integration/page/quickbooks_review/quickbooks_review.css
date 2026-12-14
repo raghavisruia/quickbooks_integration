@@ -9,7 +9,6 @@
 .qbs-errors-head, .qbs-errors-picker { display: flex; align-items: center; gap: 8px; }
 .qbs-errors-title { display: flex; align-items: baseline; gap: 8px; }
 .qbs-errors-title h2 { margin: 0; font-size: var(--text-2xl, 20px); font-weight: 600; color: var(--ink-gray-9, var(--text-color)); }
-.qbs-errors-total { font-size: var(--text-base); color: var(--ink-gray-4, var(--text-muted)); }
 
 /* One cause: the title with its count and why, and its fix on the right. */
 .qbs-errors-group { display: flex; flex-direction: column; gap: 16px; }

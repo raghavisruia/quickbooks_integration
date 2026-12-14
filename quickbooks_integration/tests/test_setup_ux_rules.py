@@ -213,7 +213,10 @@ class TestSetupUXRules(ReplayTestCase):
 		self.assertIn('connection.db_set({"setup_complete": 1, "live_since": now_datetime()})', js_source(finish.__file__))
 
 	def test_the_summary_card_has_no_heading_that_counts_its_rows(self):
-		self.assertNotIn('__("Companies")', js_source(SUMMARY))
+		"""The list headings show no count (owner decision of 14 Dec 2026)."""
+		source = js_source(SUMMARY)
+		self.assertIn("list_section($parent, title) {", source)
+		self.assertNotIn("qbs-list-count", source)
 
 	def test_a_reader_gets_no_secret_hint(self):
 		"""Only a user who can change the secrets gets their last four characters."""

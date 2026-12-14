@@ -123,7 +123,14 @@ def search_of(search) -> tuple[list, list | None]:
 			filters.append(["last_synced", "like", f"%{text}%"])
 	if text := terms.get("type"):
 		words = text.lower()
-		entities = [e for e, label in TYPE_LABELS.items() if words in _(label).lower() or words in e.lower()]
+		from quickbooks_integration.engine.monitor_types import erpnext_type
+
+		# The ERPNext DocType of the Record column, and the QuickBooks words of its tooltip.
+		entities = [
+			e
+			for e, label in TYPE_LABELS.items()
+			if words in _(label).lower() or words in e.lower() or words in _(erpnext_type(e) or "").lower()
+		]
 		filters.append(["qbo_entity", "in", entities or [""]])
 	if text := terms.get("origin"):
 		words = text.lower()
@@ -136,6 +143,10 @@ def search_of(search) -> tuple[list, list | None]:
 		if words in _("Not sent").lower():
 			statuses.append("Queued")
 		filters.append(["status", "in", statuses or [""]])
+	if text := terms.get("party"):
+		filters.append(["document_name", "in", party_matches(text) or [""]])
+	if text := terms.get("doc_status"):
+		filters.append(["document_name", "in", doc_status_matches(text) or [""]])
 	if text := terms.get("amount"):
 		number = text.replace(",", "").lstrip("$€£ ")
 		names = []
@@ -143,6 +154,41 @@ def search_of(search) -> tuple[list, list | None]:
 			names += frappe.get_all(doctype, filters={field: ("like", f"%{number}%")}, pluck="name", limit=AMOUNT_MATCHES)
 		filters.append(["document_name", "in", names[:AMOUNT_MATCHES] or [""]])
 	return filters, or_filters
+
+
+def party_matches(text: str) -> list[str]:
+	"""The documents whose party (customer, supplier, or employee) matches the text of the Party box,
+	and the party records whose name matches it."""
+	from quickbooks_integration.engine.monitor_rows import PARTY_DOCTYPES, PARTY_FIELDS
+	from quickbooks_integration.engine.monitor_types import AMOUNT_FIELDS
+
+	names = []
+	for doctype in PARTY_DOCTYPES:
+		names += frappe.get_all(doctype, filters={"name": ("like", f"%{text}%")}, pluck="name", limit=AMOUNT_MATCHES)
+	for doctype in AMOUNT_FIELDS:
+		meta = frappe.get_meta(doctype)
+		field = next((f for f in PARTY_FIELDS if meta.has_field(f)), None)
+		if field:
+			names += frappe.get_all(doctype, filters={field: ("like", f"%{text}%")}, pluck="name", limit=AMOUNT_MATCHES)
+	return names[:AMOUNT_MATCHES]
+
+
+def doc_status_matches(text: str) -> list[str]:
+	"""The documents whose state (Draft, Submitted, Cancelled) matches the text of the Transaction
+	Status box."""
+	from quickbooks_integration.engine.monitor_rows import DOC_STATES
+	from quickbooks_integration.engine.monitor_types import TYPE_LABELS, erpnext_type
+
+	words = text.lower()
+	states = [state for state, word in DOC_STATES.items() if words in word.lower() or words in _(word).lower()]
+	if not states:
+		return []
+	doctypes = {erpnext_type(entity) for entity in TYPE_LABELS} - {None}
+	names = []
+	for doctype in sorted(doctypes):
+		if frappe.get_meta(doctype).is_submittable:
+			names += frappe.get_all(doctype, filters={"docstatus": ("in", states)}, pluck="name", limit=AMOUNT_MATCHES)
+	return names[:AMOUNT_MATCHES]
 
 
 def as_list(conditions: dict) -> list:
@@ -222,6 +268,22 @@ def alerts_of(doc, budget: dict) -> list[dict]:
 				),
 			}
 		)
+	from quickbooks_integration.engine.sync_health import expects_webhooks, sign_in_stopped, webhooks_late
+
+	if stopped := sign_in_stopped(doc.name):
+		# The sync stops until a new sign-in, so one alert says it, not one failed run each tick.
+		if not any(a["key"] == "poll" for a in alerts):
+			alerts.append({"key": "poll", "theme": "red", "reconnect": True, "title": stopped})
+	if expects_webhooks(doc) and webhooks_late(doc.name):
+		alerts.append(
+			{
+				"key": "webhooks",
+				"theme": "yellow",
+				"title": _(
+					"QuickBooks webhooks missed some changes, so ERPNext checks QuickBooks every 15 minutes. Check the webhook setup of your Intuit app."
+				),
+			}
+		)
 	if budget["budget"] and budget["ratio"] > BUDGET_ALERT:
 		alerts.append(
 			{
@@ -268,14 +330,16 @@ def rows(
 def describe(data: list, doc) -> None:
 	"""The words, the amount, and the links of each row, for the page and for the export."""
 	from quickbooks_integration.engine.monitor_rows import decorate
-	from quickbooks_integration.engine.monitor_types import add_amounts, add_labels, type_label
+	from quickbooks_integration.engine.monitor_types import add_amounts, add_labels, record_type, type_label
 
 	base = qbo_base(doc)
 	add_amounts(data)
 	add_labels(data)
 	for row in data:
 		row["qbo_url"] = qbo_url(base, row.qbo_entity, row.qbo_id)
-		row["type"] = type_label(row.qbo_entity)
+		# The Record column says the ERPNext DocType; the QuickBooks words are its tooltip.
+		row["type"] = record_type(row)
+		row["qbo_type"] = type_label(row.qbo_entity)
 		# The calls that brought the record: a CDC read carries no document, so the log link uses
 		# the time around the last sync.
 		if row.last_synced:

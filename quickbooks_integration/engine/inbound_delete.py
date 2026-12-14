@@ -28,7 +28,9 @@ from quickbooks_integration.mappers.transactions.base import DocumentMissing, Ex
 def delete(ctx, entity: str, qbo_id: str) -> str:
 	"""D24: a QBO delete cancels the ERPNext document. Return Excluded, In Review, or Skipped."""
 	row = record_map.find(ctx.connection.name, entity, qbo_id)
-	if not row or row.status == EXCLUDED:
+	if not row or row.status == EXCLUDED or document_cancelled(row):
+		# Nothing to cancel: the record never came in, or its document is cancelled already (a void,
+		# or a cancel in ERPNext that deleted the QuickBooks record).
 		return SKIPPED
 	if opening_document(row) and frappe.db.get_value(row.document_type, row.document_name, "docstatus") == 1:
 		# An opening invoice holds an opening balance: its delete changes that balance (D6). The item
@@ -55,9 +57,12 @@ def delete(ctx, entity: str, qbo_id: str) -> str:
 		fail(ctx, entity, {"Id": qbo_id}, row, e)
 		return FAILED
 	# A change of ERPNext that waited has no QBO record to go to any more (phase 10 review).
+	# The cancel reached ERPNext: Synced, as TaxJar keeps a cancel it sent (14 Dec 2026). A row with
+	# no document had nothing to cancel, so it stays out of the sync.
+	done = SYNCED if row.document_name else EXCLUDED
 	row.db_set(
 		{
-			"status": EXCLUDED,
+			"status": done,
 			"reason": _("Deleted in QuickBooks."),
 			"last_synced": now_datetime(),
 			"pending_operation": None,
@@ -65,7 +70,14 @@ def delete(ctx, entity: str, qbo_id: str) -> str:
 		}
 	)
 	resolve_reviews(ctx.connection.name, entity, qbo_id, _("Deleted in QuickBooks."))
-	return EXCLUDED
+	return done
+
+
+def document_cancelled(row) -> bool:
+	return bool(
+		row.document_name
+		and frappe.db.get_value(row.document_type, row.document_name, "docstatus") == 2
+	)
 
 
 def opening_document(row) -> bool:
