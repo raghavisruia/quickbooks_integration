@@ -97,6 +97,8 @@
 .qbs-setting-input { flex: none; min-width: 180px; max-width: 320px; width: 280px; display: flex; justify-content: flex-end; }
 .qbs-setting-input > div { width: 100%; }
 .qbs-setting-input > .es-tab-buttons { width: auto; }
+/* A choice on a step is as wide as its options, not as wide as the page. */
+.qbs-toggle { width: fit-content; max-width: 100%; }
 .qbs-setting-value { font-size: var(--text-base); text-align: right; width: 100%; }
 .qbs-reqd { color: var(--text-danger, var(--red-500)); }
 .qbs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 16px; }

@@ -170,7 +170,13 @@ class TestTwoWayChanges(OutboundTestCase):
 
 	def erpnext_changes(self) -> list:
 		"""The 10 documents of tests/two_way_scenario.py, as ERPNext documents."""
-		dated = {"posting_date": W_DATE, "due_date": W_DATE, "transaction_date": W_DATE}
+		# Without set_posting_time, ERPNext moves the posting date to today.
+		dated = {
+			"posting_date": W_DATE,
+			"due_date": W_DATE,
+			"transaction_date": W_DATE,
+			"set_posting_time": 1,
+		}
 		invoice = self.submitted(self.sales_doc(**dated))
 		self.assertEqual(self.push_doc(invoice), "Synced")
 		receipt = self.sales_doc(is_pos=1, **dated)

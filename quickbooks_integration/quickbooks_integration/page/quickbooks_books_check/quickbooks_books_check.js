@@ -5,7 +5,7 @@
 //   action;
 // - two pickers (subtle buttons with a desk dropdown): the company and the stored run;
 // - the verdict: a desk alert, green or yellow, with the two counts in its footer;
-// - the tabs: desk tab buttons with the count that differs; "Only differences" is a switch;
+// - the tabs: desk tab buttons with the number of rows that differ; "Only differences" is a switch;
 // - a check with a run as of today also has an "As of" switch;
 // - the list: group headers, one row for each record type, account, party, or item, and a yellow
 //   desk alert under a row that has a note.
@@ -129,7 +129,7 @@ class QuickBooksBooksCheck {
 			.tab_buttons({
 				label: __("Checks"),
 				value: this.tab,
-				options: this.data.tabs.map((t) => ({ label: t.label, value: t.key, suffix: () => $('<span class="qbs-books-tab-count"></span>').text(t.differs ? __("{0} differs", [t.differs]) : "") })),
+				options: this.data.tabs.map((t) => ({ label: t.label, value: t.key, suffix: () => $('<span class="qbs-books-tab-count"></span>').text(t.differs ? String(t.differs) : "") })),
 				on_change: (value) => this.open({ tab: value, view: "opening" }),
 			})
 			.appendTo($bar);
@@ -183,7 +183,7 @@ class QuickBooksBooksCheck {
 			shown += rows.length;
 			const differs = group.rows.filter((r) => !r.ok).length;
 			const $group = $('<div class="qbs-books-group"></div>').appendTo($list);
-			$group.append($("<span></span>").text(group.name), $('<span class="qbs-books-group-note"></span>').text(differs ? __("{0} differs", [differs]) : __("{0} match", [group.rows.length])));
+			$group.append($("<span></span>").text(group.name), $('<span class="qbs-books-group-note"></span>').text(differs === 1 ? __("1 differs") : differs ? __("{0} differ", [differs]) : group.rows.length === 1 ? __("1 matches") : __("{0} match", [group.rows.length])));
 			rows.forEach((row) => this.render_row($list, row));
 		});
 		if (!shown) $list.append($('<div class="qbs-books-empty"></div>').text(this.only_diff ? __("No differences. Everything here matches.") : __("This check has no rows.")));

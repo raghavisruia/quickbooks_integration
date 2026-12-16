@@ -120,7 +120,7 @@ class TestReviewPage(HistoryTestCase):
 		self.assertTrue(data["rows"])
 		self.assertTrue(all(r["actions"] == [] for r in data["rows"]))
 		self.assertIn('__("You can read the errors. A QuickBooks Manager runs the actions.")', page_js())
-		self.assertIn('$row.append(this.data.can_act ? this.action_cell(row) : "<span></span>");', page_js())
+		self.assertIn("if (this.data.can_act) $acts.append(this.action_cell(row));", page_js())
 
 	def test_the_raw_detail_stays_on_the_server(self):
 		"""The page gets plain words and links, not the JSON detail of the item."""
@@ -240,14 +240,15 @@ class TestReviewPageSource(IntegrationTestCase):
 		for name in [*re.findall(r'icon: "([a-z0-9-]+)"', page_js()), "refresh-cw"]:
 			self.assertIn(f'id="icon-{name}"', sprite, name)
 
-	def test_each_group_has_one_fix_and_no_row_has_a_tick(self):
-		"""The design of 4 Dec 2026: each cause has one fix button beside its heading (Map taxes,
-		How to fix, Skip all, Try all again); the rows have no ticks, so no bulk bar."""
+	def test_each_row_has_the_fix_of_its_cause_and_no_tick(self):
+		"""The fix of the cause is the one button of the row (Map taxes, How to fix, Skip); the rows
+		have no ticks, so no bulk bar."""
 		js = page_js()
 		self.assertNotIn("add_inner_button", js)
 		self.assertNotIn("checkboxColumn", js)
-		for label in ("Map taxes", "How to fix", "Skip all", "Try all again"):
-			self.assertIn(f'label: __("{label}")', js)
+		fixes = js.split("	row_fix(row) {")[1].split("\n	}")[0]
+		for label in ("Map taxes", "How to fix", "Skip"):
+			self.assertIn(f'label: __("{label}")', fixes)
 		self.assertIn('frappe.set_route("quickbooks-setup", { connection: this.connection.get_value(), step: "taxes" })', js)
 
 	def test_a_category_is_plain_text_not_a_colored_badge(self):
@@ -260,9 +261,10 @@ class TestReviewPageSource(IntegrationTestCase):
 			self.assertNotIn(selector, css)
 
 	def test_the_page_says_where_a_field_map_goes(self):
-		""""Map fields" opens the custom fields of the Company step, not the raw Field Map form."""
-		self.assertIn("map them in the custom fields of the company", page_js())
-		self.assertIn('step: "company", focus: "fields"', page_js())
+		""""Map fields" opens the Custom fields screen of the setup, not the raw Field Map form."""
+		note = page_js().split("	render_fields_note(fields) {")[1].split("\n	}")[0]
+		self.assertIn('label: __("Map fields")', note)
+		self.assertIn('step: "fields"', note)
 		self.assertNotIn('frappe.new_doc("QuickBooks Field Map"', page_js())
 
 	def test_nobody_edits_a_review_item_by_hand(self):
@@ -281,19 +283,23 @@ class TestReviewPageSource(IntegrationTestCase):
 		self.assertIn('Open: "orange", Resolved: "green", Ignored: "gray"', js)
 
 	def test_one_action_button_and_a_menu_for_the_rest(self):
-		"""A row shows its first action as a button and the others in a "⋯" menu, so the Actions
-		column is narrow and the table fits its holder."""
+		"""A row shows the fix of its cause as a button and every action in a "⋯" menu, so the
+		Actions column is narrow and the table fits its holder."""
 		js = page_js()
-		self.assertIn("const [first, ...rest] = row.actions;", js)
+		self.assertIn("const fix = this.row_fix(row);", js)
+		self.assertIn("options: row.actions.map((action) =>", js)
 		self.assertIn('icon: "ellipsis"', js)
 		self.assertIn("new frappe.ui.Dropdown(", js)
 
 	def test_a_row_wraps_its_detail_and_a_phone_stacks_the_actions(self):
-		"""The detail wraps under the record, so the row is never wider than the page; on a phone
-		the actions go under the text."""
+		"""The reason takes the free width and wraps, so the row is never wider than the page; on a
+		phone the cells stack and the actions go under the text."""
 		css = (PAGE_DIR / "quickbooks_review.css").read_text()
-		self.assertIn("grid-template-columns: 52px minmax(0, 1fr) auto auto;", css)
-		self.assertIn(".qbs-errors-row > :nth-child(n + 3) { grid-column: 2; justify-self: start; }", css)
+		desktop, phone = css.split("@media (max-width: 767px) {")
+		self.assertIn("grid-template-columns: 192px 64px 160px 88px minmax(0, 1fr) auto;", desktop)
+		self.assertIn(".qbs-errors-row > span { min-width: 0; overflow-wrap: anywhere; }", desktop)
+		self.assertIn(".qbs-errors-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }", phone)
+		self.assertIn(".qbs-errors-actions { justify-content: flex-start; }", phone)
 
 	def test_the_list_and_the_page_use_the_same_category_words(self):
 		pattern = r'"?([A-Za-z ]+?)"?: __\("([^"]+)"\)'

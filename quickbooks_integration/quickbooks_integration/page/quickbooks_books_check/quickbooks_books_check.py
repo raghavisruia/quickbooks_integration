@@ -40,7 +40,13 @@ SETUP_ENTITIES = (
 	"TaxAgency",
 )
 PEOPLE_ENTITIES = ("Customer", "Vendor", "Employee", "Item")
-ROOT_GROUPS = {"Asset": "Assets", "Liability": "Liabilities", "Equity": "Equity", "Income": "Income", "Expense": "Expenses"}
+ROOT_GROUPS = {
+	"Asset": "Assets",
+	"Liability": "Liabilities",
+	"Equity": "Equity",
+	"Income": "Income",
+	"Expense": "Expenses",
+}
 RUNS = 20
 
 
@@ -73,7 +79,9 @@ def get_books_check(connection: str | None = None, run: str | None = None) -> di
 		"runs": runs,
 		"can_write": bool(doc.has_permission("write")),
 		"migration_complete": bool(doc.migration_complete),
-		"currency": frappe.get_cached_value("Company", doc.company, "default_currency") if doc.company else None,
+		"currency": frappe.get_cached_value("Company", doc.company, "default_currency")
+		if doc.company
+		else None,
 	}
 	if not selected:
 		return {**base, "run": None}
@@ -91,7 +99,11 @@ def run_list(connection: str) -> list[dict]:
 		limit=RUNS,
 	)
 	return [
-		{"name": r.name, "checked_on": r.creation, "match": (json.loads(r.detail or "{}").get("result") or "").upper() == "PASS"}
+		{
+			"name": r.name,
+			"checked_on": r.creation,
+			"match": (json.loads(r.detail or "{}").get("result") or "").upper() == "PASS",
+		}
 		for r in rows
 	]
 
@@ -123,7 +135,11 @@ def view_of(connection: str, outcome: dict) -> dict:
 		"differs": sum(t["differs"] for t in tabs),
 		"tabs": tabs,
 		"stats": [
-			{"label": _(label), "ok": by_key[key]["total"] - by_key[key]["differs"], "total": by_key[key]["total"]}
+			{
+				"label": _(label),
+				"ok": by_key[key]["total"] - by_key[key]["differs"],
+				"total": by_key[key]["total"],
+			}
 			for key, label in (("records", "Record counts"), ("balances", "Balances"))
 			if key in by_key
 		],
@@ -146,7 +162,11 @@ def row_of(connection: str, tab: str, code: str, r: dict) -> tuple[str, dict]:
 	if tab == "records":
 		entity = r.get("entity")
 		group = (
-			_("Setup") if entity in SETUP_ENTITIES else _("People & items") if entity in PEOPLE_ENTITIES else _("Transactions")
+			_("Setup")
+			if entity in SETUP_ENTITIES
+			else _("People & items")
+			if entity in PEOPLE_ENTITIES
+			else _("Transactions")
 		)
 		missing = r.get("missing") or []
 		row = {
@@ -163,7 +183,9 @@ def row_of(connection: str, tab: str, code: str, r: dict) -> tuple[str, dict]:
 			row["note"] = (
 				_("1 QuickBooks record is not in ERPNext. Open the review page to see why.")
 				if count == 1
-				else _("{0} QuickBooks records are not in ERPNext. Open the review page to see why.").format(count)
+				else _("{0} QuickBooks records are not in ERPNext. Open the review page to see why.").format(
+					count
+				)
 			)
 			row["action"] = "review"
 			row["missing"] = missing
@@ -186,7 +208,14 @@ def row_of(connection: str, tab: str, code: str, r: dict) -> tuple[str, dict]:
 		)
 		row["action"] = "review"
 	elif not row["ok"]:
-		row["note"] = _("This value differs and nothing in review explains it. Check the account in both systems.")
+		row["note"] = _(
+			"This value differs and nothing in review explains it. Check the account in both systems."
+		)
+	elif r.get("earlier_profit"):
+		# QuickBooks closes each year into retained earnings; ERPNext does it with a Period Closing Voucher.
+		row["note"] = _(
+			"The ERPNext value includes {0} of profit from earlier fiscal years, which ERPNext keeps in the income and expense accounts until you close those years."
+		).format(frappe.format(-flt(r["earlier_profit"]), {"fieldtype": "Float", "precision": 2}))
 	if tab == "balances":
 		root = frappe.get_cached_value("Account", r.get("account"), "root_type") if r.get("account") else None
 		return _(ROOT_GROUPS.get(root, "Other accounts")), row

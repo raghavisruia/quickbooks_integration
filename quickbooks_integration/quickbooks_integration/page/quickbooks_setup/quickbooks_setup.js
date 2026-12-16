@@ -435,7 +435,7 @@ class QuickBooksSetup {
 	}
 
 	toggle_buttons($parent, options, value, on_change) {
-		return frappe.ui.tab_buttons({ options, value, on_change }).appendTo($parent).data("es-tab-buttons");
+		return frappe.ui.tab_buttons({ options, value, on_change }).addClass("qbs-toggle").appendTo($parent).data("es-tab-buttons");
 	}
 
 	// A folded section: a ghost button whose chevron turns when the section opens.

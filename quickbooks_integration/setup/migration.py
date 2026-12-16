@@ -116,6 +116,10 @@ def start_migration(connection) -> dict:
 			title=_("Review the Matching Records"),
 		)
 	accept_readiness(connection)
+	# ERPNext posts only inside a fiscal year: add the missing years before the first post.
+	from quickbooks_integration.setup.fiscal_years import ensure_fiscal_years
+
+	ensure_fiscal_years(connection)
 	# The start of this chain: a failure from before it does not show again (round 3 of phase 11).
 	jobs.store_result(connection.name, CHAIN_START, {})
 	if connection.migration_complete:

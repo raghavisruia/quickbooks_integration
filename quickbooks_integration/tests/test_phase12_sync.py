@@ -91,7 +91,7 @@ class TestPhase12Sync(HistoryTestCase):
 		js = source(BADGE_JS)
 		self.assertIn('frm.add_custom_button(__("Retry QuickBooks Sync")', js)
 		self.assertNotIn('__("View Log")', js)
-		self.assertIn('__("Activity log")', js)
+		self.assertIn('__("API log")', js)
 		self.assertNotIn('add_custom_button(__("Open in QuickBooks")', js)
 
 	def test_p12_s04_cancelled_and_failed_to_cancel(self):
@@ -238,8 +238,8 @@ class TestPhase12Sync(HistoryTestCase):
 		self.assertTrue(row["qbo_url"].startswith(f"{base}/"), row["qbo_url"])
 		self.assertTrue(row["log_from"] < row["log_to"])
 		js = source(PAGE_JS)
-		self.assertIn('__("Activity log"))', js)
-		self.assertIn('__("Open in QuickBooks"), true)', js)
+		self.assertIn('__("API log"), icon(', js)
+		self.assertIn('__("Open in QuickBooks")', js)
 		self.assertIn("row.reason ||", js)
 
 	def test_p12_s05_no_event_in_migrate_mode(self):

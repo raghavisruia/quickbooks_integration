@@ -120,8 +120,9 @@ class TestPhase11GoLive(Phase11TestCase):
 		self.assertTrue(state["step_status"]["migrate"])
 		source = js_source("quickbooks_integration/page/quickbooks_setup/quickbooks_setup.js")
 		self.assertIn("this.arriving && this.has_overview() && !step && !this.cur", source)
-		# "Settings" on a live company opens its Company step, where the sync choice is.
-		self.assertIn('this.cur = "company";', source)
+		# "Settings" on a live company opens its screen "After the move", where the sync choice is.
+		edit = source.split("	start_edit(name) {")[1].split("\n	}")[0]
+		self.assertIn('this.cur = "sync";', edit)
 		self.assertIn("if (this.state.setup_complete) return keys.length - 1;", source)
 
 	def test_p11_s16_the_setup_text_has_none_of_the_forbidden_words(self):

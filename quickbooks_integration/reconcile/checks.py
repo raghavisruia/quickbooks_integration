@@ -11,7 +11,8 @@ from erpnext.accounts.party import get_party_account
 from erpnext.accounts.utils import get_balance_on
 from erpnext.stock.utils import get_stock_balance
 from frappe import _
-from frappe.utils import flt
+from frappe.query_builder.functions import Sum
+from frappe.utils import add_days, flt
 
 from quickbooks_integration.engine.review import open_amounts
 from quickbooks_integration.mappers.masters.account import ledger_for
@@ -47,34 +48,109 @@ def row(
 
 def ledger(ctx) -> dict:
 	"""R2: each QBO trial balance account, less the amount in review, equals its ERPNext balance.
-	A migrated account with an ERPNext balance and no trial balance row also shows."""
+	A migrated account with an ERPNext balance and no trial balance row also shows.
+
+	QuickBooks closes each fiscal year into retained earnings. ERPNext keeps the earlier years in
+	the income and expense accounts until a Period Closing Voucher closes them. So the check reads
+	the income and expense accounts from the start of the fiscal year, as the QBO trial balance
+	does, and adds the profit of the earlier years to the retained earnings row."""
 	rows, seen = [], set()
 	tolerance = flt(ctx.connection.stock_value_tolerance)
 	review = review_by_account(ctx)
+	year_start = year_start_of(ctx)
 	for qbo_id, balance in ctx.data["trial_balance"].items():
 		mapped = ctx.mapped("Account", qbo_id)
 		# A QBO parent's own balance is on the ledger child of its group.
 		account = ledger_for(mapped, create=False) if mapped else None
 		seen.add(account)
 		label = account or mapped or _("QuickBooks account {0} (not migrated)").format(qbo_id)
-		rows.append(account_row(ctx, label, account, balance, tolerance, review))
+		rows.append(account_row(ctx, label, account, balance, tolerance, review, year_start))
 	for account in migrated_accounts(ctx):
 		if account not in seen and account != ctx.temp_account:
-			erpnext_row = account_row(ctx, account, account, 0, tolerance, review)
+			erpnext_row = account_row(ctx, account, account, 0, tolerance, review, year_start)
 			if erpnext_row["erpnext"] or erpnext_row["in_review"]:
 				rows.append(erpnext_row)
+	add_earlier_profit(rows, earlier_profit(ctx, year_start))
 	return result("R2", rows)
 
 
-def account_row(ctx, label: str, account, qbo: float, tolerance: float, review: dict) -> dict:
-	erpnext = balance_of(ctx, account) if account else 0
+def account_row(
+	ctx, label: str, account, qbo: float, tolerance: float, review: dict, year_start: str | None = None
+) -> dict:
+	erpnext = balance_of(ctx, account, year_start) if account else 0
 	account_type = frappe.get_cached_value("Account", account, "account_type") if account else None
 	allowed = tolerance if account_type in TOLERANCE_TYPES else 0
 	return row(label, qbo, erpnext, allowed, review.get(account, 0), account=account)
 
 
-def balance_of(ctx, account: str) -> float:
-	return get_balance_on(account, ctx.opening_date, company=ctx.company, in_account_currency=False)
+def balance_of(ctx, account: str, year_start: str | None = None) -> float:
+	"""The balance on the check date. An income or expense account counts from the year start."""
+	balance = get_balance_on(account, ctx.opening_date, company=ctx.company, in_account_currency=False)
+	if year_start and frappe.get_cached_value("Account", account, "report_type") == "Profit and Loss":
+		balance -= get_balance_on(
+			account, add_days(year_start, -1), company=ctx.company, in_account_currency=False
+		)
+	return balance
+
+
+def year_start_of(ctx) -> str | None:
+	"""The start of the fiscal year of the check date: the start of the QBO trial balance."""
+	from erpnext.accounts.utils import get_fiscal_year
+
+	if ctx.data.get("year_start") and not history(ctx):
+		return str(ctx.data["year_start"])
+	year = get_fiscal_year(ctx.opening_date, company=ctx.company, as_dict=True, raise_on_missing=False)
+	return str(year.year_start_date) if year else None
+
+
+def earlier_profit(ctx, year_start: str | None) -> float:
+	"""The net of every income and expense entry before the year start (debit positive). A Period
+	Closing Voucher moves it to an equity account, so a closed year adds nothing here."""
+	if not year_start:
+		return 0.0
+	gle = frappe.qb.DocType("GL Entry")
+	account = frappe.qb.DocType("Account")
+	total = (
+		frappe.qb.from_(gle)
+		.join(account)
+		.on(account.name == gle.account)
+		.select(Sum(gle.debit) - Sum(gle.credit))
+		.where(
+			(gle.company == ctx.company)
+			& (gle.is_cancelled == 0)
+			& (gle.posting_date < year_start)
+			& (account.report_type == "Profit and Loss")
+		)
+		.run()
+	)
+	return flt(total[0][0] if total else 0, 2)
+
+
+def add_earlier_profit(rows: list[dict], profit: float) -> None:
+	"""Add the profit of earlier years to the ERPNext value of the retained earnings row: the
+	equity account named Retained Earnings, or else the one equity row that it explains."""
+	if not profit:
+		return
+	equity = [
+		r
+		for r in rows
+		if r.get("account") and frappe.get_cached_value("Account", r["account"], "root_type") == "Equity"
+	]
+	named = [
+		r
+		for r in equity
+		if "retained earnings"
+		in (frappe.get_cached_value("Account", r["account"], "account_name") or "").lower()
+	]
+	explained = [r for r in equity if abs(r["difference"] - profit) < 0.005]
+	target = named[0] if len(named) == 1 else explained[0] if len(explained) == 1 else None
+	if not target:
+		return
+	# An equity account has no tolerance (TOLERANCE_TYPES).
+	target["erpnext"] = flt(target["erpnext"] + profit, 2)
+	target["difference"] = flt(target["qbo"] - target["in_review"] - target["erpnext"], 2)
+	target["ok"] = not target["difference"]
+	target["earlier_profit"] = flt(profit, 2)
 
 
 def migrated_accounts(ctx) -> list[str]:

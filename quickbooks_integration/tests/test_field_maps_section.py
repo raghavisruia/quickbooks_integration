@@ -84,11 +84,11 @@ class TestFieldMapsSection(IntegrationTestCase):
 		values = {"qbo_entity": "Invoice", "document_type": "Sales Invoice", "qbo_field_path": "DocNumber", "fieldname": "po_no"}
 		self.assertRaises(frappe.ValidationError, field_maps.save_field_map, connection, values)
 
-	def test_the_section_is_on_the_company_step_and_saves_at_once(self):
-		steps = (APP / "public/js/quickbooks_setup/steps_setup.js").read_text()
-		self.assertIn("this.render_custom_fields();", steps)
+	def test_the_section_is_on_the_custom_fields_screen_and_saves_at_once(self):
 		self.assertIn("public/js/quickbooks_setup/steps_fields.js", frappe.get_hooks("page_js")["quickbooks-setup"])
 		js = FIELDS_JS.read_text()
+		screen = js.split("	render_fields() {")[1].split("\n	}")[0]
+		self.assertIn("this.render_custom_fields();", screen)
 		# A removal says what stops and what stays.
 		self.assertIn("The sync stops copying {0} into {1}. Values that were already copied stay.", js)
 		self.assertIn('mandatory_depends_on: `eval:doc.qbo_field === "${OTHER_QBO_FIELD}"`', js)
