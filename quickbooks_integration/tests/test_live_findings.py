@@ -88,6 +88,9 @@ class TestFalseEdit(OutboundTestCase):
 	def test_a_row_with_the_older_hash_still_matches(self):
 		record = {"CustomerRef": {"value": "3", "name": "A"}, "TotalAmt": 5}
 		self.assertTrue(same_version(hash_of(dict(sorted(record.items()))), record))
+		self.assertTrue(
+			same_version(hash_of(dict(sorted(record.items()))), {**record, "FreeFormAddress": False})
+		)
 		self.assertFalse(same_version(None, record))
 
 

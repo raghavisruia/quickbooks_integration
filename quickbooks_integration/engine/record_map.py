@@ -96,7 +96,9 @@ def same_version(payload_hash: str | None, record: dict) -> bool:
 	"""True when the record has the material fields of the stored hash. A row from before 17 Dec 2026
 	has the hash of the raw fields."""
 	raw = {k: v for k, v in sorted(record.items()) if k not in NOT_MATERIAL}
-	return bool(payload_hash) and payload_hash in (material_hash(record), hash_of(raw))
+	# The app stored the hash of an answer to a write, and only the change feed has this field.
+	fed = {k: v for k, v in raw.items() if not (k == "FreeFormAddress" and v is False)}
+	return bool(payload_hash) and payload_hash in (material_hash(record), hash_of(raw), hash_of(fed))
 
 
 def store(connection: str, entity: str, record: dict, status: str, doctype=None, name=None, reason=None):
