@@ -55,16 +55,48 @@ NOT_MATERIAL = frozenset(
 
 def material(record: dict) -> dict:
 	"""The record without the top-level fields that are not material. A line keeps its LinkedTxn:
-	the line links of a payment or a deposit say what it pays, so a change of them is an edit."""
-	return {k: v for k, v in sorted(record.items()) if k not in NOT_MATERIAL}
+	the line links of a payment or a deposit say what it pays, so a change of them is an edit.
+
+	QBO sends an empty field in the change feed that it leaves out of a read (FreeFormAddress:
+	false), and it copies the name of a customer into each record of the customer. Neither is an edit
+	of the record, so an empty field counts as absent, and a reference is its ID."""
+	return {
+		k: without_names(v) for k, v in sorted(record.items()) if k not in NOT_MATERIAL and not is_empty(v)
+	}
+
+
+def is_empty(value) -> bool:
+	return value is None or value is False or value in ("", [], {})
+
+
+def without_names(value):
+	"""The value with each reference ({"value": "11", "name": "Cool Cars"}) reduced to its ID."""
+	if isinstance(value, list):
+		return [without_names(v) for v in value]
+	if not isinstance(value, dict):
+		return value
+	if "value" in value and not set(value) - {"value", "name"}:
+		return value["value"]
+	return {k: without_names(v) for k, v in value.items()}
+
+
+def hash_of(fields: dict) -> str:
+	import hashlib
+	import json
+
+	return hashlib.sha256(json.dumps(fields, sort_keys=True, default=str).encode()).hexdigest()
 
 
 def material_hash(record: dict) -> str:
 	"""The hash of the fields of a QBO record that an edit can change (round 2 of phase 6)."""
-	import hashlib
-	import json
+	return hash_of(material(record))
 
-	return hashlib.sha256(json.dumps(material(record), sort_keys=True, default=str).encode()).hexdigest()
+
+def same_version(payload_hash: str | None, record: dict) -> bool:
+	"""True when the record has the material fields of the stored hash. A row from before 17 Dec 2026
+	has the hash of the raw fields."""
+	raw = {k: v for k, v in sorted(record.items()) if k not in NOT_MATERIAL}
+	return bool(payload_hash) and payload_hash in (material_hash(record), hash_of(raw))
 
 
 def store(connection: str, entity: str, record: dict, status: str, doctype=None, name=None, reason=None):

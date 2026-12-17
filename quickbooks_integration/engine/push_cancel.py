@@ -41,6 +41,7 @@ def cancel(connection, doc, row) -> str:
 		row.db_set({"pending_operation": None, "pending_fields": None})
 		set_status(connection, doc, row, SYNCED, _("Deleted in QuickBooks."))
 		return SYNCED
+	keep_newer_version(connection, doc, row, entity, current)
 	stub = {"Id": row.qbo_id, "SyncToken": current["SyncToken"]}
 	if entity in VOID_PARAMS:
 		record = client.write(entity, {**stub, "sparse": True}, params=VOID_PARAMS[entity], reference=doc)[
@@ -67,6 +68,21 @@ def cancel(connection, doc, row) -> str:
 	# cancelled document stops any later push.
 	set_status(connection, doc, row, SYNCED, reason)
 	return SYNCED
+
+
+def keep_newer_version(connection, doc, row, entity: str, current: dict) -> None:
+	"""D17: a user changed the record in QBO after the last sync, so the conflict rule decides. A void
+	or a delete would remove that change with no warning."""
+	from quickbooks_integration.engine import record_map
+	from quickbooks_integration.engine.conflict import ERPNEXT, decide
+	from quickbooks_integration.engine.inbound import voided
+	from quickbooks_integration.engine.push import ConflictKept
+
+	if not row.payload_hash or voided(current) or record_map.same_version(row.payload_hash, current):
+		return
+	side = decide(connection, row, doc, current)
+	if side != ERPNEXT:
+		raise ConflictKept(side, entity, current)
 
 
 def close_outbound_items(doc, reason: str | None = None) -> None:

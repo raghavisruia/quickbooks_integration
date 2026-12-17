@@ -23,6 +23,14 @@ PAID_AT_ONCE = ("SalesReceipt", "RefundReceipt")
 NAMED = ("Customer", "Vendor", "Employee")
 NOT_FOUND = {"Fault": {"Error": [{"Message": "Object Not Found", "code": "610"}], "type": "ValidationFault"}}
 
+# The answer of the live company on 17 Dec 2026 (the message is ours).
+USED_NUMBER = {
+	"Fault": {
+		"Error": [{"Message": "Duplicate Document Number Error", "code": "6140"}],
+		"type": "ValidationFault",
+	}
+}
+
 
 def recorded_shapes() -> dict:
 	"""The create response of each entity and the recorded faults, from the outbound fixture."""
@@ -53,6 +61,8 @@ class RealmTransport(ReplayTransport):
 		self.next_id = 9000
 		# Test hooks: an amount that QBO adds to the next total of an entity (D20).
 		self.total_change: dict[str, float] = {}
+		# Numbers that another document of the company has.
+		self.used_numbers: set[str] = set()
 
 	def send(self, request):
 		parts = request.path.split("/company/", 1)[-1].split("/")[1:]
@@ -109,6 +119,8 @@ class RealmTransport(ReplayTransport):
 			if e in NAMED
 		):
 			return self.answer(400, self.shapes["faults"]["6240"])
+		if body.get("DocNumber") in self.used_numbers:
+			return self.answer(400, USED_NUMBER)
 		self.next_id += 1
 		template = self.shapes["create"][entity]
 		record = {**copy.deepcopy(body), "Id": str(self.next_id), "SyncToken": "0", "domain": "QBO"}

@@ -42,6 +42,11 @@ from quickbooks_integration.engine.push_status import (
 )
 from quickbooks_integration.mappers.outbound.refs import OutboundContext, OutboundReview
 
+# QBO refuses a number that another document has.
+DUPLICATE_NUMBER = "6140"
+DOC_NUMBER_LENGTH = 21
+FREE_NUMBER_TRIES = 5
+
 
 class ConflictKept(Exception):
 	"""The conflict rule kept the QBO version, or holds the record for review: nothing is written."""
@@ -211,9 +216,20 @@ def write(connection, doc, row, entity: str, payload: dict) -> dict:
 	from quickbooks_integration.api.client import make_request_id
 
 	client = client_of(connection)
-	key = make_request_id(connection.name, "POST", row.name, json.dumps(payload, sort_keys=True, default=str))
+
+	def send_once(body: dict) -> dict:
+		key = make_request_id(
+			connection.name, "POST", row.name, json.dumps(body, sort_keys=True, default=str)
+		)
+		return client.write(entity, body, request_id=key, reference=doc)[entity]
+
 	try:
-		return client.write(entity, payload, request_id=key, reference=doc)[entity]
+		try:
+			return send_once(payload)
+		except QuickBooksAPIError as e:
+			if e.info.code != DUPLICATE_NUMBER or not payload.get("DocNumber"):
+				raise
+			return send_free_number(send_once, doc, payload, e)
 	except QuickBooksAPIError as e:
 		if e.info.kind != KIND_STALE_TOKEN or not row.qbo_id:
 			raise
@@ -221,12 +237,31 @@ def write(connection, doc, row, entity: str, payload: dict) -> dict:
 	from quickbooks_integration.engine.conflict import ERPNEXT, decide
 
 	current = client.get(entity, row.qbo_id, reference=doc)[entity]
-	if record_map.material_hash(current) != row.payload_hash:
+	if not record_map.same_version(row.payload_hash, current):
 		side = decide(connection, row, doc, current)
 		if side != ERPNEXT:
 			raise ConflictKept(side, entity, current)
 	payload = {**payload, "SyncToken": current["SyncToken"]}
 	return client.write(entity, payload, reference=doc)[entity]
+
+
+def send_free_number(send_once, doc, payload: dict, error: QuickBooksAPIError) -> dict:
+	"""QBO has another document with this number. A user cannot change the number of a submitted
+	document, so the app adds a suffix. The form keeps the QBO number in its own field, and the note
+	in QBO names the ERPNext document."""
+	number, note = payload["DocNumber"], payload.get("PrivateNote") or ""
+	if doc.name not in note:
+		payload = {**payload, "PrivateNote": f"{doc.name}: {note}"[:4000]}
+	for n in range(2, 2 + FREE_NUMBER_TRIES):
+		suffix = f"-{n}"
+		body = {**payload, "DocNumber": f"{number[: DOC_NUMBER_LENGTH - len(suffix)]}{suffix}"}
+		try:
+			return send_once(body)
+		except QuickBooksAPIError as e:
+			if e.info.code != DUPLICATE_NUMBER:
+				raise
+			error = e
+	raise error
 
 
 def store(doc, row, entity: str, record: dict) -> None:

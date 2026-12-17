@@ -75,6 +75,16 @@ def keep_erpnext(row, record: dict) -> str:
 	from quickbooks_integration.engine.outbound import UPDATE, queue
 
 	connection = frappe.get_doc("QuickBooks Connection", row.connection)
-	row.db_set({"status": "Queued", "qbo_sync_token": str(record.get("SyncToken")), "reason": None})
+	from quickbooks_integration.engine.record_map import material_hash
+
+	# The user saw this QBO version and decided against it: it is no new conflict for the push.
+	row.db_set(
+		{
+			"status": "Queued",
+			"qbo_sync_token": str(record.get("SyncToken")),
+			"payload_hash": material_hash(record),
+			"reason": None,
+		}
+	)
 	queue(connection, frappe.get_doc(row.document_type, row.document_name), row, UPDATE)
 	return "Queued"

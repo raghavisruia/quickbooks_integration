@@ -115,7 +115,7 @@ def before_opening(ctx, record: dict) -> bool:
 
 
 def same_material(row, record: dict) -> bool:
-	return bool(row and row.payload_hash and row.payload_hash == record_map.material_hash(record))
+	return bool(row and record_map.same_version(row.payload_hash, record))
 
 
 def take_version(row, record: dict) -> None:
