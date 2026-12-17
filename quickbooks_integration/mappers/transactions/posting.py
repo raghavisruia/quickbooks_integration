@@ -1,5 +1,7 @@
 """The insert and submit of a transaction document (D20, D25), out of base.py."""
 
+import re
+
 import frappe
 from frappe import _, scrub
 from frappe.utils import flt, fmt_money, getdate
@@ -12,6 +14,16 @@ from quickbooks_integration.mappers.transactions.accounts import (
 	ledger_lookup,
 )
 from quickbooks_integration.mappers.transactions.base import *
+
+# The date parts of a naming series (frappe.model.naming.parse_naming_series).
+DATE_PARTS = {
+	"YYYY": r"\d{4}",
+	"YY": r"\d{2}",
+	"MM": r"\d{2}",
+	"DD": r"\d{2}",
+	"WW": r"\d{2}",
+	"JJJ": r"\d{3}",
+}
 
 
 def check_closed_period(doc) -> None:
@@ -57,12 +69,38 @@ def free_document_name(doctype: str, number: str | None) -> str | None:
 	names an amendment "<name>-1", so a plain number suffix could clash with a later amendment."""
 	if not number:
 		return None
-	if not frappe.db.exists(doctype, number):
+	if not frappe.db.exists(doctype, number) and not in_own_series(doctype, number):
 		return number
 	n = 2
 	while frappe.db.exists(doctype, f"{number}-QB{n}"):
 		n += 1
 	return f"{number}-QB{n}"
+
+
+def in_own_series(doctype: str, number: str) -> bool:
+	"""True when an ERPNext naming series of the doctype can give this number. QuickBooks continues the
+	number of the last invoice, so after an ERPNext invoice it offers the next number of the ERPNext
+	series. As a name, that number would stop the next ERPNext document ("already exists")."""
+	field = frappe.get_meta(doctype).get_field("naming_series")
+	series = (field.options or "").split("\n") if field else []
+	return any(re.fullmatch(series_pattern(option), number) for option in series if option.strip())
+
+
+def series_pattern(series: str) -> str:
+	"""The regular expression of the names that a naming series gives."""
+	parts = []
+	for part in series.strip().split("."):
+		if part and not part.strip("#"):
+			parts.append(r"\d+")
+		elif part in DATE_PARTS:
+			parts.append(DATE_PARTS[part])
+		elif part.startswith("{") or part in ("FY", "ABBR", "fiscal_year"):
+			parts.append(".+")
+		else:
+			parts.append(re.escape(part))
+	# A series with no counter part gets one at its end.
+	counter = "" if "#" in series else r"\d+"
+	return "".join(parts) + counter
 
 
 def qbo_fields(ctx, record: dict) -> dict:

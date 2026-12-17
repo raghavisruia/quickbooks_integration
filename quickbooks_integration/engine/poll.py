@@ -38,6 +38,7 @@ from quickbooks_integration.engine.sync_lock import (
 	release_sync_lock,
 	take_sync_lock,
 )
+from quickbooks_integration.engine.sync_user import as_sync_user
 
 SYNC_MODES = ("One-way Sync", "Two-way Sync")
 # CDC does not support these, so the daily full pass reads them (SPEC 5.3).
@@ -66,9 +67,18 @@ def not_polling(connection) -> str | None:
 def interval_minutes(connection) -> int:
 	"""The poll interval (14 Dec 2026): the safety net while webhooks work, else the interval of the
 	connection; longer after failed polls in a row; doubled at 90% of the call budget (D16)."""
-	from quickbooks_integration.engine.sync_health import SAFETY_NET_MINUTES, backoff, poll_failures, webhooks_work
+	from quickbooks_integration.engine.sync_health import (
+		SAFETY_NET_MINUTES,
+		backoff,
+		poll_failures,
+		webhooks_work,
+	)
 
-	minutes = SAFETY_NET_MINUTES if webhooks_work(connection) else cint(connection.poll_interval_minutes) or DEFAULT_INTERVAL
+	minutes = (
+		SAFETY_NET_MINUTES
+		if webhooks_work(connection)
+		else cint(connection.poll_interval_minutes) or DEFAULT_INTERVAL
+	)
 	minutes = backoff(minutes, poll_failures(connection.name))
 	return minutes * 2 if get_budget_state(connection)["ratio"] >= SLOW_DOWN else minutes
 
@@ -135,6 +145,7 @@ def poll_entities() -> list[str]:
 	return [entry.entity for entry in registry.ordered() if entry.entity not in NO_CDC]
 
 
+@as_sync_user
 def poll(connection_name: str, full: bool = False) -> dict:
 	"""Read and map the changes since the cursor. Return the counts and any warning."""
 	connection = frappe.get_doc("QuickBooks Connection", connection_name)

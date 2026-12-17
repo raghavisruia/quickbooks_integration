@@ -22,6 +22,7 @@ from quickbooks_integration.engine import record_map
 from quickbooks_integration.engine.monitor_types import type_label
 from quickbooks_integration.engine.registry import registry
 from quickbooks_integration.engine.review import send_to_review
+from quickbooks_integration.engine.sync_user import as_sync_user
 
 SIGNATURE_HEADER = "intuit-signature"
 
@@ -124,6 +125,7 @@ EVENTS_PER_BATCH = 100
 BATCHES_PER_JOB = 10
 
 
+@as_sync_user
 def process_events(connection_name: str) -> None:
 	"""Job: apply the merge events, then read from QuickBooks only the records that the other events
 	name, and map them (webhook-first, 14 Dec 2026). The poll of the connection stays the safety
@@ -217,7 +219,13 @@ def cleanup_events() -> int:
 		filters = {**cutoff_filters(connection, cutoff, known), "status": ("!=", "Received")}
 		groups = [filters]
 		if not connection:
-			groups.append({"connection": ("is", "not set"), "creation": filters["creation"], "status": ("!=", "Received")})
+			groups.append(
+				{
+					"connection": ("is", "not set"),
+					"creation": filters["creation"],
+					"status": ("!=", "Received"),
+				}
+			)
 		for group in groups:
 			names = frappe.get_all("QuickBooks Webhook Event", filters=group, pluck="name", limit=5000)
 			for name in names:
