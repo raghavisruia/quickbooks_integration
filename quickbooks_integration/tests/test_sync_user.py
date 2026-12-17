@@ -1,5 +1,7 @@
 """The user of the sync jobs and the names of inbound documents (live test of 17 Dec 2026)."""
 
+import copy
+
 import frappe
 from frappe.tests import IntegrationTestCase
 from frappe.utils import now_datetime
@@ -42,6 +44,28 @@ class TestWebhookAsGuest(SyncTestCase):
 		row = self.row("Invoice", "165")
 		self.assertEqual(row.status, "Synced", row.reason)
 		self.assertEqual(self.document("Invoice", "165").owner, SYNC_USER)
+
+	def test_each_recorded_change_comes_in_with_the_rights_of_the_sync_user(self):
+		"""Each transaction type checks other rights (a payment reads Payment Entry). The result must be
+		the same as for Administrator."""
+		from quickbooks_integration.engine.sync_user import sync_user
+
+		def statuses() -> dict:
+			frappe.db.savepoint("qms_statuses")
+			self.run_changes(copy.deepcopy(self.changes))
+			found = {
+				(entity, record["Id"]): (row.status, row.reason)
+				if (row := self.row(entity, record["Id"]))
+				else None
+				for entity, records in self.changes.items()
+				for record in records
+			}
+			frappe.db.rollback(save_point="qms_statuses")
+			return found
+
+		expected = statuses()
+		with sync_user():
+			self.assertEqual(statuses(), expected)
 
 	def test_an_edit_comes_in(self):
 		from quickbooks_integration.engine import inbound
