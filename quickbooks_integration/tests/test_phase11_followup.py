@@ -4,7 +4,7 @@ from unittest import mock
 
 import frappe
 
-from quickbooks_integration.tests.utils import ReplayTestCase, make_connection
+from quickbooks_integration.tests.utils import ReplayTestCase, make_connection, make_customer
 
 STAMP = "2026-11-20T10:00:00-08:00"
 
@@ -72,9 +72,8 @@ class TestPhase11FollowUp(ReplayTestCase):
 				"account_type": "Receivable",
 			}
 		).insert()
-		customers = frappe.get_all("Customer", pluck="name", order_by="creation asc", limit=2)
-		self.assertEqual(len(customers), 2, "the site has two customers")
-		first_party, payer = customers
+		first_party = make_customer("QMS-TEST First Party")
+		payer = make_customer("QMS-TEST Payer")
 		entry = frappe.get_doc(
 			{
 				"doctype": "Journal Entry",
@@ -126,7 +125,7 @@ class TestPhase11FollowUp(ReplayTestCase):
 
 		connection = make_connection("9800000000001101")
 		connection.db_set({"migration_complete": 1, "reconciled": 1, "mode": "Two-way Sync"})
-		customer = frappe.get_all("Customer", pluck="name", limit=1)[0]
+		customer = make_customer("QMS-TEST Conflict Customer")
 		row = frappe.get_doc(
 			{
 				"doctype": "QuickBooks Record Map",

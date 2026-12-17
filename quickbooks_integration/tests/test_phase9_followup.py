@@ -55,10 +55,13 @@ class TestPhase7FollowupTests(IntegrationTestCase):
 		client.get.side_effect = [TransportError("timeout", "slow"), {"Invoice": {"Id": "2"}}]
 		with (
 			mock.patch.object(retry.frappe, "get_all", return_value=rows),
+			# A real Error Log loads its form with get_all, which gives the rows above.
+			mock.patch.object(retry.frappe, "log_error") as log_error,
 			mock.patch("quickbooks_integration.api.client.QuickBooksClient", return_value=client),
 			mock.patch.object(retry.inbound, "process", return_value="Synced") as process,
 			mock.patch.object(retry.MapperContext, "for_connection"),
 		):
 			self.assertEqual(retry.retry_connection(frappe._dict(name="QMS")), 2)
 		self.assertEqual(client.get.call_count, 2)
+		self.assertEqual(log_error.call_args.kwargs["reference_name"], "QMS-R1")
 		self.assertEqual(process.call_args.args[2], {"Id": "2"})

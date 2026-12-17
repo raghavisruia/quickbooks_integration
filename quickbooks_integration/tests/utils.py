@@ -76,6 +76,11 @@ def ensure_user(email: str, roles: list[str]):
 	return email
 
 
+def make_customer(customer_name: str) -> str:
+	"""A customer of the test, so the test needs no customer on the site."""
+	return frappe.get_doc({"doctype": "Customer", "customer_name": customer_name}).insert().name
+
+
 class ReplayTestCase(IntegrationTestCase):
 	"""A test case with a fresh replay transport. Nothing reaches the network."""
 

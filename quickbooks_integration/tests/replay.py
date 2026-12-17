@@ -201,6 +201,15 @@ class ReplayTransport:
 		)
 
 
+def recorded_realm(interactions: list[dict]) -> str:
+	"""The company ID of a recording, from the path of its first company request."""
+	for interaction in interactions:
+		match = re.search(r"company/(\d+)/", interaction["request"]["path"])
+		if match:
+			return match.group(1)
+	raise ValueError("The recording has no company request.")
+
+
 def recorded_rows(interactions: list[dict], entity: str) -> list[dict]:
 	"""The records of an entity in recorded query answers, plain or in a batch answer (P10-S01)."""
 	rows = []

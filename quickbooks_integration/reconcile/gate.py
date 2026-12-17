@@ -84,10 +84,10 @@ def region_result(region: str) -> dict:
 
 
 def gate_connection(region: str):
-	from quickbooks_integration.tests.replay import load_fixture, recorded_rows
+	from quickbooks_integration.tests.replay import load_fixture, recorded_realm, recorded_rows
 
-	realm = (frappe.conf.get("qbo_sandbox_realms") or {})[region]
 	masters = load_fixture(region, "masters")["interactions"]
+	realm = recorded_realm(masters)
 	accounts = recorded_rows(masters, "Account")
 	currency = accounts[0]["CurrencyRef"]["value"]
 	company = f"QMS Gate {region}"
