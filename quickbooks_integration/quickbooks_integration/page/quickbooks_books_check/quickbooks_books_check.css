@@ -4,16 +4,21 @@
 
 .qbs-books { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 20px; }
 .qbs-books-state { padding-top: 40px; }
-.qbs-books-pickers { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* The header row: company and "Last checked" on the left; earlier checks and "Check again" on the right. */
+.qbs-books-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.qbs-books-header-left, .qbs-books-header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.qbs-books-header-right { gap: 8px; }
+.qbs-books-checked { font-size: var(--text-sm, 13px); color: var(--ink-gray-5, var(--text-muted)); }
+.qbs-books-older { display: flex; align-items: center; gap: 8px; margin-top: -8px; font-size: var(--text-sm, 13px); color: var(--ink-gray-6, var(--text-muted)); }
+/* The "As of" menu: its own row under the tabs, on the right. */
+.qbs-books-date { display: flex; justify-content: flex-end; margin: -8px 0 -4px; }
 
 /* The two counts in the footer of the verdict. */
 .qbs-books-stats { display: flex; gap: 24px; }
 .qbs-books-stat-value { font-size: var(--text-lg, 16px); font-weight: 600; color: var(--ink-gray-9, var(--text-color)); font-variant-numeric: tabular-nums; }
 .qbs-books-stat-label { margin-top: 2px; font-size: var(--text-xs); color: var(--ink-gray-5, var(--text-muted)); }
 
-.qbs-books-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
-.qbs-books-toolbar-right { display: flex; align-items: center; gap: 16px; }
-.qbs-books-switch .frappe-control { margin-bottom: 0; }
+.qbs-books-toolbar { display: flex; align-items: center; margin-top: 8px; }
 
 /* The list: four columns; the numbers line up on the right. */
 .qbs-books-list { display: flex; flex-direction: column; margin-top: -8px; }
