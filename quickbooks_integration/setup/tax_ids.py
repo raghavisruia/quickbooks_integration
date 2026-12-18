@@ -68,16 +68,10 @@ def _supplier_of(connection: str, vendor_id: str) -> str | None:
 	)
 
 
-def read_rows(content: bytes, filename: str) -> list[dict]:
+def read_rows(content: bytes | str, filename: str) -> list[dict]:
 	"""Vendor name and tax ID of each row of a CSV or Excel export. QuickBooks puts the company
 	name and the report title above the header row, so the reader looks for the header."""
-	if filename.lower().endswith((".xlsx", ".xls")):
-		from frappe.utils.xlsxutils import read_xlsx_file_from_attached_file
-
-		table = read_xlsx_file_from_attached_file(fcontent=content)
-	else:
-		text = content.decode("utf-8-sig", errors="replace")
-		table = list(csv.reader(io.StringIO(text)))
+	table = read_table(content, filename)
 	header_at, vendor_col, tax_col = None, None, None
 	for index, row in enumerate(table):
 		cells = [str(c or "").strip().lower() for c in row]
@@ -101,6 +95,32 @@ def read_rows(content: bytes, filename: str) -> list[dict]:
 		if vendor and tax_id:
 			rows.append({"vendor": vendor, "tax_id": tax_id})
 	return rows
+
+
+XLSX_MAGIC = b"PK\x03\x04"
+XLS_MAGIC = b"\xd0\xcf\x11\xe0"
+
+
+def read_table(content: bytes | str, filename: str) -> list[list]:
+	"""The rows of the upload, as lists of cells. The kind of file comes from its first bytes, not
+	its name: Frappe gives a text file as str and a binary file as bytes, and a renamed file keeps
+	its real format."""
+	if isinstance(content, str):
+		return list(csv.reader(io.StringIO(content.lstrip("\ufeff"))))
+	if content.startswith(XLSX_MAGIC):
+		from frappe.utils.xlsxutils import read_xlsx_file_from_attached_file
+
+		return read_xlsx_file_from_attached_file(fcontent=content)
+	if content.startswith(XLS_MAGIC):
+		from frappe.utils.xlsxutils import read_xls_file_from_attached_file
+
+		return read_xls_file_from_attached_file(content)
+	for encoding in ("utf-8-sig", "cp1252"):
+		try:
+			return list(csv.reader(io.StringIO(content.decode(encoding))))
+		except UnicodeDecodeError:
+			continue
+	return list(csv.reader(io.StringIO(content.decode("utf-8", errors="replace"))))
 
 
 @frappe.whitelist(methods=["POST"])

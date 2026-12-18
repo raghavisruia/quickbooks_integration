@@ -46,3 +46,22 @@ class TestTaxJarExemption(IntegrationTestCase):
 
 	def test_without_taxjar_nothing_is_set(self):
 		self.assertEqual(self.exemption({"Taxable": False}, has_field=False), {})
+
+
+class TestSalesTaxOff(IntegrationTestCase):
+	"""With QBO's sales tax off, QBO reports every customer as not taxable (Mould, 55 of 55). The
+	flag then means nothing, so no exemption is set anywhere."""
+
+	def test_no_exemption_when_qbo_sales_tax_is_off(self):
+		meta = mock.Mock()
+		meta.has_field.return_value = True
+		with mock.patch.object(frappe, "get_meta", return_value=meta):
+			self.assertEqual(customer.taxjar_exemption({"Taxable": False}, sales_tax=False), {})
+			self.assertNotIn("exempt_from_sales_tax", customer.party_extras({"Taxable": False}, sales_tax=False))
+			self.assertEqual(customer.party_extras({"Taxable": False}, sales_tax=True)["exempt_from_sales_tax"], 1)
+
+	def test_the_sales_tax_flag_comes_from_the_connection(self):
+		ctx = frappe._dict(connection=frappe._dict(enabled_features='{"sales_tax": false}'))
+		self.assertFalse(customer.qbo_sales_tax(ctx))
+		ctx.connection.enabled_features = "{}"
+		self.assertTrue(customer.qbo_sales_tax(ctx), "an older connection keeps the old behavior")

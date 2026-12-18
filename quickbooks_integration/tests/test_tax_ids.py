@@ -82,3 +82,40 @@ class TestTaxIdStep(IntegrationTestCase):
 
 	def test_no_masked_tax_ids_means_no_row(self):
 		self.assertIsNone(tax_ids.step_view(self.connection(0)))
+
+
+class TestReadAnyFile(IntegrationTestCase):
+	"""The upload can be CSV or Excel, as text or bytes, with any name (mock cycle, 18 Dec 2026:
+	Frappe gave the CSV as text and the reader failed)."""
+
+	TABLE = [
+		["Test Co"],
+		["Vendor Contact List"],
+		[],
+		["Vendor", "Company", "Tax ID", "Track 1099"],
+		["Acme Supply", "Acme Supply", "12-3456789", "Yes"],
+		["Beta Parts", "", "98-7654321", "No"],
+	]
+
+	def csv_text(self) -> str:
+		import csv
+		import io
+
+		out = io.StringIO()
+		csv.writer(out).writerows(self.TABLE)
+		return out.getvalue()
+
+	def expected(self):
+		return [{"vendor": "Acme Supply", "tax_id": "12-3456789"}, {"vendor": "Beta Parts", "tax_id": "98-7654321"}]
+
+	def test_csv_as_text(self):
+		self.assertEqual(tax_ids.read_rows(self.csv_text(), "list.csv"), self.expected())
+
+	def test_csv_as_bytes_with_a_byte_order_mark(self):
+		self.assertEqual(tax_ids.read_rows(("﻿" + self.csv_text()).encode(), "list.csv"), self.expected())
+
+	def test_excel_even_with_a_wrong_name(self):
+		from frappe.utils.xlsxutils import make_xlsx
+
+		content = make_xlsx(self.TABLE, "Vendors").getvalue()
+		self.assertEqual(tax_ids.read_rows(content, "list.csv"), self.expected())

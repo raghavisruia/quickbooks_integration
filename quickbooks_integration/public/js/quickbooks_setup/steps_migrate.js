@@ -238,7 +238,7 @@ class QuickBooksSetupMigrateStep {
 
 		const $foot = $('<div class="qbs-short-foot"></div>').appendTo($box);
 		$('<a href="#"></a>').text(__("Move balances only")).on("click", (e) => { e.preventDefault(); this.go(this.step_keys().indexOf("history")); }).appendTo($foot);
-		$foot.append(frappe.ui.button({ label: rows.length === 1 ? __("Fix") : __("Fix all {0}", [rows.length]), variant: "solid", onclick: () => this.fix_dialog(rows) }));
+		$foot.append(frappe.ui.button({ label: rows.length === 1 ? __("Fix") : __("Fix all {0}", [rows.length]), variant: "subtle", onclick: () => this.fix_dialog(rows) }));
 		this.set_gate(__("Fix the stock that goes below zero first."));
 	}
 

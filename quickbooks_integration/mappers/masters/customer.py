@@ -7,6 +7,7 @@ from quickbooks_integration.engine.mapper import (
 	Outcome,
 	active,
 	held_elsewhere,
+	mark_inbound,
 	ref_value,
 	shared_by_name,
 	upsert,
@@ -27,7 +28,7 @@ def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
 		"payment_terms": ctx.require("Term", record.get("SalesTermRef")),
 		"qbo_parent_customer": ctx.require("Customer", record.get("ParentRef")),
 		"disabled": 0 if active(record) else 1,
-		**party_extras(record),
+		**party_extras(record, qbo_sales_tax(ctx)),
 	}
 	if record.get("CustomerTypeRef"):
 		values["customer_group"] = ctx.require("CustomerType", record.get("CustomerTypeRef"))
@@ -39,7 +40,6 @@ def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
 		"customer_group": default_group(ctx),
 		"territory": default_territory(),
 		"default_currency": ctx.currency,
-		**taxjar_exemption(record),
 	}
 	# A shared customer (D3) must use the currency of the record: ERPNext keeps one party
 	# account currency for each company, and two realms of two regions differ (phase 8).
@@ -56,10 +56,19 @@ def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
 	outcome = upsert("Customer", name, values, fill_only=fill_only)
 	sync_addresses(ctx, record, "Customer", outcome.name)
 	sync_contact(ctx, record, "Customer", outcome.name)
+	apply_taxjar_exemption(outcome.name, taxjar_exemption(record, qbo_sales_tax(ctx)))
 	return outcome
 
 
-def party_extras(record: dict) -> dict:
+def qbo_sales_tax(ctx) -> bool:
+	"""QBO's Taxable flag means something only when QBO's own sales tax is on. With it off, QBO
+	reports every customer as not taxable (mock cycle, Mould, 55 of 55)."""
+	from quickbooks_integration.setup.profile import enabled_features
+
+	return bool(enabled_features(ctx.connection).get("sales_tax", True))
+
+
+def party_extras(record: dict, sales_tax: bool = True) -> dict:
 	"""QBO fields that were lost before: the website and the notes (18 December 2026 audit)."""
 	extras = {}
 	if web := (record.get("WebAddr") or {}).get("URI"):
@@ -67,7 +76,7 @@ def party_extras(record: dict) -> dict:
 	if notes := record.get("Notes"):
 		extras["customer_details"] = notes
 	# ERPNext's US regional field (also used by TaxJar). QBO sends Taxable for US companies.
-	if "Taxable" in record and frappe.get_meta("Customer").has_field("exempt_from_sales_tax"):
+	if sales_tax and "Taxable" in record and frappe.get_meta("Customer").has_field("exempt_from_sales_tax"):
 		extras["exempt_from_sales_tax"] = 0 if record.get("Taxable") else 1
 	# The resale number goes to the USA Compliance field, which holds the sales tax data of the
 	# region (owner decision of 18 December 2026). Without that app the number stays in QBO.
@@ -76,16 +85,36 @@ def party_extras(record: dict) -> dict:
 	return extras
 
 
-def taxjar_exemption(record: dict) -> dict:
+def taxjar_exemption(record: dict, sales_tax: bool = True) -> dict:
 	"""Interim (owner decision of 18 December 2026): TaxJar hides ERPNext's exempt_from_sales_tax
 	and reads only its own exemption type, so a customer that QBO does not tax gets one: Wholesale
-	with a resale number, else Other. Fill only, so a type that a user set stays. This moves to
-	USA Compliance when that app owns the sales tax exemptions."""
-	if "Taxable" not in record or record.get("Taxable"):
+	with a resale number, else Other. Only when QBO's sales tax is on. This moves to USA Compliance
+	when that app owns the sales tax exemptions."""
+	if not sales_tax or "Taxable" not in record or record.get("Taxable"):
 		return {}
 	if not frappe.get_meta("Customer").has_field("taxjar_exemption_type"):
 		return {}
 	return {"taxjar_exemption_type": "Wholesale" if record.get("ResaleNum") else "Other"}
+
+
+def taxjar_regions() -> list[tuple]:
+	"""Every region of TaxJar's exemption dialog ("Select all"). A customer that QBO does not tax
+	is exempt everywhere, as TaxJar's own upgrade patch maps ERPNext's exempt checkbox."""
+	from taxjar_integration.taxjar_integration.taxjar_integration import CA_PROVINCE_NAMES, US_STATE_NAMES
+
+	return [("US", code) for code in US_STATE_NAMES] + [("CA", code) for code in CA_PROVINCE_NAMES]
+
+
+def apply_taxjar_exemption(customer: str, exemption: dict) -> None:
+	"""Set the TaxJar exemption with every region, after the customer is saved, and only when the
+	customer has no exemption type yet: a type that a user set stays."""
+	if not exemption or frappe.db.get_value("Customer", customer, "taxjar_exemption_type"):
+		return
+	doc = frappe.get_doc("Customer", customer)
+	doc.taxjar_exemption_type = exemption["taxjar_exemption_type"]
+	doc.set("taxjar_exempt_regions", [{"country": c, "state": s} for c, s in taxjar_regions()])
+	mark_inbound(doc)
+	doc.save(ignore_permissions=True)
 
 
 def project(ctx, record: dict) -> Outcome:

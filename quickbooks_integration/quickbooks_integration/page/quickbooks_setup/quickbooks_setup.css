@@ -136,7 +136,7 @@
 .qbs-short-head b { display: block; font-size: var(--text-base); }
 .qbs-short-head p { margin: 2px 0 0; font-size: var(--text-sm); color: var(--text-muted); }
 .qbs-short-table { display: flex; flex-direction: column; border-top: 1px solid var(--border-color); }
-.qbs-short-row { display: grid; grid-template-columns: 2fr 1.2fr 0.8fr 2fr 28px 64px; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border-color); font-size: var(--text-base); }
+.qbs-short-row { display: grid; grid-template-columns: 2fr 1.2fr 0.8fr 2fr 28px 64px; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border-color); font-size: var(--text-base); }
 .qbs-short-row.is-head { font-size: var(--text-sm); color: var(--text-muted); border-bottom: 1px solid var(--border-color); }
 .qbs-short-history { grid-column: 1 / -1; margin: 4px 0 2px; font-size: var(--text-sm); }
 .qbs-short-history table { width: 100%; }

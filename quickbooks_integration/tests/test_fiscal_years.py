@@ -116,7 +116,7 @@ class TestFiscalYears(IntegrationTestCase):
 				{
 					"doctype": "Company",
 					"company_name": other,
-					"abbr": "QMSO",
+					"abbr": "QMSFO",
 					"default_currency": "USD",
 					"country": "Canada",
 				}
