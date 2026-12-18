@@ -40,11 +40,18 @@ LINKED = {
 }
 
 
+CREDIT_TYPES = ("CreditMemo", "VendorCredit")
+
+
 def references(
-	ctx, record: dict, payment_type: str, party_type: str, party: str
+	ctx, record: dict, payment_type: str, party_type: str, party: str, skipped: list | None = None
 ) -> list[tuple[str, str, float]]:
 	"""(doctype, name, allocated amount) for each applied QBO line. A credit Journal Entry has a
-	negative amount (see `for_payment_entry`)."""
+	negative amount (see `for_payment_entry`).
+
+	With `skipped` (a $0 payment only), a credit that never came to ERPNext because it is dated
+	before the copied history is left out, and its amount goes into `skipped`: a $0 payment moves
+	no money, so the balances stay right (mock cycle, Mould payment #196)."""
 	side = "receivable" if payment_type == "Receive" else "payable"
 	qbo_party = ref_value(record.get("CustomerRef") or record.get("VendorRef"))
 	rows = []
@@ -76,6 +83,8 @@ def references(
 			elif openings:
 				entries = [o.document_name for o in openings]
 				rows += journal_references(entries, amount, party_type, party, payment_type)
+			elif skipped is not None and link["TxnType"] in CREDIT_TYPES and before_history(ctx, link):
+				skipped.append((link["TxnType"], link["TxnId"], amount))
 			else:
 				# Not review: a later run tries the payment again after its document posts.
 				frappe.throw(
@@ -86,6 +95,36 @@ def references(
 					exc=DocumentMissing,
 				)
 	return rows
+
+
+def before_history(ctx, link: dict) -> bool:
+	"""True when the linked QBO credit is dated before the history start, so the move never copies it."""
+	from frappe.utils import getdate
+
+	from quickbooks_integration.api.client import QuickBooksClient
+
+	start = ctx.connection.get("history_start_date")
+	if not start:
+		return False
+	try:
+		credit = QuickBooksClient(ctx.connection.name).get(link["TxnType"], link["TxnId"])[link["TxnType"]]
+	except Exception:
+		return False
+	return bool(credit.get("TxnDate")) and getdate(credit["TxnDate"]) < getdate(start)
+
+
+def without_skipped(refs: list, skipped: list) -> list:
+	"""Pure: take the skipped credits off the charges, from the last one, so the lines still add up
+	to zero. A charge that goes to zero is left out."""
+	left = money(sum(amount for _type, _id, amount in skipped))
+	out = []
+	for doctype, name, allocated in reversed(refs):
+		if left and allocated > 0:
+			part = min(allocated, left)
+			allocated, left = money(allocated - part), money(left - part)
+		if money(allocated):
+			out.append((doctype, name, allocated))
+	return list(reversed(out))
 
 
 def journal_references(

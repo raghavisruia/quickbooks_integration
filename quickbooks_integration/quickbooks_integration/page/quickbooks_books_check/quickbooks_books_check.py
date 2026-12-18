@@ -14,7 +14,7 @@ import json
 
 import frappe
 from frappe import _
-from frappe.utils import flt
+from frappe.utils import flt, getdate
 
 from quickbooks_integration.engine.monitor_types import type_label
 
@@ -86,7 +86,18 @@ def get_books_check(connection: str | None = None, run: str | None = None) -> di
 	if not selected:
 		return {**base, "run": None}
 	outcome = json.loads(frappe.db.get_value("QuickBooks Sync Run", selected["name"], "detail") or "{}")
-	return {**base, "run": selected, **view_of(connection, outcome)}
+	# The two days a balance is compared on, for the "As of" menu (owner design of 18 Dec 2026).
+	dates = {
+		"opening": str(doc.opening_date) if doc.opening_date else None,
+		"today": str(getdate(selected["checked_on"])),
+	}
+	return {
+		**base,
+		"run": selected,
+		"latest": selected is runs[0],
+		"dates": dates,
+		**view_of(connection, outcome),
+	}
 
 
 def run_list(connection: str) -> list[dict]:
@@ -103,9 +114,15 @@ def run_list(connection: str) -> list[dict]:
 			"name": r.name,
 			"checked_on": r.creation,
 			"match": (json.loads(r.detail or "{}").get("result") or "").upper() == "PASS",
+			"differs": differs_of(json.loads(r.detail or "{}")),
 		}
 		for r in rows
 	]
+
+
+def differs_of(outcome: dict) -> int:
+	"""The rows that differ in one run, for the list of earlier checks."""
+	return sum(1 for c in outcome.get("checks") or [] for r in c.get("rows") or [] if not r.get("ok"))
 
 
 def view_of(connection: str, outcome: dict) -> dict:
