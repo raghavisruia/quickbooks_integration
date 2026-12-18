@@ -279,8 +279,22 @@ class TestSyncPageRules(IntegrationTestCase):
 		js = source(BOOKS_JS)
 		self.assertIn('frappe.ui.alert({ title, description, theme: data.match ? "green" : "yellow", footer: stats })', js)
 		self.assertIn("frappe.ui\n\t\t\t.tab_buttons({", js)
-		self.assertIn('this.page.set_primary_action(__("Check again")', js)
 		self.assertNotIn("indicator-pill", js)
+
+	def test_the_books_check_header_follows_the_design_of_18_dec(self):
+		"""Owner design of 18 Dec 2026: "Check again" is the one solid button, in the header row with
+		"Last checked" and the earlier checks; the "As of" menu opens on today; the Difference column
+		has the filter in place of the "Only differences" switch."""
+		js = source(BOOKS_JS)
+		self.assertNotIn("set_primary_action", js)
+		self.assertIn('label: __("Check again"), icon: "refresh-cw", variant: "solid"', js)
+		self.assertIn('__("Last checked {0}"', js)
+		self.assertIn('tooltip: __("Earlier checks")', js)
+		self.assertIn('this.view = "today";', js)
+		self.assertIn('__("As of today · {0}"', js)
+		self.assertIn('icon: "funnel"', js)
+		self.assertNotIn("Only differences", js)
+		self.assertNotIn("Checked {0}", js)
 
 	def test_the_old_report_is_gone_and_its_links_open_the_page(self):
 		"""The sidebar and the workspace open the Books check page; the report files are gone."""

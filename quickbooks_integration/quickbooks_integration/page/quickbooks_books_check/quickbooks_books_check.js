@@ -1,14 +1,15 @@
 // Reconciliation (the "Books check" design of 4 Dec 2026): does ERPNext agree with QuickBooks? It replaces the
 // QuickBooks Reconciliation report. Desk components only, except the grouped comparison list,
 // which the component explorer does not have (approved by the owner on 4 Dec 2026):
-// - the page head: breadcrumbs "Connections / Reconciliation", and "Check again" as the primary
-//   action;
-// - two pickers (subtle buttons with a desk dropdown): the company and the stored run;
+// - the page head: breadcrumbs "Connections / Reconciliation";
+// - the header row (owner design of 18 Dec 2026): the company picker and "Last checked …" on the
+//   left; an icon button with the earlier checks and "Check again" (the one solid button) on the right;
 // - the verdict: a desk alert, green or yellow, with the two counts in its footer;
-// - the tabs: desk tab buttons with no count; "Only differences" is a switch;
-// - a check with a run as of today also has an "As of" switch;
+// - the tabs: desk tab buttons with no count, alone on their row;
+// - a tab with balances as of today: an "As of" menu, on its own row on the right; today is the default;
 // - the list: group headers, one row for each record type, account, party, or item, and a yellow
-//   desk alert under a row that has a note.
+//   desk alert under a row that has a note. A filter button in the Difference header shows only
+//   the rows that differ.
 
 const BOOKS_METHOD = "quickbooks_integration.quickbooks_integration.page.quickbooks_books_check.quickbooks_books_check";
 const BOOKS_FIRST_COLUMN = {
@@ -32,7 +33,7 @@ class QuickBooksBooksCheck {
 	constructor(page) {
 		this.page = page;
 		this.tab = "records";
-		this.view = "opening";
+		this.view = "today";
 		this.only_diff = false;
 		this.show_empty = false;
 		this.$body = $('<div class="qbs-books"></div>').appendTo(page.main);
@@ -65,19 +66,17 @@ class QuickBooksBooksCheck {
 		// After the desk sets the page title, so the crumb of the setup stays.
 		this.page.set_breadcrumbs([{ label: __("Connections"), onclick: () => frappe.set_route("quickbooks-setup") }, { label: __("Reconciliation") }]);
 		this.$body.empty();
-		this.page.clear_primary_action();
 		if (!data.connection) {
 			return this.render_state({ icon: "plug", title: __("No QuickBooks company yet"), description: __("Set up QuickBooks first. Then the reconciliation shows here."), actions: [{ label: __("Add connection"), variant: "solid", onclick: () => frappe.set_route("quickbooks-setup") }] });
 		}
-		// "Check again" needs a finished migration and the right to change the connection.
-		if (data.can_write && data.migration_complete) this.page.set_primary_action(__("Check again"), () => this.check_again(), "refresh-cw");
-		this.render_pickers();
+		this.render_header();
 		if (!data.run) {
 			return this.render_state({ icon: "scale", title: __("The books are not checked yet"), description: __("The check runs at the end of the migration, on the Move data step of the company setup.") });
 		}
 		this.render_verdict();
 		if (!data.tabs.some((t) => t.key === this.tab)) this.tab = data.tabs[0]?.key;
 		this.render_toolbar();
+		this.render_date_menu();
 		this.render_list();
 	}
 
@@ -85,20 +84,48 @@ class QuickBooksBooksCheck {
 		this.$body.append($('<div class="qbs-books-state"></div>').append(frappe.ui.empty_state(state)));
 	}
 
-	// The pickers of the body: the company, then the run. Each is a subtle button that opens a desk
-	// dropdown.
-	render_pickers() {
+	// The header row: the company and when the books were last checked on the left; the earlier
+	// checks (an icon button) and "Check again" on the right.
+	render_header() {
 		const data = this.data;
-		const $row = $('<div class="qbs-books-pickers"></div>').appendTo(this.$body);
-		this.picker.set(data.connection, $row);
-		if (!data.runs.length) return;
-		const when = (r) => frappe.datetime.str_to_user(r.checked_on);
-		const $run = frappe.ui.button({ label: when(data.run || data.runs[0]), icon: "history", icon_right: "chevron-down", variant: "subtle", size: "sm" }).appendTo($row);
-		this.dropdown($run, data.runs.map((r) => ({ label: `${when(r)} · ${r.match ? __("Match") : __("Differs")}`, onclick: () => this.open({ run: r.name }) })));
+		const $row = $('<div class="qbs-books-header"></div>').appendTo(this.$body);
+		const $left = $('<div class="qbs-books-header-left"></div>').appendTo($row);
+		this.picker.set(data.connection, $left);
+		const latest = data.runs[0];
+		if (latest) $('<span class="qbs-books-checked"></span>').text(__("Last checked {0}", [this.when(latest)])).appendTo($left);
+		const $right = $('<div class="qbs-books-header-right"></div>').appendTo($row);
+		if (data.runs.length) {
+			const $history = frappe.ui.button({ icon: "history", variant: "subtle", tooltip: __("Earlier checks") }).appendTo($right);
+			this.dropdown($history, [{ group: __("Earlier checks"), options: data.runs.map((r, i) => this.run_option(r, i === 0)) }], "end");
+		}
+		// "Check again" needs a finished migration and the right to change the connection.
+		if (data.can_write && data.migration_complete) {
+			frappe.ui.button({ label: __("Check again"), icon: "refresh-cw", variant: "solid", onclick: () => this.check_again() }).appendTo($right);
+		}
+		// An earlier check is open: say so, with the way back to the latest.
+		if (data.run && !data.latest) {
+			const $older = $('<div class="qbs-books-older"></div>').appendTo(this.$body);
+			$("<span></span>").text(__("Showing the check of {0}", [frappe.datetime.str_to_user(data.run.checked_on)])).appendTo($older);
+			frappe.ui.button({ label: __("Back to latest"), variant: "ghost", size: "sm", onclick: () => this.open({ run: null }) }).appendTo($older);
+		}
 	}
 
-	dropdown($trigger, options) {
-		const dropdown = new frappe.ui.Dropdown({ trigger: $trigger[0], align: "start", options });
+	when(run) {
+		return frappe.datetime.prettyDate(run.checked_on) || frappe.datetime.str_to_user(run.checked_on);
+	}
+
+	run_option(run, latest) {
+		const result = run.match ? __("Match") : run.differs === 1 ? __("1 differs") : __("{0} differ", [run.differs || 0]);
+		return {
+			label: frappe.datetime.str_to_user(run.checked_on),
+			description: latest ? __("{0} · latest", [result]) : result,
+			selected: this.data.run && run.name === this.data.run.name,
+			onclick: () => this.open({ run: run.name }),
+		};
+	}
+
+	dropdown($trigger, options, align = "start") {
+		const dropdown = new frappe.ui.Dropdown({ trigger: $trigger[0], align, options });
 		$trigger.on("click", () => dropdown.open());
 	}
 
@@ -110,7 +137,6 @@ class QuickBooksBooksCheck {
 	// The verdict: a desk alert, with the counts of the two main checks in its footer.
 	render_verdict() {
 		const data = this.data;
-		const checked = frappe.datetime.prettyDate(data.run.checked_on) || frappe.datetime.str_to_user(data.run.checked_on);
 		const stats = $('<div class="qbs-books-stats"></div>');
 		data.stats.forEach((s) => {
 			const $stat = $('<div class="qbs-books-stat"></div>').appendTo(stats);
@@ -118,12 +144,12 @@ class QuickBooksBooksCheck {
 			$('<div class="qbs-books-stat-label"></div>').text(s.label).appendTo($stat);
 		});
 		const title = data.match ? __("Your books match") : data.differs === 1 ? __("1 thing does not match yet") : __("{0} things do not match yet", [data.differs]);
-		const description = data.match ? __("QuickBooks and ERPNext agree on every record and balance. Checked {0}.", [checked]) : __("Fix the rows that differ, then check again. Checked {0}.", [checked]);
+		const description = data.match ? __("QuickBooks and ERPNext agree on every record and balance.") : __("Fix the rows that differ, then check again.");
 		this.$body.append(frappe.ui.alert({ title, description, theme: data.match ? "green" : "yellow", footer: stats }));
 	}
 
+	// The tabs, alone on their row.
 	render_toolbar() {
-		const tab = this.current_tab();
 		const $bar = $('<div class="qbs-books-toolbar"></div>').appendTo(this.$body);
 		frappe.ui
 			.tab_buttons({
@@ -131,27 +157,34 @@ class QuickBooksBooksCheck {
 				value: this.tab,
 				// No count on a tab (owner decision of 18 Dec 2026): the verdict above gives the numbers.
 				options: this.data.tabs.map((t) => ({ label: t.label, value: t.key })),
-				on_change: (value) => this.open({ tab: value, view: "opening" }),
+				on_change: (value) => this.open({ tab: value }),
 			})
 			.appendTo($bar);
-		const $right = $('<div class="qbs-books-toolbar-right"></div>').appendTo($bar);
-		// A check that also ran as of today: a switch between the two dates.
-		if (tab.views.today) {
-			frappe.ui
-				.tab_buttons({
-					label: __("As of"),
-					value: this.view,
-					options: [
-						{ label: __("Opening date"), value: "opening" },
-						{ label: __("Today"), value: "today" },
-					],
-					on_change: (value) => this.open({ view: value }),
-				})
-				.appendTo($right);
-		}
-		const toggle = frappe.ui.form.make_control({ df: { fieldtype: "Switch", fieldname: "only_diff", label: __("Only differences"), change: () => this.open({ only_diff: !!toggle.get_value() }) }, parent: $('<div class="qbs-books-switch"></div>').appendTo($right), render_input: true });
-		toggle.refresh();
-		toggle.set_input(this.only_diff ? 1 : 0);
+	}
+
+	// The day the balances are compared on: a menu on its own row, on the right, for a tab that
+	// also has balances as of today.
+	view_of(tab) {
+		return tab.views.today && this.view === "today" ? "today" : "opening";
+	}
+
+	render_date_menu() {
+		const tab = this.current_tab();
+		if (!tab.views.today) return;
+		const dates = this.data.dates || {};
+		const day = (key) => (dates[key] ? frappe.datetime.str_to_user(dates[key]) : "");
+		const view = this.view_of(tab);
+		const label = view === "today" ? __("As of today · {0}", [day("today")]) : __("As of the opening date · {0}", [day("opening")]);
+		const $row = $('<div class="qbs-books-date"></div>').appendTo(this.$body);
+		const $menu = frappe.ui.button({ label, icon_right: "chevron-down", variant: "subtle", size: "sm" }).appendTo($row);
+		this.dropdown(
+			$menu,
+			[
+				{ label: __("Opening date · {0}", [day("opening")]), description: __("The balances the move started from"), selected: view === "opening", onclick: () => this.open({ view: "opening" }) },
+				{ label: __("Today · {0}", [day("today")]), description: __("After every copied transaction"), selected: view === "today", onclick: () => this.open({ view: "today" }) },
+			],
+			"end"
+		);
 	}
 
 	current_tab() {
@@ -161,7 +194,7 @@ class QuickBooksBooksCheck {
 	// The grouped comparison list: the one part that the component explorer has no component for.
 	render_list() {
 		const tab = this.current_tab();
-		const groups = tab.views[this.view] || tab.views.opening;
+		const groups = tab.views[this.view_of(tab)];
 		const $list = $('<div class="qbs-books-list" role="table"></div>').appendTo(this.$body);
 		const $head = $('<div class="qbs-books-row qbs-books-head" role="row"></div>').appendTo($list);
 		const logo = (image, label, shape) => frappe.ui.avatar({ image, label, size: "xs", shape });
@@ -169,7 +202,17 @@ class QuickBooksBooksCheck {
 			$("<span></span>").text(BOOKS_FIRST_COLUMN[tab.key] || ""),
 			$('<span class="qbs-books-num"></span>').append(logo("/assets/quickbooks_integration/images/quickbooks-logo.svg", "QuickBooks"), $("<span></span>").text(__("QuickBooks"))),
 			$('<span class="qbs-books-num"></span>').append(logo("/assets/erpnext/images/erpnext-logo.svg", "ERPNext", "square"), $("<span></span>").text(__("ERPNext"))),
-			$('<span class="qbs-books-num"></span>').text(__("Difference"))
+			$('<span class="qbs-books-num"></span>').append(
+				$("<span></span>").text(__("Difference")),
+				// The filter of the column: show only the rows that differ.
+				frappe.ui.button({
+					icon: "funnel",
+					variant: this.only_diff ? "subtle" : "ghost",
+					size: "sm",
+					tooltip: this.only_diff ? __("Show all rows") : __("Show only differences"),
+					onclick: () => this.open({ only_diff: !this.only_diff }),
+				}).attr("aria-pressed", this.only_diff ? "true" : "false")
+			)
 		);
 		let hidden = 0;
 		let shown = 0;
