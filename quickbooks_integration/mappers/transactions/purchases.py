@@ -17,6 +17,7 @@ from quickbooks_integration.mappers.transactions.base import (
 	check_party_currency,
 	currency_of,
 	dimensions,
+	is_empty_account_line,
 	is_stock_item,
 	item_lines,
 	ledger_account,
@@ -87,7 +88,11 @@ def link_purchase_orders(ctx, record: dict, doc: dict) -> None:
 	"""A bill line that QBO made from a purchase order line names that order. The row then bills
 	the ERPNext Purchase Order, so the order shows the bill. A row links only when the order line
 	has room for it. Otherwise the row stays unlinked, and the bill still posts."""
-	lines = [line for line in record.get("Line") or [] if line.get("DetailType") in ROW_DETAILS]
+	lines = [
+		line
+		for line in record.get("Line") or []
+		if line.get("DetailType") in ROW_DETAILS and not is_empty_account_line(line)
+	]
 	taken = {}
 	for line, row in zip(lines, doc["items"], strict=True):
 		order = linked_order(ctx, line)

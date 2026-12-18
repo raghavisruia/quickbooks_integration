@@ -165,8 +165,7 @@ def item_lines(ctx, record: dict, account_field: str, sign: int = 1) -> list[dic
 		if detail_type in (SALES_DETAIL, ITEM_EXPENSE):
 			rows.append(item_row(ctx, record, line, account_field, sign))
 		elif detail_type == ACCOUNT_EXPENSE:
-			if not money(line.get("Amount")):
-				# A $0 account line posts nothing. As a row it would take the item price.
+			if is_empty_account_line(line):
 				continue
 			rows.append(account_row(ctx, record, line, account_field, sign))
 		elif detail_type == "DiscountLineDetail":
@@ -184,6 +183,13 @@ def item_lines(ctx, record: dict, account_field: str, sign: int = 1) -> list[dic
 			_("The document has no product or account lines in QuickBooks, so post it by hand."),
 		)
 	return rows
+
+
+def is_empty_account_line(line: dict) -> bool:
+	"""A $0 account line posts nothing, so it makes no row. As a row it would take the price list
+	rate of the placeholder item (mock cycle, Mould bill #165). Code that pairs QBO lines with
+	rows must skip it too."""
+	return line.get("DetailType") == ACCOUNT_EXPENSE and not money(line.get("Amount"))
 
 
 def item_row(ctx, record: dict, line: dict, account_field: str, sign: int) -> dict:

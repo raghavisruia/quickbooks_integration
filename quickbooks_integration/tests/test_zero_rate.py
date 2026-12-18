@@ -68,3 +68,18 @@ class TestZeroRate(IntegrationTestCase):
 	def test_a_zero_account_line_makes_no_row(self):
 		record = {"TotalAmt": 0, "Line": [{"DetailType": base.ACCOUNT_EXPENSE, "Amount": 0, base.ACCOUNT_EXPENSE: {}}]}
 		self.assertEqual(base.item_lines(frappe._dict(), record, "expense_account"), [])
+
+	def test_order_linking_skips_the_zero_account_line_too(self):
+		"""Mould bill #165 failed with a zip error after the first fix: the lines and the rows must
+		follow the same rule."""
+		from quickbooks_integration.mappers.transactions import purchases
+
+		record = {
+			"Line": [
+				{"DetailType": base.ITEM_EXPENSE, "Amount": 750, base.ITEM_EXPENSE: {}},
+				{"DetailType": base.ACCOUNT_EXPENSE, "Amount": 0, base.ACCOUNT_EXPENSE: {}},
+			]
+		}
+		doc = {"items": [{"item_code": ITEM}]}
+		purchases.link_purchase_orders(frappe._dict(), record, doc)
+		self.assertNotIn("purchase_order", doc["items"][0])
