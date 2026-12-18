@@ -65,3 +65,14 @@ class TestSalesTaxOff(IntegrationTestCase):
 		self.assertFalse(customer.qbo_sales_tax(ctx))
 		ctx.connection.enabled_features = "{}"
 		self.assertTrue(customer.qbo_sales_tax(ctx), "an older connection keeps the old behavior")
+
+
+class TestRecordedElsewhere(IntegrationTestCase):
+	"""A document copied from QuickBooks tells other apps that QuickBooks decided its withholding."""
+
+	def test_mark_inbound_sets_the_flag(self):
+		from quickbooks_integration.engine.mapper import mark_inbound
+
+		doc = frappe.new_doc("Payment Entry")
+		mark_inbound(doc)
+		self.assertTrue(doc.flags.recorded_elsewhere)

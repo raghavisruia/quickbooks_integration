@@ -13,8 +13,6 @@
 
 .qbs-books-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
 .qbs-books-toolbar-right { display: flex; align-items: center; gap: 16px; }
-.qbs-books-tab-count { margin-left: 4px; font-size: var(--text-xs); color: var(--ink-gray-5, var(--text-muted)); }
-.qbs-books-tab-count:empty { display: none; }
 .qbs-books-switch .frappe-control { margin-bottom: 0; }
 
 /* The list: four columns; the numbers line up on the right. */

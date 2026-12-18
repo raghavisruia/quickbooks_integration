@@ -20,10 +20,10 @@ from quickbooks_integration.engine.monitor_types import type_label
 
 # The tabs of the page and the checks of each tab, in order.
 TABS = (
-	("records", "Record counts", ("R1",)),
-	("balances", "Balances", ("R2",)),
-	("parties", "Customers & suppliers", ("R3",)),
-	("stock", "Stock", ("R4",)),
+	("records", "Masters & Transactions", ("R1",)),
+	("balances", "Ledger Balances", ("R2",)),
+	("stock", "Stock Balances", ("R4",)),
+	("parties", "Receivables & Payables", ("R3",)),
 	("other", "Other checks", ("R5", "R6")),
 )
 # The groups of the record counts, in the words of a bookkeeper. Another entity is a transaction.
@@ -140,7 +140,7 @@ def view_of(connection: str, outcome: dict) -> dict:
 				"ok": by_key[key]["total"] - by_key[key]["differs"],
 				"total": by_key[key]["total"],
 			}
-			for key, label in (("records", "Record counts"), ("balances", "Balances"))
+			for key, label in (("records", "Masters & Transactions"), ("balances", "Ledger Balances"))
 			if key in by_key
 		],
 	}

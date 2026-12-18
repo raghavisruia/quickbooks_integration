@@ -32,7 +32,7 @@ class TestReconcileStep(OpeningTestCase):
 		self.assertNotIn("CompanyCurrency", names)
 		groups = [g["name"] for g in records["views"]["opening"]]
 		self.assertTrue(set(groups) <= {"Setup", "People & items", "Transactions"}, groups)
-		self.assertEqual([s["label"] for s in data["stats"]], ["Record counts", "Balances"])
+		self.assertEqual([s["label"] for s in data["stats"]], ["Masters & Transactions", "Ledger Balances"])
 
 	def test_a_row_that_differs_says_why_and_offers_the_review(self):
 		"""A count that differs names how many records are missing; an amount in review says so.

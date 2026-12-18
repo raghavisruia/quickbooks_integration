@@ -135,6 +135,9 @@ def mark_inbound(doc, ignore_mandatory: bool = False) -> None:
 	"""A write of the migration. The endpoint that starts it checks the write permission on the
 	connection, so the job writes masters as a system action. The flag also stops the outbound hook."""
 	doc.flags.qbo_inbound = True
+	# The document records what QuickBooks did, so other apps add no withholding of their own
+	# (USA Compliance reads this flag; mock cycle of 18 Dec 2026, 25 bill payments lost 24%).
+	doc.flags.recorded_elsewhere = True
 	doc.flags.ignore_permissions = True
 	doc.flags.ignore_mandatory = ignore_mandatory
 

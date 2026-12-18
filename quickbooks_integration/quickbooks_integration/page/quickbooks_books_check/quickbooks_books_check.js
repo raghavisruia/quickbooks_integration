@@ -5,7 +5,7 @@
 //   action;
 // - two pickers (subtle buttons with a desk dropdown): the company and the stored run;
 // - the verdict: a desk alert, green or yellow, with the two counts in its footer;
-// - the tabs: desk tab buttons with the number of rows that differ; "Only differences" is a switch;
+// - the tabs: desk tab buttons with no count; "Only differences" is a switch;
 // - a check with a run as of today also has an "As of" switch;
 // - the list: group headers, one row for each record type, account, party, or item, and a yellow
 //   desk alert under a row that has a note.
@@ -129,7 +129,8 @@ class QuickBooksBooksCheck {
 			.tab_buttons({
 				label: __("Checks"),
 				value: this.tab,
-				options: this.data.tabs.map((t) => ({ label: t.label, value: t.key, suffix: () => $('<span class="qbs-books-tab-count"></span>').text(t.differs ? String(t.differs) : "") })),
+				// No count on a tab (owner decision of 18 Dec 2026): the verdict above gives the numbers.
+				options: this.data.tabs.map((t) => ({ label: t.label, value: t.key })),
 				on_change: (value) => this.open({ tab: value, view: "opening" }),
 			})
 			.appendTo($bar);
