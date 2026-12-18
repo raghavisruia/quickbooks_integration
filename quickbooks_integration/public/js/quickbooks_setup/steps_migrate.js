@@ -552,13 +552,30 @@ class QuickBooksSetupMigrateStep {
 				if (this.cur !== "migrate") return;
 				const can_finish = state.will_sync || state.sync_after_move === "Migrate";
 				if (!can_finish) {
-					$finish.append(frappe.ui.alert({ title: __("Sync stays off for now"), description: __("Sync starts when the books match. Fix the differences, then check again."), primary_action: { label: __("See check"), variant: "outline", onclick: () => frappe.set_route("quickbooks-books-check", { connection: this.connection }) } }));
+					const see_check = { label: __("See check"), variant: "outline", onclick: () => frappe.set_route("quickbooks-books-check", { connection: this.connection }) };
+					// The user may accept what still differs and start the sync (mock cycle, X31).
+					const accept = state.can_accept ? { label: __("Accept and start sync"), onclick: () => this.accept_differences(state.differs) } : undefined;
+					$finish.append(frappe.ui.alert({ title: __("Sync stays off for now"), description: __("Sync starts when the books match. Fix the differences, then check again, or accept them and start the sync."), primary_action: see_check, secondary_action: accept }));
 					return;
 				}
 				const finished = this.state.setup_complete ? Promise.resolve() : this.call("finish_setup", { connection: this.connection, auto_repeats: [] }).then(() => (this.state.setup_complete = true));
 				finished.then(() => this.render_repeats($finish, state.auto_repeats || [])).catch(() => {});
 			})
 			.catch(() => {});
+	}
+
+	// The rows that differ stay as they are: ERPNext changes go to QuickBooks from now on.
+	accept_differences(differs) {
+		const message = differs === 1 ? __("1 row still differs between QuickBooks and ERPNext. Start the sync with it? ERPNext keeps a note of who accepted it.") : __("{0} rows still differ between QuickBooks and ERPNext. Start the sync with them? ERPNext keeps a note of who accepted them.", [differs]);
+		frappe.confirm(message, () =>
+			this.call("accept_differences", { connection: this.connection })
+				.then(() => {
+					this.state.setup_complete = true;
+					frappe.ui.toast({ message: __("The sync is on."), type: "success" });
+					this.render();
+				})
+				.catch(() => {})
+		);
 	}
 
 	// Recurring documents: under "More options", because most companies have none to turn on.

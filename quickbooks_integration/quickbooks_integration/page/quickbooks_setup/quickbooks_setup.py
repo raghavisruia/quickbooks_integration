@@ -285,6 +285,14 @@ def get_finish_state(connection: str) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+def accept_differences(connection: str) -> dict:
+	"""Start the sync with the rows that still differ. Needs the right to change the connection."""
+	from quickbooks_integration.setup.finish import accept_differences as accept
+
+	return accept(_connection(connection))
+
+
+@frappe.whitelist(methods=["POST"])
 def finish_setup(connection: str, auto_repeats: list | str | None = None) -> dict:
 	from quickbooks_integration.setup.finish import finish_setup as finish
 

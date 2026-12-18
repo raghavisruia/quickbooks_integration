@@ -69,6 +69,10 @@ def run(ctx, max_records: int | None = None) -> list[str]:
 	mapper_ctx = MapperContext.for_connection(ctx.connection)
 	ctx.counts = getattr(ctx, "counts", None) or {}
 	rows = done_rows(ctx.connection.name, history["records"])
+	# The starts of item stock come first, so a sale of the same item finds its stock (S3).
+	from quickbooks_integration.migrate import history_ledger
+
+	history_ledger.run(ctx, starts_only=True)
 	made, handled = [], 0
 	for entity, record in ordered(history["records"]):
 		row = rows.get((entity, str(record["Id"])))
@@ -84,7 +88,5 @@ def run(ctx, max_records: int | None = None) -> list[str]:
 			made.append(f"{entity} {record['Id']}")
 	if not ctx.more:
 		# The records are in: the ledger entries that no record carries come last (phase 8).
-		from quickbooks_integration.migrate import history_ledger
-
 		history_ledger.run(ctx)
 	return made

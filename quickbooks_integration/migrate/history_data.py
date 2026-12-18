@@ -8,7 +8,7 @@ the aged reports, and the inventory valuation as of that day.
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, getdate
+from frappe.utils import add_days, flt, getdate
 
 from quickbooks_integration.api.query import BODY_KEYS, query_where, select_where
 from quickbooks_integration.api.reports import aging_detail, inventory_valuation, trial_balance
@@ -21,12 +21,14 @@ HISTORY_ENTITIES = (
 	"Bill",
 	"VendorCredit",
 	"Purchase",
+	# Before the sales of the same day: a fix of the pre-check adds stock on the first day below
+	# zero, and the pre-check counts stock in before stock out on one day (sandbox mock, S2).
+	"InventoryAdjustment",
 	"Invoice",
 	"SalesReceipt",
 	"CreditMemo",
 	"RefundReceipt",
 	"JournalEntry",
-	"InventoryAdjustment",
 	"Payment",
 	"BillPayment",
 	"Transfer",
@@ -71,7 +73,30 @@ def read_history(client, opening_date: str, today: str, year_start: str) -> dict
 		"payable": aging_detail(client, "AgedPayableDetail", today),
 		# The entries that no API record carries (migrate/history_ledger.py, phase 8).
 		"ledger_entries": read_entries(client, opening_date, today),
+		"item_starts": item_starts(client, opening_date, today),
 	}
+
+
+def item_starts(client, opening_date: str, today: str) -> dict[str, list[list]]:
+	"""QBO item name to the starts of its stock in the history days: [date, qty, cost]. No API
+	record carries a start, so its quantity comes from the InventoryValuationDetail report
+	(sandbox mock, S3)."""
+	from quickbooks_integration.migrate.opening_layers import read_detail_between
+
+	starts: dict[str, list[list]] = {}
+	try:
+		detail = read_detail_between(client, str(add_days(opening_date, 1)), today)
+	except Exception:
+		# Without the report a start goes to review, as before: the move must not stop here.
+		frappe.log_error(title=_("QuickBooks item starts not read"))
+		return starts
+	for name, rows in detail.items():
+		for row in rows:
+			if row.get("Num") == "START" and flt(row.get("Qty")) > 0:
+				starts.setdefault(name, []).append(
+					[row.get("Date"), flt(row.get("Qty")), flt(row.get("Inventory Cost"))]
+				)
+	return starts
 
 
 def read_by_cdc(client, entity: str, opening_date: str, today: str) -> list[dict]:

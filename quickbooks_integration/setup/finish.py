@@ -57,7 +57,9 @@ def sync_options(connection) -> dict:
 	return {field: (meta.get_field(field).options or "").split("\n") for field in RULE_FIELDS}
 
 
-def save_sync(connection, direction, speed=None, rules: dict | None = None, webhook_verifier_token=None) -> None:
+def save_sync(
+	connection, direction, speed=None, rules: dict | None = None, webhook_verifier_token=None
+) -> None:
 	"""The sync choice of the Company step. The screen has no choice of speed (owner decision of
 	14 Dec 2026): with the webhook verifier token the sync is instant, and without it ERPNext checks
 	QuickBooks every 15 minutes. `speed` is kept for old callers and is not read."""
@@ -110,12 +112,57 @@ def direction_of(connection) -> str:
 def finish_state(connection) -> dict:
 	"""What the Finish button does: the mode it sets, and the recurring documents that wait."""
 	will_sync = sync_allowed(connection)
+	differs = latest_differences(connection.name)
 	return {
 		"sync_after_move": connection.sync_after_move,
 		"will_sync": will_sync,
 		"reconciled": bool(cint(connection.reconciled)),
+		# The user may accept what still differs and start the sync (mock cycle, X31).
+		"differs": differs,
+		"can_accept": can_accept(connection, differs),
 		"auto_repeats": [row for row in final_state(connection)["auto_repeats"] if row.disabled],
 	}
+
+
+def latest_differences(connection_name: str) -> int | None:
+	"""The rows that differ in the latest books check, or None with no check yet."""
+	from quickbooks_integration.quickbooks_integration.page.quickbooks_books_check.quickbooks_books_check import (
+		run_list,
+	)
+
+	runs = run_list(connection_name)
+	return runs[0]["differs"] if runs else None
+
+
+def can_accept(connection, differs: int | None) -> bool:
+	"""The books were checked after a finished move, rows still differ, and the user chose a sync."""
+	return bool(
+		cint(connection.migration_complete)
+		and not cint(connection.reconciled)
+		and connection.sync_after_move in SYNC_MODES
+		and differs
+	)
+
+
+def accept_differences(connection) -> dict:
+	"""Start the sync with the rows that still differ (mock cycle, X31). D2 holds the sync until the
+	books match; a user who can change the connection may accept the differences instead. The
+	connection keeps a comment with what was accepted, by whom, and when."""
+	differs = latest_differences(connection.name)
+	if not can_accept(connection, differs):
+		frappe.throw(
+			_("Nothing waits for an accept: check the books first, or the sync is already on."),
+			title=_("Nothing to Accept"),
+		)
+	connection.add_comment(
+		"Info",
+		_("{0} accepted {1} rows that differ in the books check and started the sync.").format(
+			frappe.session.user, differs
+		),
+	)
+	connection.db_set("reconciled", 1)
+	connection.reload()
+	return finish_setup(connection, [])
 
 
 def finish_setup(connection, auto_repeats: list | None) -> dict:
@@ -161,7 +208,9 @@ def summary(connection) -> dict:
 		"start_date": connection.cutover_date,
 		"books_match": result["match"] if result else None,
 		"review_count": review_count(connection.name),
-		"failed_count": frappe.db.count("QuickBooks Record Map", {"connection": connection.name, "status": "Failed"}),
+		"failed_count": frappe.db.count(
+			"QuickBooks Record Map", {"connection": connection.name, "status": "Failed"}
+		),
 		"started_on": connection.creation,
 		"live_since": connection.live_since,
 	}
@@ -192,8 +241,12 @@ def issue_text(category: str, count: int) -> str:
 		else _("{0} records use an account with no mapping"),
 		"Edit Held": _("1 record changed after posting") if one else _("{0} records changed after posting"),
 		"Conflict": _("1 record changed on both sides") if one else _("{0} records changed on both sides"),
-		"Total Mismatch": _("1 record has a different total") if one else _("{0} records have a different total"),
-		"Closed Period": _("1 record is in a closed period") if one else _("{0} records are in a closed period"),
+		"Total Mismatch": _("1 record has a different total")
+		if one
+		else _("{0} records have a different total"),
+		"Closed Period": _("1 record is in a closed period")
+		if one
+		else _("{0} records are in a closed period"),
 		"Unsupported Structure": _("1 record cannot be copied as is")
 		if one
 		else _("{0} records cannot be copied as is"),
@@ -228,7 +281,9 @@ def issues_of(connection, card: dict) -> list[dict]:
 		count = counts.pop(category, 0)
 		if count:
 			action = "map" if category == "Tax Not Mapped" else "review"
-			rows.append({"count": count, "text": issue_text(category, count), "action": action, "category": category})
+			rows.append(
+				{"count": count, "text": issue_text(category, count), "action": action, "category": category}
+			)
 	# A cause with no text of its own still shows, so the count on the card is complete.
 	other = sum(counts.values())
 	if other:
@@ -242,7 +297,11 @@ def stats_of(connection) -> list[dict]:
 	synced = dict(
 		frappe.get_all(
 			"QuickBooks Record Map",
-			filters={"connection": connection.name, "status": "Synced", "qbo_entity": ("in", ("Invoice", "Bill"))},
+			filters={
+				"connection": connection.name,
+				"status": "Synced",
+				"qbo_entity": ("in", ("Invoice", "Bill")),
+			},
 			fields=["qbo_entity", {"COUNT": "*", "as": "count"}],
 			group_by="qbo_entity",
 			as_list=True,
@@ -330,7 +389,13 @@ def copy_tax_maps(connection) -> int:
 		for row in frappe.get_all(
 			"QuickBooks Tax Map",
 			filters={"connection": connection.copied_from, "status": ("in", ("Mapped", "Ignored"))},
-			fields=["qbo_tax_code_name", "status", "sales_template", "purchase_template", "item_tax_template"],
+			fields=[
+				"qbo_tax_code_name",
+				"status",
+				"sales_template",
+				"purchase_template",
+				"item_tax_template",
+			],
 		)
 	}
 	templates = ("sales_template", "purchase_template", "item_tax_template")
