@@ -37,29 +37,39 @@ def months(opening_date: str, today: str) -> list[tuple[str, str]]:
 def read_entries(client, opening_date: str, today: str) -> list[dict]:
 	from quickbooks_integration.regions.base import qbo_is_us
 
-	types = GL_ONLY + (() if qbo_is_us(client.connection) else NON_US_GL_ONLY)
+	us = qbo_is_us(client.connection)
+	types = GL_ONLY + (() if us else NON_US_GL_ONLY)
+	# A US company has an API record for each inventory adjustment, except the start of an item
+	# added with a quantity inside the history days (sandbox mock, S3).
+	starts = NON_US_GL_ONLY if us else ()
 	entries = []
 	for start, end in months(opening_date, today):
 		body = client.report("GeneralLedger", {"start_date": start, "end_date": end})
 		columns = [c.get("ColTitle") for c in (body.get("Columns") or {}).get("Column") or []]
-		collect((body.get("Rows") or {}), None, columns, types, entries)
+		collect((body.get("Rows") or {}), None, columns, types, entries, starts)
 	return entries
 
 
-def collect(rows: dict, account: str | None, columns: list[str], types: tuple, entries: list) -> None:
+def collect(
+	rows: dict, account: str | None, columns: list[str], types: tuple, entries: list, starts: tuple = ()
+) -> None:
 	for row in rows.get("Row") or []:
 		header = (row.get("Header") or {}).get("ColData")
 		inner = account
 		if header:
 			inner = header[0].get("id") or account
 		if row.get("Rows"):
-			collect(row["Rows"], inner, columns, types, entries)
+			collect(row["Rows"], inner, columns, types, entries, starts)
 		data = row.get("ColData")
 		if not data or row.get("type") != "Data" or len(data) != len(columns):
 			continue
 		cells = dict(zip(columns, data, strict=True))
 		kind = cells.get("Transaction Type") or {}
-		if kind.get("value") not in types or not flt((cells.get("Amount") or {}).get("value")):
+		memo = (cells.get("Memo/Description") or {}).get("value") or ""
+		start = kind.get("value") in starts and memo.startswith(START_MEMO)
+		if (kind.get("value") not in types and not start) or not flt(
+			(cells.get("Amount") or {}).get("value")
+		):
 			continue
 		entries.append(
 			{
@@ -67,17 +77,21 @@ def collect(rows: dict, account: str | None, columns: list[str], types: tuple, e
 				"date": (cells.get("Date") or {}).get("value"),
 				"type": kind.get("value"),
 				"txn_id": kind.get("id"),
-				"memo": (cells.get("Memo/Description") or {}).get("value") or "",
+				"memo": memo,
 				"amount": flt((cells.get("Amount") or {}).get("value")),
 			}
 		)
 
 
-def run(ctx) -> int:
-	"""Post or report each ledger-only entry of the history days. Return the count."""
+def run(ctx, starts_only: bool = False) -> int:
+	"""Post or report each ledger-only entry of the history days. Return the count. With
+	`starts_only`, only the starts of item stock: they run before the records, so a sale finds its
+	stock (sandbox mock, S3)."""
 	history = ctx.data.get("history") or {}
 	groups = {}
 	for entry in history.get("ledger_entries") or []:
+		if starts_only and not (entry["type"] in ITEM_STARTS and entry["memo"].startswith(START_MEMO)):
+			continue
 		# An entry with no transaction id keeps its own group (round 1 of phase 8).
 		txn = entry["txn_id"] or f"{entry['memo']}-{entry['amount']}"
 		groups.setdefault(f"{entry['type']}-{txn}-{entry['date']}", []).append(entry)
@@ -152,14 +166,17 @@ def item_start(ctx, entries: list[dict], accounts: dict, history: dict) -> str |
 	)
 	stock = [a for a in accounts if frappe.get_cached_value("Account", a, "account_type") == "Stock"]
 	other = [a for a in accounts if a not in stock]
-	quantity, _value = (history.get("inventory") or {}).get(qbo_id) or (0, 0)
-	if not qbo_id or len(stock) != 1 or len(other) != 1 or quantity <= 0 or moves(history, qbo_id):
-		return None
-	if other_stock_entries(ctx, entries, stock[0], history):
-		# Today's quantity would hold the quantity of that other entry too (round 2 of phase 8).
+	if not qbo_id or len(stock) != 1 or len(other) != 1:
 		return None
 	from quickbooks_integration.migrate.opening_base import submit_new
 	from quickbooks_integration.migrate.opening_stock import warehouse
+
+	quantity, _value = (history.get("inventory") or {}).get(qbo_id) or (0, 0)
+	if quantity <= 0 or moves(history, qbo_id) or other_stock_entries(ctx, entries, stock[0], history):
+		# Today's quantity is not the start (round 2 of phase 8): the start quantity of the
+		# valuation report goes in as a receipt instead (sandbox mock, S3).
+		receipt = start_receipt(ctx, entries, item, memo[len(START_MEMO) :], stock[0], other[0], accounts)
+		return receipt and submit_new(receipt, ctx.connection.name, f"item-start-{qbo_id}")
 
 	doc = {
 		"doctype": "Stock Reconciliation",
@@ -180,6 +197,44 @@ def item_start(ctx, entries: list[dict], accounts: dict, history: dict) -> str |
 		],
 	}
 	return submit_new(doc, ctx.connection.name, f"item-start-{qbo_id}")
+
+
+def start_receipt(ctx, entries, item, qbo_name, stock_account, other_account, accounts) -> dict | None:
+	"""A Material Receipt of the start quantity, at the start of its day, from the start row of
+	the InventoryValuationDetail report with the same date and value."""
+	from quickbooks_integration.migrate.opening_stock import warehouse
+
+	history = ctx.data.get("history") or {}
+	value = accounts[stock_account]
+	start = next(
+		(
+			s
+			for s in (history.get("item_starts") or {}).get(qbo_name) or []
+			if s[0] == entries[0]["date"] and abs(flt(s[2]) - value) < 0.01
+		),
+		None,
+	)
+	if not start or flt(start[1]) <= 0:
+		return None
+	return {
+		"doctype": "Stock Entry",
+		"stock_entry_type": "Material Receipt",
+		"purpose": "Material Receipt",
+		"company": ctx.company,
+		"set_posting_time": 1,
+		"posting_date": entries[0]["date"],
+		"posting_time": "00:00:01",
+		"items": [
+			{
+				"item_code": item,
+				"t_warehouse": warehouse(ctx),
+				"qty": flt(start[1]),
+				"basic_rate": value / flt(start[1]),
+				"expense_account": other_account,
+				"cost_center": ctx.cost_center,
+			}
+		],
+	}
 
 
 def other_stock_entries(ctx, entries: list[dict], account: str, history: dict) -> bool:
