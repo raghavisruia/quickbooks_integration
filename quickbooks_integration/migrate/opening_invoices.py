@@ -139,8 +139,9 @@ def post(ctx, record: dict, row: dict, kind: tuple) -> str:
 	doc.flags.dont_auto_add_taxes = True
 	name = record.get("DocNumber")
 	from quickbooks_integration.integrations.taxjar import inbound
+	from quickbooks_integration.mappers.transactions.retired_items import allow_retired_items
 
-	with inbound(doc):
+	with inbound(doc), allow_retired_items(doc):
 		doc.insert(set_name=name if name and not frappe.db.exists(doctype, name) else None)
 	# The balance is in the invoice currency, so it compares with the grand total in that currency.
 	difference = money(balance - flt(doc.grand_total))
@@ -152,7 +153,7 @@ def post(ctx, record: dict, row: dict, kind: tuple) -> str:
 	if currency != ctx.currency:
 		doc.calculate_taxes_and_totals()
 		fit_rate(doc, home)
-	with inbound(doc):
+	with inbound(doc), allow_retired_items(doc):
 		if difference or currency != ctx.currency:
 			doc.save()
 		doc.submit()

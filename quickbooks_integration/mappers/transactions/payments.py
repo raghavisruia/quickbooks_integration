@@ -14,6 +14,7 @@ from quickbooks_integration.engine.mapper import mark_inbound, ref_value
 from quickbooks_integration.mappers.transactions.applied import apply_credits, for_payment_entry, references
 from quickbooks_integration.mappers.transactions.base import (
 	UNSUPPORTED,
+	ExcludedRecord,
 	ReviewNeeded,
 	check_closed_period,
 	check_party_currency,
@@ -146,9 +147,9 @@ def payment_entry(
 
 def payment(ctx, record: dict):
 	customer, _project = customer_of(ctx, record.get("CustomerRef"))
-	refs = references(ctx, record, "Receive", "Customer", customer)
 	if not money(record.get("TotalAmt")):
-		return apply_credits(ctx, record, "Customer", customer, refs)
+		return apply_zero_payment(ctx, record, "Receive", "Customer", customer)
+	refs = references(ctx, record, "Receive", "Customer", customer)
 	return payment_entry(
 		ctx,
 		record,
@@ -162,6 +163,33 @@ def payment(ctx, record: dict):
 	)
 
 
+def apply_zero_payment(ctx, record: dict, payment_type: str, party_type: str, party: str):
+	"""A $0 QBO payment links credits to charges. A credit from before the copied history is left
+	out, with the same amount off the charges; the outcome names what was left out."""
+	from quickbooks_integration.mappers.transactions.applied import without_skipped
+
+	skipped = []
+	refs = references(ctx, record, payment_type, party_type, party, skipped=skipped)
+	if skipped:
+		refs = without_skipped(refs, skipped)
+		if not refs:
+			raise ExcludedRecord(
+				_(
+					"The QuickBooks payment only links credits from before the copied history, "
+					"so it has nothing to post."
+				)
+			)
+	result = apply_credits(ctx, record, party_type, party, refs)
+	if skipped:
+		frappe.msgprint(
+			_("Left out {0}, dated before the copied history.").format(
+				", ".join(f"{t} {i} ({a})" for t, i, a in skipped)
+			),
+			alert=True,
+		)
+	return result
+
+
 def bill_payment(ctx, record: dict):
 	supplier = ctx.require("Vendor", record.get("VendorRef"))
 	detail = record.get("CheckPayment") or record.get("CreditCardPayment") or {}
@@ -171,9 +199,9 @@ def bill_payment(ctx, record: dict):
 			UNSUPPORTED,
 			_("The bill payment has no bank or card account, so add one in QuickBooks, then try again."),
 		)
-	refs = references(ctx, record, "Pay", "Supplier", supplier)
 	if not money(record.get("TotalAmt")):
-		return apply_credits(ctx, record, "Supplier", supplier, refs)
+		return apply_zero_payment(ctx, record, "Pay", "Supplier", supplier)
+	refs = references(ctx, record, "Pay", "Supplier", supplier)
 	return payment_entry(
 		ctx,
 		record,

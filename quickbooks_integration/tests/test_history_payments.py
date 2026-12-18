@@ -2,6 +2,8 @@
 review round 3). The tests change copies of the recorded records. Their docstrings say how."""
 
 import copy
+import unittest
+from unittest.mock import patch
 
 import frappe
 from erpnext.accounts.utils import get_balance_on
@@ -9,11 +11,13 @@ from frappe.utils import flt
 
 from quickbooks_integration.engine import inbound
 from quickbooks_integration.engine.mapper import MapperContext
+from quickbooks_integration.mappers.transactions.applied import without_skipped
 from quickbooks_integration.migrate import opening_parties
 from quickbooks_integration.migrate.opening_base import OpeningContext
 from quickbooks_integration.tests.test_history import HistoryTestCase
 
 CUSTOMER = "3"
+APPLIED = "quickbooks_integration.mappers.transactions.applied"
 
 
 class TestHistoryPayments(HistoryTestCase):
@@ -113,6 +117,31 @@ class TestHistoryPayments(HistoryTestCase):
 		record = self.payment("QMS-Z-NONE", 0, [])
 		self.assertEqual(inbound.process(self.ctx, "Payment", record), "Excluded")
 		self.assertIn("applies no document", self.row("Payment", "QMS-Z-NONE").reason)
+
+	def test_a_zero_payment_leaves_out_a_credit_from_before_the_history(self):
+		"""Mock cycle (Mould payment #196): a zero payment applies a credit dated before the copied
+		history. The credit is left out, the same amount comes off the invoice, and the customer's
+		balance does not change."""
+		self.invoice("QMS-Z-INV3")
+		before = self.balance()
+		record = self.payment(
+			"QMS-Z-PAY3", 0, [("Invoice", "QMS-Z-INV3", 100), ("CreditMemo", "QMS-Z-OLD", 100)]
+		)
+		with patch(f"{APPLIED}.before_history", return_value=True):
+			status = inbound.process(self.ctx, "Payment", record)
+		self.assertEqual(status, "Excluded", self.row("Payment", "QMS-Z-PAY3").reason)
+		self.assertIn("before the copied history", self.row("Payment", "QMS-Z-PAY3").reason)
+		self.assertAlmostEqual(self.balance(), before, places=2)
+
+	def test_a_zero_payment_with_a_missing_credit_in_the_history_waits(self):
+		"""A credit in the copied history that is not in ERPNext yet still makes the payment wait."""
+		self.invoice("QMS-Z-INV4")
+		record = self.payment(
+			"QMS-Z-PAY4", 0, [("Invoice", "QMS-Z-INV4", 100), ("CreditMemo", "QMS-Z-NEW", 100)]
+		)
+		with patch(f"{APPLIED}.before_history", return_value=False):
+			inbound.process(self.ctx, "Payment", record)
+		self.assertIn("not in ERPNext yet", self.row("Payment", "QMS-Z-PAY4").reason)
 
 	def test_an_opening_row_in_review_sends_the_payment_to_review(self):
 		"""Round 3 I1: a payment that applies to an opening credit that is in review goes to review."""
@@ -262,3 +291,21 @@ class TestHistoryPayments(HistoryTestCase):
 		self.assertEqual(status, "Synced", self.row("Payment", "QMS-TWO-P2").reason)
 		doc = frappe.get_doc("Payment Entry", self.row("Payment", "QMS-TWO-P2").document_name)
 		self.assertEqual(sorted(flt(r.allocated_amount) for r in doc.references), [10, 15])
+
+
+class TestWithoutSkipped(unittest.TestCase):
+	def test_the_skipped_credit_comes_off_the_last_charge(self):
+		"""Mould payment #196: invoice 670, credit 320 in ERPNext, credit 350 left out."""
+		refs = [("Sales Invoice", "INV-1", 670), ("Sales Invoice", "CM-1", -320)]
+		out = without_skipped(refs, [("CreditMemo", "70", 350)])
+		self.assertEqual(out, [("Sales Invoice", "INV-1", 320), ("Sales Invoice", "CM-1", -320)])
+		self.assertEqual(sum(a for _d, _n, a in out), 0)
+
+	def test_a_charge_that_goes_to_zero_is_left_out(self):
+		refs = [
+			("Sales Invoice", "INV-1", 100),
+			("Sales Invoice", "INV-2", 50),
+			("Sales Invoice", "CM-1", -60),
+		]
+		out = without_skipped(refs, [("CreditMemo", "70", 90)])
+		self.assertEqual(out, [("Sales Invoice", "INV-1", 60), ("Sales Invoice", "CM-1", -60)])

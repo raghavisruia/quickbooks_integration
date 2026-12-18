@@ -127,8 +127,9 @@ def submit(
 	check_closed_period(doc)
 	mark_inbound(doc)
 	from quickbooks_integration.integrations.taxjar import inbound
+	from quickbooks_integration.mappers.transactions.retired_items import allow_retired_items
 
-	with inbound(doc):
+	with inbound(doc), allow_retired_items(doc):
 		doc.insert(set_name=insert_name(doc, record.get("DocNumber")))
 	if qbo_total is not None:
 		erpnext_total = money(sign * flt(doc.get(total_field)))
@@ -148,6 +149,6 @@ def submit(
 	if frappe.flags.qbo_draft:
 		# A recurring template stays a draft, with its Auto Repeat (D29, migrate/recurring.py).
 		return doc
-	with inbound(doc):
+	with inbound(doc), allow_retired_items(doc):
 		doc.submit()
 	return doc
