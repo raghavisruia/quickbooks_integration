@@ -1,5 +1,6 @@
 """Supplier tax IDs from the exported QuickBooks Vendor Contact List (18 December 2026)."""
 
+import json
 from unittest.mock import patch
 
 import frappe
@@ -61,3 +62,23 @@ class TestTaxIds(IntegrationTestCase):
 		result = self.apply(name, "XXXXX6789", "12-3456789")
 		self.assertEqual(result["status"], "Kept")
 		self.assertEqual(frappe.db.get_value("Supplier", name, "tax_id"), "98-7654321")
+
+
+class TestTaxIdStep(IntegrationTestCase):
+	"""The tax ID row of the last setup screen (owner decision of 18 December 2026)."""
+
+	def connection(self, count):
+		report = [{"key": "masked_tax_ids", "severity": "warning", "count": count}]
+		return frappe._dict(name="QBC-TAXSTEP", readiness_report=json.dumps(report))
+
+	def setUp(self):
+		super().setUp()
+		frappe.db.set_default(tax_ids.STEP_KEY.format("QBC-TAXSTEP"), "")
+
+	def test_the_row_shows_the_count_until_the_user_acts(self):
+		self.assertEqual(tax_ids.step_view(self.connection(37)), {"count": 37, "state": None})
+		tax_ids.set_step("QBC-TAXSTEP", "skipped")
+		self.assertEqual(tax_ids.step_view(self.connection(37))["state"], "skipped")
+
+	def test_no_masked_tax_ids_means_no_row(self):
+		self.assertIsNone(tax_ids.step_view(self.connection(0)))

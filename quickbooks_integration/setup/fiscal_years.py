@@ -48,6 +48,17 @@ def ensure_fiscal_years(connection) -> list[str]:
 	return created
 
 
+def ensure_year_for(connection, date) -> str | None:
+	"""Create the fiscal year that holds `date` when it is missing. Return its name, or None.
+
+	An open invoice or bill keeps its own date, which can be years before the opening date
+	(ensure_fiscal_years starts there), so each one needs this check before it posts."""
+	if not connection.company or not date or covering_year(connection.company, date):
+		return None
+	start, finish = new_year_dates(connection.company, date, start_month(connection))
+	return create_year(connection.company, start, finish)
+
+
 def start_month(connection) -> int:
 	"""The first month (1 to 12) of the QuickBooks fiscal year. January when QuickBooks gives none."""
 	features = json.loads(connection.enabled_features or "{}")

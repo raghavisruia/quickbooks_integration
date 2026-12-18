@@ -149,3 +149,25 @@ class TestFiscalYears(IntegrationTestCase):
 		body = source[start : source.index("\ndef ", start + 1)]
 		self.assertLess(body.index("ensure_fiscal_years(connection)"), body.index("**queue_masters("))
 		self.assertLess(body.index("ensure_fiscal_years(connection)"), body.index("**queue_opening("))
+
+
+class TestYearForOneDate(TestFiscalYears):
+	"""An open invoice keeps its own date, which can be years before the opening date."""
+
+	def test_an_open_invoice_date_before_the_opening_year_gets_its_year(self):
+		connection = self.connection("1991-12-31")
+		self.run_until(connection, "1992-01-10")
+		name = fiscal_years.ensure_year_for(connection, "1989-09-12")
+		self.assertTrue(name)
+		self.assertIn(("1989-01-01", "1989-12-31", 0), self.years())
+
+	def test_a_date_inside_an_existing_year_adds_none(self):
+		connection = self.connection("1991-12-31")
+		self.run_until(connection, "1992-01-10")
+		self.assertIsNone(fiscal_years.ensure_year_for(connection, "1991-06-01"))
+
+	def test_the_year_follows_the_quickbooks_first_month(self):
+		connection = self.connection("1991-12-31", "April")
+		name = fiscal_years.ensure_year_for(connection, "1988-02-15")
+		self.assertTrue(name)
+		self.assertIn(("1987-04-01", "1988-03-31", 0), self.years())

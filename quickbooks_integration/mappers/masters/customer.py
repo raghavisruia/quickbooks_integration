@@ -39,6 +39,7 @@ def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
 		"customer_group": default_group(ctx),
 		"territory": default_territory(),
 		"default_currency": ctx.currency,
+		**taxjar_exemption(record),
 	}
 	# A shared customer (D3) must use the currency of the record: ERPNext keeps one party
 	# account currency for each company, and two realms of two regions differ (phase 8).
@@ -68,7 +69,23 @@ def party_extras(record: dict) -> dict:
 	# ERPNext's US regional field (also used by TaxJar). QBO sends Taxable for US companies.
 	if "Taxable" in record and frappe.get_meta("Customer").has_field("exempt_from_sales_tax"):
 		extras["exempt_from_sales_tax"] = 0 if record.get("Taxable") else 1
+	# The resale number goes to the USA Compliance field, which holds the sales tax data of the
+	# region (owner decision of 18 December 2026). Without that app the number stays in QBO.
+	if (resale := record.get("ResaleNum")) and frappe.get_meta("Customer").has_field("us_resale_number"):
+		extras["us_resale_number"] = resale[:140]
 	return extras
+
+
+def taxjar_exemption(record: dict) -> dict:
+	"""Interim (owner decision of 18 December 2026): TaxJar hides ERPNext's exempt_from_sales_tax
+	and reads only its own exemption type, so a customer that QBO does not tax gets one: Wholesale
+	with a resale number, else Other. Fill only, so a type that a user set stays. This moves to
+	USA Compliance when that app owns the sales tax exemptions."""
+	if "Taxable" not in record or record.get("Taxable"):
+		return {}
+	if not frappe.get_meta("Customer").has_field("taxjar_exemption_type"):
+		return {}
+	return {"taxjar_exemption_type": "Wholesale" if record.get("ResaleNum") else "Other"}
 
 
 def project(ctx, record: dict) -> Outcome:

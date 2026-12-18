@@ -165,6 +165,9 @@ def item_lines(ctx, record: dict, account_field: str, sign: int = 1) -> list[dic
 		if detail_type in (SALES_DETAIL, ITEM_EXPENSE):
 			rows.append(item_row(ctx, record, line, account_field, sign))
 		elif detail_type == ACCOUNT_EXPENSE:
+			if not money(line.get("Amount")):
+				# A $0 account line posts nothing. As a row it would take the item price.
+				continue
 			rows.append(account_row(ctx, record, line, account_field, sign))
 		elif detail_type == "DiscountLineDetail":
 			continue
@@ -232,6 +235,14 @@ def item_row(ctx, record: dict, line: dict, account_field: str, sign: int) -> di
 	if not detail.get("UnitPrice") or money(row["rate"] * qty) != amount:
 		# The amount is the truth: a price with more decimals than ERPNext keeps changes the total.
 		row["rate"] = amount / qty
+	return keep_zero_rate(row)
+
+
+def keep_zero_rate(row: dict) -> dict:
+	"""ERPNext gives a row with rate 0 the price list rate of its item. A free line in QBO must
+	stay free, so its row gets a 100% discount, which ERPNext keeps at rate 0."""
+	if not flt(row.get("rate")):
+		row["discount_percentage"] = 100
 	return row
 
 
@@ -251,7 +262,7 @@ def account_row(ctx, record: dict, line: dict, account_field: str, sign: int) ->
 		**dimensions(ctx, detail, record),
 	}
 	row.setdefault("cost_center", default_cost_center(ctx))
-	return row
+	return keep_zero_rate(row)
 
 
 def discount(record: dict) -> float:

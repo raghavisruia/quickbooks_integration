@@ -24,7 +24,7 @@ class TestMastersFollowup(MastersTestCase):
 
 	def test_p3_s07_a_free_named_rate_account_keeps_its_name_on_update(self):
 		"""P3-S07: a rate account that got a free name keeps it when the rate changes in QBO."""
-		connection = self.path_two("9341458749300031", "QMS Follow Tax Co", "QMSF")
+		connection = self.path_two("9341458749300031", "QMS Follow Tax Co", "QMSFT")
 		parent = frappe.db.get_value(
 			"Account", {"company": connection.company, "account_type": "Tax", "is_group": 1}
 		)

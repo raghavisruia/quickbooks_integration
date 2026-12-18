@@ -123,6 +123,10 @@ def post(ctx, record: dict, row: dict, kind: tuple) -> str:
 	currency = (record.get("CurrencyRef") or {}).get("value") or ctx.currency
 	home, balance, rate = amounts(ctx, row, currency, flt(record.get("ExchangeRate")))
 	values = header(ctx, record, row, doctype, party_entity, party_field, currency, rate)
+	# An open invoice keeps its own date, which can be in a year before the opening date.
+	from quickbooks_integration.setup.fiscal_years import ensure_year_for
+
+	ensure_year_for(ctx.connection, values["posting_date"])
 	if currency != ctx.currency:
 		# A balance in a second currency (phase 8, GB) posts on the party account of that currency.
 		# The rows keep their lines (D10); the cent that the exchange rate leaves goes to the round

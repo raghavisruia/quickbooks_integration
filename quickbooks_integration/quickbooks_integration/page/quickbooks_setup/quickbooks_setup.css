@@ -131,6 +131,24 @@
 .qbs-note b { font-size: var(--text-sm); }
 .qbs-note p { margin: 2px 0 0; font-size: var(--text-sm); color: var(--text-muted); }
 .qbs-names { margin: 0; padding-left: 20px; max-height: 360px; overflow: auto; }
+/* Stock that goes below zero: the Fix table (Part 3, section 9) */
+.qbs-short { display: flex; flex-direction: column; gap: 8px; }
+.qbs-short-head b { display: block; font-size: var(--text-base); }
+.qbs-short-head p { margin: 2px 0 0; font-size: var(--text-sm); color: var(--text-muted); }
+.qbs-short-table { display: flex; flex-direction: column; border-top: 1px solid var(--border-color); }
+.qbs-short-row { display: grid; grid-template-columns: 2fr 1.2fr 0.8fr 2fr 28px 64px; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border-color); font-size: var(--text-base); }
+.qbs-short-row.is-head { font-size: var(--text-sm); color: var(--text-muted); border-bottom: 1px solid var(--border-color); }
+.qbs-short-history { grid-column: 1 / -1; margin: 4px 0 2px; font-size: var(--text-sm); }
+.qbs-short-history table { width: 100%; }
+.qbs-short-history td { padding: 2px 8px 2px 0; }
+.qbs-short-history .is-mark { font-weight: 600; }
+.qbs-short-foot { display: flex; align-items: center; justify-content: flex-end; gap: 12px; font-size: var(--text-sm); }
+.qbs-short-foot a { color: var(--text-muted); }
+.qbs-fix-table { width: 100%; font-size: var(--text-base); }
+.qbs-fix-table th { font-weight: normal; color: var(--text-muted); font-size: var(--text-sm); padding: 4px 8px 4px 0; text-align: left; }
+.qbs-fix-table td { padding: 4px 8px 4px 0; }
+.qbs-fix-table input { width: 80px; }
+.qbs-fix-total { text-align: right; font-weight: 600; }
 .qbs-list-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: var(--text-base); }
 .qbs-list-label { flex: 1; }
 .qbs-list-row.is-waiting, .qbs-list-row.is-skipped { color: var(--text-muted); }

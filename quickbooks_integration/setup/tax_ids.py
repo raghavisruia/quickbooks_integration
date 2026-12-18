@@ -9,6 +9,7 @@ that ERPNext already has with a different one.
 
 import csv
 import io
+import json
 import re
 
 import frappe
@@ -118,7 +119,29 @@ def import_tax_ids(connection: str, file_url: str) -> dict:
 		results.append(apply_row(connection, vendors.get(row["vendor"]), row))
 	# The upload holds tax IDs, so it is not kept.
 	frappe.delete_doc("File", file.name, ignore_permissions=True)
-	return {"results": results, "applied": sum(1 for r in results if r["status"] == "Applied")}
+	applied = sum(1 for r in results if r["status"] == "Applied")
+	if applied:
+		set_step(connection, "imported")
+	return {"results": results, "applied": applied}
+
+
+# The tax ID row of the last setup screen: "imported" or "skipped" ends it (18 December 2026).
+STEP_KEY = "qbo_tax_ids_step:{0}"
+
+
+def set_step(connection: str, value: str) -> None:
+	frappe.db.set_default(STEP_KEY.format(connection), value)
+
+
+def step_view(connection) -> dict | None:
+	"""For the last setup screen: the suppliers with a masked tax ID, from the data check, and
+	whether the user imported or skipped them. None when there is nothing to import."""
+	report = json.loads(connection.readiness_report or "[]")
+	masked = next((item for item in report if item.get("key") == "masked_tax_ids"), None)
+	count = (masked or {}).get("count") or 0
+	if not count:
+		return None
+	return {"count": count, "state": frappe.db.get_default(STEP_KEY.format(connection.name)) or None}
 
 
 def apply_row(connection: str, vendor: dict | None, row: dict) -> dict:

@@ -166,7 +166,12 @@ class QuickBooksSetupMigrateStep {
 	}
 
 	paint_readiness($check, readiness) {
-		readiness.actions.forEach((item) => {
+		// Stock that goes below zero shows as one table with a Fix action (Part 3, section 9).
+		const shortages = readiness.actions.filter((item) => item.key === "stock_shortage" && item.shortage);
+		const others = readiness.actions.filter((item) => !(item.key === "stock_shortage" && item.shortage));
+		if (shortages.length) this.paint_shortages($check, shortages);
+		else if (this.migrate_view && this.migrate_view.stock_fix) this.paint_fix_done($check, this.migrate_view.stock_fix);
+		others.forEach((item) => {
 			const $row = $('<div class="qbs-ready-row"></div>').appendTo($check);
 			$row.append(frappe.utils.icon("triangle-alert", "sm"));
 			$('<span class="qbs-ready-text"></span>').text(item.detail ? `${item.title}. ${item.detail}` : item.title).appendTo($row);
@@ -197,6 +202,164 @@ class QuickBooksSetupMigrateStep {
 			});
 			$ok.append($notes);
 		}
+	}
+
+	// ------------------------------------------------------------ stock below zero
+
+	paint_shortages($check, items) {
+		const rows = items.map((item) => item.shortage);
+		const day = (d) => (d ? frappe.datetime.str_to_user(d) : "—");
+		const $box = $('<div class="qbs-short"></div>').appendTo($check);
+		const $head = $('<div class="qbs-ready-row qbs-short-head"></div>').appendTo($box);
+		$head.append(frappe.utils.icon("triangle-alert", "sm"));
+		const $text = $("<div></div>").appendTo($head);
+		$("<b></b>").text(rows.length === 1 ? __("1 item goes below zero in QuickBooks history") : __("{0} items go below zero in QuickBooks history", [rows.length])).appendTo($text);
+		$("<p></p>").text(__("ERPNext never lets stock go below zero, so the move cannot post these sales.")).appendTo($text);
+
+		const $table = $('<div class="qbs-short-table"></div>').appendTo($box);
+		const $th = $('<div class="qbs-short-row is-head"></div>').appendTo($table);
+		[__("Item"), __("First below zero"), __("Lowest"), __("Cause"), "", ""].forEach((label) => $("<span></span>").text(label).appendTo($th));
+		rows.forEach((row) => {
+			const $row = $('<div class="qbs-short-row"></div>').appendTo($table);
+			$("<span></span>").text(row.item).appendTo($row);
+			$("<span></span>").text(day(row.first_date || row.date)).appendTo($row);
+			$("<span></span>").text(format_number(row.lowest)).appendTo($row);
+			$("<span></span>").text(row.first_document || row.document).appendTo($row);
+			const $history = $('<div class="qbs-short-history hide"></div>');
+			const toggle = $('<button type="button" class="btn btn-xs btn-link"></button>')
+				.attr("aria-label", __("Show the history of {0}", [row.item]))
+				.append(frappe.utils.icon("chevron-down", "sm"))
+				.on("click", () => $history.toggleClass("hide"));
+			$row.append(toggle);
+			$row.append(frappe.ui.button({ label: __("Fix"), variant: "subtle", size: "sm", onclick: () => this.fix_dialog([row]) }));
+			this.paint_history($history, row);
+			$history.appendTo($table);
+		});
+
+		const $foot = $('<div class="qbs-short-foot"></div>').appendTo($box);
+		$('<a href="#"></a>').text(__("Move balances only")).on("click", (e) => { e.preventDefault(); this.go(this.step_keys().indexOf("history")); }).appendTo($foot);
+		$foot.append(frappe.ui.button({ label: rows.length === 1 ? __("Fix") : __("Fix all {0}", [rows.length]), variant: "solid", onclick: () => this.fix_dialog(rows) }));
+		this.set_gate(__("Fix the stock that goes below zero first."));
+	}
+
+	paint_history($holder, row) {
+		const $table = $("<table></table>").appendTo($holder);
+		const first = row.first_document;
+		(row.history || []).forEach((h) => {
+			const $tr = $("<tr></tr>").appendTo($table);
+			const mark = h.document === first && h.balance < 0 ? __("first below zero") : h.balance === row.lowest && h.document === row.document ? __("lowest") : "";
+			if (mark) $tr.addClass("is-mark");
+			$("<td></td>").text(h.date ? frappe.datetime.str_to_user(h.date) : __("Before")).appendTo($tr);
+			$("<td></td>").text(h.document).appendTo($tr);
+			$("<td></td>").text(h.qty === null || h.qty === undefined ? "" : (h.qty > 0 ? "+" : "") + format_number(h.qty)).appendTo($tr);
+			$("<td></td>").text(format_number(h.balance)).appendTo($tr);
+			$("<td></td>").text(mark ? `← ${mark}` : "").appendTo($tr);
+		});
+	}
+
+	fix_dialog(rows) {
+		frappe.dom.freeze(__("Reading QuickBooks…"));
+		this.call("get_stock_fix_options", { connection: this.connection })
+			.then((options) => {
+				frappe.dom.unfreeze();
+				this.open_fix_dialog(rows, options);
+			})
+			.catch(() => frappe.dom.unfreeze());
+	}
+
+	open_fix_dialog(rows, options) {
+		const methods = [];
+		if (options.can_adjust) methods.push({ value: "adjustment", label: __("Inventory adjustment, quantity only, no supplier") });
+		methods.push({ value: "bill", label: __("Bill from a supplier") });
+		const dialog = new frappe.ui.Dialog({
+			title: rows.length === 1 ? __("Fix {0} in QuickBooks", [rows[0].item]) : __("Fix {0} items in QuickBooks", [rows.length]),
+			size: "large",
+			fields: [
+				{ fieldtype: "HTML", fieldname: "intro" },
+				{ fieldtype: "Select", fieldname: "method", label: __("Add stock with"), options: methods, default: options.default_method, reqd: 1 },
+				{ fieldtype: "Select", fieldname: "vendor", label: __("Supplier"), options: [{ value: "", label: "" }, ...options.vendors], depends_on: "eval:doc.method === 'bill'" },
+				{ fieldtype: "HTML", fieldname: "rows" },
+				{ fieldtype: "Select", fieldname: "account", label: __("Adjustment account"), options: options.accounts, default: options.default_account, depends_on: "eval:doc.method === 'adjustment'" },
+				{ fieldtype: "HTML", fieldname: "warning" },
+			],
+			primary_action_label: __("Add in QuickBooks"),
+			primary_action: (values) => {
+				const lines = rows.map((row, i) => ({ item_id: row.item_id, item: row.item, date: row.first_date || row.date, qty: flt($qty[i].val()), cost: row.cost }));
+				dialog.disable_primary_action();
+				this.call("fix_stock_shortages", { connection: this.connection, rows: lines, method: values.method, account: values.account, vendor: values.vendor })
+					.then(() => {
+						dialog.hide();
+						frappe.show_alert({ message: __("Stock added in QuickBooks. The check runs again."), indicator: "green" });
+						this.refresh_migrate();
+					})
+					.catch(() => dialog.enable_primary_action());
+			},
+		});
+		$("<p class='text-muted'></p>").text(__("The app adds stock in QuickBooks on the first day each item goes below zero. Then the check runs again.")).appendTo(dialog.fields_dict.intro.$wrapper);
+		const $table = $('<table class="qbs-fix-table"></table>').appendTo(dialog.fields_dict.rows.$wrapper);
+		const $hr = $("<tr></tr>").appendTo($("<thead></thead>").appendTo($table));
+		[__("Item"), __("Date"), __("Quantity"), __("Cost each"), __("Value")].forEach((h) => $("<th></th>").text(h).appendTo($hr));
+		const $body = $("<tbody></tbody>").appendTo($table);
+		const $qty = [];
+		const $value = [];
+		const $total = $('<td class="qbs-fix-total" colspan="5"></td>');
+		const money = (v) => format_currency(v, "USD");
+		const totals = () => {
+			let sum = 0;
+			rows.forEach((row, i) => {
+				const value = flt($qty[i].val()) * flt(row.cost);
+				sum += value;
+				$value[i].text(money(value));
+			});
+			$total.text(__("Total {0}", [money(sum)]));
+		};
+		rows.forEach((row) => {
+			const $tr = $("<tr></tr>").appendTo($body);
+			$("<td></td>").text(row.item).appendTo($tr);
+			$("<td></td>").text(frappe.datetime.str_to_user(row.first_date || row.date)).appendTo($tr);
+			const $input = $('<input type="number" min="0" step="any" class="form-control input-xs">').val(Math.ceil(-row.lowest)).on("input", totals);
+			$qty.push($input);
+			$("<td></td>").append($input).appendTo($tr);
+			$("<td></td>").text(money(row.cost)).appendTo($tr);
+			const $v = $("<td></td>").appendTo($tr);
+			$value.push($v);
+		});
+		$("<tr></tr>").append($total).appendTo($body);
+		totals();
+		dialog.fields_dict.warning.$wrapper.append(
+			frappe.ui.alert({ title: __("This writes {0} documents to QuickBooks", [rows.length]), description: __("They stay in QuickBooks after the move, so your QuickBooks books change too. You can undo them until the move starts.") })
+		);
+		dialog.show();
+	}
+
+	paint_fix_done($check, fix) {
+		const $row = $('<div class="qbs-ready-row"></div>').appendTo($check);
+		$row.append(frappe.utils.icon("check", "sm"));
+		const kind = fix.method === "bill" ? __("bills") : __("adjustments");
+		$('<span class="qbs-ready-text"></span>').text(__("Stock never goes below zero. {0} {1} added in QuickBooks on {2}.", [fix.count, kind, frappe.datetime.str_to_user(fix.on.slice(0, 10))])).appendTo($row);
+		$row.append(frappe.ui.button({ label: __("View"), variant: "ghost", size: "sm", onclick: () => this.show_fix(fix) }));
+		$row.append(frappe.ui.button({ label: __("Undo"), variant: "ghost", size: "sm", onclick: () => this.undo_fix(fix) }));
+	}
+
+	show_fix(fix) {
+		const dialog = new frappe.ui.Dialog({ title: __("Added in QuickBooks"), fields: [{ fieldtype: "HTML", fieldname: "list" }] });
+		const $table = $('<table class="qbs-fix-table"></table>').appendTo(dialog.fields_dict.list.$wrapper);
+		const $hr = $("<tr></tr>").appendTo($table);
+		[__("Item"), __("Date"), __("Quantity"), __("QuickBooks ID")].forEach((h) => $("<th></th>").text(h).appendTo($hr));
+		fix.made.forEach((d) => {
+			const $tr = $("<tr></tr>").appendTo($table);
+			[d.item, frappe.datetime.str_to_user(d.date), format_number(d.qty), d.id].forEach((v) => $("<td></td>").text(v).appendTo($tr));
+		});
+		dialog.show();
+	}
+
+	undo_fix(fix) {
+		frappe.confirm(__("Delete the {0} documents of the fix in QuickBooks? The check then runs again.", [fix.count]), () => {
+			this.call("undo_stock_fix", { connection: this.connection }).then(() => {
+				frappe.show_alert({ message: __("The fix is deleted in QuickBooks. The check runs again."), indicator: "green" });
+				this.refresh_migrate();
+			});
+		});
 	}
 
 	show_names(item) {
@@ -316,6 +479,8 @@ class QuickBooksSetupMigrateStep {
 			$('<span class="qbs-list-count text-muted"></span>').text(this.checklist_text(row)).appendTo($row);
 		});
 		if (view.job_running) this.note($list, __("You can leave this page. The migration continues."));
+		// The supplier tax IDs that QuickBooks hides: they can come in once the suppliers are here.
+		if (view.tax_ids && !view.tax_ids.state && view.checklist.length && view.checklist[0].status === "done") this.paint_tax_ids($list, view.tax_ids);
 		if (view.result) this.paint_result($holder, view);
 		if (view.failure) {
 			this.set_next_label(__("Resume"));
@@ -329,6 +494,49 @@ class QuickBooksSetupMigrateStep {
 			return;
 		}
 		this.paint_finish($holder);
+	}
+
+	paint_tax_ids($list, tax_ids) {
+		const $row = $('<div class="qbs-list-row"></div>').appendTo($list);
+		$('<span class="qbs-list-icon"></span>').html(frappe.utils.icon("triangle-alert", "sm")).appendTo($row);
+		$('<span class="qbs-list-label"></span>').text(
+			tax_ids.count === 1
+				? __("Supplier tax IDs: 1 supplier has one in QuickBooks, but QuickBooks hides it from other apps.")
+				: __("Supplier tax IDs: {0} suppliers have one in QuickBooks, but QuickBooks hides them from other apps.", [tax_ids.count])
+		).appendTo($row);
+		$row.append(frappe.ui.button({ label: __("Skip"), variant: "ghost", size: "sm", onclick: () => this.call("skip_tax_ids", { connection: this.connection }).then(() => this.refresh_migrate()) }));
+		$row.append(frappe.ui.button({ label: __("Import tax IDs"), variant: "subtle", size: "sm", onclick: () => this.import_tax_ids() }));
+	}
+
+	// The same import as the QuickBooks menu of the connection: the user exports the Vendor Contact
+	// List, which shows each tax ID in full, and uploads it. The server checks the last four digits.
+	import_tax_ids() {
+		const method = "quickbooks_integration.setup.tax_ids";
+		frappe.xcall(`${method}.tax_id_status`, { connection: this.connection }).then((status) => {
+			const dialog = new frappe.ui.Dialog({
+				title: __("Import Supplier Tax IDs"),
+				fields: [
+					{ fieldtype: "HTML", fieldname: "steps" },
+					{ fieldtype: "Attach", fieldname: "file_url", label: __("Vendor Contact List"), reqd: 1 },
+				],
+				primary_action_label: __("Import"),
+				primary_action: (values) => {
+					dialog.hide();
+					frappe.xcall(`${method}.import_tax_ids`, { connection: this.connection, file_url: values.file_url }).then((result) => {
+						frappe.show_alert({ message: __("{0} tax IDs imported.", [result.applied || 0]), indicator: result.applied ? "green" : "orange" });
+						this.refresh_migrate();
+					});
+				},
+			});
+			const $steps = dialog.fields_dict.steps.$wrapper;
+			$("<p></p>").text(__("QuickBooks has a tax ID for {0} suppliers. {1} of them have no tax ID in ERPNext.", [(status.rows || []).length, status.missing || 0])).appendTo($steps);
+			const $ol = $("<ol></ol>").appendTo($steps);
+			$("<li></li>").append($('<a target="_blank" rel="noopener"></a>').attr("href", status.report_url).text(__("Open the Vendor Contact List in QuickBooks"))).appendTo($ol);
+			$("<li></li>").text(__("Click Customize, add the column Tax ID, and run the report.")).appendTo($ol);
+			$("<li></li>").text(__("Export it as CSV or Excel, then attach the file here.")).appendTo($ol);
+			$('<p class="text-muted small"></p>').text(__("ERPNext checks the last four digits of each tax ID against QuickBooks, and does not keep the file.")).appendTo($steps);
+			dialog.show();
+		});
 	}
 
 	// The end of the setup. The screen has no Finish button: when the move ends and the books match

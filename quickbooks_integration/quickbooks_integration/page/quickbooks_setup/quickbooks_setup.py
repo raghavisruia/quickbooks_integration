@@ -207,6 +207,47 @@ def run_readiness(connection: str) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+def get_stock_fix_options(connection: str) -> dict:
+	"""The accounts and suppliers of the Fix dialog, read from QuickBooks."""
+	from quickbooks_integration.api.client import QuickBooksClient
+	from quickbooks_integration.setup.stock_fix import fix_options
+
+	doc = _connection(connection)
+	return fix_options(doc, QuickBooksClient(doc.name))
+
+
+@frappe.whitelist(methods=["POST"])
+def fix_stock_shortages(
+	connection: str, rows: list | str, method: str, account: str | None = None, vendor: str | None = None
+) -> dict:
+	"""Add the missing stock in QuickBooks for each row, then check the data again."""
+	from quickbooks_integration.api.client import QuickBooksClient
+	from quickbooks_integration.setup.stock_fix import fix
+
+	doc = _connection(connection)
+	return fix(doc, QuickBooksClient(doc.name), _json(rows, []), method, account, vendor)
+
+
+@frappe.whitelist(methods=["POST"])
+def undo_stock_fix(connection: str) -> dict:
+	"""Delete the documents of the last fix in QuickBooks, then check the data again."""
+	from quickbooks_integration.api.client import QuickBooksClient
+	from quickbooks_integration.setup.stock_fix import undo
+
+	doc = _connection(connection)
+	return undo(doc, QuickBooksClient(doc.name))
+
+
+@frappe.whitelist(methods=["POST"])
+def skip_tax_ids(connection: str) -> dict:
+	"""End the tax ID row of the last screen without an import."""
+	from quickbooks_integration.setup.tax_ids import set_step
+
+	set_step(_connection(connection).name, "skipped")
+	return {"state": "skipped"}
+
+
+@frappe.whitelist(methods=["POST"])
 def find_matches(connection: str) -> dict:
 	from quickbooks_integration.migrate.jobs import queue_match
 

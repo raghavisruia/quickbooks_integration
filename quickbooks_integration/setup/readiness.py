@@ -8,6 +8,7 @@ import json
 
 import frappe
 from frappe import _
+from frappe.utils import flt
 
 from quickbooks_integration.api.query import query_all
 from quickbooks_integration.setup.profile import enabled_features
@@ -143,19 +144,27 @@ def stock_shortage_items(data: dict) -> list[dict]:
 				1,
 			)
 		]
-	return [
-		item(
+	items_by_name = {i.get("Name"): i for i in data.get("Item", [])}
+	rows = []
+	for row in found:
+		qbo_item = items_by_name.get(row["item"]) or {}
+		entry = item(
 			STOCK_SHORTAGE,
 			"action",
 			_("Stock goes below zero: {0}").format(row["item"]),
-			_(
-				"On {0}, {1} leaves {2} units in QuickBooks. ERPNext cannot post that. Add the missing bill or adjustment in QuickBooks, then click Check again, or move balances only by setting both dates the same."
-			).format(row["date"], row["document"], f"{row['lowest']:g}"),
+			_("From {0}, {1} leaves {2} units at the lowest. ERPNext cannot post that.").format(
+				row.get("first_date") or row["date"], row.get("first_document") or row["document"], f"{row['lowest']:g}"
+			),
 			1,
-			[row["item"]],
 		)
-		for row in found
-	]
+		# The Fix screen needs the QBO item and a cost to show the value of the fix.
+		entry["shortage"] = {
+			**row,
+			"item_id": qbo_item.get("Id"),
+			"cost": flt(qbo_item.get("PurchaseCost")),
+		}
+		rows.append(entry)
+	return rows
 
 
 def masked_tax_ids(data: dict) -> dict:
@@ -165,7 +174,7 @@ def masked_tax_ids(data: dict) -> dict:
 		"warning",
 		_("Tax IDs are masked"),
 		_(
-			"QuickBooks masks every tax ID in the API. {0} suppliers have one. Enter them in ERPNext by hand."
+			"QuickBooks hides every tax ID from other apps. {0} suppliers have one. Import them on the last screen, after the move."
 		).format(len(with_ids)),
 		len(with_ids),
 		with_ids,

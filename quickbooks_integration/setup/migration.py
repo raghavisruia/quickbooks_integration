@@ -147,7 +147,7 @@ def accept_readiness(connection) -> None:
 		# ERPNext never allows negative stock (D5): the move waits for these rows (Part 3, section 9).
 		frappe.throw(
 			_(
-				"{0} items go below zero in the copied history. Correct them in QuickBooks and check again, or move balances only."
+				"{0} items go below zero in the copied history. Fix them on this screen, or move balances only."
 			).format(len(short)),
 			title=_("Stock Goes Below Zero"),
 		)
@@ -194,7 +194,23 @@ def migrate_view(connection) -> dict:
 		"failure": reason,
 		"result": books_result(connection),
 		"review_count": review_count(connection.name),
+		# The last Fix of stock that goes below zero, for View and Undo (Part 3, section 9).
+		"stock_fix": stock_fix_view(connection.name),
+		# The supplier tax IDs that QuickBooks masks: a row on the last screen (18 December 2026).
+		"tax_ids": tax_id_step(connection),
 	}
+
+
+def tax_id_step(connection) -> dict | None:
+	from quickbooks_integration.setup.tax_ids import step_view
+
+	return step_view(connection)
+
+
+def stock_fix_view(connection_name: str) -> dict | None:
+	from quickbooks_integration.setup.stock_fix import fix_view
+
+	return fix_view(connection_name)
 
 
 def stop_reason(connection, state: dict, running: bool, is_started: bool) -> str | None:
