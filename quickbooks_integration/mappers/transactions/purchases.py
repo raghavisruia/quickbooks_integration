@@ -22,10 +22,12 @@ from quickbooks_integration.mappers.transactions.base import (
 	ledger_account,
 	money,
 	qbo_fields,
+	stock_moves_in_qbo,
 	submit,
 	warehouse,
 )
 from quickbooks_integration.mappers.transactions.party_account import party_account
+from quickbooks_integration.mappers.transactions.stock import purchase_moves_stock
 from quickbooks_integration.mappers.transactions.tax import tax_rows
 
 # The QBO line types that `item_lines` turns into rows, one row for each line, in line order.
@@ -42,7 +44,7 @@ def purchase_invoice(ctx, record: dict, supplier: str, is_return: bool = False) 
 	template, taxes = tax_rows(ctx, record, "Purchase")
 	for row in taxes:
 		row.update({"tax_amount": sign * row["tax_amount"], "category": "Total", "add_deduct_tax": "Add"})
-	stock = any(is_stock_item(row.get("item_code")) for row in items)
+	stock = purchase_moves_stock(ctx) and stock_moves_in_qbo(items, record["TxnDate"])
 	posting = record["TxnDate"]
 	return {
 		"doctype": "Purchase Invoice",

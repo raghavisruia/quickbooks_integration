@@ -7,6 +7,7 @@ from frappe.utils import flt
 
 from quickbooks_integration.mappers.outbound.lines import account_line, expense_lines, tax_override
 from quickbooks_integration.mappers.outbound.refs import UNSUPPORTED, OutboundReview, base_fields, money
+from quickbooks_integration.mappers.outbound.stock import check_stock
 
 
 def entity_of(doc) -> str:
@@ -40,6 +41,7 @@ def purchase_lines(ctx, doc) -> tuple[list[dict], dict]:
 			UNSUPPORTED,
 			_("The tax is included in the item rates, so post the document in QuickBooks by hand."),
 		)
+	check_stock(ctx, doc)
 	if not ctx.us:
 		tax, code = tax_override(ctx, doc, "Purchase")
 		return expense_lines(ctx, doc, code), tax

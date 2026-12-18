@@ -34,6 +34,7 @@ Intuit sets these limits. The app works within each one.
 | Item bundles are read-only. | QuickBooks bundles become Product Bundles. A change in ERPNext does not go to QuickBooks. |
 | Tax codes and tax rates have no update or delete. | You map each tax code in the Map taxes step. A new ERPNext tax with no QuickBooks tax code goes to review. |
 | Inventory adjustments exist only for US companies on Plus and Advanced, and have no query. | The app reads them from the change feed, 29 days back at most. Older adjustments cannot be read, and the run shows a warning. Outside the US, an adjustment is a Region Limit. |
+| Item receipts are not in the API. | When the QuickBooks company uses item receipts, a bill moves no stock in ERPNext. Enter a Purchase Receipt for each item receipt. The app finds this mode by the QuickBooks account "Inventory Offset". |
 | Recurring templates have no update. | Recurring templates come in one way only. |
 | An attachment download link is valid for 15 minutes. | The app downloads each file just after it reads the link. An expired link gets one more read. |
 | Tax ID numbers are masked. | The check of your data on the Move data step warns. Enter the tax IDs in ERPNext by hand. |
@@ -91,6 +92,9 @@ In Two-way Sync, these ERPNext documents do not go to QuickBooks Online.
 | A POS invoice paid into more than one account, or not paid in full | Review |
 | A payment with a deduction, a write-off, or a tax | Review |
 | A Stock Reconciliation that changes the valuation rate | Review. QuickBooks adjusts only the quantity. |
+| An invoice or a bill with a stock item, when ERPNext moved no stock for it | Review. Submit the Delivery Note or the Purchase Receipt, and the app sends the document. |
+| An invoice with a Product Bundle | Review. QuickBooks would not move the stock of the bundle items. |
+| A bill that moves stock, when QuickBooks uses item receipts | Review. The QuickBooks API has no item receipt. |
 | A document made before Two-way Sync was enabled | Excluded, with the reason |
 | An invoice or a bill with a write-off | Review. QuickBooks would keep the balance open. |
 | A paid debit note (a return with a refund) | Review. A QuickBooks vendor credit would stay open. |

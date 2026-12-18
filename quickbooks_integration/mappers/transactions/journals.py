@@ -1,5 +1,5 @@
-"""QBO JournalEntry, Deposit, Transfer, CreditCardPayment, a Purchase with account lines only, and
-InventoryAdjustment (SPEC 6.2)."""
+"""QBO JournalEntry, Deposit, Transfer, CreditCardPayment, and a Purchase with account lines only
+(SPEC 6.2)."""
 
 import frappe
 from frappe import _
@@ -21,7 +21,6 @@ from quickbooks_integration.mappers.transactions.base import (
 	money,
 	qbo_fields,
 	submit,
-	warehouse,
 )
 from quickbooks_integration.mappers.transactions.payments import undeposited_account
 
@@ -251,48 +250,3 @@ def internal_transfer(ctx, record: dict, from_ref, to_ref):
 	doc.insert(set_name=insert_name(doc, None))
 	doc.submit()
 	return doc
-
-
-def inventory_adjustment(ctx, record: dict):
-	"""SPEC 6.2 (US): a quantity change becomes a Stock Reconciliation at the current valuation
-	rate, with the QBO adjustment account as the difference account."""
-	from erpnext.stock.utils import get_stock_balance
-
-	target = warehouse(ctx)
-	rows = []
-	for qbo_line in record.get("Line") or []:
-		detail = qbo_line.get("ItemAdjustmentLineDetail") or {}
-		item = ctx.require("Item", detail.get("ItemRef"))
-		qty, rate = get_stock_balance(item, target, record["TxnDate"], "23:59:59", with_valuation_rate=True)[
-			:2
-		]
-		new_qty = flt(qty) + flt(detail.get("QtyDiff"))
-		if new_qty < 0:
-			raise ReviewNeeded(
-				UNSUPPORTED,
-				_(
-					"The adjustment takes {0} below zero in ERPNext, so check the stock of the item, then try again."
-				).format(item),
-			)
-		rows.append(
-			{
-				"item_code": item,
-				"warehouse": target,
-				"qty": new_qty,
-				"valuation_rate": flt(rate),
-				"allow_zero_valuation_rate": int(not rate),
-			}
-		)
-	doc = {
-		"doctype": "Stock Reconciliation",
-		"purpose": "Stock Reconciliation",
-		"company": ctx.company,
-		"set_posting_time": 1,
-		"posting_date": record["TxnDate"],
-		"posting_time": "23:59:59",
-		"expense_account": ledger_account(ctx, record.get("AdjustAccountRef")),
-		"cost_center": default_cost_center(ctx),
-		"items": rows,
-		**qbo_fields(ctx, record),
-	}
-	return submit(doc, record)

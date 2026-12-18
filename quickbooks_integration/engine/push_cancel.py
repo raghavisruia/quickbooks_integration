@@ -26,6 +26,7 @@ def cancel(connection, doc, row) -> str:
 			connection, doc, row, EXCLUDED, _("The document was cancelled before it went to QuickBooks.")
 		)
 		return EXCLUDED
+	cancel_stock_pair(row)
 	from quickbooks_integration.engine.push import client_of
 
 	client = client_of(connection)
@@ -68,6 +69,21 @@ def cancel(connection, doc, row) -> str:
 	# cancelled document stops any later push.
 	set_status(connection, doc, row, SYNCED, reason)
 	return SYNCED
+
+
+def cancel_stock_pair(row) -> None:
+	"""An adjustment with an increase and a decrease is two stock entries. The user cancelled one, and
+	QBO has one record, so the other entry is cancelled too."""
+	if row.second_document_type != "Stock Entry":
+		return
+	from quickbooks_integration.engine.changes import cancel_documents
+	from quickbooks_integration.mappers.outbound.refs import OutboundReview
+	from quickbooks_integration.mappers.transactions.base import ReviewNeeded
+
+	try:
+		cancel_documents(row, _("The other stock entry of this QuickBooks adjustment was cancelled."))
+	except ReviewNeeded as e:
+		raise OutboundReview(e.category, e.summary) from None
 
 
 def keep_newer_version(connection, doc, row, entity: str, current: dict) -> None:

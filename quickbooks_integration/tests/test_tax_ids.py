@@ -1,0 +1,63 @@
+"""Supplier tax IDs from the exported QuickBooks Vendor Contact List (18 December 2026)."""
+
+from unittest.mock import patch
+
+import frappe
+from frappe.tests import IntegrationTestCase
+
+from quickbooks_integration.setup import tax_ids
+
+EXPORT = (
+	b"Mould Consulting Labs\n"
+	b"Vendor Contact List\n"
+	b"\n"
+	b"Vendor,Phone Numbers,Email,Full name,Billing address,Account #,Tax ID\n"
+	b"Apex Resin Supply,(555) 050-1002,a@example.com,Fay,926 Commerce,MCL-4402,12-3456789\n"
+	b"Blue Sky Travel Agency,(555) 050-1004,b@example.com,Hana,952 Commerce,MCL-4404,\n"
+)
+
+
+class TestTaxIds(IntegrationTestCase):
+	def test_reader_finds_the_header_below_the_report_title(self):
+		rows = tax_ids.read_rows(EXPORT, "vendors.csv")
+		self.assertEqual(rows, [{"vendor": "Apex Resin Supply", "tax_id": "12-3456789"}])
+
+	def test_reader_refuses_a_file_without_the_tax_id_column(self):
+		with self.assertRaises(frappe.ValidationError):
+			tax_ids.read_rows(b"Vendor,Email\nA,a@example.com\n", "vendors.csv")
+
+	def supplier(self, name, tax_id=None):
+		if not frappe.db.exists("Supplier", name):
+			frappe.get_doc(
+				{
+					"doctype": "Supplier",
+					"supplier_name": name,
+					"supplier_group": frappe.db.get_value("Supplier Group", {"is_group": 0}),
+				}
+			).insert()
+		frappe.db.set_value("Supplier", name, "tax_id", tax_id)
+		return name
+
+	def apply(self, supplier, masked, file_value):
+		vendor = {"Id": "77", "DisplayName": "QA Vendor", "TaxIdentifier": masked}
+		with patch.object(tax_ids, "_supplier_of", return_value=supplier):
+			return tax_ids.apply_row("QBC-TEST", vendor, {"vendor": "QA Vendor", "tax_id": file_value})
+
+	def test_matching_last_four_digits_fill_the_tax_id(self):
+		name = self.supplier("QA Tax Id Match")
+		result = self.apply(name, "XXXXX6789", "12-3456789")
+		self.assertEqual(result["status"], "Applied")
+		self.assertEqual(result["tax_id"], "•••6789")
+		self.assertEqual(frappe.db.get_value("Supplier", name, "tax_id"), "12-3456789")
+
+	def test_different_last_four_digits_are_refused(self):
+		name = self.supplier("QA Tax Id Mismatch")
+		result = self.apply(name, "XXXXX1111", "12-3456789")
+		self.assertEqual(result["status"], "Mismatch")
+		self.assertFalse(frappe.db.get_value("Supplier", name, "tax_id"))
+
+	def test_a_different_existing_tax_id_is_kept(self):
+		name = self.supplier("QA Tax Id Keep", "98-7654321")
+		result = self.apply(name, "XXXXX6789", "12-3456789")
+		self.assertEqual(result["status"], "Kept")
+		self.assertEqual(frappe.db.get_value("Supplier", name, "tax_id"), "98-7654321")

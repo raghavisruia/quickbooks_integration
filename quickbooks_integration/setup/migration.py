@@ -140,6 +140,17 @@ def accept_readiness(connection) -> None:
 			_("The check of your data did not end, so run the check again before you start."),
 			title=_("Check Your Data First"),
 		)
+	from quickbooks_integration.setup.readiness import STOCK_SHORTAGE
+
+	short = [item for item in report if item.get("key") == STOCK_SHORTAGE]
+	if short:
+		# ERPNext never allows negative stock (D5): the move waits for these rows (Part 3, section 9).
+		frappe.throw(
+			_(
+				"{0} items go below zero in the copied history. Correct them in QuickBooks and check again, or move balances only."
+			).format(len(short)),
+			title=_("Stock Goes Below Zero"),
+		)
 	connection.db_set("readiness_accepted", 1)
 	connection.readiness_accepted = 1
 

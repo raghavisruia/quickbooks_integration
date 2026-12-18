@@ -6,6 +6,7 @@ from frappe.utils import flt
 
 from quickbooks_integration.mappers.outbound.lines import sales_lines, tax_override
 from quickbooks_integration.mappers.outbound.refs import UNSUPPORTED, OutboundReview, base_fields
+from quickbooks_integration.mappers.outbound.stock import check_stock
 
 
 def entity_of(doc) -> str:
@@ -26,6 +27,7 @@ def sales_payload(ctx, doc, date_field: str = "posting_date") -> dict:
 	if flt(doc.get("write_off_amount")) and not doc.get("is_pos"):
 		# ERPNext closes the invoice with the write-off; QBO would keep the balance open (phase 10).
 		raise OutboundReview(UNSUPPORTED, _("The invoice has a write-off, so post it in QuickBooks by hand."))
+	check_stock(ctx, doc)
 	base = base_fields(ctx, doc, date_field)
 	customer = ctx.ref("Customer", doc.get("customer") or doc.get("party_name"))
 	tax, code = tax_override(ctx, doc, "Sales")

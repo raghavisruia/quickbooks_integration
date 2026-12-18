@@ -41,12 +41,17 @@ SUB_TYPES = {
 	# Entry, so the opening entry and a QBO journal could not post (CA, phase 8).
 	"RetainedEarnings": "Equity",
 }
+# QBO makes this account when a company starts to receive stock on item receipts. An item receipt
+# credits it and the bill debits it, as ERPNext does on Stock Received But Not Billed.
+ITEM_RECEIPT_ACCOUNT = "Inventory Offset"
+NOT_BILLED = "Stock Received But Not Billed"
 # The company defaults that phase 4 and 5 post to, from the mapped QBO accounts (path 1).
 COMPANY_DEFAULTS = {
 	"Receivable": "default_receivable_account",
 	"Payable": "default_payable_account",
 	# The Stock Reconciliation posts to the company stock account (phase 4, check R2).
 	"Stock": "default_inventory_account",
+	NOT_BILLED: "stock_received_but_not_billed",
 }
 
 
@@ -65,11 +70,16 @@ def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
 		"parent_account": parent_account(ctx, record),
 		"root_type": ROOT_TYPES.get(record.get("Classification")),
 		"is_group": 1 if has_children else 0,
-		"account_type": "" if has_children else account_type(record),
 		"account_currency": ref_value(record.get("CurrencyRef")) or ctx.currency,
-		"account_number": record.get("AcctNum") or None,
 		"disabled": 0 if active(record) else 1,
 	}
+	if has_children:
+		values["account_type"] = ""
+	elif kind := account_type(record):
+		values["account_type"] = kind
+	# QBO leaves AcctNum out when it has none. A number that a user set in ERPNext stays (F37).
+	if record.get("AcctNum"):
+		values["account_number"] = record["AcctNum"]
 	name = ctx.lookup("Account", record["Id"])
 	if name:
 		# Keep the name that the first run gave.
@@ -80,6 +90,7 @@ def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
 			values["account_name"] = free_name(ctx, record)
 	outcome = upsert("Account", name, values)
 	ensure_bank_account(ctx, record, outcome.name)
+	note_item_receipts(ctx, record, outcome.name)
 	return outcome
 
 
@@ -92,7 +103,23 @@ def free_name(ctx, record: dict) -> str:
 	return _("{0} (QuickBooks {1})").format(full_name, record["Id"])
 
 
+def is_item_receipt_account(record: dict) -> bool:
+	return record.get("Name") == ITEM_RECEIPT_ACCOUNT and record.get("Classification") == "Liability"
+
+
+def note_item_receipts(ctx, record: dict, account: str) -> None:
+	"""The switch to item receipts is permanent, and the API does not show it. The account does. After
+	setup too, a new company (path 1) posts a bill of stock on this account."""
+	if not is_item_receipt_account(record) or ctx.connection.get("stock_on_item_receipt"):
+		return
+	ctx.connection.db_set("stock_on_item_receipt", 1)
+	if ctx.company and ctx.connection.company_path != "Existing Company":
+		frappe.db.set_value("Company", ctx.company, COMPANY_DEFAULTS[NOT_BILLED], account)
+
+
 def account_type(record: dict) -> str:
+	if is_item_receipt_account(record):
+		return NOT_BILLED
 	return SUB_TYPES.get(record.get("AccountSubType")) or ACCOUNT_TYPES.get(record.get("AccountType"), "")
 
 

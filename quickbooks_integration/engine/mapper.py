@@ -99,8 +99,14 @@ def upsert(
 	values: dict,
 	child_tables: dict | None = None,
 	ignore_mandatory: bool = False,
+	fill_only: dict | None = None,
 ) -> Outcome:
-	"""Create the document, or update it only when a value differs. A second run changes nothing."""
+	"""Create the document, or update it only when a value differs. A second run changes nothing.
+
+	`fill_only` holds values that QBO does not own: ERPNext-only fields and defaults for a value
+	that QBO leaves out. They are written on create, or into an empty field, but never over a
+	value that a user set (F31).
+	"""
 	from quickbooks_integration.engine.field_map import inbound_values
 
 	# The inbound rows of the Field Map (D38).
@@ -108,6 +114,9 @@ def upsert(
 	if name and frappe.db.exists(doctype, name):
 		doc = frappe.get_doc(doctype, name)
 		changed = {k: v for k, v in values.items() if not same(doc.get(k), v)}
+		changed.update(
+			{k: v for k, v in (fill_only or {}).items() if v not in (None, "") and doc.get(k) in (None, "")}
+		)
 		if not changed and not child_tables_differ(doc, child_tables):
 			return Outcome(UNCHANGED, doctype, doc.name)
 		doc.update(changed)
@@ -116,7 +125,7 @@ def upsert(
 		mark_inbound(doc, ignore_mandatory)
 		doc.save()
 		return Outcome(UPDATED, doctype, doc.name)
-	doc = frappe.get_doc({"doctype": doctype, **values, **(child_tables or {})})
+	doc = frappe.get_doc({"doctype": doctype, **(fill_only or {}), **values, **(child_tables or {})})
 	mark_inbound(doc, ignore_mandatory)
 	doc.insert()
 	return Outcome(CREATED, doctype, doc.name)

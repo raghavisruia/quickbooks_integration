@@ -28,6 +28,7 @@ def read_opening(client, opening_date: str, year_start: str) -> dict:
 	# The same call order as before: the trial balance, then the inventory report.
 	balances = trial_balance(client, year_start, opening_date)
 	inventory, item_names = inventory_report(client, opening_date)
+	layers, layer_issues = read_layers(client, opening_date, inventory, item_names)
 	return {
 		"opening_date": opening_date,
 		"year_start": year_start,
@@ -35,6 +36,9 @@ def read_opening(client, opening_date: str, year_start: str) -> dict:
 		"inventory": inventory,
 		# The names of the report rows: a stock row in review names its item, not its QBO id.
 		"inventory_names": item_names,
+		# OI-1: the FIFO layers of each item that adds up to the summary, as [date, qty, rate].
+		"inventory_layers": layers,
+		"inventory_layer_issues": layer_issues,
 		"receivable": receivable,
 		"payable": payable,
 		**{
@@ -42,6 +46,19 @@ def read_opening(client, opening_date: str, year_start: str) -> dict:
 			for name in ("invoices", "bills", "journal_entries")
 		},
 	}
+
+
+def read_layers(client, opening_date: str, inventory: dict, item_names: dict) -> tuple[dict, dict]:
+	"""The open FIFO layers (OI-1). A company without stock reads nothing. If the detail report
+	cannot be read, every item keeps one average rate, and the reason is kept for the log."""
+	if not any(qty > 0 for qty, _value in inventory.values()):
+		return {}, {}
+	from quickbooks_integration.migrate.opening_layers import opening_layers
+
+	try:
+		return opening_layers(client, opening_date, inventory, item_names)
+	except Exception as error:
+		return {}, {"*": f"detail report not read: {str(error)[:120]}"}
 
 
 def id_specs(name: str, entity: str, ids: list[str]) -> dict:

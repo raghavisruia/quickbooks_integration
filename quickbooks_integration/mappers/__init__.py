@@ -96,7 +96,7 @@ TRANSACTIONS = (
 	("CreditMemo", "Sales Invoice", "sales.credit_memo"),
 	("RefundReceipt", "Sales Invoice", "sales.refund_receipt"),
 	("JournalEntry", "Journal Entry", "journals.journal_entry"),
-	("InventoryAdjustment", "Stock Reconciliation", "journals.inventory_adjustment"),
+	("InventoryAdjustment", "Stock Entry", "stock.inventory_adjustment"),
 	("Payment", "Payment Entry", "payments.payment"),
 	("BillPayment", "Payment Entry", "payments.bill_payment"),
 	("Transfer", "Payment Entry", "journals.transfer"),

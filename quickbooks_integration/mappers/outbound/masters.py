@@ -132,9 +132,28 @@ def item(ctx, doc) -> dict:
 		"Type": "Inventory",
 		"TrackQtyOnHand": True,
 		"QtyOnHand": 0,
-		"InvStartDate": str(doc.creation)[:10],
+		"InvStartDate": inventory_start_date(ctx, doc),
 		"AssetAccountRef": ctx.ref("Account", company.default_inventory_account),
 	}
+
+
+def inventory_start_date(ctx, doc) -> str:
+	"""QBO refuses a stock document dated before the item's start date (error 6270), and it
+	ignores a later change of that date through the API (tested 18 December 2026). So a new item
+	starts on the first date that the sync can send: the history start, the opening or the cutover
+	date of the connection, when it is earlier than the item's creation."""
+	connection = ctx.connection
+	dates = [
+		str(d)[:10]
+		for d in (
+			connection.get("history_start_date"),
+			connection.get("opening_date"),
+			connection.get("cutover_date"),
+			doc.creation,
+		)
+		if d
+	]
+	return min(dates)
 
 
 def account(ctx, doc) -> dict:

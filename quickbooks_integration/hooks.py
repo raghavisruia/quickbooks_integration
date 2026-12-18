@@ -81,6 +81,7 @@ doctype_js = {
 		"Purchase Order",
 		"Journal Entry",
 		"Stock Reconciliation",
+		"Stock Entry",
 	)
 }
 

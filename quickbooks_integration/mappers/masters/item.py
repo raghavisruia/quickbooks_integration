@@ -79,19 +79,32 @@ def item(ctx, record: dict) -> Outcome:
 	else:
 		values = {
 			"item_name": record["Name"][:140],
-			"item_group": category_of(ctx, record) or default_item_group(ctx),
-			"description": record.get("Description") or record["Name"],
 			"is_stock_item": 1 if stock else 0,
-			"valuation_method": "FIFO" if stock else None,
 			"disabled": 0 if active(record) else 1,
+		}
+		if group := category_of(ctx, record):
+			values["item_group"] = group
+		if record.get("Description"):
+			values["description"] = record["Description"]
+		if record.get("InvStartDate") and frappe.get_meta("Item").has_field("qbo_inventory_start_date"):
+			values["qbo_inventory_start_date"] = record["InvStartDate"][:10]
+		if record.get("PurchaseDesc") and frappe.get_meta("Item").has_field("qbo_purchase_description"):
+			values["qbo_purchase_description"] = record["PurchaseDesc"]
+		# ERPNext-only fields and defaults: never over a value that a user set (F31).
+		fill_only = {
+			"item_group": default_item_group(ctx),
+			"description": record["Name"],
+			"valuation_method": "FIFO" if stock else None,
 		}
 		if not name:
 			values.update({"item_code": free_code(ctx, record), "stock_uom": stock_uom()})
-		outcome = upsert("Item", name, values)
+		outcome = upsert("Item", name, values, fill_only=fill_only)
 	if set_company_default(outcome.name, default) and outcome.action == UNCHANGED:
 		outcome = Outcome(UPDATED, "Item", outcome.name)
 	if flt(record.get("UnitPrice")) and not held_elsewhere(ctx, "Item", outcome.name):
 		selling_price(ctx, outcome.name, flt(record["UnitPrice"]))
+	if flt(record.get("PurchaseCost")) and not held_elsewhere(ctx, "Item", outcome.name):
+		buying_price(outcome.name, flt(record["PurchaseCost"]))
 	return outcome
 
 
@@ -168,6 +181,16 @@ def selling_price(ctx, item_code: str, rate: float) -> None:
 	price_list = frappe.db.get_single_value("Selling Settings", "selling_price_list") or "Standard Selling"
 	# A price list has one currency. A price of another currency stays out of it.
 	if frappe.db.get_value("Price List", price_list, "currency") != ctx.currency:
+		return
+	name = frappe.db.get_value("Item Price", {"item_code": item_code, "price_list": price_list})
+	upsert("Item Price", name, {"item_code": item_code, "price_list": price_list, "price_list_rate": rate})
+
+
+def buying_price(item_code: str, rate: float) -> None:
+	"""The QBO purchase cost on the default buying price list (18 December 2026 audit). A price
+	list of another currency stays out of it, as for the selling price."""
+	price_list = frappe.db.get_single_value("Buying Settings", "buying_price_list") or "Standard Buying"
+	if not frappe.db.exists("Price List", price_list):
 		return
 	name = frappe.db.get_value("Item Price", {"item_code": item_code, "price_list": price_list})
 	upsert("Item Price", name, {"item_code": item_code, "price_list": price_list, "price_list_rate": rate})

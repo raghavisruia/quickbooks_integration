@@ -24,13 +24,21 @@ def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
 		return project(ctx, record)
 	values = {
 		"customer_name": record["DisplayName"],
-		"customer_type": "Company" if record.get("CompanyName") else "Individual",
-		"customer_group": ctx.require("CustomerType", record.get("CustomerTypeRef")) or default_group(ctx),
-		"territory": default_territory(),
-		"default_currency": ref_value(record.get("CurrencyRef")) or ctx.currency,
 		"payment_terms": ctx.require("Term", record.get("SalesTermRef")),
 		"qbo_parent_customer": ctx.require("Customer", record.get("ParentRef")),
 		"disabled": 0 if active(record) else 1,
+		**party_extras(record),
+	}
+	if record.get("CustomerTypeRef"):
+		values["customer_group"] = ctx.require("CustomerType", record.get("CustomerTypeRef"))
+	if ref_value(record.get("CurrencyRef")):
+		values["default_currency"] = ref_value(record.get("CurrencyRef"))
+	# ERPNext-only fields and defaults: never over a value that a user set (F31).
+	fill_only = {
+		"customer_type": "Company" if record.get("CompanyName") else "Individual",
+		"customer_group": default_group(ctx),
+		"territory": default_territory(),
+		"default_currency": ctx.currency,
 	}
 	# A shared customer (D3) must use the currency of the record: ERPNext keeps one party
 	# account currency for each company, and two realms of two regions differ (phase 8).
@@ -39,15 +47,28 @@ def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
 		"Customer",
 		"customer_name",
 		record["DisplayName"],
-		{"default_currency": values["default_currency"]},
+		{"default_currency": values.get("default_currency") or ctx.currency},
 	)
 	if held_elsewhere(ctx, "Customer", name):
 		# A shared party (D3) keeps what the first realm gave it.
 		return Outcome(UNCHANGED, "Customer", name)
-	outcome = upsert("Customer", name, values)
+	outcome = upsert("Customer", name, values, fill_only=fill_only)
 	sync_addresses(ctx, record, "Customer", outcome.name)
 	sync_contact(ctx, record, "Customer", outcome.name)
 	return outcome
+
+
+def party_extras(record: dict) -> dict:
+	"""QBO fields that were lost before: the website and the notes (18 December 2026 audit)."""
+	extras = {}
+	if web := (record.get("WebAddr") or {}).get("URI"):
+		extras["website"] = web[:140]
+	if notes := record.get("Notes"):
+		extras["customer_details"] = notes
+	# ERPNext's US regional field (also used by TaxJar). QBO sends Taxable for US companies.
+	if "Taxable" in record and frappe.get_meta("Customer").has_field("exempt_from_sales_tax"):
+		extras["exempt_from_sales_tax"] = 0 if record.get("Taxable") else 1
+	return extras
 
 
 def project(ctx, record: dict) -> Outcome:

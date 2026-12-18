@@ -153,7 +153,7 @@ To resume, click **Resume** on the alert of the Activity page. You can also clic
 
 In a sync mode, the form of a synced document shows a **QuickBooks** row in its sidebar. The row has the QuickBooks logo and a status badge. Hold the pointer on the badge to read the reason, or the time of the last sync, with one link. For a failed document, the hover card also has **Retry** when you can change the connection.
 
-The row shows on these forms: Sales Invoice, Payment Entry, Quotation, Purchase Invoice, Purchase Order, Journal Entry, and Stock Reconciliation. The row does not show when the company has no QuickBooks connection, or when the connection is in Migrate mode.
+The row shows on these forms: Sales Invoice, Payment Entry, Quotation, Purchase Invoice, Purchase Order, Journal Entry, Stock Reconciliation, and Stock Entry. The row does not show when the company has no QuickBooks connection, or when the connection is in Migrate mode.
 
 | Status | Meaning |
 | :- | :- |

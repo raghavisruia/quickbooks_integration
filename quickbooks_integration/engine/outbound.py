@@ -107,6 +107,10 @@ def handle(doc, operation: str, counted: bool = False) -> None:
 		# A held conflict waits for the user's decision on the Review page (D17).
 		return
 	if operation == CANCEL:
+		if not row and doc.doctype == "Stock Entry":
+			# One QBO adjustment can have two stock entries: the cancel of one cancels the adjustment.
+			row = row_of_second(connection.name, doc)
+			doc = frappe.get_doc(row.document_type, row.document_name) if row else doc
 		# D24: a cancel voids or deletes the QBO record, also of a document that came from QBO.
 		if row and (row.qbo_id or row.origin == "ERPNext"):
 			queue(connection, doc, row, CANCEL, counted=counted)
@@ -127,6 +131,10 @@ def handle(doc, operation: str, counted: bool = False) -> None:
 
 		row = set_status(connection, doc, row, IN_REVIEW, str(REVIEW_DOCTYPES[doc.doctype]))
 		open_review(connection, doc, row, "Unsupported Structure", str(REVIEW_DOCTYPES[doc.doctype]))
+		if doc.doctype in ("Delivery Note", "Purchase Receipt"):
+			from quickbooks_integration.mappers.outbound.stock import release
+
+			release(connection, doc)
 		return
 	if row and row.qbo_id and doc.doctype in MASTER_DOCTYPES:
 		# A master update sends only the QBO fields whose ERPNext fields changed in this save, so a
@@ -180,6 +188,14 @@ def row_of(connection: str, doc):
 	name = frappe.db.get_value(
 		"QuickBooks Record Map",
 		{"connection": connection, "document_type": doc.doctype, "document_name": doc.name},
+	)
+	return frappe.get_doc("QuickBooks Record Map", name) if name else None
+
+
+def row_of_second(connection: str, doc):
+	name = frappe.db.get_value(
+		"QuickBooks Record Map",
+		{"connection": connection, "second_document_type": doc.doctype, "second_document_name": doc.name},
 	)
 	return frappe.get_doc("QuickBooks Record Map", name) if name else None
 

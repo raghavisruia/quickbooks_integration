@@ -88,7 +88,7 @@ def held(connection: str, qbo_id: str) -> bool:
 
 
 def existing_any(connection: str, qbo_id: str) -> str | None:
-	for doctype in ("Journal Entry", "Stock Reconciliation"):
+	for doctype in ("Journal Entry", "Stock Reconciliation", "Stock Entry"):
 		if name := existing(doctype, connection, qbo_id):
 			return name
 	return None

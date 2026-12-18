@@ -12,6 +12,7 @@ SYNCED_DOCTYPES = (
 	"Purchase Order",
 	"Journal Entry",
 	"Stock Reconciliation",
+	"Stock Entry",
 )
 
 FIELD_NAMES = (
@@ -130,7 +131,39 @@ MASTER_FIELDS = {
 			"read_only": 1,
 			"depends_on": "eval:doc.qbo_parent_customer",
 		}
-	]
+	],
+	# QBO fields with no ERPNext field (18 December 2026 audit). Each sits in the tab that the
+	# DocType already has.
+	"Supplier": [
+		{
+			"fieldname": "qbo_vendor_account_number",
+			"fieldtype": "Data",
+			"label": "Account Number with Supplier",
+			"description": "The account number that this supplier gave you, from QuickBooks.",
+			"insert_after": "supplier_group",
+			"no_copy": 1,
+		}
+	],
+	"Item": [
+		{
+			"fieldname": "qbo_inventory_start_date",
+			"fieldtype": "Date",
+			"label": "QuickBooks Inventory Start Date",
+			"description": "QuickBooks moves no stock for a document dated before this date, so ERPNext does not either.",
+			"insert_after": "valuation_method",
+			"read_only": 1,
+			"no_copy": 1,
+			"depends_on": "eval:doc.qbo_inventory_start_date",
+		},
+		{
+			"fieldname": "qbo_purchase_description",
+			"fieldtype": "Small Text",
+			"label": "Purchase Description",
+			"description": "The description on purchase forms, from QuickBooks.",
+			"insert_after": "description",
+			"no_copy": 1,
+		},
+	],
 }
 
 

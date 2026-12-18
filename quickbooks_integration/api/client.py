@@ -22,7 +22,9 @@ from quickbooks_integration.auth.base import get_provider
 
 ACCOUNTING_METHOD = "Accrual"
 # These reports have no cash or accrual basis, so QBO sends no ReportBasis for them (SPEC 5.7).
-REPORTS_WITHOUT_BASIS = frozenset({"InventoryValuationSummary", "AgedReceivableDetail", "AgedPayableDetail"})
+REPORTS_WITHOUT_BASIS = frozenset(
+	{"InventoryValuationSummary", "InventoryValuationDetail", "AgedReceivableDetail", "AgedPayableDetail"}
+)
 
 
 def check_report_basis(report_name: str, body: dict) -> None:

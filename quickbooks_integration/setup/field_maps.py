@@ -38,6 +38,7 @@ PRIMARY_ENTITY = {
 	"Quotation": "Estimate",
 	"Purchase Order": "PurchaseOrder",
 	"Stock Reconciliation": "InventoryAdjustment",
+	"Stock Entry": "InventoryAdjustment",
 	"Customer": "Customer",
 	"Supplier": "Vendor",
 	"Employee": "Employee",
@@ -109,7 +110,16 @@ def field_state(connection) -> dict:
 	maps = frappe.get_all(
 		"QuickBooks Field Map",
 		filters={"connection": connection.name},
-		fields=["name", "qbo_entity", "qbo_field_path", "document_type", "fieldname", "direction", "field_type", "enabled"],
+		fields=[
+			"name",
+			"qbo_entity",
+			"qbo_field_path",
+			"document_type",
+			"fieldname",
+			"direction",
+			"field_type",
+			"enabled",
+		],
 		order_by="creation asc",
 	)
 	qbo_fields = qbo_custom_fields(connection)
@@ -159,7 +169,11 @@ def field_options(document_type: str) -> list[dict]:
 		if df.fieldname.startswith("qbo_") or df.fieldtype not in types:
 			continue
 		options.append(
-			{"fieldname": df.fieldname, "label": _(df.label) if df.label else df.fieldname, "type": types[df.fieldtype]}
+			{
+				"fieldname": df.fieldname,
+				"label": _(df.label) if df.label else df.fieldname,
+				"type": types[df.fieldtype],
+			}
 		)
 	return sorted(options, key=lambda o: o["label"].lower())
 

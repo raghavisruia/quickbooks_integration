@@ -15,11 +15,16 @@ def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
 		"last_name": record.get("FamilyName"),
 		"employee_name": record["DisplayName"],
 		"company": ctx.company,
-		"gender": gender(record),
-		"date_of_joining": getdate(
-			record.get("HiredDate") or ctx.connection.opening_date or ctx.connection.cutover_date
-		),
 		"status": "Active" if active(record) else "Inactive",
+	}
+	if record.get("Gender"):
+		values["gender"] = gender(record)
+	if record.get("HiredDate"):
+		values["date_of_joining"] = getdate(record["HiredDate"])
+	# Defaults for what QBO leaves out: never over a value that a user set (F31).
+	fill_only = {
+		"gender": UNKNOWN_GENDER,
+		"date_of_joining": getdate(ctx.connection.opening_date or ctx.connection.cutover_date),
 	}
 	if record.get("BirthDate"):
 		values["date_of_birth"] = getdate(record["BirthDate"])
@@ -29,7 +34,7 @@ def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
 	no_birth_date = not values.get("date_of_birth") and not (
 		name and frappe.db.get_value("Employee", name, "date_of_birth")
 	)
-	outcome = upsert("Employee", name, values, ignore_mandatory=no_birth_date)
+	outcome = upsert("Employee", name, values, ignore_mandatory=no_birth_date, fill_only=fill_only)
 	sync_addresses(ctx, {**record, "BillAddr": record.get("PrimaryAddr")}, "Employee", outcome.name)
 	return outcome
 

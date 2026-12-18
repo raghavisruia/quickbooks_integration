@@ -351,7 +351,7 @@ Each mapper is one file with an inbound function and an outbound function. A map
 | Deposit | Journal Entry | Moves amounts out of Undeposited Funds. |
 | Transfer | Payment Entry (Internal Transfer) | |
 | CreditCardPayment | Payment Entry (Internal Transfer) | |
-| InventoryAdjustment | Stock Reconciliation | US only. |
+| InventoryAdjustment | Stock Entry: Material Issue for a decrease, Material Receipt for an increase | US only. The entry holds the quantity change, so the order in which documents arrive does not matter. |
 
 ### 6.3 Structures to send to review
 

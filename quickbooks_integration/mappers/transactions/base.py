@@ -121,6 +121,32 @@ def is_stock_item(item: str | None) -> bool:
 	return bool(item and frappe.get_cached_value("Item", item, "is_stock_item"))
 
 
+def stock_moves_in_qbo(items: list[dict], txn_date: str) -> bool:
+	"""True when the document moves stock. QBO moves no stock for a line dated before its item's
+	inventory start date, and does not show it in its stock reports, so ERPNext posts that document
+	without stock movement too (18 December 2026). A document that mixes both kinds of lines goes
+	to review, because ERPNext sets Update Stock for the whole document."""
+	stock_rows = [row for row in items if is_stock_item(row.get("item_code"))]
+	if not stock_rows:
+		return False
+	before = [
+		row
+		for row in stock_rows
+		if (start := frappe.get_cached_value("Item", row["item_code"], "qbo_inventory_start_date"))
+		and getdate(txn_date) < getdate(start)
+	]
+	if not before:
+		return True
+	if len(before) == len(stock_rows):
+		return False
+	raise ReviewNeeded(
+		UNSUPPORTED,
+		_(
+			"Some stock lines are dated before their item's inventory start date in QuickBooks, and others are not, so post the document by hand."
+		),
+	)
+
+
 def item_lines(ctx, record: dict, account_field: str, sign: int = 1) -> list[dict]:
 	"""Item rows from the QBO lines. A sales line keeps its income account, a purchase line its
 	expense account. A negative quantity on a line goes to review (SPEC 6.3)."""
@@ -147,6 +173,13 @@ def item_lines(ctx, record: dict, account_field: str, sign: int = 1) -> list[dic
 				UNSUPPORTED,
 				_("The document has a line of a kind that the app does not post, so post it by hand."),
 			)
+	if not rows and flt(record.get("TotalAmt")):
+		# F56: QBO can return a document with only a subtotal and tax. ERPNext cannot post a
+		# document with no item row, so it goes to review with its amounts.
+		raise ReviewNeeded(
+			UNSUPPORTED,
+			_("The document has no product or account lines in QuickBooks, so post it by hand."),
+		)
 	return rows
 
 

@@ -75,6 +75,7 @@
   "log_retention_days",
   "mapping_tab",
   "default_warehouse",
+  "stock_on_item_receipt",
   "class_target",
   "location_target",
   "temporary_opening_account",
@@ -540,6 +541,13 @@
    "options": "Warehouse"
   },
   {
+   "default": "0",
+   "description": "Set when the QuickBooks company uses item receipts. A QuickBooks bill then moves no stock in ERPNext. Enter a Purchase Receipt for the stock.",
+   "fieldname": "stock_on_item_receipt",
+   "fieldtype": "Check",
+   "label": "QuickBooks Receives Stock on Item Receipts"
+  },
+  {
    "default": "Cost Center",
    "fieldname": "class_target",
    "fieldtype": "Select",
@@ -665,7 +673,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-14 12:00:00.000000",
+ "modified": "2026-12-17 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "QuickBooks Integration",
  "name": "QuickBooks Connection",

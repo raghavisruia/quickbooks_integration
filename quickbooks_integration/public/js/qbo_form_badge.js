@@ -156,7 +156,7 @@ quickbooks_integration.add_sync_buttons = function (frm, sync) {
 // doctype_js loads this file once for each doctype, so the handlers register one time only.
 if (!quickbooks_integration.sync_row_ready) {
 	quickbooks_integration.sync_row_ready = true;
-	for (const doctype of ["Sales Invoice", "Payment Entry", "Quotation", "Purchase Invoice", "Purchase Order", "Journal Entry", "Stock Reconciliation"]) {
+	for (const doctype of ["Sales Invoice", "Payment Entry", "Quotation", "Purchase Invoice", "Purchase Order", "Journal Entry", "Stock Reconciliation", "Stock Entry"]) {
 		frappe.ui.form.on(doctype, { refresh: (frm) => quickbooks_integration.render_sync_row(frm) });
 	}
 	// A job changed the status: repaint the row of the open form (P12-S05).

@@ -29,7 +29,11 @@ def readiness_job(connection_name: str, user: str | None = None) -> None:
 	from quickbooks_integration.api.client import QuickBooksClient
 
 	try:
-		data = read_lists(QuickBooksClient(connection_name))
+		client = QuickBooksClient(connection_name)
+		data = read_lists(client)
+		data["stock_shortages"] = read_shortages(
+			frappe.get_doc("QuickBooks Connection", connection_name), client
+		)
 		frappe.db.commit()  # End the read snapshot. See the docstring.
 		store_report(frappe.get_doc("QuickBooks Connection", connection_name), data)
 	except Exception:
@@ -69,7 +73,28 @@ def read_lists(client) -> dict:
 
 
 def run_readiness_check(connection, client) -> list[dict]:
-	return store_report(connection, read_lists(client))
+	data = read_lists(client)
+	data["stock_shortages"] = read_shortages(connection, client)
+	return store_report(connection, data)
+
+
+def read_shortages(connection, client) -> list[dict] | None:
+	"""The stock pre-check (Part 3, section 9), only when the move copies history and QBO tracks
+	stock. None when it could not run: the report then says so."""
+	from frappe.utils import today
+
+	start = connection.history_start_date
+	if not start or str(start) == str(connection.cutover_date or ""):
+		return []
+	if not enabled_features(connection).get("inventory"):
+		return []
+	from quickbooks_integration.setup.stock_precheck import shortages
+
+	try:
+		return shortages(client, str(start), today())
+	except Exception:
+		frappe.log_error(title="QuickBooks stock pre-check")
+		return None
 
 
 CHECKED_KEY = "qbo_readiness_checked:{0}"
@@ -95,7 +120,42 @@ def build_readiness(connection, data: dict) -> list[dict]:
 		multi_currency(connection, features, data),
 	]
 	items.extend(name_collisions(data))
+	items.extend(stock_shortage_items(data))
 	return items
+
+
+STOCK_SHORTAGE = "stock_shortage"
+
+
+def stock_shortage_items(data: dict) -> list[dict]:
+	"""One action row for each item that would go below zero in ERPNext. ERPNext never allows
+	negative stock (D5), so the move waits for these (Part 3, section 9)."""
+	found = data.get("stock_shortages")
+	if found is None:
+		return [
+			item(
+				STOCK_SHORTAGE,
+				"action",
+				_("Stock check did not run"),
+				_(
+					"The app could not read the stock history from QuickBooks. Click Check again, or move balances only by setting both dates the same."
+				),
+				1,
+			)
+		]
+	return [
+		item(
+			STOCK_SHORTAGE,
+			"action",
+			_("Stock goes below zero: {0}").format(row["item"]),
+			_(
+				"On {0}, {1} leaves {2} units in QuickBooks. ERPNext cannot post that. Add the missing bill or adjustment in QuickBooks, then click Check again, or move balances only by setting both dates the same."
+			).format(row["date"], row["document"], f"{row['lowest']:g}"),
+			1,
+			[row["item"]],
+		)
+		for row in found
+	]
 
 
 def masked_tax_ids(data: dict) -> dict:

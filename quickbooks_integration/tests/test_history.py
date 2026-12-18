@@ -179,16 +179,19 @@ class TestHistoryEntities(HistoryTestCase):
 			("Internal Transfer", self.mapped("Account", "35"), self.mapped("Account", "41"), 20),
 		)
 
-	def test_p5_s16_inventory_adjustment_becomes_a_stock_reconciliation(self):
+	def test_p5_s16_inventory_adjustment_becomes_a_stock_entry(self):
 		from erpnext.stock.utils import get_stock_balance
 
 		record = self.record("InventoryAdjustment", "QMS-TEST-H18")
 		doc = self.document("InventoryAdjustment", record)
 		item = self.mapped("Item", "11")
-		before = get_stock_balance(item, doc.items[0].warehouse, "2026-11-16", "23:59:59")
-		self.assertEqual(
-			(doc.doctype, doc.docstatus, flt(doc.items[0].qty)), ("Stock Reconciliation", 1, flt(before) - 1)
-		)
+		row = doc.items[0]
+		self.assertEqual((doc.doctype, doc.docstatus, doc.purpose), ("Stock Entry", 1, "Material Issue"))
+		self.assertEqual(flt(row.qty), 1)
+		warehouse = row.s_warehouse
+		before = get_stock_balance(item, warehouse, record["TxnDate"], "23:59:58")
+		after = get_stock_balance(item, warehouse, record["TxnDate"], "23:59:59")
+		self.assertEqual(flt(after), flt(before) - 1)
 
 	def mapped(self, entity: str, qbo_id: str):
 		return frappe.db.get_value(

@@ -125,8 +125,58 @@ frappe.ui.form.on("QuickBooks Connection", {
 			})
 		);
 		if (["Connected", "Reconnect Needed"].includes(frm.doc.status)) add(__("Disconnect"), () => disconnect(frm));
+		frm.remove_custom_button(__("Import Supplier Tax IDs"), group);
+		if (frm.doc.status === "Connected" && frm.doc.company) add(__("Import Supplier Tax IDs"), () => import_tax_ids(frm));
 	},
 });
+
+// QuickBooks masks each tax ID in its API. The Vendor Contact List report shows them in full, so
+// the user exports it and uploads it here. The server checks the last four digits of each row.
+function import_tax_ids(frm) {
+	const method = "quickbooks_integration.setup.tax_ids";
+	frappe.call({ method: `${method}.tax_id_status`, args: { connection: frm.doc.name } }).then((r) => {
+		const status = r.message || {};
+		const missing = status.missing || 0;
+		const dialog = new frappe.ui.Dialog({
+			title: __("Import Supplier Tax IDs"),
+			fields: [
+				{
+					fieldtype: "HTML",
+					options: `<p>${__("QuickBooks has a tax ID for {0} suppliers. {1} of them have no tax ID in ERPNext.", [(status.rows || []).length, missing])}</p>
+						<ol>
+							<li><a href="${status.report_url}" target="_blank" rel="noopener">${__("Open the Vendor Contact List in QuickBooks")}</a></li>
+							<li>${__("Click Customize, add the column Tax ID, and run the report.")}</li>
+							<li>${__("Export it as CSV or Excel, then attach the file here.")}</li>
+						</ol>
+						<p class="text-muted small">${__("ERPNext checks the last four digits of each tax ID against QuickBooks, and does not keep the file.")}</p>`,
+				},
+				{ fieldtype: "Attach", fieldname: "file_url", label: __("Vendor Contact List"), reqd: 1 },
+			],
+			primary_action_label: __("Import"),
+			primary_action(values) {
+				dialog.hide();
+				frappe
+					.call({ method: `${method}.import_tax_ids`, args: { connection: frm.doc.name, file_url: values.file_url }, freeze: true })
+					.then((res) => show_tax_id_results(res.message || {}));
+			},
+		});
+		dialog.show();
+	});
+}
+
+function show_tax_id_results(result) {
+	const rows = (result.results || [])
+		.map(
+			(row) =>
+				`<tr><td>${frappe.utils.escape_html(row.vendor)}</td><td>${frappe.utils.escape_html(row.tax_id || "")}</td><td>${__(row.status)}</td><td>${frappe.utils.escape_html(row.note || row.supplier || "")}</td></tr>`
+		)
+		.join("");
+	frappe.msgprint({
+		title: __("{0} tax IDs imported", [result.applied || 0]),
+		message: `<table class="table table-bordered small"><thead><tr><th>${__("Vendor")}</th><th>${__("Tax ID")}</th><th>${__("Result")}</th><th>${__("Note")}</th></tr></thead><tbody>${rows}</tbody></table>`,
+		wide: true,
+	});
+}
 
 // The intro sets the text and the colour of the message; the desk draws its close button over the
 // right end of the text, so the text keeps clear of it.

@@ -121,7 +121,11 @@ LAYOUT_TYPES = ("Section Break", "Column Break", "Tab Break", "HTML", "Button", 
 
 def unsynced_fields(connection: str) -> list[dict]:
 	"""P9-S08: each ERPNext custom field of a synced document type with no Field Map row of the
-	connection. One row for each field, however many documents have it."""
+	connection. One row for each field, however many documents have it.
+
+	Only fields that a user made count. A field that an installed app made (TaxJar, ERPNext's US
+	regional fields, this app) is system generated: that app fills it, or the mappers map it
+	directly, so it is not a choice for the user (18 December 2026)."""
 	doctypes = frappe.get_all(
 		"QuickBooks Record Map",
 		filters={"connection": connection, "document_type": ("is", "set")},
@@ -139,7 +143,12 @@ def unsynced_fields(connection: str) -> list[dict]:
 	}
 	fields = frappe.get_all(
 		"Custom Field",
-		filters={"dt": ("in", doctypes), "fieldtype": ("not in", LAYOUT_TYPES)},
+		filters={
+			"dt": ("in", doctypes),
+			"fieldtype": ("not in", LAYOUT_TYPES),
+			"is_system_generated": 0,
+			"hidden": 0,
+		},
 		fields=["dt", "fieldname", "label", "fieldtype"],
 		order_by="dt asc, idx asc",
 	)

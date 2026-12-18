@@ -26,7 +26,7 @@ TRANSACTION_DOCTYPES = {
 	"Deposit": ("Journal Entry",),
 	"Transfer": ("Payment Entry",),
 	"CreditCardPayment": ("Payment Entry",),
-	"InventoryAdjustment": ("Stock Reconciliation",),
+	"InventoryAdjustment": ("Stock Entry", "Stock Reconciliation"),
 }
 LEGACY_ENTITIES = ("Invoice", "SalesReceipt", "Estimate", "CreditMemo", "RefundReceipt", "PurchaseOrder")
 DIMENSION_TARGETS = {

@@ -18,6 +18,7 @@ from quickbooks_integration.mappers.transactions.base import (
 	item_lines,
 	ledger_account,
 	qbo_fields,
+	stock_moves_in_qbo,
 	submit,
 	warehouse,
 )
@@ -34,7 +35,7 @@ def sales_invoice(ctx, record: dict, is_return: bool = False) -> dict:
 	template, taxes = tax_rows(ctx, record, "Sales")
 	for row in taxes:
 		row["tax_amount"] = sign * row["tax_amount"]
-	stock = any(is_stock_item(row.get("item_code")) for row in items)
+	stock = stock_moves_in_qbo(items, record["TxnDate"])
 	posting = record["TxnDate"]
 	due = record.get("DueDate") or posting
 	doc = {
