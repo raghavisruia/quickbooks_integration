@@ -259,16 +259,21 @@ body.qbd-dragging, body.qbd-dragging * { cursor: grabbing !important; }
 .kind-district { background: var(--ink-gray-3); }
 .kind-none { background: var(--surface-gray-3); }
 .qbd-rate { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-.qbd-rate-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.qbd-rate-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .qbd-rate-name { overflow-wrap: anywhere; font-weight: 600; }
 .qbd-rate-total { font-size: var(--text-lg); font-weight: 600; font-variant-numeric: tabular-nums; }
 .qbd-rate-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: $rule; gap: 2px; margin-bottom: -4px; }
-.qbd-rate-parts { display: flex; flex-direction: column; gap: 2px; }
-.qbd-rate-part { display: flex; justify-content: space-between; gap: 8px; font-size: var(--text-xs); color: $ink-6; font-variant-numeric: tabular-nums; }
+.qbd-rate-parts { display: flex; flex-direction: column; gap: 4px; }
+// A part line: the kind in a fixed lane, the name, the percent on the right (owner, 21 Dec 2026).
+.qbd-rate-part { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 8px; font-size: var(--text-xs); color: $ink-6; font-variant-numeric: tabular-nums; }
+.qbd-rate-kind { color: $ink-5; }
+.qbd-rate-part-name { overflow-wrap: anywhere; color: $ink-7; }
+.qbd-rate-part > .qbd-rate-part-name:only-child { grid-column: 1 / -1; }
 .qbd-rate-part-label { display: flex; align-items: center; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
-.qbd-rate-foot { border-top: 1px solid $rule; padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.qbd-rate-foot { display: flex; flex-direction: column; gap: 4px; }
 .qbd-rate-template { display: flex; align-items: center; gap: 4px; min-width: 0; }
-.qbd-rate-edit { margin-left: auto; opacity: 0; }
+.qbd-rate-title { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.qbd-rate-edit { opacity: 0; }
 .qbd-rate:hover .qbd-rate-edit, .qbd-rate-edit:focus-visible { opacity: 1; }
 
 @media (max-width: 768px) {
