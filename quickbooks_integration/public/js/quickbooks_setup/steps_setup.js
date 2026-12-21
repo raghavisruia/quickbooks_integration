@@ -106,21 +106,22 @@ class QuickBooksSetupFirstSteps {
 		$head.append(frappe.ui.button({ label: __("Open Intuit Developer"), icon_right: "external-link", variant: "ghost", size: "sm", onclick: () => window.open(INTUIT_APPS, "_blank", "noopener") }));
 		this.copy_row($uri, uri);
 
-		const $keys = qbs_box(this.$body, { css_class: "qbs-app-box" });
-		$('<div class="qbs-label"></div>').text(__("2. Paste the keys")).appendTo($keys);
-		const cid = this.control($keys, { fieldtype: "Data", label: __("Client ID"), fieldname: "client_id", reqd: 1 }, doc.client_id);
-		const hint = doc.secret_hints && doc.secret_hints.client_secret;
-		const secret = this.secret_control($keys, { label: __("Client Secret"), fieldname: "client_secret", reqd: !hint }, hint);
-
 		// The Webhooks page of the same Intuit app takes the endpoint URL and gives the verifier token.
 		// The token sets the sync speed: with it, the sync is instant; without it, ERPNext checks
 		// QuickBooks every 15 minutes.
 		const $hooks = qbs_box(this.$body, { css_class: "qbs-app-box" });
-		$('<div class="qbs-label"></div>').text(__("3. Set up webhooks")).appendTo($hooks);
+		$('<div class="qbs-label"></div>').text(__("2. Set up webhooks")).appendTo($hooks);
 		$('<p class="qbs-app-note"></p>').text(__("On the Webhooks page of your Intuit app, paste this Endpoint URL, select the events of the records to sync, and save.")).appendTo($hooks);
 		this.copy_row($hooks, this.state.webhook_url || "");
 		const token_hint = doc.secret_hints && doc.secret_hints.webhook_verifier_token;
 		const token = this.secret_control($hooks, { fieldname: "webhook_verifier_token", label: __("Webhook Verifier Token"), description: __("Turn on Show verifier token on the same page and copy it here. With it, changes in QuickBooks come in at once. Without it, ERPNext checks QuickBooks every 15 minutes.") }, token_hint);
+
+		// The keys come last (owner, 21 Dec 2026): the two Intuit pages first, then the keys.
+		const $keys = qbs_box(this.$body, { css_class: "qbs-app-box" });
+		$('<div class="qbs-label"></div>').text(__("3. Paste the keys")).appendTo($keys);
+		const cid = this.control($keys, { fieldtype: "Data", label: __("Client ID"), fieldname: "client_id", reqd: 1 }, doc.client_id);
+		const hint = doc.secret_hints && doc.secret_hints.client_secret;
+		const secret = this.secret_control($keys, { label: __("Client Secret"), fieldname: "client_secret", reqd: !hint }, hint);
 		this.save_step = () => {
 			const keys = { connection: doc.name || null, environment, client_id: cid.get_value(), client_secret: secret.get_value(), webhook_verifier_token: token.get_value() || null };
 			const missing = !keys.client_id ? __("Enter the Client ID first.") : !keys.client_secret && !hint ? __("Enter the Client Secret first.") : null;

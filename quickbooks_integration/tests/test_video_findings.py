@@ -56,15 +56,16 @@ class TestVideoFindings(MastersTestCase):
 			"2 bundles become", bundles({"Item": [{"Name": n, "Type": "Group"} for n in "AB"]})["detail"]
 		)
 		texts = {
-			"public/js/quickbooks_setup/steps_migrate.js": '__("1 record needs review.")',
+			"public/js/quickbooks_setup/steps_done.js": '__("1 record waits in Exceptions")',
 			"public/js/quickbooks_setup/steps_migrate.js": '__("Stop this template in QuickBooks first.',
 			"quickbooks_integration/page/quickbooks_sync_monitor/quickbooks_sync_monitor.js": '__("QuickBooks tries 1 record again.")',
-			"quickbooks_integration/page/quickbooks_review/quickbooks_review.js": '__("1 custom field is not synced.")',
+			"quickbooks_integration/page/quickbooks_review/quickbooks_review_dialogs.js": '__("1 custom field is not synced.")',
 		}
 		for path, text in texts.items():
 			self.assertIn(text, (APP / path).read_text(), path)
-		review = (APP / "quickbooks_integration/page/quickbooks_review/quickbooks_review.js").read_text()
-		self.assertIn('__("The action runs on 1 item as a job.', review)
+		# The Exceptions page of 20 Dec 2026 runs a fix of a pattern as one job (the pattern screen).
+		review = (APP / "quickbooks_integration/page/quickbooks_review/quickbooks_review_pattern.js").read_text()
+		self.assertIn('__("The fix runs on 1 record as a job.', review)
 
 	def test_finding_6_each_bank_and_card_account_gets_a_bank_account(self):
 		"""Finding 6: a QBO bank or credit card account gets a company Bank Account, once."""

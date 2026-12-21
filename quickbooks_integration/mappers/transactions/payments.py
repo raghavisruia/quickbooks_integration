@@ -182,7 +182,7 @@ def apply_zero_payment(ctx, record: dict, payment_type: str, party_type: str, pa
 	result = apply_credits(ctx, record, party_type, party, refs)
 	if skipped:
 		frappe.msgprint(
-			_("Left out {0}, dated before the copied history.").format(
+			_("These credits are dated before the copied history, so ERPNext leaves them out: {0}.").format(
 				", ".join(f"{t} {i} ({a})" for t, i, a in skipped)
 			),
 			alert=True,

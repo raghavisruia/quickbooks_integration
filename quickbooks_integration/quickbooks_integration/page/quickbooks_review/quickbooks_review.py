@@ -179,6 +179,36 @@ def qbo_link(base: str, row) -> str | None:
 	return monitor.qbo_url(base, row.qbo_entity, row.qbo_id) if in_qbo and row.qbo_id else None
 
 
+@frappe.whitelist(methods=["GET", "POST"])
+def get_exceptions(connection: str) -> dict:
+	"""The Exceptions page of 20 Dec 2026: the summary, the data patterns and the records."""
+	from quickbooks_integration.engine.patterns_view import exceptions
+
+	return exceptions(connection)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def get_pattern(connection: str, pattern: str) -> dict:
+	from quickbooks_integration.engine.patterns_view import pattern_detail
+
+	return pattern_detail(connection, pattern)
+
+
+@frappe.whitelist(methods=["POST"])
+def save_pattern(connection: str, pattern: str, fix: str) -> dict:
+	"""Approve the suggestion of a pattern, or choose or change its fix."""
+	from quickbooks_integration.engine.pattern_rules import save_rule
+
+	return save_rule(connection, pattern, fix)
+
+
+@frappe.whitelist(methods=["POST"])
+def continue_sync(connection: str) -> dict:
+	from quickbooks_integration.engine.patterns_view import continue_sync as go_on
+
+	return go_on(connection)
+
+
 @frappe.whitelist(methods=["POST"])
 def review_action(
 	name: str,

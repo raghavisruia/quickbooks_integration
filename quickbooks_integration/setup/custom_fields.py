@@ -144,6 +144,19 @@ MASTER_FIELDS = {
 			"no_copy": 1,
 		}
 	],
+	# The QuickBooks type and detail type of an account. The placement rules of the chart review
+	# read them (design of 20 Dec 2026, OI-19), so a later review or a fix can run again.
+	"Account": [
+		{
+			"fieldname": "qbo_account_type",
+			"fieldtype": "Data",
+			"label": "QuickBooks Type",
+			"insert_after": "account_type",
+			"read_only": 1,
+			"no_copy": 1,
+			"depends_on": "eval:doc.qbo_account_type",
+		}
+	],
 	"Item": [
 		{
 			"fieldname": "qbo_inventory_start_date",

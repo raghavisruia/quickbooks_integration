@@ -12,10 +12,12 @@ from quickbooks_integration.setup.step_list import step_list
 from quickbooks_integration.tests.test_phase11_setup import FORBIDDEN, SETUP_JS, js_source, ui_strings
 from quickbooks_integration.tests.utils import READER_USER, ReplayTestCase, ensure_user, make_connection
 
-SHELL, CONNECT, HISTORY, TAXES, MIGRATE, SUMMARY, COMPONENTS = SETUP_JS
+SHELL, CONNECT, HISTORY, TAXES, MIGRATE, SUMMARY, COMPONENTS = SETUP_JS[:7]
 STEP_FILES = (CONNECT, HISTORY, TAXES, MIGRATE)
 SPRITE = "public/icons/lucide/icons.svg"
 SETUP_CSS = "quickbooks_integration/page/quickbooks_setup/quickbooks_setup.css"
+# The shared parts of the design of 20 Dec 2026 (public/js/components/), on the same grid.
+DESIGN_PARTS_SCSS = "public/scss/_design_parts.scss"
 # The server modules whose messages reach the setup page.
 SETUP_MODULES = (
 	"setup/wizard.py",
@@ -56,10 +58,11 @@ class TestSetupUXRules(ReplayTestCase):
 		self.assertNotIn("frappe.show_alert({ message: this.gate_message", shell)
 
 	def test_a_code_to_map_holds_the_button_and_the_gate_names_it(self):
-		"""The Taxes step gates on the first code that is still "To map", and moves on with each fix."""
+		"""The Taxes step (design of 20 Dec 2026) gates while an item is pending: a code with no
+		template is an item of the Review tab. The server still names the code on a save."""
 		source = js_source(TAXES)
-		self.assertIn("gate_taxes(tax_controls)", source)
-		self.assertIn('__("Select a template for {0}, or select Do not map.", [open.label])', source)
+		self.assertIn('this.set_gate(pending ? __("Resolve the items to review first.") : null)', source)
+		self.assertIn("Select a template for {0}, or select Do not map.", js_source("setup/wizard.py"))
 
 	def test_a_locked_caption_explains_itself_in_the_desk_tooltip(self):
 		"""A locked step caption has a desk tooltip, never a native title."""
@@ -137,8 +140,11 @@ class TestSetupUXRules(ReplayTestCase):
 		self.assertIn('filters.name = ["not in", others]', source)
 
 	def test_the_empty_tax_list_has_one_way_out(self):
-		"""With no tax codes, "Load again" is in the empty state only, not also in the card head."""
-		self.assertIn("if (has_codes) $('<div class=\"qbs-step-tools\"></div>')", js_source(TAXES))
+		"""With no tax codes, "Fetch Updates" next to the title is the one way out (design of 20 Dec
+		2026): the empty state has no second button."""
+		source = js_source(TAXES)
+		self.assertIn('description: __("QuickBooks has no tax codes for this company. There is nothing to match.") }));', source)
+		self.assertIn("loaded && !!review);", source)
 
 	def test_find_matching_records_shows_a_searching_state(self):
 		source = js_source(MIGRATE)
@@ -236,8 +242,9 @@ class TestSetupUXRules(ReplayTestCase):
 		self.assertIn(".qbs-card-b label.switch-control { padding-top: 0; padding-bottom: 0; }", css)
 
 	def test_the_page_uses_the_type_scale_and_the_4px_grid(self):
-		"""Each space is a step of 4px. Only 2px may sit between a label and its own line."""
-		css = js_source(SETUP_CSS)
+		"""Each space is a step of 4px. Only 2px may sit between a label and its own line. The shared
+		parts of the review design follow the same grid (frappe-ui spacing scale)."""
+		css = js_source(SETUP_CSS) + js_source(DESIGN_PARTS_SCSS)
 		self.assertNotIn("12.5px", css)
 		for value in re.findall(r"(?:margin|padding|gap)[a-z-]*:\s*([^;]+);", css):
 			for part in re.findall(r"-?(\d+)px", value):
@@ -269,3 +276,18 @@ class TestSetupUXRules(ReplayTestCase):
 			for call in re.findall(r"frappe\.ui\.badge\(\{[^}]*\}", source):
 				self.assertNotIn('size: "lg"', call, relative)
 				self.assertNotIn("icon:", call, relative)
+
+	def test_a_suggestion_text_has_two_sentences_at_most(self):
+		"""Owner, 21 Dec 2026: a resolve card shows each sentence of its text on its own line, with
+		two lines at most. The texts of the Taxes step (JS) and of the Accounts step (the chart
+		checks) have two sentences or fewer."""
+		sentences = lambda text: len(re.split(r"(?<=[.!?])\s+(?=[A-Z])", text.strip()))
+		texts = re.findall(r'why: __\("([^"]+)"\)', js_source("public/js/quickbooks_setup/steps_tax_review.js"))
+		for name in ("checks_accounts.py", "checks_company.py"):
+			path = frappe.get_app_path("quickbooks_integration", "setup", "chart", name)
+			with open(path) as f:
+				python = f.read()
+			texts += re.findall(r'"why": _\(\s*"([^"]+)"', python)
+		self.assertTrue(len(texts) > 10)
+		for text in texts:
+			self.assertLessEqual(sentences(text), 2, text)

@@ -13,20 +13,25 @@ TEMPLATE_SIDES = (
 )
 
 
-def rate_rows(rate_list: dict | None, rates: dict, side: str) -> list[dict]:
+def rate_rows(rate_list: dict | None, rates: dict, side: str, agencies: dict | None = None) -> list[dict]:
+	"""One row for each rate of a code. With the agencies (the load of the tax step), each row also
+	keeps its agency, so the tax step can show the agency accounts (OI-18)."""
 	rows = []
 	for detail in (rate_list or {}).get("TaxRateDetail", []):
 		rate_id = detail["TaxRateRef"]["value"]
 		rate = rates.get(rate_id, {})
-		rows.append(
-			{
-				"id": rate_id,
-				"name": rate.get("Name"),
-				"rate": flt(rate.get("RateValue")),
-				"type": detail.get("TaxTypeApplicable"),
-				"side": side,
-			}
-		)
+		row = {
+			"id": rate_id,
+			"name": rate.get("Name"),
+			"rate": flt(rate.get("RateValue")),
+			"type": detail.get("TaxTypeApplicable"),
+			"side": side,
+		}
+		agency_id = (rate.get("AgencyRef") or {}).get("value")
+		if agencies is not None and agency_id:
+			row["agency_id"] = agency_id
+			row["agency"] = (agencies.get(agency_id) or {}).get("DisplayName") or agency_id
+		rows.append(row)
 	return rows
 
 
@@ -43,9 +48,9 @@ def sync_tax_maps(connection, client) -> list[dict]:
 	return rows
 
 
-def upsert_tax_map(connection_name: str, code: dict, rates: dict) -> dict:
-	sales_rows = rate_rows(code.get("SalesTaxRateList"), rates, "Sales")
-	purchase_rows = rate_rows(code.get("PurchaseTaxRateList"), rates, "Purchase")
+def upsert_tax_map(connection_name: str, code: dict, rates: dict, agencies: dict | None = None) -> dict:
+	sales_rows = rate_rows(code.get("SalesTaxRateList"), rates, "Sales", agencies)
+	purchase_rows = rate_rows(code.get("PurchaseTaxRateList"), rates, "Purchase", agencies)
 	tax_type = "Both" if sales_rows and purchase_rows else ("Purchase" if purchase_rows else "Sales")
 	values = {
 		"qbo_tax_code_name": code.get("Name"),
@@ -105,6 +110,10 @@ def load_and_map(connection, client) -> None:
 	from quickbooks_integration.api.batch import read_lists
 
 	data = read_lists(client, entities)
+	# An agency whose payable account has another name: the ledger names its account (OI-18).
+	from quickbooks_integration.setup.tax_ledger import ledger_rate_accounts
+
+	data["LedgerTaxAccounts"] = ledger_rate_accounts(client, data)
 	ctx = MapperContext.for_connection(connection)
 	ctx.data = data
 	# No write on the connection row here: a write after the QuickBooks calls can meet MariaDB

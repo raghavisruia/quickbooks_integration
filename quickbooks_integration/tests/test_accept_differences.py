@@ -61,16 +61,18 @@ class TestAcceptDifferences(IntegrationTestCase):
 		with set_user(READER_USER), self.assertRaises(frappe.PermissionError):
 			page.accept_differences(self.connection.name)
 
-	def test_the_finish_alert_offers_accept_as_its_second_action(self):
+	def test_the_done_screen_offers_start_with_differences(self):
+		"""Design of 20 Dec 2026: "Start with Differences…" opens a dialog with a tick, and its
+		Start Sync accepts the rows that differ."""
 		path = os.path.join(
 			frappe.get_app_path("quickbooks_integration"),
 			"public",
 			"js",
 			"quickbooks_setup",
-			"steps_migrate.js",
+			"steps_done.js",
 		)
 		with open(path) as fh:
 			js = fh.read()
-		self.assertIn('label: __("Accept and start sync")', js)
-		self.assertIn("primary_action: see_check, secondary_action: accept", js)
+		self.assertIn('label: __("Start with Differences…")', js)
+		self.assertIn('label: __("I accept these differences")', js)
 		self.assertIn('this.call("accept_differences", { connection: this.connection })', js)

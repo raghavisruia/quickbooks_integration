@@ -1,10 +1,11 @@
-// QuickBooks Setup: the step "Map taxes" (design of 4 Dec 2026). Loaded through page_js.
-// The tax codes load by themselves when the step opens (a job on the server). Skeleton rows
-// show while they load. The step is one table: each QuickBooks tax code, an arrow, and its ERPNext
-// template (or "Do not map"); the last row is the opening balance account. A code with no template
-// holds the Move data button, and a press names it.
+// QuickBooks Setup: the step "Review Tax Templates" (design of 20 Dec 2026, OI-17 and OI-18).
+// Loaded through page_js. The tax codes load by themselves when the step opens (a job on the
+// server); skeletons show while they load. Then the step shows three figures, "Fetch Updates" next
+// to the title, and two tabs: Review (the items that need a choice, as resolve cards)
+// and Successfully Imported (each code by state, with its rate parts and template). The cards and
+// the tax code cards are the parts of public/js/components/. The opening balance account and
+// "More options" follow the second tab (not the Review tab). Continue waits until nothing is pending.
 
-const DO_NOT_MAP = "__do_not_map__";
 const TAXJAR_LABELS = {
 	taxjar_keep_qbo_tax: __("Keep the QuickBooks tax on documents from QuickBooks"),
 	taxjar_file_inbound: __("Send documents from QuickBooks to TaxJar for filing"),
@@ -14,21 +15,18 @@ class QuickBooksSetupMappingSteps {
 	render_taxes() {
 		const doc = this.doc();
 		const loaded = !!doc.tax_codes_loaded_on;
-		const has_codes = loaded && !!(this.state.tax_maps || []).length;
-		// With no codes, the empty state holds "Load again": one control for one job.
-		if (has_codes) $('<div class="qbs-step-tools"></div>').append(frappe.ui.button({ label: __("Reload"), icon: "refresh-cw", variant: "ghost", size: "sm", onclick: () => this.load_taxes(true) })).appendTo(this.$body);
-		const $table = $('<div class="qbs-map-table"></div>').appendTo(this.$body);
-		const $head = $('<div class="qbs-map-row qbs-map-head"></div>').appendTo($table);
-		$head.append($("<span></span>").text(__("QuickBooks tax code")), "<span></span>", $("<span></span>").text(__("ERPNext template")));
-		const $codes = $('<div class="qbs-map-body"></div>').appendTo($table);
-		let tax_controls = [];
+		this.tax_changes = this.tax_changes_of === this.connection ? this.tax_changes || {} : {};
+		this.tax_changes_of = this.connection;
+		const review = this.state.tax_review;
+		this.title_action(quickbooks_integration.parts.icon_action({ label: __("Fetch Updates"), icon: "refresh-cw", tooltip: __("Read the tax codes from QuickBooks again"), onclick: () => this.fetch_tax_updates() }), loaded && !!review);
 		if (this.state.tax_failure && !this.tax_loading) {
-			this.error_alert($codes, __("The tax codes did not load"), this.state.tax_failure, () => this.load_taxes(true));
+			this.error_alert(this.$body, __("The tax codes did not load"), this.state.tax_failure, () => this.load_taxes(true));
 			this.set_gate(__("Load the tax codes first."));
 		} else if (this.tax_loading || this.state.job_running || (!loaded && this.tax_opened !== this.connection)) {
-			// Skeleton rows while the job reads the tax codes. The step starts the load once.
-			[1, 2, 3].forEach(() => $codes.append(frappe.ui.skeleton({ width: "100%", height: "36px" })));
-			this.note($codes, __("ERPNext reads your tax codes from QuickBooks…"));
+			// Skeletons while the job reads the tax codes. The step starts the load once.
+			const $sk = $('<div class="qbt-skeleton"></div>').appendTo(this.$body);
+			[1, 2, 3].forEach(() => $sk.append(frappe.ui.skeleton({ width: "100%", height: "72px" })));
+			this.note(this.$body, __("ERPNext reads your tax codes from QuickBooks…"));
 			this.set_gate(__("Wait until the tax codes load."));
 			if (!loaded && !this.tax_loading && this.tax_opened !== this.connection) {
 				this.tax_opened = this.connection;
@@ -37,79 +35,69 @@ class QuickBooksSetupMappingSteps {
 				this.poll(() => this.refresh_taxes(), 4000);
 			}
 		} else if (!loaded) {
-			$codes.append(frappe.ui.empty_state({ icon: "percent", title: __("The tax codes are not loaded"), description: __("ERPNext reads the tax codes of your QuickBooks company."), actions: [{ label: __("Load tax codes"), variant: "outline", onclick: () => this.load_taxes(true) }] }));
+			this.$body.append(frappe.ui.empty_state({ icon: "percent", title: __("The Tax Codes Are Not Loaded"), description: __("ERPNext reads the tax codes of your QuickBooks company."), actions: [{ label: __("Load Tax Codes"), variant: "outline", onclick: () => this.load_taxes(true) }] }));
 			this.set_gate(__("Load the tax codes first."));
-		} else if (!(this.state.tax_maps || []).length) {
-			$codes.append(frappe.ui.empty_state({ icon: "percent", title: __("No tax codes"), description: __("QuickBooks has no tax codes for this company. There is nothing to map."), actions: [{ label: __("Load again"), variant: "outline", onclick: () => this.load_taxes(true) }] }));
+		} else if (!review || !review.counts.codes) {
+			this.$body.append(frappe.ui.empty_state({ icon: "percent", title: __("No Tax Codes"), description: __("QuickBooks has no tax codes for this company. There is nothing to match.") }));
 		} else {
-			tax_controls = this.render_tax_rows($codes, () => this.gate_taxes(tax_controls));
-			this.gate_taxes(tax_controls);
+			this.render_tax_review(review);
+			const pending = review.counts.pending;
+			this.footer_note(pending ? __("Resolve the items to review first.") : "");
+			this.set_gate(pending ? __("Resolve the items to review first.") : null);
 		}
 
-		// The opening balances post against one account: the last row of the same table.
+		// The opening balances post against one account: a setting row under the tabs. The Review tab
+		// shows only the cards (owner, 21 Dec 2026): there the settings stay on the page, hidden, so
+		// Continue still saves their values.
 		const filters = { company: doc.company, is_group: 0 };
-		const $opening = this.map_row($table, __("Opening balances"));
-		const opening = this.control($opening, { fieldtype: "Link", fieldname: "temporary_opening_account", options: "Account", get_query: () => ({ filters }), description: __("Its balance is zero after the migration.") }, doc.temporary_opening_account || this.state.default_temporary_opening_account, true);
-		const more = this.render_more_options(this.$body, doc);
+		const on_review = !!(review && review.counts.codes) && this.tax_tab !== "imported" && !this.tax_loading && loaded;
+		const $settings = $('<div class="qbt-settings"></div>').toggleClass("hide", on_review).appendTo(this.$body);
+		const $card = $('<div class="qbd-card qbt-opening"></div>').appendTo($settings);
+		const $input = this.setting_row($card, __("Opening Balance Account"), __("The opening balances post against this account. Its balance is zero after the move."));
+		const opening = this.control($input, { fieldtype: "Link", fieldname: "temporary_opening_account", options: "Account", get_query: () => ({ filters }) }, doc.temporary_opening_account || this.state.default_temporary_opening_account, true);
+		const more = this.render_more_options($settings, doc);
 
-		// A code that is still "To map" holds the button through the gate. No toast after the save:
-		// the Move data step that opens is the confirmation.
+		// No toast after the save: the step that opens is the confirmation.
 		this.save_step = () =>
-			this.call("save_taxes", { connection: this.connection, values: { temporary_opening_account: opening.get_value(), ...more() }, tax_maps: tax_controls.map((t) => t.value()) }).then(() => "fields");
+			this.call("save_taxes", { connection: this.connection, values: { temporary_opening_account: opening.get_value(), ...more() }, tax_maps: Object.values(this.tax_changes) }).then(() => "fields");
 	}
 
-	// The gate names the first code that is still "To map", in the order of the rows, and moves on
-	// as each one gets a template. The toast writes the code name as text.
-	gate_taxes(tax_controls) {
-		const open = tax_controls.find((t) => t.missing());
-		this.set_gate(open ? __("Select a template for {0}, or select Do not map.", [open.label]) : null);
+	// An action on the right of the step title ("Fetch Updates"). The class qbs-hero makes the
+	// shell remove it when the next step paints. The title gets a row once.
+	title_action($action, show) {
+		const $title = this.$root.find(".qbs-title");
+		if (!$title.parent().hasClass("qbs-title-row")) $title.wrap('<div class="qbs-title-row"></div>');
+		if (show) $('<div class="qbs-hero qbs-title-action"></div>').append($action).insertAfter($title);
 	}
 
-	// One row of the table: the QuickBooks side, the arrow, and the ERPNext side (returned).
-	map_row($parent, label) {
-		const $row = $('<div class="qbs-map-row"></div>').appendTo($parent);
-		$('<span class="qbs-map-name"></span>').text(label).appendTo($row);
-		$('<span class="qbs-map-arrow"></span>').html(frappe.utils.icon("arrow-right", "xs")).appendTo($row);
-		return $('<div class="qbs-map-target"></div>').appendTo($row);
+	set_lede(text) {
+		this.$root.find(".qbs-lede").text(text).toggleClass("hide", !text);
 	}
 
-	render_tax_rows($codes, on_change) {
-		const templates = this.state.tax_templates || { sales: [], purchase: [] };
-		return (this.state.tax_maps || []).map((row) => {
-			const label = `${row.qbo_tax_code_name || row.qbo_tax_code_id}${row.rate_percent ? ` ${flt(row.rate_percent)}%` : ""}`;
-			const $selects = this.map_row($codes, label);
-			const sides = { Sales: ["sales"], Purchase: ["purchase"] }[row.tax_type] || ["sales", "purchase"];
-			const ignored = row.status === "Ignored";
-			const controls = sides.map((side) => {
-				const current = ignored ? DO_NOT_MAP : row[`${side}_template`] || "";
-				const options = [
-					{ label: __("Select a template"), value: "" },
-					...templates[side].map((name) => ({ label: name, value: name })),
-					{ label: __("— Do not map —"), value: DO_NOT_MAP },
-				];
-				return this.control($selects, {
-					fieldtype: "Select",
-					fieldname: `${side}_${row.name}`,
-					label: sides.length > 1 ? (side === "sales" ? __("Sales") : __("Purchase")) : "",
-					options,
-					change: on_change,
-				}, current, sides.length === 1);
-			});
-			const not_mapped = () => controls.some((c) => c.get_value() === DO_NOT_MAP);
-			const missing = () => !not_mapped() && controls.some((c) => !c.get_value());
-			return {
-				label,
-				missing,
-				value: () => {
-					const values = { name: row.name, status: not_mapped() ? "Ignored" : undefined };
-					sides.forEach((side, i) => {
-						const value = controls[i].get_value();
-						values[`${side}_template`] = value === DO_NOT_MAP ? null : value || null;
-					});
-					return values;
-				},
-			};
+	// The reason the button waits, next to the button (removed by the shell on the next paint).
+	footer_note(text) {
+		if (text) $('<span class="qbs-hero qbt-gate"></span>').text(text).insertBefore(this.$root.find(".qbs-next-mount"));
+	}
+
+	fetch_tax_updates() {
+		frappe.ui.toast({ message: __("ERPNext fetches the tax codes from QuickBooks again. Your choices stay.") });
+		this.load_taxes(true);
+	}
+
+	// A choice or "Change" on an item: the server answers with the new view, and the step paints
+	// again in place (same tab, same scroll).
+	tax_item(method, args) {
+		return this.call(method, { connection: this.connection, ...args }).then((review) => {
+			this.state.tax_review = review;
+			this.repaint_taxes();
+			return null;
 		});
+	}
+
+	repaint_taxes() {
+		const y = window.scrollY;
+		this.render();
+		window.scrollTo(0, y);
 	}
 
 	// "More options": the other defaults stay folded until the user opens them. The component

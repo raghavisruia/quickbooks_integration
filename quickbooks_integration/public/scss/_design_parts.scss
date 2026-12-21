@@ -1,0 +1,328 @@
+// The parts of the review design of 20 Dec 2026 that the component explorer has no component for
+// (public/js/components/design_parts.js, resolve_card.js, record_rows.js, account_tree.js,
+// tax_cards.js). Only Espresso tokens, so the parts follow the light and the dark theme.
+
+$ink-9: var(--ink-gray-8);
+$ink-7: var(--ink-gray-7);
+$ink-6: var(--ink-gray-6);
+$ink-5: var(--ink-gray-5);
+$ink-4: var(--ink-gray-4);
+$line: var(--outline-gray-1);
+$line-2: var(--outline-gray-2);
+$rule: var(--surface-gray-2);
+$tint: var(--surface-gray-1);
+$card: var(--surface-cards, var(--fg-color));
+$green: var(--ink-green-6);
+
+// A desk icon centres itself with an automatic margin; in these parts it sits in a line of text.
+[class^="qbd-"] .icon, [class*=" qbd-"] .icon { margin: 0; flex: none; --icon-stroke: currentColor; }
+
+.qbd-small { font-size: var(--text-xs); color: $ink-5; }
+.qbd-muted-6 { color: $ink-6; }
+.qbd-muted-7 { color: $ink-7; }
+.qbd-caption { font-size: var(--text-xs); color: $ink-5; }
+
+.qbd-info { display: inline-flex; color: $ink-4; cursor: help; border-radius: 4px; }
+.qbd-info:focus-visible { outline: 2px solid $line-2; }
+
+.qbd-link {
+	border: 0; background: transparent; padding: 0; color: $ink-6; text-align: left;
+	text-decoration: underline; text-underline-offset: 3px; align-self: flex-start;
+	&:hover { color: $ink-9; }
+}
+.qbd-link-sm { font-size: var(--text-xs); }
+
+.qbd-heading { display: flex; align-items: center; gap: 8px; font-size: var(--text-base); font-weight: 600; color: $ink-9; margin-top: 4px; }
+
+.qbd-chev { flex: none; color: $ink-5; transition: transform 0.15s; }
+.qbd-chev.open { transform: rotate(90deg); }
+
+.qbd-box { border: 1px solid $line-2; border-radius: var(--radius-lg); background: $card; overflow: hidden; }
+.qbd-card { border: 1px solid $line; border-radius: var(--radius-lg); background: $card; }
+
+// Section: a box header that folds the box.
+.qbd-sec {
+	display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: $tint;
+	padding: 12px 16px; text-align: left; color: $ink-9;
+	&.open { border-bottom: 1px solid $line; }
+	&:hover .qbd-sec-title { text-decoration: underline; text-underline-offset: 3px; }
+}
+.qbd-sec-title { font-size: var(--text-base); font-weight: 600; }
+// The header of a resolve card: same border, height, title size and arrow.
+.qbd-box-card { border-color: $line; }
+.qbd-sec-end {
+	padding: 8px 16px; min-height: 48px;
+	&:hover .qbd-sec-title { text-decoration: none; }
+	.qbd-sec-title { font-size: var(--text-base); }
+}
+.qbd-sec-arrow {
+	margin-left: auto; display: inline-flex; align-items: center; justify-content: center;
+	width: 28px; height: 28px; border-radius: var(--radius-md); color: $ink-7;
+	.icon { transition: transform 0.15s; }
+	&.open .icon { transform: rotate(180deg); }
+}
+
+.qbd-sec-aside { margin-left: auto; font-size: var(--text-xs); color: $ink-5; }
+
+.qbd-band {
+	display: flex; align-items: center; gap: 8px; padding: 8px 16px 8px 40px; background: $tint;
+	border-top: 1px solid $line; border-bottom: 1px solid $line; font-weight: 600; color: $ink-7;
+}
+.qbd-box > .qbd-band:first-child, .qbd-sec-body > .qbd-band:first-child { border-top: 0; }
+.qbd-band-flush { padding-left: 16px; }
+.qbd-band-aside { margin-left: auto; font-weight: 400; font-size: var(--text-xs); color: $ink-5; }
+
+.qbd-gh {
+	display: flex; align-items: center; gap: 8px; width: 100%; border: 0; border-top: 1px solid $line;
+	background: $tint; padding: 8px 16px; text-align: left; font-weight: 600; color: $ink-7;
+}
+.qbd-gh-aside { margin-left: auto; font-weight: 400; font-size: var(--text-xs); color: $ink-5; }
+.qbd-gh-body { padding: 16px 16px 16px 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; background: var(--surface-gray-1); }
+
+.qbd-icon-action { color: $ink-9; }
+// The tabs of a page take the width of their labels, as on the canvas.
+.qbd-tabs { align-self: flex-start; width: max-content; max-width: 100%; }
+// Underline tabs for views of one list: the bar only; the page paints the view under it.
+.qbd-view-tabs { flex: 1; min-width: 0; }
+.qbd-view-tabs > .es-tabs__panel { display: none; }
+// A picker takes the width of a long group path, not the whole row.
+.qbd-pick { width: 360px; max-width: 100%; }
+.qbd-pick-fill { width: auto; flex: 1; min-width: 0; }
+
+// Compare rows and the resolve card.
+.qbd-compare { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1.1fr); gap: 8px; align-items: center; }
+.qbd-cell {
+	display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid $line;
+	border-radius: var(--radius-md); background: $card; min-width: 0; min-height: 40px;
+}
+.qbd-num { color: $ink-5; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qbd-cell-text { overflow-wrap: anywhere; min-width: 0; }
+.qbd-cell-text.qbd-new { font-weight: 500; color: $ink-9; }
+.qbd-cell-note { margin-left: auto; color: $ink-5; font-size: var(--text-xs); white-space: nowrap; }
+.qbd-compare-arrow, .qbd-old-arrow { display: flex; align-items: center; justify-content: center; color: $ink-4; }
+.qbd-old { color: $ink-4; text-decoration: line-through; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40%; }
+// A long name with its note: the note goes under the name. A long old value: on a line above the new one.
+.qbd-cell-stack { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.qbd-cell-note.qbd-cell-sub { margin-left: 0; white-space: normal; }
+.qbd-old-line { display: flex; min-width: 0; font-size: var(--text-xs); }
+.qbd-old-line .qbd-old { max-width: none; }
+.qbd-cell input { width: 90px; font-variant-numeric: tabular-nums; }
+
+// The card (owner, 21 Dec 2026): a header with the heading, the rows as one list, then the band
+// of the decision. After a choice the card folds to its header.
+.qbd-resolve { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.qbd-resolve-head {
+	display: flex; align-items: center; justify-content: space-between; gap: 12px;
+	padding: 8px 16px; min-height: 48px; background: var(--surface-gray-1); border-bottom: 1px solid $line;
+}
+.qbd-resolve.folded .qbd-resolve-head { border-bottom: 0; }
+.qbd-resolve.folded .qbd-resolve-body { display: none; }
+.qbd-resolve-heading { margin-top: 0; }
+.qbd-resolve-aside { display: flex; align-items: center; gap: 8px; flex: none; }
+.qbd-resolve-aside .qbd-link { align-self: center; }
+.qbd-resolve-body { display: flex; flex-direction: column; }
+.qbd-compare-single { grid-template-columns: minmax(0, 1fr); }
+.qbd-resolve-rows { min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 16px 12px; }
+.qbd-resolve-band { border-top: 1px solid $rule; padding: 12px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.qbd-resolve-band:empty { display: none; }
+// Inside the card the rows read as one list: no boxes, a line under each row.
+.qbd-resolve .qbd-compare { row-gap: 0; column-gap: 0; align-items: stretch; }
+// The column headers (owner, 21 Dec 2026): "QuickBooks" and "ERPNext", on the outer edge with no line
+// under them. The rows sit 8 px inside their header.
+.qbd-resolve .qbd-compare > .qbd-caption { padding: 4px 12px 0 0; }
+.qbd-resolve .qbd-cell { border: 0; border-radius: 0; background: transparent; padding: 8px 12px 8px 8px; border-bottom: 1px solid var(--surface-gray-2); }
+.qbd-resolve .qbd-compare-arrow { border-bottom: 1px solid var(--surface-gray-2); }
+.qbd-resolve .qbd-compare:not(.qbd-compare-single) > :nth-last-child(-n + 3) { border-bottom: 0; }
+.qbd-resolve .qbd-compare-single > :last-child { border-bottom: 0; }
+.qbd-band-actions { display: flex; align-items: center; gap: 16px; }
+// The link sits on the middle line of the Accept button, at the same text size.
+.qbd-band-actions .qbd-link { align-self: center; font-size: var(--text-base); }
+.qbd-band-line { display: flex; align-items: center; justify-content: space-between; align-self: stretch; }
+.qbd-band-arrow .icon { transition: transform 0.15s; }
+// The arrows keep one look on hover (owner, 21 Dec 2026): no gray box behind them, the same as Other Checks.
+.qbd-resolve-aside .qbd-band-arrow, .qbd-resolve-aside .qbd-band-arrow:hover, .qbd-resolve-aside .qbd-band-arrow:active { background: transparent; }
+.qbd-band-arrow.open .icon { transform: rotate(180deg); }
+.qbd-action-title { font-weight: 600; font-size: var(--text-base); color: $ink-9; }
+.qbd-why { color: $ink-6; line-height: 1.5; }
+.qbd-why-sm { font-size: var(--text-xs); }
+.qbd-other-toggle {
+	display: inline-flex; align-items: center; gap: 4px; border: 0; background: transparent;
+	padding: 0; font-size: var(--text-xs); color: $ink-5;
+	&:hover { color: $ink-9; }
+}
+.qbd-other { display: flex; flex-direction: column; gap: 4px; padding-left: 8px; border-left: 2px solid $rule; }
+.qbd-other-title { font-weight: 500; color: $ink-9; }
+.qbd-other-input { display: flex; gap: 8px; align-items: center; margin: 0; font-size: var(--text-xs); color: $ink-6; font-weight: 400; input { width: 90px; } }
+.qbd-done { display: flex; align-items: center; gap: 4px; color: $green; font-size: var(--text-xs); font-weight: 600; }
+// The tick of "Done" is as heavy as the canvas tick.
+.qbd-done .icon { stroke-width: 2.5; }
+
+// Exceptions rows.
+.qbd-prow { padding: 16px 20px 16px 40px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+.qbd-prow + .qbd-prow { border-top: 1px solid $rule; }
+.qbd-prow-text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.qbd-prow-title { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: var(--text-base); }
+.qbd-prow-fig { width: 140px; display: flex; flex-direction: column; gap: 2px; }
+.qbd-prow-go { margin-left: auto; }
+.qbd-fix { display: flex; align-items: center; gap: 4px; color: $ink-6; font-size: var(--text-xs); }
+
+.qbd-er { display: grid; grid-template-columns: 92px 120px 220px 96px minmax(0, 1fr) 168px; gap: 16px; align-items: center; padding: 12px 16px 12px 40px; }
+.qbd-er + .qbd-er { border-top: 1px solid $line; }
+.qbd-er-record { min-width: 0; }
+.qbd-er-amount { text-align: right; color: $ink-6; font-variant-numeric: tabular-nums; }
+.qbd-er-reason { color: $ink-7; line-height: 1.5; }
+.qbd-er-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+.qbd-resolve-btn { width: 124px; justify-content: center; }
+
+.qbd-dir {
+	display: inline-flex; align-items: center; gap: 4px; padding: 4px; margin-left: -4px; border-radius: 6px; color: $ink-4; width: max-content;
+	&:hover, &:focus-visible { background: $rule; outline: none; }
+}
+.qbd-olink {
+	display: inline-flex; align-items: center; gap: 4px; border: 0; background: transparent; padding: 2px 4px; margin-left: -4px;
+	border-radius: 6px; font-weight: 500; color: $ink-9; text-align: left; max-width: 100%;
+	&:hover { background: $rule; color: $ink-9; text-decoration: none; .qbd-olink-text { text-decoration: underline; text-underline-offset: 3px; } }
+}
+.qbd-olink-text { overflow-wrap: anywhere; }
+.qbd-olink-out { flex: none; color: $ink-5; }
+.qbd-nolink { display: flex; flex-direction: column; gap: 2px; b { font-weight: 500; overflow-wrap: anywhere; } }
+
+.qbd-check { display: grid; grid-template-columns: 20px minmax(0, 1fr) 150px auto; gap: 12px; align-items: center; padding: 12px 16px; border-top: 1px solid $rule; }
+.qbd-check-dot { width: 8px; height: 8px; border-radius: 999px; justify-self: center; }
+.qbd-check-dot.open { background: var(--ink-amber-6, var(--ink-amber-3)); }
+.qbd-check-dot.done { background: $green; }
+.qbd-check-mark { display: flex; justify-content: center; }
+.qbd-check-mark.done { color: $green; .icon { stroke-width: 2.5; } }
+.qbd-check-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; b { font-weight: 500; color: $ink-9; } }
+.qbd-check-count { text-align: right; color: $ink-6; font-variant-numeric: tabular-nums; }
+
+// Numbered steps (guide and Move Data).
+.qbd-step-num {
+	width: 22px; height: 22px; flex: none; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+	font-size: var(--text-xs); background: var(--surface-gray-3); color: $ink-7;
+}
+.qbd-step.open .qbd-step-num, .qbd-step-num.open { background: $ink-9; color: var(--ink-white, #fff); }
+.qbd-step.done .qbd-step-num, .qbd-step-num.done { background: var(--surface-green-2, $rule); color: $green; }
+.qbd-step { padding: 12px 16px; }
+.qbd-step + .qbd-step { border-top: 1px solid $rule; }
+.qbd-step-line { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.qbd-step-title { color: $ink-5; }
+.qbd-step.open .qbd-step-title, .qbd-step.done .qbd-step-title { color: $ink-9; font-weight: 500; }
+.qbd-step-summary { color: $ink-5; font-size: var(--text-xs); }
+.qbd-step-body { margin: 8px 0 4px 40px; display: flex; flex-direction: column; gap: 12px; }
+.qbd-numrow { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: flex-start; padding: 12px 16px; }
+.qbd-numrow + .qbd-numrow { border-top: 1px solid $rule; }
+.qbd-numrow-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; b { font-weight: 600; color: $ink-9; } }
+.qbd-numrow-actions { display: flex; gap: 2px; }
+// In a numbered row an open step is an outlined number, as on the Move Data canvas.
+.qbd-numrow .qbd-step-num.open { background: transparent; box-shadow: inset 0 0 0 1.5px $ink-9; color: $ink-9; }
+
+// Account tree.
+.qbd-tree-group { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-top: 1px solid $line; background: $tint; font-weight: 500; }
+.qbd-tree-group.depth-0 { background: var(--surface-gray-2); font-weight: 600; font-size: var(--text-base); padding-top: 12px; }
+.qbd-tree > :first-child { border-top: 0; }
+.qbd-tree-toggle { display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 0; text-align: left; color: inherit; font: inherit; flex: 1; min-width: 0; }
+.qbd-tree-acct { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-top: 1px solid $rule; }
+.qbd-tree .drop-on { background: var(--surface-gray-3); box-shadow: inset 0 0 0 1px $ink-9; }
+.qbd-tree-acct.drop-on { box-shadow: none; }
+.qbd-tree-num { width: 54px; flex: none; color: $ink-5; font-variant-numeric: tabular-nums; }
+.qbd-tree-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.qbd-tree-entries { width: 110px; flex: none; text-align: right; color: $ink-5; font-size: var(--text-xs); }
+.qbd-tree-how { width: 120px; flex: none; display: flex; align-items: center; gap: 4px; justify-content: flex-end; color: $ink-5; font-size: var(--text-xs); }
+.qbd-tree-add, .qbd-tree-pick { display: flex; gap: 8px; align-items: center; padding: 8px 16px; border-top: 1px solid $rule; background: $tint; input { width: 280px; } }
+.qbd-grip {
+	opacity: 0; margin-left: -24px; width: 18px; height: 22px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+	border: 0; background: transparent; padding: 0; color: $ink-4; border-radius: 4px; cursor: grab; user-select: none; touch-action: none;
+	&:hover { color: $ink-9; background: $rule; }
+	&:active { cursor: grabbing; }
+}
+.qbd-tree-acct:hover .qbd-grip, .qbd-grip:focus-visible { opacity: 1; }
+.qbd-drag-ghost {
+	position: fixed; z-index: 1050; pointer-events: none; padding: 4px 8px; border-radius: 8px; white-space: nowrap;
+	background: var(--ink-gray-8); color: var(--surface-white, #fff); font-size: var(--text-xs); box-shadow: var(--shadow-lg);
+}
+body.qbd-dragging, body.qbd-dragging * { cursor: grabbing !important; }
+
+.qbd-rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px; }
+.qbd-rule-card { border: 1px solid $line; border-radius: var(--radius-md); padding: 8px 12px; display: flex; flex-direction: column; }
+.qbd-rule-root { font-size: var(--text-sm); padding-bottom: 4px; }
+.qbd-rule { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); gap: 8px; align-items: center; padding: 4px 0; border-top: 1px solid $rule; font-size: var(--text-xs); }
+.qbd-rule-side { display: flex; align-items: center; gap: 4px; min-width: 0; flex-wrap: wrap; }
+.qbd-rule-arrow { color: $ink-4; display: flex; justify-content: center; }
+
+// Tax code card.
+.qbd-legend { display: inline-flex; gap: 12px; font-size: var(--text-xs); color: $ink-5; > span { display: inline-flex; align-items: center; gap: 4px; } }
+.qbd-swatch { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.kind-state { background: var(--ink-gray-7); }
+.kind-county { background: var(--ink-gray-5); }
+.kind-city { background: var(--ink-gray-4); }
+.kind-district { background: var(--ink-gray-3); }
+.kind-none { background: var(--surface-gray-3); }
+.qbd-rate { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.qbd-rate-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.qbd-rate-name { overflow-wrap: anywhere; font-weight: 600; }
+.qbd-rate-total { font-size: var(--text-lg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.qbd-rate-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: $rule; gap: 2px; margin-bottom: -4px; }
+.qbd-rate-parts { display: flex; flex-direction: column; gap: 2px; }
+.qbd-rate-part { display: flex; justify-content: space-between; gap: 8px; font-size: var(--text-xs); color: $ink-6; font-variant-numeric: tabular-nums; }
+.qbd-rate-part-label { display: flex; align-items: center; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.qbd-rate-foot { border-top: 1px solid $rule; padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.qbd-rate-template { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.qbd-rate-edit { margin-left: auto; opacity: 0; }
+.qbd-rate:hover .qbd-rate-edit, .qbd-rate-edit:focus-visible { opacity: 1; }
+
+@media (max-width: 768px) {
+	.qbd-er { grid-template-columns: minmax(0, 1fr) auto; padding-left: 16px; }
+	.qbd-er > :nth-child(2), .qbd-er > :nth-child(4) { display: none; }
+	.qbd-rules { grid-template-columns: 1fr; }
+}
+.qbd-band-line .qbd-link { align-self: center; }
+
+// A search field with an icon at its start.
+.qbd-search { position: relative; }
+.qbd-search .qbd-search-icon { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); display: inline-flex; color: $ink-4; pointer-events: none; z-index: 1; }
+.qbd-search input.form-control { padding-left: 28px; }
+.qbd-resolve-head { cursor: pointer; }
+
+// A group of resolve cards in one box (owner, 21 Dec 2026). The group heading is a gray header.
+// Each card is a row with a white header and a line above it.
+.qbd-group { border: 1px solid $line; border-radius: var(--radius-lg); background: $card; overflow: hidden; }
+.qbd-group-head { margin: 0; padding: 12px 16px; min-height: 48px; background: var(--surface-gray-2); border-bottom: 1px solid $line; }
+.qbd-group > .qbd-resolve { border: 0; border-radius: 0; margin: 0; }
+.qbd-group > .qbd-resolve + .qbd-resolve { border-top: 1px solid $line; }
+.qbd-group > .qbd-resolve > .qbd-resolve-head { background: $card; }
+.qbd-group > .qbd-resolve .qbd-resolve-heading { font-weight: 500; }
+// A single card after a group stands apart from it.
+.qbd-group + .qbd-resolve, .qbd-group + .qbd-box { margin-top: 8px; }
+
+// The mark of a suggestion (owner, 21 Dec 2026): two sparkles, a large one and a small one at its
+// top left. Each comes in once, small from the left, and grows as it moves right to its place; the
+// small one comes in a little later. Then they stay in place and pulse as one: they grow a little
+// and go back to their size, again and again. Gray, as color carries no meaning here. There is no motion when
+// the user asks for reduced motion.
+.qbd-suggest-line { display: flex; align-items: center; gap: 8px; }
+// The suggestion: its text on the left, Accept and Other Option on the right (owner, 21 Dec 2026).
+// The text under the title starts where the title starts: the sparkle (16 px) and the gap (8 px).
+.qbd-band-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; align-self: stretch; }
+.qbd-band-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.qbd-band-row .qbd-band-actions { flex: none; }
+.qbd-line { display: block; }
+.qbd-indent { padding-left: 24px; }
+.qbd-other.qbd-indent { padding-left: 8px; margin-left: 24px; }
+@media (max-width: 640px) {
+	.qbd-band-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+	.qbd-band-row .qbd-band-actions { padding-left: 24px; }
+}
+.qbd-magic { display: inline-flex; flex: none; color: $ink-7; }
+.qbd-magic svg { overflow: visible; transform-origin: center; animation: qbd-magic-beat 2s ease-in-out 1.2s infinite; }
+.qbd-magic path { transform-box: fill-box; transform-origin: center; animation: qbd-magic-come 0.9s ease-out both; }
+.qbd-magic .qbd-magic-b { animation-delay: 0.3s; }
+@keyframes qbd-magic-come {
+	from { transform: translateX(-6px) scale(0.3); opacity: 0; }
+	to { transform: translateX(0) scale(1); opacity: 1; }
+}
+@keyframes qbd-magic-beat {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.2); }
+}
+@media (prefers-reduced-motion: reduce) { .qbd-magic path, .qbd-magic svg { animation: none; } }

@@ -10,6 +10,7 @@ from quickbooks_integration.api.client import QuickBooksClient
 from quickbooks_integration.migrate.jobs import last_failure, masters_job_running
 from quickbooks_integration.setup.company import set_company
 from quickbooks_integration.setup.connection_rules import migration_started
+from quickbooks_integration.setup.chart.status import accounts_reviewed
 from quickbooks_integration.setup.failures import plain_failure, tax_failure
 from quickbooks_integration.setup.profile import PROFILE_FIELDS, read_company_profile
 from quickbooks_integration.setup.readiness import CHECK_FAILED, run_readiness_check
@@ -49,6 +50,8 @@ def step_status(connection) -> dict:
 		"company": company,
 		# The sync choice has a default on each field, so it is complete with the company.
 		"sync": company,
+		# The review of the chart of accounts (OI-19): the structure is applied.
+		"accounts": company and accounts_reviewed(connection),
 		"history": bool(connection.cutover_date),
 		"taxes": taxes,
 		# The custom fields are optional: the screen is complete when the user can reach it.
@@ -138,9 +141,20 @@ def setup_state(connection_name: str | None = None, with_companies: bool = True)
 			"sync_options": sync_options(connection),
 			# Empty when TaxJar is not installed: Map taxes then shows no TaxJar options.
 			"taxjar": taxjar_values(connection),
+			# The Taxes step (design of 20 Dec 2026): the items to review and the codes by state.
+			"tax_review": tax_review_of(connection),
 		}
 	)
 	return state
+
+
+def tax_review_of(connection) -> dict | None:
+	"""The Taxes step view, once the codes are loaded (setup/tax_issues.py)."""
+	from quickbooks_integration.setup.tax_issues import tax_review
+
+	if not connection.company or not tax_codes_loaded(connection):
+		return None
+	return tax_review(connection)
 
 
 def tax_templates(company: str | None) -> dict:

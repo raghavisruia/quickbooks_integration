@@ -1,0 +1,24 @@
+{
+ "content": null,
+ "creation": "2026-12-21 09:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "layout-grid",
+ "idx": 0,
+ "modified": "2026-12-21 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QuickBooks Integration",
+ "name": "quickbooks-components",
+ "owner": "Administrator",
+ "page_name": "quickbooks-components",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "QuickBooks Components"
+}

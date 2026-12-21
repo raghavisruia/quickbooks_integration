@@ -46,7 +46,7 @@ def build_templates(ctx, tax_map, code: dict) -> bool:
 					"description": rate.get("Name") or account,
 				}
 			)
-		built[field] = template(ctx, doctype, code["Name"], rows)
+		built[field] = template(ctx, doctype, code["Name"], rows, other_titles(code, tax_map))
 	has_rates = any((code.get(key) or {}).get("TaxRateDetail") for key, _doctype, _field in SIDES)
 	if not built and has_rates:
 		return False
@@ -62,9 +62,16 @@ def build_templates(ctx, tax_map, code: dict) -> bool:
 	return True
 
 
-def template(ctx, doctype: str, title: str, rows: list[dict]) -> str:
+def other_titles(code: dict, tax_map) -> list[str]:
+	"""The titles for a code whose name another template has (OI-17): the name with the total rate,
+	then the name with the QuickBooks code ID (two codes can share a name and a rate)."""
+	return [f"{code['Name']} {flt(tax_map.rate_percent):g}%", f"{code['Name']} {code['Id']}"]
+
+
+def template(ctx, doctype: str, title: str, rows: list[dict], others: list[str] | None = None) -> str:
 	"""A template with this title and the same rows is reused. A template with other rows (a
-	user's own, or a changed QBO rate) is not changed: the code gets a new template."""
+	user's own, or a changed QBO rate) is not changed: the code gets a new template, named with its
+	rate or its code ID (never "(QuickBooks)", OI-17)."""
 	from quickbooks_integration.engine.mapper import child_tables_differ, free_name
 
 	for name in frappe.get_all(
@@ -73,7 +80,10 @@ def template(ctx, doctype: str, title: str, rows: list[dict]) -> str:
 		doc = frappe.get_doc(doctype, name)
 		if doc.title.startswith(title) and not child_tables_differ(doc, {"taxes": rows}):
 			return name
-	title = free_name(doctype, "title", title, title, {"company": ctx.company})
+	taken = lambda t: frappe.db.exists(doctype, {"company": ctx.company, "title": t})  # noqa: E731
+	title = next((t for t in [title, *(others or [])] if not taken(t)), None) or free_name(
+		doctype, "title", title, title, {"company": ctx.company}
+	)
 	doc = frappe.get_doc({"doctype": doctype, "title": title, "company": ctx.company, "taxes": rows})
 	mark_inbound(doc)
 	doc.insert()

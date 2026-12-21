@@ -43,6 +43,10 @@ def books_result(connection) -> dict | None:
 		checks.append(
 			{
 				"label": _("{0} today").format(label) if today else label,
+				# The plain label and the day of the check, for the detail grouped by date (design
+				# of 20 Dec 2026): "opening" is the opening date, "today" the day of the check.
+				"check": label,
+				"when": "today" if today else "opening",
 				"ok": check["result"] == "PASS",
 				"differences": sum(1 for r in check.get("rows") or [] if not r.get("ok")),
 			}

@@ -23,6 +23,9 @@ SETUP_JS = (
 	"public/js/quickbooks_setup/steps_migrate.js",
 	"public/js/quickbooks_setup/steps_summary.js",
 	"public/js/quickbooks_setup/setup_components.js",
+	# Check Your Data and the screen after the move (design of 20 Dec 2026).
+	"public/js/quickbooks_setup/steps_check.js",
+	"public/js/quickbooks_setup/steps_done.js",
 )
 # The words that the setup must not show (SPEC 12.1, the copy table).
 FORBIDDEN = (
@@ -71,7 +74,7 @@ class Phase11TestCase(WizardTestCase):
 
 class TestPhase11Setup(Phase11TestCase):
 	def test_p11_s01_a_new_connection_opens_on_before_you_start_with_the_redirect_uri(self):
-		"""P11-S01: with no connection, the first step is "Welcome" in the phase "Before you start",
+		"""P11-S01: with no connection, the first step is "Welcome" in the phase "Before You Start",
 		and the state gives the redirect URI and the webhook endpoint URL; the Intuit app step shows
 		each with a Copy button."""
 		with mock.patch.object(frappe, "get_list", return_value=[]):
@@ -79,10 +82,12 @@ class TestPhase11Setup(Phase11TestCase):
 		self.assertIsNone(state["connection"])
 		self.assertEqual(state["steps"][0]["key"], "start")
 		self.assertEqual(state["steps"][0]["label"], "Welcome")
-		self.assertEqual(state["phases"]["start"], "Before you start")
+		self.assertEqual(state["phases"]["start"], "Before You Start")
 		self.assertIn("/api/method/quickbooks_integration", state["redirect_uri"])
 		source = js_source("public/js/quickbooks_setup/steps_setup.js")
-		self.assertTrue(state["webhook_url"].endswith("/api/method/quickbooks_integration.api.webhooks.receive"))
+		self.assertTrue(
+			state["webhook_url"].endswith("/api/method/quickbooks_integration.api.webhooks.receive")
+		)
 		self.assertIn("copy_to_clipboard(url)", source)
 		self.assertIn("this.copy_row($hooks, this.state.webhook_url", source)
 		self.assertIn('__("Copy")', source)
@@ -103,7 +108,9 @@ class TestPhase11Setup(Phase11TestCase):
 		"""With new_tab, the callback answers with a page that sends the connection on the sign-in
 		channel and closes the tab, and that page links to the Connect step."""
 		connection = self.us_connection()
-		state = parse_qs(urlsplit(oauth.start_connect(connection, return_to="setup", new_tab=True)).query)["state"][0]
+		state = parse_qs(urlsplit(oauth.start_connect(connection, return_to="setup", new_tab=True)).query)[
+			"state"
+		][0]
 		add_synthetic(self.transport, "POST", TOKEN_PATH, "oauth", "code_exchange")
 		with mock.patch.object(frappe, "enqueue"), mock.patch.object(frappe, "respond_as_web_page") as page:
 			oauth.callback(code="auth-code", state=state, realmId=connection.realm_id or "9341458749322711")
@@ -229,8 +236,13 @@ class TestPhase11Setup(Phase11TestCase):
 				[{"name": r["name"], "status": "Ignored"} for r in rows[1:]],
 			)
 		self.assertIn(open_row["qbo_tax_code_name"], str(caught.exception))
+		# The design of 20 Dec 2026: a code with no template is an item of the Review tab, and
+		# Continue waits until nothing is pending (steps_mapping.js, steps_tax_review.js).
 		source = js_source("public/js/quickbooks_setup/steps_mapping.js")
-		self.assertIn('__("Select a template for {0}, or select Do not map.", [open.label])', source)
+		self.assertIn('__("Resolve the items to review first.")', source)
+		self.assertIn(
+			'__("Codes With No Template")', js_source("public/js/quickbooks_setup/steps_tax_review.js")
+		)
 
 	def test_p11_s08_the_move_data_step_queues_the_check_once_and_shows_only_actions_as_rows(self):
 		"""P11-S08: the first open queues the readiness check; a second open does not. Only the items
@@ -250,7 +262,8 @@ class TestPhase11Setup(Phase11TestCase):
 		view = migration.readiness_view(report)
 		self.assertEqual([i["key"] for i in view["actions"]], ["a"])
 		self.assertEqual([i["key"] for i in view["notes"]], ["b", "c"])
-		source = js_source("public/js/quickbooks_setup/steps_migrate.js")
+		# Design of 20 Dec 2026: the notes are under the information icon of Check Your Data.
+		source = js_source("public/js/quickbooks_setup/steps_check.js")
 		self.assertIn("frappe.ui.hover_card($notes", source)
 
 	def test_p11_s09_start_migration_needs_the_match_decision_on_an_existing_company(self):
@@ -352,9 +365,16 @@ class TestPhase11Setup(Phase11TestCase):
 		self.assertEqual(result["checks"][0]["label"], "Each list has the same number of records")
 		self.assertEqual(
 			result["checks"][1],
-			{"label": "Each account has the same balance today", "ok": False, "differences": 1},
+			{
+				"label": "Each account has the same balance today",
+				"check": "Each account has the same balance",
+				"when": "today",
+				"ok": False,
+				"differences": 1,
+			},
 		)
 		self.assertEqual(page.get_migrate_state(connection.name)["review_count"], 0)
-		source = js_source("public/js/quickbooks_setup/steps_migrate.js")
-		self.assertIn('__("Books match {0}", [when])', source)
-		self.assertIn('label: __("Review")', source)
+		# Design of 20 Dec 2026: the screen after the move says it in numbered rows.
+		source = js_source("public/js/quickbooks_setup/steps_done.js")
+		self.assertIn('__("The books match")', source)
+		self.assertIn('__("Open Exceptions")', source)

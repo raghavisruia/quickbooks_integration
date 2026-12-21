@@ -10,7 +10,7 @@ copy of the record with the earlier sync token. Their docstrings say so.
 import copy
 
 import frappe
-from frappe.utils import flt
+from frappe.utils import add_days, flt, today
 
 from quickbooks_integration.engine import inbound, poll
 from quickbooks_integration.engine.mapper import MapperContext
@@ -76,11 +76,14 @@ class TestSync(SyncTestCase):
 		"""P6-S01: the poll reads a new invoice from CDC, posts it, and moves the cursor to the server
 		time of the response. The CDC response is the recorded record in a hand-made response."""
 		record = self.change("Invoice", "165")
-		since = "2026-11-21 06:00:00"
+		# A cursor of yesterday: a fixed date turns older than 30 days, and the poll then reads by
+		# query in place of the change feed.
+		day = add_days(today(), -1)
+		since = f"{day} 06:00:00"
 		self.connection.db_set("cdc_cursor", since)
 		body = {
 			"CDCResponse": [{"QueryResponse": [{"Invoice": [record]}]}],
-			"time": "2026-11-21T07:30:00.000-08:00",
+			"time": f"{day}T07:30:00.000-08:00",
 		}
 		self.transport.add(
 			"GET",
@@ -97,7 +100,7 @@ class TestSync(SyncTestCase):
 		self.assertNotIn("error", result, (result, [r.url for r in self.transport.requests]))
 		self.assertEqual(self.row("Invoice", "165").status, "Synced")
 		cursor = frappe.db.get_value("QuickBooks Connection", self.connection.name, "cdc_cursor")
-		self.assertEqual(cursor, poll.system_time("2026-11-21T07:30:00.000-08:00"))
+		self.assertEqual(cursor, poll.system_time(f"{day}T07:30:00.000-08:00"))
 
 	def test_p6_s02_the_same_changes_two_times_create_one_document(self):
 		"""P6-S02: the same CDC response processed two times creates one document of each record."""
