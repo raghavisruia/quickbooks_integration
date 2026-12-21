@@ -80,7 +80,8 @@ class QuickBooksSetupTaxReviewSteps {
 					.val(code.suggested)
 					.on("input", (e) => (names[code.tax_map] = e.target.value))
 					.appendTo($cell);
-			return { left: { text: item.name, note: code.rate }, right: item.done ? { text: code.template } : { old: code.template, input, text: "", note: abbr ? `- ${abbr}` : "" } };
+			// No company suffix on the Taxes step (owner, 21 Dec 2026).
+			return { left: { text: item.name, note: code.rate }, right: item.done ? { text: P.short_name(code.template, abbr) } : { old: P.short_name(code.template, abbr), input, text: "" } };
 		});
 		P.resolve_card($panel, {
 			title: item.name,
@@ -145,10 +146,7 @@ class QuickBooksSetupTaxReviewSteps {
 		P.search_icon(search);
 		search.$input.val(this.tax_query || "").attr("aria-label", __("Search tax codes"));
 		const $box = $('<div class="qbd-box"></div>').appendTo($panel);
-		const $intro = $('<div class="qbt-intro"></div>').appendTo($box);
-		// The legend on the outer edge; its meaning in the information icon (owner, 21 Dec 2026: no lede).
-		P.rate_legend().appendTo($intro);
-		P.info(__("Each QuickBooks tax code becomes one ERPNext tax template. Each part of its rate becomes one tax row in that template.")).appendTo($intro);
+		// No legend row (owner, 21 Dec 2026): each part line names its kind.
 		const $groups = $('<div></div>').appendTo($box);
 		const paint = () => {
 			const q = (this.tax_query || "").toLowerCase();
@@ -184,8 +182,8 @@ class QuickBooksSetupTaxReviewSteps {
 			rate: card.rate,
 			parts: card.parts,
 			template: template || __("No template yet"),
+			abbr: this.state.tax_review && this.state.tax_review.abbr,
 			choices,
-			line: card.line,
 			on_template: (value) => {
 				this.tax_changes[card.tax_map] = { name: card.tax_map, [`${side}_template`]: value };
 			},

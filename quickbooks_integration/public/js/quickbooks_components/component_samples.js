@@ -103,7 +103,7 @@ quickbooks_integration.component_samples = (page) => {
 		P.band($box, { label: __("Accounts and Lines"), hint: __("Lines that ERPNext cannot hold as they are."), aside: __("1 to choose"), flush: true });
 		P.check_row($box, { state: "open", text: __("Accounts with No Treatment"), count: __("3 accounts"), action: __("Set Treatments") });
 		P.check_row($box, { state: "done", text: __("Write-Off Added After Payment"), rule: __("Journal Entry on the invoice date"), count: __("719 records"), action: __("See the Rule") });
-		P.band($box, { label: __("Customers and Suppliers"), aside: __("Ready"), flush: true });
+		P.band($box, { label: __("Customers and Suppliers"), flush: true });
 		P.check_row($box, { state: "done", text: __("Supplier Tax IDs"), rule: __("298 of 312 matched"), count: __("312 suppliers"), action: __("See the Tax IDs") });
 	});
 
@@ -148,18 +148,15 @@ quickbooks_integration.component_samples = (page) => {
 		});
 	});
 
-	page.item(__("8. Tax Code Cards"), __("built by hand: tax_cards.js"), __("Taxes (Successfully Imported)"), ($d) => {
+	page.item(__("8. Tax Code Cards"), __("built by hand: tax_cards.js"), __("Taxes (No Action)"), ($d) => {
 		const $box = $('<div class="qbd-box"></div>').appendTo($d);
-		const $intro = $('<div class="qbc-tax-intro"></div>').appendTo($box);
-		$("<span></span>").text(__("Each QuickBooks tax code becomes one ERPNext tax template. Each part of its rate becomes one tax row in that template.")).appendTo($intro);
-		P.rate_legend().appendTo($intro);
 		const choices = ["VA-Alexandria City-57310", "VA-Arlington-57310", "VA-Caroline"];
-		P.group_toggle($box, { label: "Virginia", aside: __("Ready"), open: true, render_body: ($b) => {
+		P.group_toggle($box, { label: "Virginia", open: true, render_body: ($b) => {
 			P.rate_card($b, { name: "VA-Alexandria City-57310", rate: 6, parts: [{ label: "Virginia State", kind: "state", pct: 4.3 }, { label: "Northern Virginia District", kind: "district", pct: 0.7 }, { label: "Alexandria City", kind: "city", pct: 1 }], template: "VA-Alexandria City-57310", choices, line: __("3 tax rows · Not used yet") });
 			P.rate_card($b, { name: "VA-Caroline", rate: 5.3, parts: [{ label: "Virginia State", kind: "state", pct: 4.3 }, { label: "Caroline County", kind: "county", pct: 1 }], template: "VA-Caroline", choices, line: __("2 tax rows · Used on 4 invoices") });
 			P.rate_card($b, { name: "Out of scope", rate: 0, parts: [], template: __("No template"), choices, line: __("No tax row") });
 		} });
-		P.group_toggle($box, { label: "Texas", aside: __("Ready"), render_body: ($b) => {
+		P.group_toggle($box, { label: "Texas", render_body: ($b) => {
 			P.rate_card($b, { name: "TX-Houston", rate: 8.25, parts: [{ label: "Texas State", kind: "state", pct: 6.25 }, { label: "Houston City", kind: "city", pct: 1 }, { label: "Houston Mta District", kind: "district", pct: 1 }], template: "TX-Houston", choices, line: __("3 tax rows · Not used yet") });
 		} });
 	});

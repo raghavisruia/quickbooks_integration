@@ -257,7 +257,7 @@ The screen has two stat cards, **REVIEW** and **NO ACTION**. Each card shows a n
   - **Agency Accounts**: ERPNext did not find the payable account of a tax agency. It suggests the account that QuickBooks posts the tax of that agency to. ERPNext never makes an account for one rate unless you choose it.
   - **Older Tax Accounts**: tax accounts that no tax code uses. Keep them, or close them to new documents.
   - **Other Checks**: the checks that found nothing.
-- **No Action**: the number of tax codes that need nothing. The list shows these codes by state. A code on a card that waits is in Review only. Open a state to see a card for each code: the parts of its rate, its template and its tax rows. Hold the pointer on a card and click the pencil to choose another template. Search finds a code, a state or a county.
+- **No Action**: the number of tax codes that need nothing. The list shows these codes by state. A code on a card that waits is in Review only. Open a state to see a card for each code: its rate and a line for each part of the rate (state, county, city, district). The card shows its template only when the template name differs from the code name. Hold the pointer on a card and click the pencil to choose another template. Search finds a code, a state or a county.
 
 The **Opening Balance Account** row and **More options** are under the No Action list. The opening entries post against this account. Its balance is zero after the move. The default is the Temporary account of the company.
 
