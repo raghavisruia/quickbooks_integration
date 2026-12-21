@@ -92,7 +92,8 @@ class QuickBooksSetup {
 			this.on_next();
 		});
 		this.$root.find(".qbs-back-mount").append(
-			frappe.ui.button({ label: __("Back"), variant: "outline", css_class: "qbs-back", onclick: () => this.go(this.index() - 1) })
+			// A step with two views (Accounts) takes Back to its first view first (on_back returns true).
+			frappe.ui.button({ label: __("Back"), variant: "outline", css_class: "qbs-back", onclick: () => (this.on_back && this.on_back()) || this.go(this.index() - 1) })
 		);
 		this.$root.find(".qbs-next-mount").append(
 			frappe.ui.button({ label: __("Continue"), variant: "solid", css_class: "qbs-next", onclick: () => this.on_next() })
@@ -385,6 +386,10 @@ class QuickBooksSetup {
 		this.remember_position();
 		this.save_step = null;
 		this.set_gate(null);
+		// The parts that one step adds to the frame (Accounts, design of 20 Dec 2026).
+		this.on_back = null;
+		this.$root.find(".qbs-gate-text").remove();
+		this.$root.find(".qbs-title").removeClass("qbs-title-row");
 		clearTimeout(this.poll_timer);
 		this.$body.empty();
 		this[`render_${step.key}`]();

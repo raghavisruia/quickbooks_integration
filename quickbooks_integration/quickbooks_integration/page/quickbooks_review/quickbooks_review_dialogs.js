@@ -1,5 +1,5 @@
-// The dialogs, the confirmations, and the result toasts of the QuickBooks Review page. The page
-// script includes this file and adds these methods to QuickBooksReview.
+// The dialogs, the confirmations, and the result toasts of the Exceptions page (the ⋯ menu of a
+// record row). The page script includes this file and adds these methods to QuickBooksReview.
 
 Object.assign(QuickBooksReview.prototype, {
 	// The toast says what happened to this record, read back from the server (blue: queued).
@@ -43,15 +43,14 @@ Object.assign(QuickBooksReview.prototype, {
 	},
 
 	// The reason dialog is the confirmation: its title has the count, its text the effect.
-	ignore(rows, skipped = 0) {
+	ignore(rows) {
 		const effects = [...new Set(rows.map((r) => this.ignore_effect(r)))];
 		const lines = [effects.length === 1 ? effects[0] : __("Each record stays as it is now, and its item closes.")];
-		if (skipped) lines.push(skipped === 1 ? __("1 other selected item does not take this action.") : __("{0} other selected items do not take this action.", [skipped]));
 		frappe.prompt(
 			{ fieldname: "reason", label: __("Reason"), fieldtype: "Small Text", reqd: 1, description: lines.join(" ") },
-			({ reason }) => (rows.length === 1 && !skipped ? this.run(rows[0], QBS_ACTIONS.ignore, { reason }) : this.run_bulk(QBS_ACTIONS.ignore, rows, reason)),
-			rows.length === 1 ? __("Ignore with a reason") : __("Ignore {0} items", [rows.length]),
-			__("Ignore")
+			({ reason }) => this.run(rows[0], QBS_ACTIONS.ignore, { reason }),
+			__("Skip with a Reason"),
+			__("Skip")
 		);
 	},
 
@@ -61,32 +60,28 @@ Object.assign(QuickBooksReview.prototype, {
 		return __("The record stays out of ERPNext.");
 	},
 
-	// The count in the question is the count of rows that take the action, not of the ticks.
-	bulk(action) {
-		const ticked = this.checked_rows();
-		if (!ticked.length) return frappe.ui.toast({ message: __("Select one or more items first."), type: "warning" });
-		const rows = ticked.filter((r) => r.actions.includes(action));
-		const skipped = ticked.length - rows.length;
-		if (!rows.length) return frappe.ui.toast({ message: action === QBS_ACTIONS.ignore ? __("None of the selected items can be ignored.") : __("None of the selected items can be tried again."), type: "warning" });
-		if (action === QBS_ACTIONS.ignore) return this.ignore(rows, skipped);
-		this.confirm_retry(rows, skipped);
+	// D38, P9-S08: the custom fields with no Field Map row. A dismissal lasts until the count changes.
+	render_fields_note(fields) {
+		const key = `qbs_fields_note:${this.connection.get_value()}`;
+		if (localStorage.getItem(key) === String(fields.length)) return;
+		const opts = {
+			title: fields.length === 1 ? __("1 custom field is not synced.") : __("{0} custom fields are not synced.", [fields.length]),
+			icon: "info",
+			dismissible: true,
+			on_dismiss: () => localStorage.setItem(key, String(fields.length)),
+		};
+		if (frappe.model.can_create("QuickBooks Field Map")) opts.primary_action = { label: __("Map Fields"), variant: "outline", onclick: () => frappe.set_route("quickbooks-setup", { connection: this.connection.get_value(), step: "fields" }) };
+		this.$body.append(frappe.ui.alert(opts));
 	},
 
-	// Like the Ignore dialog: the title has the count, the text the effect, the button the verb.
-	confirm_retry(rows, skipped) {
-		const n = rows.length;
-		const lines = [__("Each record goes through the sync again, as a job. The page shows the result when the job ends.")];
-		if (skipped) lines.push(skipped === 1 ? __("1 other selected item does not take this action.") : __("{0} other selected items do not take this action.", [skipped]));
-		const dialog = new frappe.ui.Dialog({
-			title: n === 1 ? __("Try 1 item again") : __("Try {0} items again", [n]),
-			fields: [{ fieldname: "effect", fieldtype: "HTML", options: `<p class="qbs-review-dialog-text">${frappe.utils.escape_html(lines.join(" "))}</p>` }],
-			primary_action_label: __("Try again"),
-			primary_action: () => {
-				dialog.hide();
-				this.run_bulk(QBS_ACTIONS.retry, rows);
-			},
-		});
-		dialog.show();
+	async continue_sync() {
+		try {
+			await frappe.xcall(`${QBS_REVIEW_METHOD}.continue_sync`, { connection: this.connection.get_value() });
+		} catch (e) {
+			return this.refresh();
+		}
+		frappe.ui.toast({ message: __("The sync is on again."), type: "success" });
+		this.refresh();
 	},
 
 	// The end of a bulk job (engine/review_retry.outcome): the counts, and the first failure.
@@ -100,6 +95,6 @@ Object.assign(QuickBooksReview.prototype, {
 		].filter(Boolean);
 		const type = r.failed ? "error" : r.open ? "warning" : r.queued ? "info" : "success";
 		frappe.ui.toast({ message: parts.join(" "), description: r.error || "", type, duration: type === "success" ? 5000 : 10000 });
-		if (this.connection.get_value()) this.refresh(true);
+		if (this.connection.get_value() && this.screen === "list") this.refresh(true);
 	},
 });

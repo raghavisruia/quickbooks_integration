@@ -1,14 +1,26 @@
 """QBO Account to ERPNext Account (SPEC 6.1, P3-S01).
 
 The root type comes from Classification, the account type from AccountSubType and AccountType.
-A QBO account with sub-accounts becomes a group account. A top-level account goes under the
-company root group of its root type. An inactive account becomes disabled.
+A QBO account with sub-accounts becomes a group account. An inactive account becomes disabled.
+
+Where a top-level account goes: the applied review of the chart of accounts (setup/chart, design of
+20 Dec 2026) places it by its QuickBooks type and detail type, and can leave it out, move its entries to
+another account, or give it a number. Without an applied review, it goes under the company root
+group of its root type, as before.
 """
 
 import frappe
 from frappe import _
 
-from quickbooks_integration.engine.mapper import Outcome, active, mark_inbound, ref_value, unheld, upsert
+from quickbooks_integration.engine.mapper import (
+	EXCLUDED,
+	Outcome,
+	active,
+	mark_inbound,
+	ref_value,
+	unheld,
+	upsert,
+)
 from quickbooks_integration.mappers.masters.bank_account import ensure_bank_account
 
 ROOT_TYPES = {
@@ -63,6 +75,10 @@ def sort_records(records: list[dict]) -> list[dict]:
 
 
 def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
+	from quickbooks_integration.setup.chart import apply as chart
+
+	if chart.is_left_out(ctx, record):
+		return Outcome(EXCLUDED, reason=chart.not_made_reason())
 	has_children = any(ref_value(r.get("ParentRef")) == record["Id"] for r in records)
 	values = {
 		"account_name": record["Name"],
@@ -78,8 +94,18 @@ def inbound(ctx, record: dict, records: list[dict]) -> Outcome:
 	elif kind := account_type(record):
 		values["account_type"] = kind
 	# QBO leaves AcctNum out when it has none. A number that a user set in ERPNext stays (F37).
-	if record.get("AcctNum"):
-		values["account_number"] = record["AcctNum"]
+	# The review of the chart can give a number (a duplicate, or an account with none).
+	# An account whose entries move to another account (one number on two accounts) comes in with no
+	# number: ERPNext holds each number once. The apply job moves its entries (setup/chart/apply.py).
+	number = chart.number_for(ctx, record) or (
+		None if chart.merged_into(ctx, record) else record.get("AcctNum")
+	)
+	if number:
+		values["account_number"] = number
+	if frappe.get_meta("Account").has_field("qbo_account_type"):
+		from quickbooks_integration.setup.chart.rules import type_text
+
+		values["qbo_account_type"] = type_text(record)
 	name = ctx.lookup("Account", record["Id"])
 	if name:
 		# Keep the name that the first run gave.
@@ -124,6 +150,11 @@ def account_type(record: dict) -> str:
 
 
 def parent_account(ctx, record: dict) -> str:
+	from quickbooks_integration.setup.chart.apply import group_for
+
+	group = group_for(ctx, record)
+	if group:
+		return group
 	if record.get("SubAccount"):
 		return ctx.require("Account", record.get("ParentRef"))
 	return root_group(ctx, ROOT_TYPES.get(record.get("Classification")))
@@ -165,7 +196,17 @@ def after_entity(ctx, records: list[dict]) -> None:
 	"""Path 1: point the company defaults at the mapped QBO receivable and payable accounts."""
 	if not ctx.match_by_name or not ctx.company:
 		return
+	from quickbooks_integration.setup.chart.apply import default_for
+
 	updates = {}
+	# The review of the chart can name the default receivable and payable accounts.
+	for kind, field in (
+		("Accounts Receivable", "default_receivable_account"),
+		("Accounts Payable", "default_payable_account"),
+	):
+		chosen = ctx.lookup("Account", default_for(ctx, kind)) if default_for(ctx, kind) else None
+		if chosen:
+			updates[field] = chosen
 	for record in records:
 		field = COMPANY_DEFAULTS.get(account_type(record))
 		name = ctx.lookup("Account", record["Id"])

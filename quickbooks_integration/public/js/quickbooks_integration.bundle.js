@@ -5,3 +5,8 @@ import "./components/export_button";
 import "./components/paginator";
 import "./components/status_popover";
 import "./components/company_picker";
+import "./components/design_parts";
+import "./components/resolve_card";
+import "./components/record_rows";
+import "./components/account_tree";
+import "./components/tax_cards";

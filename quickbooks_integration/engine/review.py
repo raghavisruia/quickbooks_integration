@@ -48,6 +48,12 @@ def send_to_review(
 		values["detail"] = json.dumps({**kept, **(detail or {})}, default=str)
 	doc.update(values)
 	doc.save(ignore_permissions=True)
+	if not name:
+		# A later record of a pattern with an approved fix: the fix runs at once (approve once,
+		# then automatic; owner decision of 20 Dec 2026).
+		from quickbooks_integration.engine.pattern_rules import on_new_item
+
+		on_new_item(doc)
 	return doc.name
 
 

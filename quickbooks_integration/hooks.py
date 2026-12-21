@@ -56,15 +56,29 @@ app_include_css = ["quickbooks_integration.bundle.css"]
 
 # include js in page
 page_js = {
+	# Exceptions (design of 20 Dec 2026): the choice list is the radio card part of the setup.
+	"quickbooks-review": ["public/js/quickbooks_setup/setup_components.js"],
+	# The review page of the design of 20 Dec 2026: the radio card part and the samples.
+	"quickbooks-components": [
+		"public/js/quickbooks_setup/setup_components.js",
+		"public/js/quickbooks_components/component_samples.js",
+	],
 	"quickbooks-setup": [
 		# The radio card, the card box and the History timeline: the three parts of the design
 		# that the component explorer has no component for.
 		"public/js/quickbooks_setup/setup_components.js",
 		"public/js/quickbooks_setup/steps_setup.js",
+		"public/js/quickbooks_setup/steps_accounts.js",
+		"public/js/quickbooks_setup/steps_accounts_tree.js",
 		"public/js/quickbooks_setup/steps_fields.js",
 		"public/js/quickbooks_setup/steps_history.js",
 		"public/js/quickbooks_setup/steps_mapping.js",
+		# The tabs of "Review Tax Templates" (design of 20 Dec 2026).
+		"public/js/quickbooks_setup/steps_tax_review.js",
 		"public/js/quickbooks_setup/steps_migrate.js",
+		# Check Your Data and the screen after the move (design of 20 Dec 2026): after steps_migrate.js.
+		"public/js/quickbooks_setup/steps_check.js",
+		"public/js/quickbooks_setup/steps_done.js",
 		"public/js/quickbooks_setup/steps_summary.js",
 	]
 }
@@ -297,3 +311,6 @@ export_python_type_annotations = True
 # Translation
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
+
+# The data patterns of the Exceptions page as rows of Check Your Data (setup/check_groups.py).
+qbo_check_rows = ["quickbooks_integration.engine.patterns_check.check_rows"]

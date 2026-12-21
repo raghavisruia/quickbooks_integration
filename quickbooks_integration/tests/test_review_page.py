@@ -25,9 +25,9 @@ SPRITE = APP.parents[1] / "frappe/frappe/public/icons/lucide/icons.svg"
 
 
 def page_js() -> str:
-	return (PAGE_DIR / "quickbooks_review.js").read_text() + (
-		PAGE_DIR / "quickbooks_review_dialogs.js"
-	).read_text()
+	"""The page script and the files it includes (dialogs, the pattern screen, the guide)."""
+	files = ("quickbooks_review.js", "quickbooks_review_dialogs.js", "quickbooks_review_pattern.js", "quickbooks_review_guide.js")
+	return "".join((PAGE_DIR / name).read_text() for name in files)
 
 
 class TestReviewPage(HistoryTestCase):
@@ -119,8 +119,10 @@ class TestReviewPage(HistoryTestCase):
 		self.assertFalse(data["can_act"])
 		self.assertTrue(data["rows"])
 		self.assertTrue(all(r["actions"] == [] for r in data["rows"]))
-		self.assertIn('__("You can read the errors. A QuickBooks Manager runs the actions.")', page_js())
-		self.assertIn("if (this.data.can_act) $acts.append(this.action_cell(row));", page_js())
+		self.assertIn('__("You can read the exceptions. A QuickBooks Manager runs the actions.")', page_js())
+		# A reader gets no Resolve and no row menu (design of 20 Dec 2026).
+		self.assertIn("on_resolve: data.can_act ? () => this.open_guide(row) : null,", page_js())
+		self.assertIn("menu: data.can_act ?", page_js())
 
 	def test_the_raw_detail_stays_on_the_server(self):
 		"""The page gets plain words and links, not the JSON detail of the item."""
@@ -241,14 +243,13 @@ class TestReviewPageSource(IntegrationTestCase):
 			self.assertIn(f'id="icon-{name}"', sprite, name)
 
 	def test_each_row_has_the_fix_of_its_cause_and_no_tick(self):
-		"""The fix of the cause is the one button of the row (Map taxes, How to fix, Skip); the rows
-		have no ticks, so no bulk bar."""
+		"""Design of 20 Dec 2026: each record row has one Resolve, which opens the guide; the guide
+		offers the fix of the cause (the Taxes step for a tax code). The rows have no ticks."""
 		js = page_js()
 		self.assertNotIn("add_inner_button", js)
-		self.assertNotIn("checkboxColumn", js)
-		fixes = js.split("	row_fix(row) {")[1].split("\n	}")[0]
-		for label in ("Map taxes", "How to fix", "Skip"):
-			self.assertIn(f'label: __("{label}")', fixes)
+		self.assertNotIn("checkboxColumn: true", js)
+		self.assertIn("on_resolve: data.can_act ? () => this.open_guide(row) : null", js)
+		self.assertIn('...(row.category === "Tax Not Mapped" ? ["map_taxes"] : [])', js)
 		self.assertIn('frappe.set_route("quickbooks-setup", { connection: this.connection.get_value(), step: "taxes" })', js)
 
 	def test_a_category_is_plain_text_not_a_colored_badge(self):
@@ -261,9 +262,9 @@ class TestReviewPageSource(IntegrationTestCase):
 			self.assertNotIn(selector, css)
 
 	def test_the_page_says_where_a_field_map_goes(self):
-		""""Map fields" opens the Custom fields screen of the setup, not the raw Field Map form."""
+		""""Map Fields" opens the Custom fields screen of the setup, not the raw Field Map form."""
 		note = page_js().split("	render_fields_note(fields) {")[1].split("\n	}")[0]
-		self.assertIn('label: __("Map fields")', note)
+		self.assertIn('label: __("Map Fields")', note)
 		self.assertIn('step: "fields"', note)
 		self.assertNotIn('frappe.new_doc("QuickBooks Field Map"', page_js())
 
@@ -283,30 +284,27 @@ class TestReviewPageSource(IntegrationTestCase):
 		self.assertIn('Open: "orange", Resolved: "green", Ignored: "gray"', js)
 
 	def test_one_action_button_and_a_menu_for_the_rest(self):
-		"""A row shows the fix of its cause as a button and every action in a "⋯" menu, so the
-		Actions column is narrow and the table fits its holder."""
+		"""A row shows Resolve as its one button and every action in a "⋯" menu (record_rows.js)."""
 		js = page_js()
-		self.assertIn("const fix = this.row_fix(row);", js)
-		self.assertIn("options: row.actions.map((action) =>", js)
-		self.assertIn('icon: "ellipsis"', js)
-		self.assertIn("new frappe.ui.Dropdown(", js)
+		parts = (APP / "public/js/components/record_rows.js").read_text()
+		self.assertIn("menu: data.can_act ? row.actions.map((action) =>", js)
+		self.assertIn('label: __("Resolve"), variant: "subtle"', parts)
+		self.assertIn('icon: "ellipsis"', parts)
+		self.assertIn("frappe.ui\n			.dropdown(", parts)
 
 	def test_a_row_wraps_its_detail_and_a_phone_stacks_the_actions(self):
 		"""The reason takes the free width and wraps, so the row is never wider than the page; on a
-		phone the cells stack and the actions go under the text."""
-		css = (PAGE_DIR / "quickbooks_review.css").read_text()
-		desktop, phone = css.split("@media (max-width: 767px) {")
-		self.assertIn("grid-template-columns: 192px 64px 160px 88px minmax(0, 1fr) auto;", desktop)
-		self.assertIn(".qbs-errors-row > span { min-width: 0; overflow-wrap: anywhere; }", desktop)
-		self.assertIn(".qbs-errors-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }", phone)
-		self.assertIn(".qbs-errors-actions { justify-content: flex-start; }", phone)
+		phone the type and the amount go, and the reason wraps under the record."""
+		css = (APP / "public/scss/_design_parts.scss").read_text()
+		desktop, phone = css.split("@media (max-width: 768px) {")
+		self.assertIn("grid-template-columns: 92px 120px 220px 96px minmax(0, 1fr) 168px;", desktop)
+		self.assertIn(".qbd-er { grid-template-columns: minmax(0, 1fr) auto; padding-left: 16px; }", phone)
 
 	def test_the_list_and_the_page_use_the_same_category_words(self):
+		from quickbooks_integration.engine.patterns_view import CATEGORIES
+
 		pattern = r'"?([A-Za-z ]+?)"?: __\("([^"]+)"\)'
-		page_map = dict(
-			re.findall(pattern, page_js().split("const QBS_CATEGORY_LABELS = {")[1].split("};")[0])
-		)
-		page_map.pop("All")
+		page_map = {category: str(label) for category, label, _why in CATEGORIES}
 		list_js = (ITEM_DIR / "quickbooks_review_item_list.js").read_text()
 		list_map = dict(
 			re.findall(pattern, list_js.split("const QBS_REVIEW_ITEM_CATEGORIES = {")[1].split("};")[0])
@@ -323,10 +321,3 @@ class TestReviewPageSource(IntegrationTestCase):
 	def test_a_read_only_field_has_no_required_star(self):
 		meta = json.loads((ITEM_DIR / "quickbooks_review_item.json").read_text())
 		self.assertEqual([f["fieldname"] for f in meta["fields"] if f.get("reqd") and f.get("read_only")], [])
-
-	def test_the_bulk_retry_confirm_names_its_count_and_verb(self):
-		"""Like the Ignore dialog: "Try 2 items again" and a "Try again" button, not Confirm/Yes/No."""
-		js = page_js()
-		self.assertIn('__("Try {0} items again", [n])', js)
-		self.assertIn('primary_action_label: __("Try again")', js)
-		self.assertNotIn("frappe.confirm(question, () => this.run_bulk", js)

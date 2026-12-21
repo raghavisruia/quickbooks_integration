@@ -1,0 +1,119 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-21 09:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "connection",
+  "issue_type",
+  "issue_key",
+  "choice",
+  "col_1",
+  "done_title",
+  "done_text",
+  "value",
+  "before"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection",
+   "fieldtype": "Link",
+   "options": "QuickBooks Connection",
+   "label": "Connection",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "issue_type",
+   "fieldtype": "Select",
+   "options": "Repeated Name\nAgency Account\nOlder Accounts",
+   "label": "Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "issue_key",
+   "fieldtype": "Data",
+   "label": "Item Key",
+   "reqd": 1
+  },
+  {
+   "fieldname": "choice",
+   "fieldtype": "Data",
+   "label": "Choice",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "col_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "done_title",
+   "fieldtype": "Data",
+   "label": "Action Taken"
+  },
+  {
+   "fieldname": "done_text",
+   "fieldtype": "Small Text",
+   "label": "What Changed"
+  },
+  {
+   "fieldname": "value",
+   "fieldtype": "JSON",
+   "label": "Value"
+  },
+  {
+   "fieldname": "before",
+   "fieldtype": "JSON",
+   "label": "Before the Choice"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-21 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "QuickBooks Integration",
+ "name": "QuickBooks Tax Decision",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "QuickBooks Manager",
+   "write": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "export": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "read_only": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "issue_key"
+}

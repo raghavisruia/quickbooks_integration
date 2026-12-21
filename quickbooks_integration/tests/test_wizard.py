@@ -180,6 +180,15 @@ class TestWizard(WizardTestCase):
 		self.assertEqual(wizard.setup_state(connection.name)["current_step"], "company")
 		existing = self.usd_company
 		wizard.save_company(connection, "Existing Company", existing, None, None)
+		# The review of the chart of accounts comes next (design of 20 Dec 2026): read the
+		# accounts, choose each finding, and apply the structure.
+		from quickbooks_integration.setup.chart import review
+
+		self.assertEqual(wizard.setup_state(connection.name)["current_step"], "accounts")
+		for finding in review.load_accounts(connection)["findings"]:
+			review.decide(connection, finding["id"], "suggested")
+		review.apply_structure(connection)
+		connection.reload()
 		# The dates are on the History step (design of 4 Dec 2026), so it opens next.
 		self.assertEqual(wizard.setup_state(connection.name)["current_step"], "history")
 		wizard.save_dates(connection, "2025-12-31", None)

@@ -37,21 +37,22 @@ The setup opens on the **Welcome** screen.
 
 ## 3. Go through the setup screens
 
-1. **Welcome**: click **Get started**.
+1. **Welcome**: click **Get Started**.
 2. **Books**: select **Sandbox**. Click **Continue**.
-3. **Intuit app**:
+3. **Intuit App**:
    1. Click **Copy** to copy the redirect URI, and add it to the Redirect URIs of the Intuit app.
    2. Enter the development **Client ID** and **Client Secret** of the Intuit app.
    3. Optional: copy the webhook **Endpoint URL** to the Webhooks page of the Intuit app, and paste the verifier token of that page into **Webhook Verifier Token**. Without the token, ERPNext checks QuickBooks every 15 minutes.
    4. Click **Continue**.
-4. **Sign in**: click **Sign in with Intuit**. In the new tab, select the sandbox company and give consent. When the box shows **Connected to {company}**, click **Continue**.
+4. **Sign In**: click **Sign in with Intuit**. In the new tab, select the sandbox company and give consent. When the box shows **Connected to {company}**, click **Continue**.
 5. **Company**: keep **Create a new company**. Click **Continue**.
-6. **After the move**: keep **Sync QuickBooks to ERPNext**. Click **Continue**.
-7. **History**: keep the default **Go-live date**, and leave **Copy QuickBooks transactions from** empty. Click **Continue**.
-8. **Taxes**: wait until the tax codes load. Select a template for each tax code, or select **— Do not map —**. Keep the default account of **Opening balances**. Click **Continue**.
-9. **Custom fields**: click **Continue**. You can map fields later.
-10. **Review**: wait until the check of your data ends. Read each row. Click **Move my data**.
-11. **Moving data**: wait until the screen shows **Books match**. The setup then completes by itself, and the sync starts.
+6. **After the Move**: keep **Sync QuickBooks to ERPNext**. Click **Continue**.
+7. **Accounts**: accept or change each card. Click **Review Structure**, check the tree, then click **Apply Structure**.
+8. **History**: keep the default **Go-live date**, and leave **Copy QuickBooks transactions from** empty. Click **Continue**.
+9. **Taxes**: wait until the tax codes load. Select a template for each tax code, or select **— Do not map —**. Keep the default account of **Opening balances**. Click **Continue**.
+10. **Custom Fields**: click **Continue**. You can map fields later.
+11. **Review**: wait until the check of your data ends. Read each row. Click **Start Migration**.
+12. **Moving Data**: wait until the screen shows that the books match. Then click **Start Sync**.
 
 Open **Connections** in the sidebar. The card of your company shows **Syncing from QuickBooks**.
 
@@ -84,7 +85,7 @@ Do not use an invoice that the migration moved for this test. Those invoices are
 
 ## Next steps
 
-- Read [the modes](modes.md) before you select **Sync both ways** on the After the move screen.
+- Read [the modes](modes.md) before you select **Sync both ways** on the After the Move screen.
 - Read [the setup wizard](setup-wizard.md) before you connect a production company.
 - Read [the review page](review.md) to learn the Activity page and the review items.
 - Read [the limits](limits.md) to know which records go to review.

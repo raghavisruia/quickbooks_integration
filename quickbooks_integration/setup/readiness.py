@@ -325,3 +325,4 @@ def item(key: str, severity: str, title: str, detail: str, count: int = 0, names
 		"count": count,
 		"names": (names or [])[:50],
 	}
+

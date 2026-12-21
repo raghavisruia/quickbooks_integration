@@ -140,6 +140,71 @@ def copy_to_production(connection: str, company_name: str | None = None) -> dict
 	return copy(_connection(connection, "read"), company_name)
 
 
+# ------------------------------------------------------------ Accounts (design of 20 Dec 2026, OI-19)
+
+
+def _company_connection(name: str):
+	connection = _connection(name)
+	if not connection.company:
+		frappe.throw(
+			frappe._("The connection has no company yet, so finish the Company step first."),
+			title=frappe._("Company Missing"),
+		)
+	return connection
+
+
+@frappe.whitelist(methods=["POST"])
+def open_accounts(connection: str, refresh: int | str = 0) -> dict:
+	"""The Accounts step: read the QuickBooks accounts once (again on refresh) and give the review.
+	Reads only from QuickBooks."""
+	from quickbooks_integration.setup.chart.review import load_accounts
+
+	return load_accounts(_company_connection(connection), bool(frappe.utils.cint(refresh)))
+
+
+@frappe.whitelist(methods=["POST"])
+def decide_chart(
+	connection: str, finding: str, pick: str, value: str | None = None, values: dict | str | None = None
+) -> dict:
+	"""A choice on one finding: "suggested" (Accept) or "other" (Use This Instead)."""
+	from quickbooks_integration.setup.chart.review import decide
+
+	if pick not in ("suggested", "other"):
+		frappe.throw(frappe._("The choice must be suggested or other."), title=frappe._("Choice Not Valid"))
+	# A request sends an empty value as "", which is no JSON.
+	return decide(_company_connection(connection), finding, pick, value, _json(values or None, None))
+
+
+@frappe.whitelist(methods=["POST"])
+def undo_chart_decision(connection: str, finding: str) -> dict:
+	"""Change: the finding is open again."""
+	from quickbooks_integration.setup.chart.review import undo
+
+	return undo(_company_connection(connection), finding)
+
+
+@frappe.whitelist(methods=["POST"])
+def move_chart_account(connection: str, account: str, group: str) -> dict:
+	from quickbooks_integration.setup.chart.review import move
+
+	return move(_company_connection(connection), account, group)
+
+
+@frappe.whitelist(methods=["POST"])
+def add_chart_group(connection: str, parent: str, label: str) -> dict:
+	from quickbooks_integration.setup.chart.review import add_group
+
+	return add_group(_company_connection(connection), parent, label)
+
+
+@frappe.whitelist(methods=["POST"])
+def save_accounts(connection: str) -> dict:
+	"""Apply Structure: store the plan. The accounts follow it when they come in (Taxes step)."""
+	from quickbooks_integration.setup.chart.review import apply_structure
+
+	return apply_structure(_company_connection(connection))
+
+
 # ------------------------------------------------------------ History
 
 
@@ -174,6 +239,23 @@ def load_tax_codes(connection: str) -> dict:
 @frappe.whitelist(methods=["POST"])
 def save_taxes(connection: str, values: dict | str | None = None, tax_maps: list | str | None = None) -> dict:
 	return wizard.save_taxes(_connection(connection), _json(values, {}), _json(tax_maps, []))
+
+
+@frappe.whitelist(methods=["POST"])
+def decide_tax_item(connection: str, key: str, choice: str, value: dict | str | None = None) -> dict:
+	"""A choice on an item of the Taxes step (Repeated Names, Agency Accounts, Older Tax Accounts).
+	Returns the step view again. Nothing goes to QuickBooks."""
+	from quickbooks_integration.setup.tax_decisions import decide
+
+	return decide(_connection(connection), key, choice, _json(value, {}))
+
+
+@frappe.whitelist(methods=["POST"])
+def change_tax_item(connection: str, key: str) -> dict:
+	""""Change" on a done item: undo the choice, so the item asks again."""
+	from quickbooks_integration.setup.tax_decisions import change
+
+	return change(_connection(connection), key)
 
 
 # ------------------------------------------------------------ Move data

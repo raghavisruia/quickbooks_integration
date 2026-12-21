@@ -266,15 +266,18 @@ class TestSyncJobs(ReplayTestCase):
 		from quickbooks_integration.engine.poll import future_key
 		from quickbooks_integration.migrate.history_data import CDC_DAYS, CDC_ENTITIES, HISTORY_ENTITIES
 
-		since = "2026-11-21 06:00:00"
+		# A cursor of yesterday: a fixed date turns older than 30 days, and the poll then reads by
+		# query in place of the change feed.
+		day = add_days(today(), -1)
+		since = f"{day} 06:00:00"
 		self.connection.db_set("cdc_cursor", since)
-		frappe.db.set_default(future_key(self.connection.name), "2026-11-21")
+		frappe.db.set_default(future_key(self.connection.name), day)
 		base = f"v3/company/{REALM}"
 		self.transport.add(
 			"GET",
 			f"{base}/cdc",
 			200,
-			{"CDCResponse": [], "time": "2026-11-21T07:00:00-08:00"},
+			{"CDCResponse": [], "time": f"{day}T07:00:00-08:00"},
 			query={
 				"entities": ",".join(poll.poll_entities()),
 				"changedSince": poll.qbo_time(since),
@@ -295,7 +298,7 @@ class TestSyncJobs(ReplayTestCase):
 		)
 		for entity in HISTORY_ENTITIES:
 			if entity not in CDC_ENTITIES:
-				statement = select_where(entity, "TxnDate > '2026-11-21'")
+				statement = select_where(entity, f"TxnDate > '{day}'")
 				self.transport.add(
 					"GET",
 					f"{base}/query",

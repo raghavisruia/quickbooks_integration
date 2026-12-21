@@ -26,7 +26,7 @@ If the page cannot read the setup state, it shows "The setup could not load". Re
 | Taxes & fields | Taxes, Custom fields |
 | Move data | Review, Moving data |
 
-## Before you start
+## Before You Start
 
 ### Welcome
 
@@ -59,7 +59,7 @@ You can start with a sandbox. When you are ready, **Set up production** on the S
 
 Click **Continue**. The screen saves nothing.
 
-### Intuit app
+### Intuit App
 
 **Title:** "Link your Intuit app"
 
@@ -73,14 +73,7 @@ https://your-site.example.com/api/method/quickbooks_integration.api.oauth.callba
 
 Click **Copy**, then add the URI to the Redirect URIs of your Intuit app. Intuit needs HTTPS for production. If the site has no host name, the box shows "The site has no host name yet." Set the host name of the site first.
 
-**2. Paste the keys.**
-
-| Field | Value |
-| :- | :- |
-| **Client ID** | The Client ID of the Intuit app. |
-| **Client Secret** | The Client Secret of the Intuit app. When a secret is saved, the empty field shows its last four characters after a mask, for example "••••••••4f2a". Keep the field empty to keep the saved secret. |
-
-**3. Set up webhooks.** The box shows the Endpoint URL of your site, for example:
+**2. Set up webhooks.** The box shows the Endpoint URL of your site, for example:
 
 ```text
 https://your-site.example.com/api/method/quickbooks_integration.api.webhooks.receive
@@ -98,13 +91,20 @@ The token is optional, and it sets the sync speed:
 
 Keep the field empty to keep the saved token.
 
+**3. Paste the keys.**
+
+| Field | Value |
+| :- | :- |
+| **Client ID** | The Client ID of the Intuit app. |
+| **Client Secret** | The Client Secret of the Intuit app. When a secret is saved, the empty field shows its last four characters after a mask, for example "••••••••4f2a". Keep the field empty to keep the saved secret. |
+
 Click **Continue**. ERPNext saves the keys and opens the Sign in screen.
 
 **Messages on this screen:**
 
 - "Enter the Client ID first." or "Enter the Client Secret first."
 
-### Sign in
+### Sign In
 
 **Title:** "Sign in to QuickBooks"
 
@@ -144,7 +144,7 @@ The box can also show these states:
 
 ### Company
 
-**Title:** "Where should your books live?"
+**Title:** "Where Should Your Books Live?"
 
 Your QuickBooks books go into one ERPNext company. One ERPNext company has one QuickBooks company.
 
@@ -157,9 +157,9 @@ Click **Continue**.
 
 **After the migration starts:** the screen shows the company as a card, with its country, currency, abbreviation, and number of accounts. **Open** opens the Company. A **Locked** badge shows. Hold the pointer on it to read "The company cannot change, because data started moving into it."
 
-### After the move
+### After the Move
 
-**Title:** "Where will your team work after the move?"
+**Title:** "Where Will Your Team Work After the Move?"
 
 This decides what happens to new entries from your go-live date. Select one card:
 
@@ -185,6 +185,30 @@ Click **Continue**. The choice stays open after the migration starts.
 **Messages on this screen:**
 
 - "Select where your team works after the move."
+
+## Accounts
+
+### Accounts
+
+**Title:** "Review Your Chart of Accounts"
+
+ERPNext reads the QuickBooks accounts, and it changes nothing in QuickBooks. It places each account in the ERPNext chart by its QuickBooks type and detail type. No rule reads an account name. A QuickBooks sub-account stays under its QuickBooks parent, which becomes a group. Nothing is made in ERPNext before you apply the structure.
+
+**Pending to Review** shows one card for each finding:
+
+| Finding | Suggested | Other Option |
+| :- | :- | :- |
+| **Deleted in QuickBooks, Not Used**: inactive accounts with no balance | **Leave Them Out** | Keep them, turned off |
+| **Same Number Twice**: two accounts with one number | **Move the Entries** to one account | Give one account a new number |
+| **No Number**: accounts with no number, when the others have numbers | Give the next free number of the group | Keep them with no number |
+| **Company Default Accounts**: more than one receivable or payable account | The account with the largest balance | Another account |
+| **Unused Standard Accounts**: standard ERPNext accounts that no QuickBooks account uses | Turn them off | Keep them |
+
+The first card that needs you is open. The other cards show only their heading: click the arrow to open one. Click **Accept** to use the suggested option, or click **Other Option** and then **Use This Instead**. The card then closes to its heading, with **Change**. Click the arrow to see the rows and the choice.
+
+**Preview**, next to the title, opens **Proposed Structure**: the tree of groups and accounts. Drag an account by the handle on the left of its row to another group, or click the handle to pick a group. **Add Group** adds a group under a group. **How ERPNext Places Each Account**, under the tree, shows the rules. **Back to Review** opens the cards again.
+
+Click **Review Structure** when no card waits, then click **Apply Structure**. The accounts come in later with this structure. If the company already has the accounts, a background job moves them.
 
 ## Migration
 
@@ -216,21 +240,26 @@ Click **Continue**.
 - "The start date is empty, so select one." The go-live date is empty.
 - "The copy date is after the go-live date, so select an earlier copy date."
 
-## Taxes & fields
+## Taxes & Fields
 
 ### Taxes
 
-**Title:** "Match your taxes"
+**Title:** "Review Tax Templates"
 
-Each QuickBooks tax code becomes an ERPNext tax template.
+Each QuickBooks tax code becomes an ERPNext tax template. Each part of its rate (state, county, city, district) becomes one tax row in that template.
 
-When the screen opens the first time, ERPNext loads the tax codes from QuickBooks by itself. The screen shows "ERPNext reads your tax codes from QuickBooks…" until the load ends.
+When the screen opens the first time, ERPNext loads the tax codes from QuickBooks by itself. The screen shows "ERPNext reads your tax codes from QuickBooks…" until the load ends. **Fetch Updates**, next to the title, reads the tax codes again, for example after you add a tax code in QuickBooks. Your choices stay.
 
-The screen is one table: **QuickBooks tax code** on the left, an arrow, and **ERPNext template** on the right.
+The screen has two stat cards, **REVIEW** and **NO ACTION**. Each card shows a number and opens its list when you click it:
 
-1. For each tax code, select a template, or select **— Do not map —**. A code for sales and purchases has two fields, **Sales** and **Purchase**. A code with no template holds the screen.
-2. Make sure that the last row, **Opening balances**, has an account. The opening entries post against this account. Its balance is zero after the migration. The default is the Temporary account of the company.
-3. Optional: click **More options** to change the other defaults.
+- **Review**: the number of cards that wait for you. The list has one card for each item that needs you. Click **Accept** to use the suggested option, or click **Other Option**. A card that is done closes to its heading, with **Change** and an arrow that shows the choice.
+  - **Repeated Names**: two QuickBooks tax codes have one name. ERPNext suggests a template name with the rate, or with the code ID when the rates are equal. You can type your own names.
+  - **Agency Accounts**: ERPNext did not find the payable account of a tax agency. It suggests the account that QuickBooks posts the tax of that agency to. ERPNext never makes an account for one rate unless you choose it.
+  - **Older Tax Accounts**: tax accounts that no tax code uses. Keep them, or close them to new documents.
+  - **Other Checks**: the checks that found nothing.
+- **No Action**: the number of tax codes that need nothing. The list shows these codes by state. A code on a card that waits is in Review only. Open a state to see a card for each code: the parts of its rate, its template and its tax rows. Hold the pointer on a card and click the pencil to choose another template. Search finds a code, a state or a county.
+
+The **Opening Balance Account** row and **More options** are under the No Action list. The opening entries post against this account. Its balance is zero after the move. The default is the Temporary account of the company.
 
 **More options:**
 
@@ -244,19 +273,17 @@ The screen is one table: **QuickBooks tax code** on the left, an arrow, and **ER
 | **Keep the QuickBooks tax on documents from QuickBooks** | Shows only when TaxJar Integration is installed. |
 | **Send documents from QuickBooks to TaxJar for filing** | Shows only when TaxJar Integration is installed. |
 
-Click **Reload** above the table to read the tax codes from QuickBooks again, for example after you add a tax code in QuickBooks.
-
-Click **Continue**. ERPNext saves the tax map and the defaults.
+Click **Continue** when no card waits on **Review**. ERPNext saves the tax map and the defaults.
 
 **Messages on this screen:**
 
-- "Select a template for {code}, or select Do not map."
+- "Resolve the items to review first."
 - "Wait until the tax codes load." The load runs.
 - "The tax codes did not load", with the reason. Click **Try again**.
-- "The tax codes are not loaded". Click **Load tax codes**.
-- "No tax codes". QuickBooks has no tax code for this company, so there is nothing to map. You can continue. Click **Load again** after you add a tax code in QuickBooks.
+- "The Tax Codes Are Not Loaded". Click **Load Tax Codes**.
+- "No Tax Codes". QuickBooks has no tax code for this company, so there is nothing to match. You can continue. Click **Load again** after you add a tax code in QuickBooks.
 
-### Custom fields
+### Custom Fields
 
 **Title:** "Bring your custom fields along"
 
@@ -294,7 +321,7 @@ A note under the sections says when the values copy:
 
 Click **Continue**.
 
-## Move data
+## Move Data
 
 ### Review
 
@@ -323,18 +350,18 @@ To run the check again, click **Check again** at the top of the card.
 
   If no record matches, the card says "No QuickBooks record matches an ERPNext record. ERPNext makes each record new."
 
-Click **Move my data** to start the migration. The Moving data screen opens. After the start, the button of this screen is **See the move**.
+Click **Move my data** to start the migration. The Moving data screen opens. After the start, this screen opens the Moving data screen.
 
 **Messages on this screen:**
 
 - "Wait until the check of your data ends."
 - "Your data is not checked yet". Click **Check my data**.
-- "The check of your data did not end". ERPNext could not read QuickBooks. Click **Try again**.
+- "The check of your data did not end". ERPNext could not read QuickBooks. Click the refresh button in the head of **Check Your Data**.
 - "Find the matching records first." or "Review the pairs first." Existing company only.
 - "Wait until the search for matching records ends." Existing company only.
 - "A job of this step stopped", with the reason. Fix the cause, then try again.
 
-### Moving data
+### Moving Data
 
 **Title:** "Moving your books…"
 

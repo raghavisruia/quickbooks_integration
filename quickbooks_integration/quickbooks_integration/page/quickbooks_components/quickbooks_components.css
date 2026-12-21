@@ -1,0 +1,24 @@
+/* The frame of the QuickBooks Components page: the parts, the items and the demo area.
+   The parts themselves are styled in public/scss/_design_parts.scss. */
+.qbc-page { max-width: 1180px; margin: 0 auto; padding: 8px 24px 80px; display: flex; flex-direction: column; gap: 20px; }
+.qbc-lede { margin: 0; color: var(--ink-gray-6); max-width: 760px; }
+.qbc-part { margin: 24px 0 0; font-size: var(--text-xl, 18px); font-weight: 600; color: var(--ink-gray-8); }
+.qbc-item { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid var(--outline-gray-1); }
+.qbc-item-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.qbc-item-title { margin: 0; font-size: var(--text-base); font-weight: 600; color: var(--ink-gray-8); }
+.qbc-item-source { font-size: var(--text-xs); color: var(--ink-gray-5); font-family: var(--font-mono, monospace); }
+.qbc-item-used { margin: 0; font-size: var(--text-xs); color: var(--ink-gray-5); }
+.qbc-demo { display: flex; flex-direction: column; gap: 14px; padding: 16px 0 4px; }
+.qbc-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.qbc-sync-card { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
+.qbc-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.qbc-title-row .qbs-title { margin: 0; font-size: 22px; font-weight: 600; }
+.qbc-foot { display: flex; justify-content: space-between; align-items: center; }
+.qbc-foot-right { display: flex; gap: 12px; align-items: center; }
+.qbc-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.qbc-search { width: 280px; }
+.qbc-pad { padding: 14px 18px; }
+.qbc-table { max-width: 640px; }
+.qbc-tax-intro { padding: 14px 18px 14px 42px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; color: var(--ink-gray-6); }
+.qbc-tax-intro .qbd-legend { margin-left: auto; }
+@media (max-width: 768px) { .qbc-grid-3 { grid-template-columns: 1fr; } }

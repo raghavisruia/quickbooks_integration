@@ -14,6 +14,7 @@ from frappe import _
 from quickbooks_integration.migrate import jobs
 from quickbooks_integration.migrate.steps import PATH_EXISTING
 from quickbooks_integration.setup.books_result import books_result
+from quickbooks_integration.setup.check_groups import check_groups, note_items
 from quickbooks_integration.setup.failures import plain_error
 from quickbooks_integration.setup.readiness import CHECK_FAILED, CHECKED_KEY
 
@@ -181,6 +182,9 @@ def migrate_view(connection) -> dict:
 	reason = stop_reason(connection, state, running, is_started)
 	return {
 		"readiness": readiness_view(report) if report else None,
+		# Check Your Data: the rows under their headings, and the notes (design of 20 Dec 2026).
+		"check_groups": check_groups(report, connection) if report else [],
+		"check_notes": note_items(report) if report else [],
 		"readiness_running": not report and readiness_queued(connection.name),
 		"checked_on": frappe.db.get_default(CHECKED_KEY.format(connection.name)) if report else None,
 		"needs_match": state["needs_match"],

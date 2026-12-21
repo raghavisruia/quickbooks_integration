@@ -85,6 +85,8 @@
   "default_customer_group",
   "default_supplier_group",
   "tax_codes_loaded_on",
+  "chart_plan",
+  "chart_applied_on",
   "tax_tab",
   "taxjar_keep_qbo_tax",
   "taxjar_file_inbound",
@@ -604,6 +606,23 @@
    "read_only": 1
   },
   {
+   "fieldname": "chart_plan",
+   "fieldtype": "Long Text",
+   "label": "Chart Plan",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "The review of the chart of accounts: the moves, the new groups and the choice for each finding (JSON)."
+  },
+  {
+   "fieldname": "chart_applied_on",
+   "fieldtype": "Datetime",
+   "label": "Chart Applied On",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "When the user applied the structure of the chart of accounts."
+  },
+  {
    "depends_on": "eval:doc.__onload && doc.__onload.taxjar_installed && [\"US\", \"USA\"].includes(doc.country)",
    "fieldname": "tax_tab",
    "fieldtype": "Tab Break",
@@ -673,7 +692,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-17 12:00:00.000000",
+ "modified": "2026-12-21 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "QuickBooks Integration",
  "name": "QuickBooks Connection",

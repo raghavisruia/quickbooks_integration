@@ -32,7 +32,21 @@ class TestSetupPage(ReplayTestCase):
 		self.assertNotIn("locked_steps", state)
 		self.assertEqual(
 			[s["key"] for s in state["steps"]],
-			["start", "environment", "app", "connect", "company", "sync", "history", "taxes", "fields", "review", "migrate"],
+			# Design of 20 Dec 2026: the review of the chart of accounts after the sync choice.
+			[
+				"start",
+				"environment",
+				"app",
+				"connect",
+				"company",
+				"sync",
+				"accounts",
+				"history",
+				"taxes",
+				"fields",
+				"review",
+				"migrate",
+			],
 		)
 
 	def test_p1_s13_reader_can_read_the_state_and_cannot_run_a_write_step(self):
