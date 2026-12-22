@@ -10,6 +10,9 @@ app_license = "mit"
 
 required_apps = ["frappe/erpnext"]
 
+# The desk boot carries the setup status, so the workspace alert shows with no wait.
+extend_bootinfo = "quickbooks_integration.setup.workspace.extend_bootinfo"
+
 # A new site (as in CI) gets the ERPNext setup before the tests run.
 before_tests = "quickbooks_integration.tests.bootstrap.before_tests"
 
