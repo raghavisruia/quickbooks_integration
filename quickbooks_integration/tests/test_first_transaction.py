@@ -65,3 +65,11 @@ class TestFirstTransaction(UnitTestCase):
 		again = ft.first_transaction(self.connection, client)
 		self.assertEqual(first, again)
 		self.assertEqual(len(client.calls), 1)
+
+	def test_a_failed_read_shows_no_date_and_is_not_kept(self):
+		class Refused:
+			def request(self, *a, **k):
+				raise Exception("The connection has no stored sign-in")
+
+		self.assertEqual(ft.first_transaction(self.connection, Refused()), {"date": None})
+		self.assertIsNone(frappe.cache.get_value(ft.cache_key(self.connection.name)))
