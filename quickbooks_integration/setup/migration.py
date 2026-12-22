@@ -152,6 +152,17 @@ def accept_readiness(connection) -> None:
 			).format(len(short)),
 			title=_("Stock Goes Below Zero"),
 		)
+	from quickbooks_integration.setup.rate_precision import is_open, report_item
+
+	rates = report_item(report)
+	if is_open(rates):
+		# ERPNext rounds the rate on save, so the decimals must be right before the move (OI-9).
+		frappe.throw(
+			_(
+				"QuickBooks unit prices need {0} decimals. Accept the fix of the prices on this screen first."
+			).format(rates["decimals"]),
+			title=_("Unit Prices With More Decimals"),
+		)
 	connection.db_set("readiness_accepted", 1)
 	connection.readiness_accepted = 1
 
