@@ -28,7 +28,12 @@ def first_transaction(connection, client=None) -> dict:
 		return cached
 	from quickbooks_integration.api.client import QuickBooksClient
 
-	result = oldest(client or QuickBooksClient(connection.name))
+	try:
+		result = oldest(client or QuickBooksClient(connection.name))
+	except Exception:
+		# The date is a help, not a step: with no sign-in or a refused read the row does not show.
+		# The answer is not kept, so the next open of the step reads again.
+		return {"date": None}
 	frappe.cache.set_value(cache_key(connection.name), result, expires_in_sec=CACHE_SECONDS)
 	return result
 
