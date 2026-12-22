@@ -69,42 +69,67 @@ ALERT_HTML = (
 )
 
 ALERT_ROLES = ("System Manager", "QuickBooks Manager")
-# Both states start invisible in one slot of their height, and the answer of the server shows one. A
-# blank space while the answer loads is better than a blue "set up" that turns green a moment later,
-# and the slot keeps the cards still. With no answer for this user, the slot closes. A user who cannot
-# open the setup page gets no block at all (the block roles).
+# Both states start invisible in one slot of their height. The desk boot data carries the status
+# (`extend_bootinfo`), so the alert shows at once, with no wait for a server call. The script then asks
+# the server for the newest status, because a setup can finish after the desk loaded. With no status
+# for this user, the slot closes. A user who cannot open the setup page gets no block at all (the block
+# roles).
 ALERT_SCRIPT = """
-frappe
-	.xcall("quickbooks_integration.quickbooks_integration.page.quickbooks_setup.quickbooks_setup.get_setup_status")
-	.then(function (status) {
-		var slot = root_element.querySelector("[data-qbo-setup-alert-slot]");
-		var state = status && status.can_setup ? (status.any_complete ? "done" : "pending") : null;
-		var alert = state && root_element.querySelector('[data-qbo-setup-alert="' + state + '"]');
-		root_element.querySelectorAll("[data-qbo-setup-alert]").forEach(function (node) {
-			if (node !== alert) node.style.display = "none";
-		});
-		if (!alert) {
-			if (slot) slot.style.display = "none";
-			return;
-		}
-		alert.querySelectorAll("[data-label]").forEach(function (node) {
-			node.textContent = __(node.dataset.label);
-		});
-		alert.style.visibility = "visible";
-		// The link is in a shadow root, so the desk router does not see it: route without a reload.
-		var link = alert.querySelector("a");
-		if (link) link.addEventListener("click", function (e) {
+var METHOD = "quickbooks_integration.quickbooks_integration.page.quickbooks_setup.quickbooks_setup.get_setup_status";
+var slot = root_element.querySelector("[data-qbo-setup-alert-slot]");
+
+function show(status) {
+	var state = status && status.can_setup ? (status.any_complete ? "done" : "pending") : null;
+	var alert = state && root_element.querySelector('[data-qbo-setup-alert="' + state + '"]');
+	root_element.querySelectorAll("[data-qbo-setup-alert]").forEach(function (node) {
+		node.style.display = node === alert ? "" : "none";
+	});
+	if (slot) slot.style.display = alert ? "grid" : "none";
+	if (!alert) return;
+	alert.querySelectorAll("[data-label]").forEach(function (node) {
+		node.textContent = __(node.dataset.label);
+	});
+	alert.style.visibility = "visible";
+	// The link is in a shadow root, so the desk router does not see it: route without a reload.
+	var link = alert.querySelector("a");
+	if (link && !link.dataset.routed) {
+		link.dataset.routed = "1";
+		link.addEventListener("click", function (e) {
 			// A click with a modifier key opens a new tab, as a link does.
 			if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
 			e.preventDefault();
 			frappe.set_route("quickbooks-setup");
 		});
+	}
+}
+
+var booted = frappe.boot && frappe.boot.quickbooks_setup_status;
+if (booted) show(booted);
+frappe
+	.xcall(METHOD)
+	.then(function (status) {
+		if (frappe.boot) frappe.boot.quickbooks_setup_status = status;
+		show(status);
 	})
 	.catch(function () {
-		var slot = root_element.querySelector("[data-qbo-setup-alert-slot]");
-		if (slot) slot.style.display = "none";
+		if (!booted) show(null);
 	});
 """.strip()
+
+
+def extend_bootinfo(bootinfo) -> None:
+	"""Desk boot: the setup status for the workspace alert, so the alert needs no server call to show."""
+	if frappe.session.user == "Guest" or not set(ALERT_ROLES) & set(frappe.get_roles()):
+		return
+	from quickbooks_integration.quickbooks_integration.page.quickbooks_setup.quickbooks_setup import (
+		get_setup_status,
+	)
+
+	try:
+		bootinfo.quickbooks_setup_status = get_setup_status()
+	except Exception:
+		# The boot of the desk must not fail for the alert. The script asks the server instead.
+		frappe.log_error(title="QuickBooks setup status for the desk boot")
 
 
 # The custom cards block of phase 13. The workspace now uses the standard link cards of the desk, as
