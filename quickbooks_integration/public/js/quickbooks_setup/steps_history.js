@@ -43,6 +43,7 @@ class QuickBooksSetupHistoryStep {
 		from.df.change = paint;
 		go_live.df.change = paint;
 		paint();
+		this.show_first_transaction(from, fixed, paint);
 
 		if (fixed) this.locked_mark(this.$body, __("The dates cannot change, because data started moving."));
 		else this.note(this.$body, __("For balances only, set both dates the same. The dates lock once data starts moving."));
@@ -51,6 +52,29 @@ class QuickBooksSetupHistoryStep {
 			if (fixed) return "taxes";
 			return this.call("save_history", { connection: this.connection, history_start_date: from.get_value() || null, cutover_date: go_live.get_value() }).then(() => "taxes");
 		};
+	}
+
+	// The date of the first QuickBooks transaction, in a row under "Copy QuickBooks transactions
+	// from", with the QuickBooks mark. It comes from one read request that the server keeps for a
+	// day. Before the dates lock, the date is a link that fills the field, so the whole history
+	// comes over.
+	show_first_transaction(from, fixed, paint) {
+		this.call("get_first_transaction", { connection: this.connection })
+			.then((first) => {
+				if (!first || !first.date || !from.$wrapper.closest("body").length) return;
+				const date = frappe.datetime.str_to_user(first.date);
+				const $date = fixed
+					? $('<span class="qbs-first-date"></span>').text(date)
+					: $('<a href="#" class="qbs-first-date"></a>').text(date).on("click", (e) => {
+							e.preventDefault();
+							from.set_value(first.date).then(paint);
+						});
+				from.set_description("");
+				$('<div class="qbs-first-txn"></div>')
+					.append(quickbooks_integration.parts.mark("qbo"), $("<span></span>").text(__("First QuickBooks transaction:")), $date)
+					.appendTo(from.$wrapper);
+			})
+			.catch(() => {});
 	}
 }
 

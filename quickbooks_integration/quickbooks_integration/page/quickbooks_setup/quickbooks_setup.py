@@ -213,6 +213,14 @@ def save_history(connection: str, history_start_date: str | None = None, cutover
 	return wizard.save_history(_connection(connection), history_start_date, cutover_date)
 
 
+@frappe.whitelist(methods=["POST"])
+def get_first_transaction(connection: str) -> dict:
+	"""The date of the first transaction in QuickBooks, read once a day (setup/first_transaction.py)."""
+	from quickbooks_integration.setup.first_transaction import first_transaction
+
+	return first_transaction(_connection(connection, "read"))
+
+
 # ------------------------------------------------------------ Map taxes
 
 
