@@ -275,6 +275,10 @@
 
 /* History: the timeline and the two dates in one box. */
 .qbs-history { display: flex; flex-direction: column; gap: 16px; padding: 20px 16px 16px; }
+/* The first QuickBooks transaction, under "Copy QuickBooks transactions from". */
+.qbs-first-txn { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-bottom: 12px; font-size: var(--text-sm); color: var(--ink-gray-6, var(--text-muted)); }
+.qbs-first-txn .qbs-first-date { color: var(--ink-gray-9, var(--text-color)); font-weight: 500; }
+a.qbs-first-date { text-decoration: underline; text-underline-offset: 2px; }
 .qbs-timeline-parts, .qbs-timeline-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); }
 .qbs-timeline-two .qbs-timeline-parts, .qbs-timeline-two .qbs-timeline-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .qbs-timeline-part { display: flex; flex-direction: column; gap: 2px; padding: 0 12px 12px 0; }
