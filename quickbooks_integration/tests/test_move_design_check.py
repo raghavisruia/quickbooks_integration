@@ -82,7 +82,7 @@ class TestCheckYourData(IntegrationTestCase):
 		self.assertEqual([g["key"] for g in groups], ["parties", "stock"])
 		parties, stock = groups
 		self.assertEqual(parties["label"], "Customers and Suppliers")
-		self.assertEqual(parties["state"], "", "a group with an open row has no Done")
+		self.assertNotIn("state", parties, "a heading has no Done (owner, 23 Dec 2026)")
 		tax, names = parties["rows"]
 		self.assertEqual(
 			(tax["title"], tax["count"], tax["action"]),
@@ -116,14 +116,12 @@ class TestCheckYourData(IntegrationTestCase):
 		)
 		self.assertEqual(row["detail"], "Click Check again.")
 
-	def test_other_modules_add_rows_through_the_hook_and_done_groups_say_done(self):
+	def test_other_modules_add_rows_through_the_hook(self):
 		with mock.patch.object(frappe, "get_hooks", return_value=[HOOK_PATH]):
 			groups = cg.check_groups([], connection=frappe._dict(name="x"))
 		self.assertEqual([g["key"] for g in groups], ["accounts", "payments"])
 		accounts, payments = groups
-		self.assertEqual(accounts["state"], "Done")
 		self.assertEqual(accounts["rows"][0]["rule"], "Leave Out the Empty Line")
-		self.assertEqual(payments["state"], "")
 		self.assertEqual(payments["rows"][0]["target"]["options"], {"pattern": "writeoff"})
 
 	def test_open_rows_come_first(self):

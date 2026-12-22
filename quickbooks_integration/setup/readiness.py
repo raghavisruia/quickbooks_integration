@@ -35,6 +35,7 @@ def readiness_job(connection_name: str, user: str | None = None) -> None:
 		data["stock_shortages"] = read_shortages(
 			frappe.get_doc("QuickBooks Connection", connection_name), client
 		)
+		data["rate_scan"] = read_rate_scan(client, data)
 		frappe.db.commit()  # End the read snapshot. See the docstring.
 		store_report(frappe.get_doc("QuickBooks Connection", connection_name), data)
 	except Exception:
@@ -76,7 +77,20 @@ def read_lists(client) -> dict:
 def run_readiness_check(connection, client) -> list[dict]:
 	data = read_lists(client)
 	data["stock_shortages"] = read_shortages(connection, client)
+	data["rate_scan"] = read_rate_scan(client, data)
 	return store_report(connection, data)
+
+
+def read_rate_scan(client, data: dict) -> dict | None:
+	"""The decimals that the unit prices need (OI-9): a sample of documents and every item. None
+	when the read fails: the check still ends, and the move checks each document again."""
+	from quickbooks_integration.setup.rate_precision import read_sample, scan
+
+	try:
+		return scan(read_sample(client), data.get("Item", []))
+	except Exception:
+		frappe.log_error(title="QuickBooks price decimals check")
+		return None
 
 
 def read_shortages(connection, client) -> list[dict] | None:
@@ -122,6 +136,11 @@ def build_readiness(connection, data: dict) -> list[dict]:
 	]
 	items.extend(name_collisions(data))
 	items.extend(stock_shortage_items(data))
+	from quickbooks_integration.setup.rate_precision import readiness_item
+
+	rates = readiness_item(data.get("rate_scan"))
+	if rates:
+		items.append(rates)
 	return items
 
 

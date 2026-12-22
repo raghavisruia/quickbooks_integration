@@ -112,6 +112,19 @@ def qbo_fields(ctx, record: dict) -> dict:
 	}
 
 
+def decimals_reason(record: dict) -> str | None:
+	"""The reason of a total that differs when the unit prices need more decimals than the site
+	keeps (OI-9, the safety net of the sample). None when the decimals are not the cause."""
+	from quickbooks_integration.setup.rate_precision import record_decimals, site_decimals
+
+	needed, site = record_decimals(record), site_decimals()
+	if needed <= site:
+		return None
+	return _(
+		"The QuickBooks prices on this document need {0} decimals, and ERPNext keeps {1}. Set the decimals of the rates on the Move Data step, then try again."
+	).format(needed, site)
+
+
 def submit(
 	doc_dict: dict,
 	record: dict,
@@ -136,7 +149,8 @@ def submit(
 		if abs(erpnext_total - money(qbo_total)) > 0.005:
 			raise ReviewNeeded(
 				TOTAL_MISMATCH,
-				_(
+				decimals_reason(record)
+				or _(
 					"The ERPNext total {0} differs from the QuickBooks total {1}, so post the document by hand."
 				).format(
 					fmt_money(erpnext_total, currency=doc.get("currency")),

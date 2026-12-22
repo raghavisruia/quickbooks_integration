@@ -59,13 +59,16 @@ class QuickBooksSetupCheckStep {
 			return;
 		}
 		groups.forEach((group) => {
-			P.band($body, { label: group.label, hint: group.why, aside: group.rows.some((r) => r.open) ? "" : __("Done"), flush: true });
+			// No "Done" on the heading (owner, 23 Dec 2026): the check marks of the rows say it.
+			P.band($body, { label: group.label, hint: group.why, flush: true });
 			group.rows.forEach((row) => {
 				P.check_row($body, { state: row.open ? "open" : "done", text: row.title, rule: row.rule, count: row.count, action: row.action, onclick: row.action ? () => this.open_check(row, view) : null });
 			});
 		});
 		const shortages = view.readiness.actions.filter((item) => item.key === "stock_shortage" && item.shortage);
 		if (shortages.length) this.set_gate(__("Fix the stock that goes below zero first."));
+		// ERPNext rounds the rate on save, so the decimals of the prices hold the move (OI-9).
+		if (groups.some((g) => g.rows.some((r) => r.holds))) this.set_gate(__("Choose a fix for the unit prices first."));
 	}
 
 	add_stock_fix_row(groups, fix) {
@@ -83,6 +86,7 @@ class QuickBooksSetupCheckStep {
 		if (target.type === "shortages") return this.shortage_dialog(view.readiness.actions.filter((item) => item.key === "stock_shortage" && item.shortage));
 		if (target.type === "stock_fix") return this.show_fix(view.stock_fix);
 		if (target.type === "check") return this.check_again();
+		if (target.type === "rate_precision") return this.show_rate_precision(row);
 		if (target.type === "route") return frappe.set_route(...target.route, target.options || {});
 	}
 
@@ -126,6 +130,41 @@ class QuickBooksSetupCheckStep {
 			if (!$(e.currentTarget).closest(".qbs-short-history").length) dialog.hide();
 		});
 		dialog.$wrapper.on("click", ".qbs-short-foot a", () => dialog.hide());
+		dialog.show();
+	}
+
+	// Unit prices with more decimals than ERPNext keeps (OI-9): examples from QuickBooks, the rate
+	// that ERPNext keeps today and the rate with the new decimals. Accept sets the decimals.
+	show_rate_precision(row) {
+		const P = quickbooks_integration.parts;
+		const dialog = new frappe.ui.Dialog({ title: __("Unit Prices With More Decimals Than ERPNext Keeps"), size: "large", fields: [{ fieldtype: "HTML", fieldname: "card" }] });
+		const $holder = dialog.fields_dict.card.$wrapper;
+		const rows = (row.examples || []).map((p) => ({
+			left: { text: p.name || p.doc, note: p.doc && p.name ? p.doc : "" },
+			right: { old: row.holds ? format_number(p.price, null, row.site) : "", text: format_number(p.price, null, Math.max(p.d, row.site)) },
+		}));
+		if (!row.holds) {
+			P.compare_rows($holder, { left_caption: __("QuickBooks"), right_caption: __("ERPNext"), rows });
+			$('<p class="qbd-small"></p>').text(row.rule).appendTo($holder);
+			return dialog.show();
+		}
+		P.resolve_card($holder, {
+			heading: __("Prices in QuickBooks"),
+			left_caption: __("QuickBooks"),
+			right_caption: __("ERPNext"),
+			rows,
+			open: true,
+			suggested: {
+				title: __("Keep {0} Decimals in Rates", [row.decimals]),
+				why: __("ERPNext rounds each rate to {0} decimals when it saves, so the totals differ from QuickBooks. Amounts keep 2 decimals. Forms and prints show rates with {1} decimals.", [row.site, row.decimals]),
+			},
+			on_choose: () =>
+				this.call("accept_rate_precision", { connection: this.connection }).then(() => {
+					dialog.hide();
+					this.refresh_migrate();
+					return null;
+				}),
+		});
 		dialog.show();
 	}
 

@@ -96,6 +96,7 @@ def readiness_rows(report: list[dict]) -> list[dict]:
 			detail=_("Rename one of each pair in QuickBooks or in ERPNext."),
 		)
 		rows.append(row)
+	rows.extend(rate_rows(report))
 	shortages = [i for i in report if i["key"] == STOCK_SHORTAGE]
 	if any(i.get("shortage") for i in shortages):
 		n = sum(1 for i in shortages if i.get("shortage"))
@@ -123,6 +124,31 @@ def readiness_rows(report: list[dict]) -> list[dict]:
 	return rows
 
 
+def rate_rows(report: list[dict]) -> list[dict]:
+	"""Unit prices with more decimals than the site keeps (OI-9). The row compares the decimals
+	in the report with the site now, so it is done once the rates keep them."""
+	from quickbooks_integration.setup.rate_precision import report_item, short_count, site_decimals
+
+	found = report_item(report)
+	if not found:
+		return []
+	site = site_decimals()
+	n = short_count(found, site) or sum((found.get("counts") or {}).values())
+	is_open = site < found["decimals"]
+	row = check_row(
+		found["key"],
+		"prices",
+		_("Unit Prices With More Decimals Than ERPNext Keeps"),
+		plural(n, _("1 price"), _("{0} prices")),
+		is_open=is_open,
+		rule="" if is_open else _("Rates keep {0} decimals").format(site),
+		action=_("Choose a Fix") if is_open else _("See the Prices"),
+		target={"type": "rate_precision"},
+	)
+	row.update(decimals=found["decimals"], site=site, examples=found.get("examples") or [], holds=is_open)
+	return [row]
+
+
 def hook_rows(connection) -> list[dict]:
 	"""The rows that other modules add (CHECK_ROWS_HOOK). A failing module adds nothing."""
 	rows = []
@@ -136,7 +162,7 @@ def hook_rows(connection) -> list[dict]:
 
 def check_groups(report: list[dict], connection=None) -> list[dict]:
 	"""Check Your Data: the rows under their headings, open rows first. A group with no row is
-	left out. A group with no open row says "Done"."""
+	left out. A heading has no "Done" (owner, 23 Dec 2026)."""
 	rows = readiness_rows(report) + (hook_rows(connection) if connection else [])
 	groups = []
 	for key, label, why in CHECK_GROUPS:
@@ -150,7 +176,6 @@ def check_groups(report: list[dict], connection=None) -> list[dict]:
 				"label": label,
 				"why": why,
 				"rows": mine,
-				"state": "" if any(r["open"] for r in mine) else _("Done"),
 			}
 		)
 	return groups

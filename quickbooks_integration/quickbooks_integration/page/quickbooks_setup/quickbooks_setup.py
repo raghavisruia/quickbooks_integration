@@ -297,6 +297,15 @@ def run_readiness(connection: str) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+def accept_rate_precision(connection: str) -> dict:
+	"""Accept on "Unit Prices With More Decimals": the rates of the item tables keep the decimals
+	that the QuickBooks prices need (OI-9). It is a step of the setup, so it needs write."""
+	from quickbooks_integration.setup.rate_precision import accept
+
+	return accept(_connection(connection))
+
+
+@frappe.whitelist(methods=["POST"])
 def get_stock_fix_options(connection: str) -> dict:
 	"""The accounts and suppliers of the Fix dialog, read from QuickBooks."""
 	from quickbooks_integration.api.client import QuickBooksClient
