@@ -71,6 +71,12 @@ def run(ctx, kind: str, max_records: int | None = None) -> list[str]:
 		return post_all(ctx, kind, max_records)
 
 
+def opening_done(row) -> bool:
+	"""A row that needs no work: in review, or Synced while its document still exists. A Synced row
+	whose document was deleted posts again (OI-23), as the history step does (inbound.held)."""
+	return bool(row and row.status == "In Review") or record_map.posted(row)
+
+
 def post_all(ctx, kind: str, max_records: int | None = None) -> list[str]:
 	aging_key, aging_type, entity, doctype, party_entity, party_type = KINDS[kind][:6]
 	sign = 1 if aging_key == "receivable" else -1
@@ -80,7 +86,7 @@ def post_all(ctx, kind: str, max_records: int | None = None) -> list[str]:
 		if row["type"] != aging_type or money(row["open_balance"]) <= 0:
 			continue
 		existing = record_map.find(ctx.connection.name, entity, row["type_id"])
-		if existing and existing.status in ("Synced", "In Review"):
+		if opening_done(existing):
 			continue
 		if max_records is not None and handled >= max_records:
 			ctx.more = True

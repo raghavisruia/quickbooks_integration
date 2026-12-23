@@ -180,11 +180,13 @@ after_uninstall = "quickbooks_integration.setup.install.after_uninstall"
 
 # The outbound hooks (SPEC 7.4, phase 7). A hook never fails the user's action.
 _OUT = "quickbooks_integration.engine.outbound."
+# OI-23: a deleted document of the app marks its record map row, so a new move posts it again.
+_DELETED = "quickbooks_integration.engine.record_deleted.on_trash"
 doc_events = {
 	# The setup alert stays first in the QuickBooks workspace after a save in the desk editor.
 	"Workspace": {"validate": "quickbooks_integration.setup.workspace.keep_alert"},
 	**{
-		doctype: {"on_submit": _OUT + "on_submit", "on_cancel": _OUT + "on_cancel"}
+		doctype: {"on_submit": _OUT + "on_submit", "on_cancel": _OUT + "on_cancel", "on_trash": _DELETED}
 		for doctype in (
 			"Sales Invoice",
 			"Purchase Invoice",
@@ -208,7 +210,7 @@ doc_events = {
 		)
 	},
 	**{
-		doctype: {"on_update": _OUT + "on_update_master"}
+		doctype: {"on_update": _OUT + "on_update_master", "on_trash": _DELETED}
 		for doctype in (
 			"Customer",
 			"Supplier",
@@ -223,7 +225,7 @@ doc_events = {
 	# D30: a file on a synced document goes to QBO in two-way sync.
 	"File": {"after_insert": "quickbooks_integration.engine.attachments_out.on_file_insert"},
 }
-del _OUT
+del _OUT, _DELETED
 
 # Scheduled Tasks
 # ---------------

@@ -82,9 +82,11 @@ def submit_new(doc_dict: dict, connection: str, qbo_id: str, doc_number: str | N
 
 
 def held(connection: str, qbo_id: str) -> bool:
-	"""True when an earlier run posted this opening key or sent it to review."""
+	"""True when an earlier run posted this opening key or sent it to review. A key whose document was
+	deleted is not held (OI-23)."""
 	row = record_map.find(connection, OPENING_ENTITY, qbo_id)
-	return bool(row and row.status in ("Synced", "In Review")) or bool(existing_any(connection, qbo_id))
+	in_review = bool(row and row.status == "In Review")
+	return in_review or record_map.posted(row) or bool(existing_any(connection, qbo_id))
 
 
 def existing_any(connection: str, qbo_id: str) -> str | None:
