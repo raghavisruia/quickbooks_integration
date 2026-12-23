@@ -99,6 +99,52 @@ PATTERNS = (
 		),
 	),
 	Pattern(
+		"bad_debt_lines",
+		"sales",
+		_lt("Bad Debt Lines on Invoices"),
+		_lt("An invoice has a line on a Bad Debt account: QuickBooks wrote part of the invoice off on the invoice itself."),
+		_lt("the sync stopped at an invoice with a line on a Bad Debt account"),
+		_lt("ERPNext keeps a write-off as its own document. The invoice keeps its sale amount, and a Journal Entry against it posts the write-off on the invoice date."),
+		_lt("How to Keep These Write-Offs"),
+		(
+			Option(
+				"retry",
+				RETRY,
+				_lt("Journal Entry Against the Invoice"),
+				_lt("The invoice keeps its sale amount. A Journal Entry on the invoice date posts the line to the Bad Debt account and lowers the amount due."),
+			),
+			Option(
+				"deduct",
+				RETRY,
+				_lt("Deduct Row on the Bad Debt Account"),
+				_lt("The line stays on the invoice as a row of the taxes table on the Bad Debt account. The invoice shows the amount after the write-off."),
+			),
+			keep(),
+		),
+		causes=("An invoice has a line on a Bad Debt account, so choose how ERPNext keeps the write-off.",),
+		suggestion="retry",
+	),
+	Pattern(
+		"negative_amounts",
+		"lines",
+		_lt("Negative Lines on Invoices and Bills"),
+		_lt("An invoice or a bill has a line with an amount below zero, which an ERPNext item row cannot hold."),
+		_lt("the sync stopped at a line with a negative amount"),
+		_lt("QuickBooks lets a line take away from the total: a price cut, a credit or a discount. ERPNext keeps it as a Deduct row on the account of the line, so the total and the ledger stay the same."),
+		_lt("What to Do with These Lines"),
+		(
+			retry(
+				_lt("Deduct Row on the Line Account"),
+				_lt("The line moves to the taxes table with the same account and amount, so the total and the ledger stay the same as in QuickBooks."),
+			),
+			keep(),
+		),
+		causes=(
+			"A line has a negative amount, which an ERPNext item row cannot hold, so choose a fix for negative lines.",
+		),
+		suggestion="retry",
+	),
+	Pattern(
 		"negative_lines",
 		"lines",
 		_lt("Lines with a Negative Quantity"),

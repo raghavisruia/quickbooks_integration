@@ -149,6 +149,56 @@ def rate_rows(report: list[dict]) -> list[dict]:
 	return [row]
 
 
+# The patterns that the check finds before the move, with a rule that the user accepts in a dialog:
+# (report key, pattern id, group, title, the ERPNext side of an example: before and after).
+RULE_ROWS = (
+	("negative_lines", "negative_amounts", "accounts", _("Negative Lines on Invoices and Bills"), (_("Item row"), _("Deduct row"))),
+	("bad_debt_lines", "bad_debt_lines", "payments", _("Bad Debt Lines on Invoices"), (_("Invoice line"), _("Journal Entry"))),
+)
+
+
+def negative_rows(report: list[dict], connection) -> list[dict]:
+	"""Negative lines (OI-10) and Bad Debt lines (Step 5.9), from the sample of the check. A row is
+	done once its pattern has a rule. It does not hold the move: a line with no rule waits on the
+	Exceptions page."""
+	from quickbooks_integration.engine.pattern_rules import rules_of
+	from quickbooks_integration.engine.patterns import BY_ID
+
+	keys = {r[0] for r in RULE_ROWS}
+	if not any(i.get("key") in keys and i.get("count") for i in report):
+		return []
+	name = connection if isinstance(connection, str) else getattr(connection, "name", None)
+	rules = rules_of(name) if name else {}
+	rows = []
+	for key, pattern_id, group, title, sides in RULE_ROWS:
+		found = next((i for i in report if i.get("key") == key), None)
+		if not found or not found.get("count"):
+			continue
+		rule = rules.get(pattern_id)
+		fix = rule.fix if rule else None
+		option = BY_ID[pattern_id].option(fix)
+		row = check_row(
+			key,
+			group,
+			title,
+			plural(found["count"], _("1 line"), _("{0} lines")),
+			is_open=not fix,
+			rule=str(option.label) if option else "",
+			action=_("Choose a Fix"),
+			target={"type": "pattern_rule"},
+		)
+		row.update(
+			pattern=pattern_id,
+			fix=fix,
+			examples=found.get("examples") or [],
+			stock=found.get("stock") or 0,
+			sides=list(sides),
+			options=[{"id": o.id, "label": str(o.label), "why": str(o.description)} for o in BY_ID[pattern_id].options],
+		)
+		rows.append(row)
+	return rows
+
+
 def hook_rows(connection) -> list[dict]:
 	"""The rows that other modules add (CHECK_ROWS_HOOK). A failing module adds nothing."""
 	rows = []
@@ -163,7 +213,11 @@ def hook_rows(connection) -> list[dict]:
 def check_groups(report: list[dict], connection=None) -> list[dict]:
 	"""Check Your Data: the rows under their headings, open rows first. A group with no row is
 	left out. A heading has no "Done" (owner, 23 Dec 2026)."""
-	rows = readiness_rows(report) + (hook_rows(connection) if connection else [])
+	hooked = hook_rows(connection) if connection else []
+	keys = {r["key"] for r in hooked}
+	# A pattern with records on the Exceptions page shows its own row there, not the row of the check.
+	mine = [r for r in negative_rows(report, connection) if f"pattern:{r['pattern']}" not in keys]
+	rows = readiness_rows(report) + mine + hooked
 	groups = []
 	for key, label, why in CHECK_GROUPS:
 		mine = [r for r in rows if r["group"] == key]

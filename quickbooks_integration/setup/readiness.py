@@ -35,7 +35,7 @@ def readiness_job(connection_name: str, user: str | None = None) -> None:
 		data["stock_shortages"] = read_shortages(
 			frappe.get_doc("QuickBooks Connection", connection_name), client
 		)
-		data["rate_scan"] = read_rate_scan(client, data)
+		data["sample"] = read_doc_sample(client)
 		frappe.db.commit()  # End the read snapshot. See the docstring.
 		store_report(frappe.get_doc("QuickBooks Connection", connection_name), data)
 	except Exception:
@@ -71,25 +71,26 @@ def read_lists(client) -> dict:
 	"""The lists that the check needs, in one batch request (P10-S01)."""
 	from quickbooks_integration.api.batch import read_lists
 
-	return read_lists(client, ("Customer", "Vendor", "Employee", "Item"))
+	# Account: the Bad Debt accounts (Step 5.9).
+	return read_lists(client, ("Customer", "Vendor", "Employee", "Item", "Account"))
 
 
 def run_readiness_check(connection, client) -> list[dict]:
 	data = read_lists(client)
 	data["stock_shortages"] = read_shortages(connection, client)
-	data["rate_scan"] = read_rate_scan(client, data)
+	data["sample"] = read_doc_sample(client)
 	return store_report(connection, data)
 
 
-def read_rate_scan(client, data: dict) -> dict | None:
-	"""The decimals that the unit prices need (OI-9): a sample of documents and every item. None
-	when the read fails: the check still ends, and the move checks each document again."""
-	from quickbooks_integration.setup.rate_precision import read_sample, scan
+def read_doc_sample(client) -> list[dict] | None:
+	"""The sample of documents for the price decimals (OI-9) and the negative lines (OI-10), read
+	once. None when the read fails: the check still ends, and the move checks each document."""
+	from quickbooks_integration.setup.rate_precision import read_sample
 
 	try:
-		return scan(read_sample(client), data.get("Item", []))
+		return read_sample(client)
 	except Exception:
-		frappe.log_error(title="QuickBooks price decimals check")
+		frappe.log_error(title="QuickBooks sample of documents")
 		return None
 
 
@@ -136,11 +137,18 @@ def build_readiness(connection, data: dict) -> list[dict]:
 	]
 	items.extend(name_collisions(data))
 	items.extend(stock_shortage_items(data))
-	from quickbooks_integration.setup.rate_precision import readiness_item
+	from quickbooks_integration.setup import bad_debt, negative_lines, rate_precision
 
-	rates = readiness_item(data.get("rate_scan"))
-	if rates:
-		items.append(rates)
+	sample = data.get("sample")
+	found = []
+	if sample is not None:
+		found = [
+			rate_precision.readiness_item(rate_precision.scan(sample, data.get("Item", []))),
+			negative_lines.readiness_item(negative_lines.scan(sample, data.get("Item", []), bad_debt.bad_ids(data))),
+		]
+	# The ids of the Bad Debt accounts go in the report even with no sample: the move needs them.
+	found.append(bad_debt.readiness_item(data, sample))
+	items.extend(i for i in found if i)
 	return items
 
 
