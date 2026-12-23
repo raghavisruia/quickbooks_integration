@@ -87,6 +87,7 @@ class QuickBooksSetupCheckStep {
 		if (target.type === "stock_fix") return this.show_fix(view.stock_fix);
 		if (target.type === "check") return this.check_again();
 		if (target.type === "rate_precision") return this.show_rate_precision(row);
+		if (target.type === "pattern_rule") return this.show_pattern_rule(row);
 		if (target.type === "route") return frappe.set_route(...target.route, target.options || {});
 	}
 
@@ -164,6 +165,42 @@ class QuickBooksSetupCheckStep {
 					this.refresh_migrate();
 					return null;
 				}),
+		});
+		dialog.show();
+	}
+
+	// A pattern that the check found before the move, with a rule to accept: negative lines (OI-10)
+	// and Bad Debt lines (Step 5.9). Examples from QuickBooks, then the ERPNext side before and after
+	// (row.sides). The first fix is the suggestion; the choice is the rule of the pattern on the
+	// Exceptions page, so the records that wait retry with it.
+	show_pattern_rule(row) {
+		const P = quickbooks_integration.parts;
+		const dialog = new frappe.ui.Dialog({ title: frappe.utils.escape_html(row.title), size: "large", fields: [{ fieldtype: "HTML", fieldname: "card" }] });
+		const [suggested, other] = row.options;
+		const [before, after] = row.sides;
+		const save = (fix) =>
+			frappe
+				.xcall("quickbooks_integration.quickbooks_integration.page.quickbooks_review.quickbooks_review.save_pattern", { connection: this.connection, pattern: row.pattern, fix })
+				.then(() => {
+					dialog.hide();
+					this.refresh_migrate();
+					return null;
+				});
+		const chosen = row.options.find((o) => o.id === row.fix);
+		P.resolve_card(dialog.fields_dict.card.$wrapper, {
+			heading: __("Lines in QuickBooks"),
+			left_caption: __("QuickBooks"),
+			right_caption: __("ERPNext"),
+			open: true,
+			rows: (row.examples || []).map((x) => ({
+				left: { text: `${x.text} ${format_number(x.amount, null, 2)}`, note: x.doc },
+				right: { old: before, text: after, note: x.account },
+			})),
+			foot: row.stock ? (row.stock === 1 ? __("1 line of a stock item stays for review.") : __("{0} lines of stock items stay for review.", [row.stock])) : "",
+			suggested: { title: suggested.label, why: suggested.why },
+			other: other ? { title: other.label, why: other.why } : null,
+			done: chosen ? { title: chosen.label, text: "" } : null,
+			on_choose: (choice) => save(choice === "suggested" ? suggested.id : other.id),
 		});
 		dialog.show();
 	}

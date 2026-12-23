@@ -147,9 +147,18 @@ def stock_moves_in_qbo(items: list[dict], txn_date: str) -> bool:
 	)
 
 
-def item_lines(ctx, record: dict, account_field: str, sign: int = 1) -> list[dict]:
+def item_lines(
+	ctx,
+	record: dict,
+	account_field: str,
+	sign: int = 1,
+	negative: list | None = None,
+	bad_debt: list | None = None,
+) -> list[dict]:
 	"""Item rows from the QBO lines. A sales line keeps its income account, a purchase line its
-	expense account. A negative quantity on a line goes to review (SPEC 6.3)."""
+	expense account. A negative quantity on a line goes to review (SPEC 6.3). With `negative`, a
+	line with a negative amount goes into that list as a Deduct row (OI-10), not into the items. With
+	`bad_debt`, a line on a Bad Debt account follows the rule of its pattern (setup/bad_debt.py)."""
 	rows = []
 	for line in record.get("Line") or []:
 		detail_type = line.get("DetailType")
@@ -162,6 +171,12 @@ def item_lines(ctx, record: dict, account_field: str, sign: int = 1) -> list[dic
 					"A bundle line has no matching Product Bundle in ERPNext, so make the Product Bundle, then try again."
 				),
 			)
+		if bad_debt is not None and is_bad_debt_line(ctx, line):
+			bad_debt_line(ctx, record, line, account_field, bad_debt, negative)
+			continue
+		if negative is not None and is_deduct_line(line):
+			negative.append(negative_row(ctx, record, line, account_field))
+			continue
 		if detail_type in (SALES_DETAIL, ITEM_EXPENSE):
 			rows.append(item_row(ctx, record, line, account_field, sign))
 		elif detail_type == ACCOUNT_EXPENSE:
@@ -183,6 +198,106 @@ def item_lines(ctx, record: dict, account_field: str, sign: int = 1) -> list[dic
 			_("The document has no product or account lines in QuickBooks, so post it by hand."),
 		)
 	return rows
+
+
+# Negative lines (OI-10). The pattern "negative_amounts" of the Exceptions page finds this cause;
+# its rule says what the mapper does with the line.
+NEGATIVE_PATTERN = "negative_amounts"
+NEGATIVE_CAUSE = "A line has a negative amount, which an ERPNext item row cannot hold, so choose a fix for negative lines."
+NEGATIVE_QTY_CAUSE = "A line has a negative quantity, which an ERPNext invoice cannot hold, so post the document by hand."
+NEGATIVE_STOCK_CAUSE = "A negative line of a stock item on a bill changes the stock value, so post the document by hand."
+
+
+def negative_fix(ctx) -> str | None:
+	"""The fix that the user chose for negative lines on this connection, or None."""
+	if not frappe.db.table_exists("QuickBooks Pattern Rule"):
+		return None
+	return frappe.db.get_value(
+		"QuickBooks Pattern Rule", {"connection": ctx.connection.name, "pattern": NEGATIVE_PATTERN}, "fix"
+	)
+
+
+def negative_row(ctx, record: dict, line: dict, account_field: str) -> dict:
+	"""A negative QBO line as a row of the taxes table, on the account of the line, with its signed
+	amount. The total and the ledger stay the same as in QuickBooks. A stock item that a Deduct row
+	cannot move, and a line with no rule yet, go to review."""
+	detail = line.get(line.get("DetailType") or "") or {}
+	item = ctx.lookup("Item", detail.get("ItemRef")) if detail.get("ItemRef") else None
+	if item and is_stock_item(item):
+		if flt(detail.get("Qty")) < 0:
+			raise ReviewNeeded(UNSUPPORTED, _(NEGATIVE_QTY_CAUSE))
+		if account_field == "expense_account":
+			raise ReviewNeeded(UNSUPPORTED, _(NEGATIVE_STOCK_CAUSE))
+	if negative_fix(ctx) != "retry":
+		raise ReviewNeeded(UNSUPPORTED, _(NEGATIVE_CAUSE))
+	return line_tax_row(ctx, record, line, account_field, _(NEGATIVE_CAUSE))
+
+
+def line_account(ctx, line: dict, account_field: str) -> tuple[str | None, str | None, dict]:
+	"""The ERPNext account of a line (its own, else its item's), the item, and the line detail."""
+	detail = line.get(line.get("DetailType") or "") or {}
+	item = ctx.lookup("Item", detail.get("ItemRef")) if detail.get("ItemRef") else None
+	ref = detail.get("ItemAccountRef") or detail.get("AccountRef")
+	account = (ledger_lookup(ctx, ref) if ref else None) or item_account(ctx, item, account_field)
+	return account, item, detail
+
+
+def line_tax_row(ctx, record: dict, line: dict, account_field: str, cause: str) -> dict:
+	"""A QBO line as an Actual row of the taxes table, on the account of the line, with its signed
+	amount. With no account, the document goes to review with the cause."""
+	account, item, detail = line_account(ctx, line, account_field)
+	if not account:
+		raise ReviewNeeded(UNSUPPORTED, cause)
+	return {
+		"charge_type": "Actual",
+		"account_head": account,
+		"description": line.get("Description") or item or account,
+		"tax_amount": money(line.get("Amount")),
+		"cost_center": dimensions(ctx, detail, record).get("cost_center") or default_cost_center(ctx),
+	}
+
+
+# Bad Debt lines (Step 5.9). The pattern "bad_debt_lines" of the Exceptions page finds this cause.
+BAD_DEBT_CAUSE = "An invoice has a line on a Bad Debt account, so choose how ERPNext keeps the write-off."
+
+
+def is_bad_debt_line(ctx, line: dict) -> bool:
+	from quickbooks_integration.setup.bad_debt import ids_of, line_is_bad_debt
+
+	return line_is_bad_debt(line, ids_of(ctx))
+
+
+def bad_debt_line(ctx, record: dict, line: dict, account_field: str, bad_debt: list, negative: list | None) -> None:
+	"""The rule of the pattern: "retry" puts the line in `bad_debt` for the Journal Entry, "deduct"
+	puts it in the taxes table on the Bad Debt account. With no rule, the invoice goes to review."""
+	from quickbooks_integration.setup.bad_debt import rule_of
+
+	fix = rule_of(ctx.connection.name)
+	if fix == "deduct" and negative is not None:
+		negative.append(line_tax_row(ctx, record, line, account_field, _(BAD_DEBT_CAUSE)))
+		return
+	if fix != "retry":
+		raise ReviewNeeded(UNSUPPORTED, _(BAD_DEBT_CAUSE))
+	row = line_tax_row(ctx, record, line, account_field, _(BAD_DEBT_CAUSE))
+	bad_debt.append({"amount": row["tax_amount"], "account": row["account_head"], "cost_center": row["cost_center"]})
+
+
+def item_account(ctx, item: str | None, account_field: str) -> str | None:
+	"""The income or expense account of an item in this company, else the company default."""
+	if item:
+		from erpnext.stock.doctype.item.item import get_item_defaults
+
+		account = (get_item_defaults(item, ctx.company) or {}).get(account_field)
+		if account:
+			return account
+	field = "default_income_account" if account_field == "income_account" else "default_expense_account"
+	return frappe.get_cached_value("Company", ctx.company, field)
+
+
+def is_deduct_line(line: dict) -> bool:
+	"""A line that item_lines puts in the taxes table when it is given a `negative` list (OI-10).
+	Code that pairs QBO lines with item rows must skip it, like an empty account line."""
+	return line.get("DetailType") in (SALES_DETAIL, ITEM_EXPENSE, ACCOUNT_EXPENSE) and money(line.get("Amount")) < 0
 
 
 def is_empty_account_line(line: dict) -> bool:

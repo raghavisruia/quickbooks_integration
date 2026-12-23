@@ -26,15 +26,20 @@ from quickbooks_integration.mappers.transactions.payments import payment_entry
 from quickbooks_integration.mappers.transactions.tax import tax_rows
 
 
-def sales_invoice(ctx, record: dict, is_return: bool = False) -> dict:
+def sales_invoice(ctx, record: dict, is_return: bool = False, bad_debt: list | None = None) -> dict:
 	customer, project = customer_of(ctx, record.get("CustomerRef"))
 	currency, rate = currency_of(ctx, record)
 	check_party_currency(ctx, "Customer", customer, currency)
 	sign = -1 if is_return else 1
-	items = item_lines(ctx, record, "income_account", sign)
+	# A negative line of an invoice or a sales receipt is a row of the taxes table (OI-10). A return
+	# keeps its lines as they are.
+	negative = None if is_return else []
+	items = item_lines(ctx, record, "income_account", sign, negative, bad_debt)
 	template, taxes = tax_rows(ctx, record, "Sales")
 	for row in taxes:
 		row["tax_amount"] = sign * row["tax_amount"]
+	# Sales Taxes and Charges has no Add or Deduct: the negative amount deducts.
+	taxes.extend(negative or [])
 	stock = stock_moves_in_qbo(items, record["TxnDate"])
 	posting = record["TxnDate"]
 	due = record.get("DueDate") or posting
@@ -101,7 +106,23 @@ def invoice(ctx, record: dict):
 		raise ReviewNeeded(
 			UNSUPPORTED, _("The invoice has a deposit, so post the invoice and its payment by hand.")
 		)
-	return submit(sales_invoice(ctx, record), record, record.get("TotalAmt"))
+	bad_debt = []
+	doc = sales_invoice(ctx, record, bad_debt=bad_debt)
+	if not bad_debt:
+		return submit(doc, record, record.get("TotalAmt"))
+	# Step 5.9: the invoice keeps its sale amount, and a Journal Entry posts the Bad Debt lines.
+	if doc["currency"] != frappe.get_cached_value("Company", ctx.company, "default_currency"):
+		raise ReviewNeeded(
+			UNSUPPORTED,
+			_("An invoice in another currency has a Bad Debt line, so post the write-off by hand."),
+		)
+	if frappe.flags.qbo_draft:
+		raise ReviewNeeded(UNSUPPORTED, _("A recurring template has a Bad Debt line, so make it by hand."))
+	written_off = sum(flt(line["amount"]) for line in bad_debt)
+	invoice_doc = submit(doc, record, flt(record.get("TotalAmt")) - written_off)
+	from quickbooks_integration.setup.bad_debt import journal_entry
+
+	return invoice_doc, journal_entry(ctx, invoice_doc, bad_debt)
 
 
 def credit_memo(ctx, record: dict):

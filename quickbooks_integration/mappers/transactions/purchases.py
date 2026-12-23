@@ -17,6 +17,7 @@ from quickbooks_integration.mappers.transactions.base import (
 	check_party_currency,
 	currency_of,
 	dimensions,
+	is_deduct_line,
 	is_empty_account_line,
 	is_stock_item,
 	item_lines,
@@ -41,10 +42,16 @@ def purchase_invoice(ctx, record: dict, supplier: str, is_return: bool = False) 
 	currency, rate = currency_of(ctx, record)
 	check_party_currency(ctx, "Supplier", supplier, currency)
 	sign = -1 if is_return else 1
-	items = item_lines(ctx, record, "expense_account", sign)
+	# A negative line of a bill is a Deduct row of the taxes table (OI-10). A supplier credit keeps
+	# its lines as they are.
+	negative = None if is_return else []
+	items = item_lines(ctx, record, "expense_account", sign, negative)
 	template, taxes = tax_rows(ctx, record, "Purchase")
 	for row in taxes:
 		row.update({"tax_amount": sign * row["tax_amount"], "category": "Total", "add_deduct_tax": "Add"})
+	for row in negative or []:
+		row.update({"tax_amount": -row["tax_amount"], "category": "Total", "add_deduct_tax": "Deduct"})
+		taxes.append(row)
 	stock = purchase_moves_stock(ctx) and stock_moves_in_qbo(items, record["TxnDate"])
 	posting = record["TxnDate"]
 	return {
@@ -91,7 +98,10 @@ def link_purchase_orders(ctx, record: dict, doc: dict) -> None:
 	lines = [
 		line
 		for line in record.get("Line") or []
-		if line.get("DetailType") in ROW_DETAILS and not is_empty_account_line(line)
+		if line.get("DetailType") in ROW_DETAILS
+		and not is_empty_account_line(line)
+		# A bill (not a supplier credit) has its negative lines in the taxes table (OI-10).
+		and not (not doc.get("is_return") and is_deduct_line(line))
 	]
 	taken = {}
 	for line, row in zip(lines, doc["items"], strict=True):
