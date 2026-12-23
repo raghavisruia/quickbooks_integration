@@ -136,3 +136,14 @@ def qbo_time(record: dict):
 		return None
 	# QBO sends an offset. The site stores naive datetimes in the system time zone.
 	return get_datetime(value[:19].replace("T", " "))
+
+
+def posted(row) -> bool:
+	"""A row whose document the app posted and that still exists. A Synced row whose document was
+	deleted is not posted: the move makes it again (OI-23)."""
+	return bool(
+		row
+		and row.status == "Synced"
+		and row.document_name
+		and frappe.db.exists(row.document_type, row.document_name)
+	)

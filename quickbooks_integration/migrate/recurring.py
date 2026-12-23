@@ -57,8 +57,9 @@ def run(ctx) -> list[str]:
 				reason=_("The template is inactive in QuickBooks."),
 			)
 			continue
-		if row and row.status in ("Synced", "In Review", "Excluded"):
-			# An Excluded row is a template that the user ignored (round 1 of phase 9).
+		if (row and row.status in ("In Review", "Excluded")) or record_map.posted(row):
+			# An Excluded row is a template that the user ignored (round 1 of phase 9). A template whose
+			# document was deleted posts again (OI-23).
 			continue
 		frappe.db.savepoint("qbo_recurring")
 		try:
