@@ -63,6 +63,20 @@ class TestTaxIds(IntegrationTestCase):
 		self.assertEqual(result["status"], "Kept")
 		self.assertEqual(frappe.db.get_value("Supplier", name, "tax_id"), "98-7654321")
 
+	def test_the_us_tax_tab_keeps_the_tax_id_encrypted(self):
+		"""With USA Compliance, the tax ID goes to the US Tax tab as a W-9 with its TIN type. The TIN
+		field is a Password field: a direct write stored the full ID as plain text in the column."""
+		if "usa_compliance" not in frappe.get_installed_apps():
+			self.skipTest("USA Compliance is not installed")
+		from frappe.utils.password import get_decrypted_password
+
+		name = self.supplier("QA Tax Id US Tab")
+		self.assertEqual(self.apply(name, "XXXXX6789", "12-3456789")["status"], "Applied")
+		stored = frappe.db.get_value("Supplier", name, ["us_tin", "us_tin_type", "us_form"], as_dict=True)
+		self.assertNotIn("3456789", stored.us_tin or "", "the column holds no plain tax ID")
+		self.assertEqual(get_decrypted_password("Supplier", name, "us_tin"), "12-3456789")
+		self.assertEqual((stored.us_tin_type, stored.us_form), ("EIN", "W-9"))
+
 
 class TestTaxIdStep(IntegrationTestCase):
 	"""The tax ID row of the last setup screen (owner decision of 18 December 2026)."""

@@ -19,7 +19,6 @@ from frappe import _
 REPORT_URL = (
 	"https://qbo.intuit.com/app/report/builder?rptId=sbg%3A377ec128-023c-4a0e-b5c8-ed54a0646664&type=system"
 )
-USA_COMPLIANCE_FIELD = "us_tin"
 
 
 def _connection(connection: str):
@@ -185,8 +184,10 @@ def apply_row(connection: str, vendor: dict | None, row: dict) -> dict:
 			"status": "Kept",
 			"note": _("ERPNext already has a different tax ID for {0}. Check it by hand.").format(supplier),
 		}
-	values = {"tax_id": row["tax_id"]}
-	if frappe.get_meta("Supplier").has_field(USA_COMPLIANCE_FIELD):
-		values[USA_COMPLIANCE_FIELD] = row["tax_id"]
-	frappe.db.set_value("Supplier", supplier, values, update_modified=True)
+	frappe.db.set_value("Supplier", supplier, "tax_id", row["tax_id"], update_modified=True)
+	if "usa_compliance" in frappe.get_installed_apps():
+		from usa_compliance.migration import save_qbo_tax_id
+
+		# The US Tax tab keeps the TIN in a Password field, which only a document save encrypts.
+		save_qbo_tax_id(supplier, {**vendor, "TaxIdentifier": row["tax_id"]})
 	return {**result, "status": "Applied", "supplier": supplier}
