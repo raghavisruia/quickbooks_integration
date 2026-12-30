@@ -115,7 +115,7 @@ def opening_job(
 	from quickbooks_integration.migrate.opening import STEP_NAMES, run_step
 	from quickbooks_integration.migrate.opening_data import read_migration
 
-	key = f"qbo_opening_data:{connection_name}"
+	key = opening_data_key(connection_name)
 	if chain and not refresh_lock(connection_name, chain):
 		lost_lock(connection_name, "opening")
 		return
@@ -132,7 +132,6 @@ def opening_job(
 		if step + 1 < len(STEP_NAMES):
 			queue(connection, "opening_job", "opening", step + 1, 0, chain, user)
 			return
-		frappe.cache.delete_value(key)
 		cursor = data.get("read_at")
 		future_after = future_mark(data)
 		if future_after:
@@ -147,11 +146,16 @@ def opening_job(
 			# transaction too (round 2 of phase 9).
 			frappe.db.set_default(PULL_KEY.format(connection_name), cursor)
 		# The flag and the reconciliation come after this job's documents are committed.
+		# The reconciliation checks the data that the migration read, so the cache keeps it until then.
 		frappe.db.after_commit.add(lambda: finish_opening(connection_name, chain, user, cursor))
 	except Exception as e:
 		frappe.db.rollback()
 		fail_runs(connection_name, "opening", e)
 		release_after_commit(connection_name, user)
+
+
+def opening_data_key(connection_name: str) -> str:
+	return f"qbo_opening_data:{connection_name}"
 
 
 def finish_opening(
@@ -201,8 +205,10 @@ def reconcile_job(
 	if chain and not refresh_lock(connection_name, chain):
 		lost_lock(connection_name, "reconcile")
 		return
+	key = opening_data_key(connection_name)
 	try:
-		reconcile(connection_name, raise_on_fail=False)
+		reconcile(connection_name, data=frappe.cache.get_value(key), raise_on_fail=False)
+		frappe.cache.delete_value(key)
 	except Exception as e:
 		frappe.db.rollback()
 		fail_runs(connection_name, "reconcile", e)
