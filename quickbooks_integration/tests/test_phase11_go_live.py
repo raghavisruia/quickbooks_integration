@@ -175,7 +175,7 @@ class TestPhase11GoLive(Phase11TestCase):
 		# The Connect step reads the profile in a job: a skeleton, and the error of the last call.
 		connect = js_source(SETUP_JS[1])
 		self.assertIn("frappe.ui.skeleton(", connect)
-		self.assertIn('title(__("QuickBooks did not connect"));', connect)
+		self.assertIn('title(company || __("QuickBooks did not connect"));', connect)
 
 	def test_p11_s18_the_apps_screen_shows_the_app_to_the_right_roles(self):
 		"""P11-S18: has_app_permission is True for a QuickBooks Manager, an Accounts Manager, a
