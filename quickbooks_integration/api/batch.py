@@ -40,18 +40,23 @@ def query_many(client, specs: dict) -> dict:
 			idempotent=False,
 		)
 		answers = {a.get("bId"): a for a in response.get("BatchItemResponse") or []}
-		for n, (key, start) in enumerate(chunk):
+		pages = {}
+		for n, (key, _start) in enumerate(chunk):
 			answer = answers.get(str(n)) or {}
 			if answer.get("Fault") or "QueryResponse" not in answer:
 				# A fault of one operation is a fault of the read: the step must not go on with part
 				# of a list.
 				raise fault_error(answer.get("Fault") or {})
-			page = answer["QueryResponse"].get(specs[key][0]) or []
+			pages[key] = answer["QueryResponse"].get(specs[key][0]) or []
+		# Intuit's Batch page: one response holds at most 1,000 objects. A response at that limit can
+		# cut a later page short, so a short page in it is not the last page of its list (F32).
+		capped = sum(len(page) for page in pages.values()) >= MAX_QUERY_RESULTS
+		for key, page in pages.items():
 			records[key].extend(page)
-			if len(page) < MAX_QUERY_RESULTS:
+			if len(page) < MAX_QUERY_RESULTS and not capped:
 				pending.pop(key)
 			else:
-				pending[key] = start + MAX_QUERY_RESULTS
+				pending[key] += len(page)
 	return records
 
 
