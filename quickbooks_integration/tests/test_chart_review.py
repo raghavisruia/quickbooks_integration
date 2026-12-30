@@ -235,6 +235,18 @@ class TestChartDecisions(ChartReviewTestCase):
 		off = read_plan(connection)["decisions"]["unused"]["off"]
 		self.assertEqual(frappe.db.get_value("Account", off[0], "disabled"), 1)
 
+	def test_a_standard_account_that_a_quickbooks_account_takes_over_shows_once(self):
+		"""Browser test of 30 Dec 2026: the tree showed Retained Earnings twice, as "By rule" and as
+		"Standard". In a new company the mapper takes over the ERPNext account of the same name and
+		root type, so only the QuickBooks row shows. An existing company keeps both."""
+		cash = acct("C20", "Cash", "Bank", "CashOnHand")
+		ids = lambda connection: {a["id"] for a in review.chart_state(connection)["tree"]["accounts"]}  # noqa: E731
+		self.assertIn("Cash - QMSCR", ids(self.connection()))
+		shown = ids(self.connection([*RECORDS, cash]))
+		self.assertIn("qbo:C20", shown)
+		self.assertNotIn("Cash - QMSCR", shown)
+		self.assertIn("Cash - QMSCR", ids(self.connection([*RECORDS, cash], company_path="Existing Company")))
+
 	def test_the_page_methods_check_the_choice_and_the_company(self):
 		connection = self.connection()
 		with self.assertRaises(frappe.ValidationError):

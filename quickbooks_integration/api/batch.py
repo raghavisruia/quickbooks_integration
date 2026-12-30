@@ -12,7 +12,7 @@ from frappe import _
 from frappe.utils import cint
 
 from quickbooks_integration.api.constants import MAX_QUERY_RESULTS
-from quickbooks_integration.api.errors import QuickBooksAPIError
+from quickbooks_integration.api.errors import QuickBooksAPIError, fault_response
 from quickbooks_integration.api.transport import Response
 
 MIN_SIZE, MAX_SIZE = 10, 30
@@ -40,32 +40,31 @@ def query_many(client, specs: dict) -> dict:
 			idempotent=False,
 		)
 		answers = {a.get("bId"): a for a in response.get("BatchItemResponse") or []}
-		for n, (key, start) in enumerate(chunk):
+		pages = {}
+		for n, (key, _start) in enumerate(chunk):
 			answer = answers.get(str(n)) or {}
 			if answer.get("Fault") or "QueryResponse" not in answer:
 				# A fault of one operation is a fault of the read: the step must not go on with part
 				# of a list.
 				raise fault_error(answer.get("Fault") or {})
-			page = answer["QueryResponse"].get(specs[key][0]) or []
+			pages[key] = answer["QueryResponse"].get(specs[key][0]) or []
+		# Intuit's Batch page: one response holds at most 1,000 objects. A response at that limit can
+		# cut a later page short, so a short page in it is not the last page of its list (F32).
+		capped = sum(len(page) for page in pages.values()) >= MAX_QUERY_RESULTS
+		for key, page in pages.items():
 			records[key].extend(page)
-			if len(page) < MAX_QUERY_RESULTS:
+			if len(page) < MAX_QUERY_RESULTS and not capped:
 				pending.pop(key)
 			else:
-				pending[key] = start + MAX_QUERY_RESULTS
+				pending[key] += len(page)
 	return records
-
-
-# The fault codes of one operation that hold for the whole request (phase 10 review round 1).
-AUTH_CODES = ("3100", "3200", "003100", "003200")
-THROTTLE_CODES = ("3001", "003001")
 
 
 def fault_error(fault: dict) -> QuickBooksAPIError:
 	"""The error of one failed read operation, classified by its fault code like a response."""
 	code = str(((fault.get("Error") or [{}])[0]).get("code") or "")
-	status = 401 if code in AUTH_CODES else 429 if code in THROTTLE_CODES else 400
-	error = QuickBooksAPIError(Response(status=status, text=json.dumps({"Fault": fault})), "POST batch")
-	if status == 400:
+	error = QuickBooksAPIError(fault_response(fault), "POST batch")
+	if error.response.status == 400:
 		reason = ((fault.get("Error") or [{}])[0]).get("Message") or code
 		error.info.message = (
 			_("QuickBooks refused a read for the migration ({0}), so try again later.").format(reason)

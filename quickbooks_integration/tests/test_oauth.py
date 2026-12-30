@@ -94,7 +94,7 @@ class TestOAuth(ReplayTestCase):
 		# Plain words, with no Intuit code (UX round 7 of phase 13).
 		self.assertEqual(
 			mirror["last_error"],
-			"You did not allow ERPNext to use QuickBooks. Click Connect to QuickBooks, then click Connect.",
+			"You did not allow ERPNext to use QuickBooks. Sign in again, then click Connect on the Intuit page.",
 		)
 		self.assertEqual(mirror["status"], "Not Connected", "a new state row starts with the row status")
 		self.assertEqual(self.transport.count(), 0)
@@ -104,6 +104,6 @@ class TestOAuth(ReplayTestCase):
 			oauth.callback(code=None, state=state, realmId=None, error="invalid_client")
 		self.assertEqual(
 			connection.mirror_values()["last_error"],
-			"QuickBooks did not finish the sign-in. Check the Client ID and the Client Secret, then click Connect to QuickBooks.",
+			"QuickBooks did not finish the sign-in. Check the Client ID and the Client Secret, then sign in again.",
 		)
 		self.assertIn("invalid_client", log_error.call_args.kwargs["message"])

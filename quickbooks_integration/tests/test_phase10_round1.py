@@ -37,7 +37,12 @@ class TestPhase10Round1(IntegrationTestCase):
 						{"bId": "1", "QueryResponse": {}},
 					]
 				},
-				{"BatchItemResponse": [{"bId": "0", "QueryResponse": {"Item": [{"Id": "1000"}]}}]},
+				{
+					"BatchItemResponse": [
+						{"bId": "0", "QueryResponse": {"Item": [{"Id": "1000"}]}},
+						{"bId": "1", "QueryResponse": {}},
+					]
+				},
 			]
 		)
 		found = batch.query_many(
@@ -47,10 +52,35 @@ class TestPhase10Round1(IntegrationTestCase):
 		self.assertEqual((len(found["Item"]), found["Term"]), (1001, []))
 		self.assertTrue(all(call[2]["idempotent"] is False for call in client.calls))
 		second = client.calls[1][2]["payload"]["BatchItemRequest"]
-		self.assertEqual(second, [{"bId": "0", "Query": "select Item 1001"}])
+		# The first answer held 1,000 objects, so the empty Term page may be cut short: it is read again.
+		self.assertEqual(
+			second, [{"bId": "0", "Query": "select Item 1001"}, {"bId": "1", "Query": "select Term 1"}]
+		)
 		self.assertEqual(
 			[batch.batch_size(frappe._dict(batch_size=n)) for n in (0, 5, 50, 20)], [30, 10, 30, 20]
 		)
+
+	def test_f32_a_page_cut_short_by_the_batch_limit_is_read_again(self):
+		"""F32: Intuit caps one batch response at 1,000 objects. Two lists of 700 records each come
+		back as 700 and 300 in the first response, and the second list must not stop at 300."""
+		lists = {key: [{"Id": f"{key}-{n}"} for n in range(700)] for key in ("Item", "Term")}
+
+		class CappedClient(Client):
+			def request(self, method, path, **kwargs):
+				self.calls.append((method, path, kwargs))
+				room, answers = batch.MAX_QUERY_RESULTS, []
+				for item in kwargs["payload"]["BatchItemRequest"]:
+					key, start = item["Query"].split()[1], int(item["Query"].split()[2])
+					page = lists[key][start - 1 : start - 1 + batch.MAX_QUERY_RESULTS][:room]
+					room -= len(page)
+					answers.append({"bId": item["bId"], "QueryResponse": {key: page}})
+				return {"BatchItemResponse": answers}
+
+		found = batch.query_many(
+			CappedClient([]),
+			{key: (key, lambda s, key=key: f"select {key} {s}") for key in lists},
+		)
+		self.assertEqual(found, lists)
 
 	def test_a1_a_fault_of_one_operation_keeps_its_kind(self):
 		"""Area A I6: a fault of one batch operation is classified by its code."""

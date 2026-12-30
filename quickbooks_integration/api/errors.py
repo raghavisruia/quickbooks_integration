@@ -58,9 +58,39 @@ class QuickBooksAPIError(Exception):
 def parse_json_body(response: Response, request_summary: str) -> dict:
 	"""Return the JSON body of a success response, or raise a classified error."""
 	try:
-		return response.json() or {}
+		body = response.json() or {}
 	except ValueError:
 		raise QuickBooksAPIError(response, request_summary) from None
+	# QBO can answer HTTP 200 with a fault in the body. Read as data, a failed change check looks
+	# like "no changes", and the poll moves its cursor past the changes (F34).
+	if fault := body_fault(body):
+		raise QuickBooksAPIError(fault_response(fault), request_summary)
+	return body
+
+
+def body_fault(body) -> dict | None:
+	"""The fault of a success answer: at the top, or in the block of one entity of a change check."""
+	if not isinstance(body, dict):
+		return None
+	if body.get("Fault"):
+		return body["Fault"]
+	for block in body.get("CDCResponse") or []:
+		for query in block.get("QueryResponse") or []:
+			if query.get("Fault"):
+				return query["Fault"]
+	return None
+
+
+# The fault codes that hold for the whole request (phase 10 review round 1).
+AUTH_CODES = ("3100", "3200", "003100", "003200")
+THROTTLE_CODES = ("3001", "003001")
+
+
+def fault_response(fault: dict) -> Response:
+	"""A fault in a success answer as the error response that it stands for, by its code."""
+	code = str(((fault.get("Error") or [{}])[0]).get("code") or "")
+	status = 401 if code in AUTH_CODES else 429 if code in THROTTLE_CODES else 400
+	return Response(status=status, text=json.dumps({"Fault": fault}))
 
 
 def classify_error(error) -> ErrorInfo:

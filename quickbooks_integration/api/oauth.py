@@ -61,9 +61,9 @@ def pop_state(state: str | None) -> dict:
 
 
 def state_refusal() -> str:
-	"""One sentence for an old, used, or foreign sign-in link. The form and the setup page both
-	have Connect to QuickBooks, so the fix fits either start."""
-	return _("This sign-in link is old or was used already, so click Connect to QuickBooks again.")
+	"""One sentence for an old, used, or foreign sign-in link. The form and the setup page name their
+	sign-in buttons differently, so the text names neither."""
+	return _("This sign-in link is old or was used already, so sign in to QuickBooks again.")
 
 
 @frappe.whitelist(methods=["GET"])
@@ -95,10 +95,12 @@ def callback(
 	if error or not code:
 		# Plain words, with no Intuit error code on the screen (UX round 7 of phase 13).
 		message = (
-			_("You did not allow ERPNext to use QuickBooks. Click Connect to QuickBooks, then click Connect.")
+			_(
+				"You did not allow ERPNext to use QuickBooks. Sign in again, then click Connect on the Intuit page."
+			)
 			if error == "access_denied"
 			else _(
-				"QuickBooks did not finish the sign-in. Check the Client ID and the Client Secret, then click Connect to QuickBooks."
+				"QuickBooks did not finish the sign-in. Check the Client ID and the Client Secret, then sign in again."
 			)
 		)
 		connection.set_last_error(message)
@@ -195,8 +197,8 @@ def realm_refusal(connection, realm_id: str | None) -> str | None:
 	if connection.realm_id and realm_id != connection.realm_id and has_realm_setup(connection):
 		# The profile, readiness, company, and tax maps describe the old realm.
 		return _(
-			"This connection is set up for the QuickBooks company {0}, so make a new connection for the company {1}."
-		).format(connection.realm_id, realm_id)
+			"You picked another QuickBooks company. Sign in to {0}, or set up the other company."
+		).format(connection.qbo_company_name or connection.realm_id)
 	other = frappe.db.get_value(
 		"QuickBooks Connection",
 		{"environment": connection.environment, "realm_id": realm_id, "name": ("!=", connection.name)},

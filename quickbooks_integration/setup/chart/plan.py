@@ -13,7 +13,7 @@ import json
 import frappe
 from frappe.utils import flt
 
-from quickbooks_integration.engine.mapper import ref_value
+from quickbooks_integration.engine.mapper import PATH_EXISTING, ref_value
 from quickbooks_integration.setup.chart.groups import NEW_PREFIX, ChartGroups
 from quickbooks_integration.setup.chart.rules import ROOT_OF_CLASSIFICATION, TARGETS, target_of, type_text
 
@@ -133,7 +133,8 @@ def build_tree(connection, plan: dict, entries: dict) -> dict:
 	for group_id, row in plan["groups"].items():
 		if group_id.startswith(USER_PREFIX):
 			groups.append({"id": group_id, "label": row["label"], "parent": row["parent"], "is_new": True})
-	accounts.extend(standard_accounts(connection, plan, known))
+	ledgers = [r for r in records if r["Id"] not in skipped and not has_children(r, records)]
+	accounts.extend(standard_accounts(connection, plan, known, ledgers))
 	return {"groups": groups, "accounts": accounts}
 
 
@@ -143,11 +144,21 @@ def balance_text(record: dict) -> str:
 	return money(balance) if balance else frappe._("No balance")
 
 
-def standard_accounts(connection, plan: dict, known: set) -> list[dict]:
-	"""The ledger accounts that ERPNext made with the company, in their groups."""
+def standard_accounts(connection, plan: dict, known: set, records: list[dict]) -> list[dict]:
+	"""The ledger accounts that ERPNext made with the company, in their groups. A QuickBooks account
+	with the same name and root type takes over such an account in the move (path 1,
+	mappers/masters/account.py existing_account), so the tree shows only the QuickBooks row."""
 	from quickbooks_integration.setup.chart.effects import unused_turned_off
 
 	off = unused_turned_off(plan)
+	taken = (
+		set()
+		if connection.get("company_path") == PATH_EXISTING
+		else {
+			((r.get("Name") or "").lower(), ROOT_OF_CLASSIFICATION.get(r.get("Classification")))
+			for r in records
+		}
+	)
 	mapped = set(
 		frappe.get_all(
 			"QuickBooks Record Map",
@@ -159,9 +170,11 @@ def standard_accounts(connection, plan: dict, known: set) -> list[dict]:
 	for acc in frappe.get_all(
 		"Account",
 		filters={"company": connection.company, "is_group": 0},
-		fields=["name", "account_name", "account_number", "parent_account", "disabled"],
+		fields=["name", "account_name", "account_number", "parent_account", "disabled", "root_type"],
 	):
 		if acc.name in mapped or acc.parent_account not in known:
+			continue
+		if ((acc.account_name or "").lower(), acc.root_type) in taken:
 			continue
 		rows.append(
 			{

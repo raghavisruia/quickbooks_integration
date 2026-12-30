@@ -64,6 +64,11 @@ class TestPhase9Round2(OutboundTestCase):
 		self.assertEqual(
 			frappe.db.get_default(attachments.PULL_KEY.format(self.connection.name)), "2026-11-20 10:00:00"
 		)
+		self.assertEqual(
+			frappe.cache.get_value(f"qbo_opening_data:{self.connection.name}"),
+			data,
+			"the reconciliation reads the data that the migration read",
+		)
 
 	def test_a_deleted_attachable_does_not_stop_the_pull(self):
 		"""Issue 2: a failed Attachable that QBO deleted gets an Excluded row; the pull goes on."""

@@ -19,14 +19,26 @@ RANK = {entity: n for n, entity in enumerate(HISTORY_ENTITIES)}
 
 def ordered(records: dict) -> list[tuple[str, dict]]:
 	rows = [(entity, record) for entity, entity_records in records.items() for record in entity_records]
+	dates = {(entity, str(record["Id"])): record.get("TxnDate") or "" for entity, record in rows}
 	return sorted(
 		rows,
 		key=lambda r: (
-			r[1].get("TxnDate") or "",
+			sort_date(r[1], dates),
 			RANK.get(r[0], 99),
 			int(r[1]["Id"]) if str(r[1]["Id"]).isdigit() else 0,
 		),
 	)
+
+
+def sort_date(record: dict, dates: dict) -> str:
+	"""QuickBooks lets a payment apply to an invoice with a later date. Such a payment sorts on the
+	date of the newest document that it links, so the import posts that document first."""
+	linked = (
+		dates.get((link.get("TxnType"), str(link.get("TxnId"))), "")
+		for line in record.get("Line") or []
+		for link in line.get("LinkedTxn") or []
+	)
+	return max([record.get("TxnDate") or "", *linked])
 
 
 def tried(row, record: dict, started_at) -> bool:

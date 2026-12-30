@@ -225,11 +225,14 @@ class TestStatusWords(IntegrationTestCase):
 		self.assertTrue(status["text"])
 
 	def test_an_old_sign_in_link_names_a_fix_for_both_starts(self):
-		"""The sign-in can start on the form or in the setup page: both have Connect to QuickBooks."""
+		"""The sign-in can start on the form (Connect to QuickBooks) or in the setup page (Sign in with
+		Intuit), so the text names neither button."""
 		from quickbooks_integration.api import oauth
 
 		text = oauth.state_refusal()
-		self.assertIn("Connect to QuickBooks", text)
+		self.assertIn("sign in", text)
+		self.assertNotIn("Connect to QuickBooks", text)
+		self.assertNotIn("Sign in with Intuit", text)
 		self.assertNotIn("from the form", text)
 		self.assertNotIn("state", text)
 
