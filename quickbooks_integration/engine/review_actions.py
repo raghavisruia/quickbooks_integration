@@ -263,7 +263,7 @@ def post_journal(item, **_kwargs) -> dict:
 	return {"document": doc.name}
 
 
-NOT_LINKED = ("Budget", "RecurringTransaction", "Attachable")
+NOT_LINKED = ("Budget", "RecurringTransaction", "Attachable", "Address")
 
 
 # Split out to keep each file under 300 lines (SPEC 4.3.16, phase 10).

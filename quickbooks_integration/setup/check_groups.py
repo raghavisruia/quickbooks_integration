@@ -81,6 +81,18 @@ def readiness_rows(report: list[dict]) -> list[dict]:
 		)
 		row.update(names=tax_ids.get("names") or [], detail=tax_ids["detail"])
 		rows.append(row)
+	addresses = next((i for i in report if i["key"] == "refused_addresses" and i.get("count")), None)
+	if addresses:
+		row = check_row(
+			"refused_addresses",
+			"parties",
+			_("Addresses ERPNext Refuses"),
+			plural(addresses["count"], _("1 address"), _("{0} addresses")),
+			action=_("See the Addresses"),
+			target={"type": "names"},
+		)
+		row.update(names=addresses.get("names") or [], detail=addresses["detail"])
+		rows.append(row)
 	collisions = [i for i in report if i["key"] == "name_collision"]
 	if collisions:
 		row = check_row(
@@ -152,8 +164,20 @@ def rate_rows(report: list[dict]) -> list[dict]:
 # The patterns that the check finds before the move, with a rule that the user accepts in a dialog:
 # (report key, pattern id, group, title, the ERPNext side of an example: before and after).
 RULE_ROWS = (
-	("negative_lines", "negative_amounts", "accounts", _("Negative Lines on Invoices and Bills"), (_("Item row"), _("Deduct row"))),
-	("bad_debt_lines", "bad_debt_lines", "payments", _("Bad Debt Lines on Invoices"), (_("Invoice line"), _("Journal Entry"))),
+	(
+		"negative_lines",
+		"negative_amounts",
+		"accounts",
+		_("Negative Lines on Invoices and Bills"),
+		(_("Item row"), _("Deduct row")),
+	),
+	(
+		"bad_debt_lines",
+		"bad_debt_lines",
+		"payments",
+		_("Bad Debt Lines on Invoices"),
+		(_("Invoice line"), _("Journal Entry")),
+	),
 )
 
 
@@ -193,7 +217,10 @@ def negative_rows(report: list[dict], connection) -> list[dict]:
 			examples=found.get("examples") or [],
 			stock=found.get("stock") or 0,
 			sides=list(sides),
-			options=[{"id": o.id, "label": str(o.label), "why": str(o.description)} for o in BY_ID[pattern_id].options],
+			options=[
+				{"id": o.id, "label": str(o.label), "why": str(o.description)}
+				for o in BY_ID[pattern_id].options
+			],
 		)
 		rows.append(row)
 	return rows
@@ -237,5 +264,5 @@ def check_groups(report: list[dict], connection=None) -> list[dict]:
 
 def note_items(report: list[dict]) -> list[dict]:
 	"""The items that only inform: they show under the information icon of the card."""
-	shown = {"masked_tax_ids", "name_collision", STOCK_SHORTAGE, CHECK_FAILED}
+	shown = {"masked_tax_ids", "refused_addresses", "name_collision", STOCK_SHORTAGE, CHECK_FAILED}
 	return [i for i in report if i.get("severity") != "action" and i["key"] not in shown]
