@@ -104,6 +104,40 @@ class TestMastersFollowup(MastersTestCase):
 		other = template(ctx, "Sales Taxes and Charges Template", "QMS-TEST Title", [{**rows[0], "rate": 2}])
 		self.assertNotEqual(other, first)
 
+	def test_oi20_with_taxjar_on_the_quickbooks_sales_templates_are_disabled(self):
+		"""OI-20: TaxJar taxes the rows of another template as a charge, so with TaxJar on, the QuickBooks
+		sales templates are disabled: new and reused ones, but not the default one. Purchase templates
+		stay on, because TaxJar does not calculate purchases."""
+		from unittest.mock import patch
+
+		from quickbooks_integration.integrations import taxjar
+
+		ctx = self.ctx(self.connection)
+		account = frappe.db.get_value(
+			"Account", {"company": self.connection.company, "account_type": "Tax", "is_group": 0}
+		)
+		rows = [{"charge_type": "On Net Total", "account_head": account, "rate": 1, "description": "a"}]
+		sales, purchase = "Sales Taxes and Charges Template", "Purchase Taxes and Charges Template"
+		disabled = lambda doctype, name: frappe.db.get_value(doctype, name, "disabled")  # noqa: E731
+		kept = template(ctx, sales, "QMS-OI20 Kept", rows)
+		default = template(ctx, sales, "QMS-OI20 Default", rows)
+		frappe.db.set_value(sales, default, "is_default", 1)
+		with patch.object(taxjar, "calculates", return_value=True):
+			new = template(ctx, sales, "QMS-OI20 New", rows)
+			self.assertEqual(template(ctx, sales, "QMS-OI20 Kept", rows), kept)
+			self.assertEqual(template(ctx, sales, "QMS-OI20 Default", rows), default)
+			bought = template(ctx, purchase, "QMS-OI20 Bought", rows)
+		self.assertEqual(
+			[
+				disabled(sales, new),
+				disabled(sales, kept),
+				disabled(sales, default),
+				disabled(purchase, bought),
+			],
+			[1, 1, 0, 0],
+		)
+		self.assertEqual(disabled(sales, template(ctx, sales, "QMS-OI20 Off", rows)), 0, "TaxJar off")
+
 	def test_p3_s09_the_tax_step_runs_as_a_job_under_the_chain_lock(self):
 		"""P3-S09: the tax step is a job, and it shares the lock of the masters chain."""
 		connection = masters_connection("9341458749300034", None)

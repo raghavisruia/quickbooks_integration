@@ -40,6 +40,12 @@ def scope_of(company: str | None):
 	return frappe.get_module(MODULE).company_scope(company)
 
 
+def calculates(company: str | None) -> bool:
+	"""Whether TaxJar calculates the sales tax of new documents of the company."""
+	scope = scope_of(company)
+	return bool(scope and scope.calculates)
+
+
 def connection_of(company: str | None):
 	if not company:
 		return None

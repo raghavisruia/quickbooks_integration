@@ -249,6 +249,8 @@ Click **Continue**.
 
 Each QuickBooks tax code becomes an ERPNext tax template. Each part of its rate (state, county, city, district) becomes one tax row in that template.
 
+When TaxJar calculates the tax of the company, ERPNext disables the sales templates from QuickBooks. TaxJar adds the tax of new documents, and a second template would add the tax again. The documents from QuickBooks keep their tax rows. The purchase templates stay on. The company's default template stays on.
+
 When the screen opens the first time, ERPNext loads the tax codes from QuickBooks by itself. The screen shows "ERPNext reads your tax codes from QuickBooks…" until the load ends. **Fetch Updates**, next to the title, reads the tax codes again, for example after you add a tax code in QuickBooks. Your choices stay.
 
 The screen has two stat cards, **REVIEW** and **NO ACTION**. Each card shows a number and opens its list when you click it:
