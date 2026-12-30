@@ -21,7 +21,8 @@ def read_detail(client, opening_date: str) -> dict[str, list[dict]]:
 
 
 def read_detail_between(client, start: str, end: str) -> dict[str, list[dict]]:
-	"""Item name to its detail rows from `start` to `end`, in report order."""
+	"""Item name to its detail rows from `start` to `end`, in report order. TxnId is the QBO ID of
+	the row's transaction."""
 	report = client.report("InventoryValuationDetail", {"start_date": start, "end_date": end})
 	titles = [c.get("ColTitle") for c in (report.get("Columns") or {}).get("Column", [])]
 	by_item: dict[str, list[dict]] = {}
@@ -31,7 +32,9 @@ def read_detail_between(client, start: str, end: str) -> dict[str, list[dict]]:
 			header = ((row.get("Header") or {}).get("ColData") or [{}])[0].get("value")
 			cols = row.get("ColData")
 			if cols and row.get("type") != "Section":
-				values = dict(zip(titles, [c.get("value") for c in cols], strict=False))
+				cells = dict(zip(titles, cols, strict=False))
+				values = {title: cell.get("value") for title, cell in cells.items()}
+				values["TxnId"] = (cells.get("Transaction Type") or {}).get("id")
 				name = values.get("Product/Service") or item
 				if name and values.get("Transaction Type"):
 					by_item.setdefault(name, []).append(values)

@@ -33,7 +33,7 @@ Intuit sets these limits. The app works within each one.
 | No delete for accounts, customers, suppliers, employees, classes, locations, terms, payment methods, and items. A record becomes inactive. | An inactive QuickBooks record becomes a disabled ERPNext record. |
 | Item bundles are read-only. | QuickBooks bundles become Product Bundles. A change in ERPNext does not go to QuickBooks. |
 | Tax codes and tax rates have no update or delete. | You map each tax code in the Map taxes step. A new ERPNext tax with no QuickBooks tax code goes to review. |
-| Inventory adjustments exist only for US companies on Plus and Advanced, and have no query. | The app reads them from the change feed, 29 days back at most. Older adjustments cannot be read, and the run shows a warning. Outside the US, an adjustment is a Region Limit. |
+| Inventory adjustments exist only for US companies on Plus and Advanced, and have no query. | The move reads the adjustments of the last 29 days from the change feed. It reads each older adjustment by its ID from the inventory valuation detail report. If QuickBooks does not return the report or an adjustment, the run shows a warning. Outside the US, an adjustment is a Region Limit. |
 | Item receipts are not in the API. | When the QuickBooks company uses item receipts, a bill moves no stock in ERPNext. Enter a Purchase Receipt for each item receipt. The app finds this mode by the QuickBooks account "Inventory Offset". |
 | Recurring templates have no update. | Recurring templates come in one way only. |
 | An attachment download link is valid for 15 minutes. | The app downloads each file just after it reads the link. An expired link gets one more read. |
