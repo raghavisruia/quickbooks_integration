@@ -82,7 +82,7 @@ function show(status) {
 	var state = status && status.can_setup ? (status.any_complete ? "done" : "pending") : null;
 	var alert = state && root_element.querySelector('[data-qbo-setup-alert="' + state + '"]');
 	root_element.querySelectorAll("[data-qbo-setup-alert]").forEach(function (node) {
-		node.style.display = node === alert ? "" : "none";
+		node.style.display = node === alert ? "flex" : "none";
 	});
 	if (slot) slot.style.display = alert ? "grid" : "none";
 	if (!alert) return;
