@@ -70,6 +70,7 @@ The page calls this category **Cannot copy as is**. The review item form shows *
 - An invoice with a deposit, a journal with tax lines, a stock item line with no quantity, or a shipping line.
 - A payment of invoices on two A/R or A/P accounts.
 - An opening balance on an account in a second currency, or an opening stock row with a quantity of zero or less.
+- An address of a customer, supplier or employee that the site refuses, for example a state or a ZIP that TaxJar or USA Compliance cannot read. The party moves without it. Correct the address in QuickBooks, or add it in ERPNext and click **Ignore with a reason**. An address that moves later closes its item.
 
 Examples from ERPNext, in Two-way Sync:
 

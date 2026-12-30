@@ -337,6 +337,7 @@ The screen has three parts.
 **Check your data.** When the screen opens the first time, ERPNext checks your data by itself. The card shows "ERPNext reads your QuickBooks lists…" until the check ends. The card then shows:
 
 - One row for each item that needs your action, for example a customer with the same name as a supplier. Click **See names** to see the records.
+- **Addresses ERPNext Refuses**, when TaxJar or USA Compliance checks addresses on your site. It lists each QuickBooks address with a state, a ZIP or a missing value that the site refuses. The customer or supplier moves without that address, and the address waits on the Review page. Correct the addresses in QuickBooks before the move, or add them in ERPNext after it. A ZIP+4 that QuickBooks keeps as 9 digits moves with its dash, for example 94105-1234.
 - "Nothing needs your attention." or "Nothing else needs your attention."
 - A count of notes, for example "4 notes". Hold the pointer on the count to read the notes. A note tells you about a limit, for example that payroll does not move.
 

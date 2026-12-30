@@ -135,6 +135,7 @@ def build_readiness(connection, data: dict) -> list[dict]:
 		book_close_date(features),
 		multi_currency(connection, features, data),
 	]
+	items.append(refused_addresses(data))
 	items.extend(name_collisions(data))
 	items.extend(stock_shortage_items(data))
 	from quickbooks_integration.setup import bad_debt, negative_lines, rate_precision
@@ -144,7 +145,9 @@ def build_readiness(connection, data: dict) -> list[dict]:
 	if sample is not None:
 		found = [
 			rate_precision.readiness_item(rate_precision.scan(sample, data.get("Item", []))),
-			negative_lines.readiness_item(negative_lines.scan(sample, data.get("Item", []), bad_debt.bad_ids(data))),
+			negative_lines.readiness_item(
+				negative_lines.scan(sample, data.get("Item", []), bad_debt.bad_ids(data))
+			),
 		]
 	# The ids of the Bad Debt accounts go in the report even with no sample: the move needs them.
 	found.append(bad_debt.readiness_item(data, sample))
@@ -180,7 +183,9 @@ def stock_shortage_items(data: dict) -> list[dict]:
 			"action",
 			_("Stock goes below zero: {0}").format(row["item"]),
 			_("From {0}, {1} leaves {2} units at the lowest. ERPNext cannot post that.").format(
-				row.get("first_date") or row["date"], row.get("first_document") or row["document"], f"{row['lowest']:g}"
+				row.get("first_date") or row["date"],
+				row.get("first_document") or row["document"],
+				f"{row['lowest']:g}",
 			),
 			1,
 		)
@@ -205,6 +210,30 @@ def masked_tax_ids(data: dict) -> dict:
 		).format(len(with_ids)),
 		len(with_ids),
 		with_ids,
+	)
+
+
+def refused_addresses(data: dict) -> dict:
+	"""The QBO addresses that this site refuses. Their party moves without them (party_links.py)."""
+	from quickbooks_integration.mappers.masters.party_links import address_problem
+
+	keys = {"Customer": ("BillAddr", "ShipAddr"), "Vendor": ("BillAddr",), "Employee": ("PrimaryAddr",)}
+	names = []
+	for entity, fields in keys.items():
+		for record in data.get(entity, []):
+			for field in fields:
+				problem = address_problem(record.get(field) or {})
+				if problem:
+					names.append(f"{record.get('DisplayName')}: {problem}")
+	return item(
+		"refused_addresses",
+		"warning",
+		_("Addresses ERPNext refuses"),
+		_(
+			"ERPNext cannot read the state or the ZIP of these addresses, or they have none. The customer or supplier moves without the address. Correct them in QuickBooks before the move, or add them in ERPNext after it."
+		),
+		len(names),
+		names,
 	)
 
 
@@ -352,4 +381,3 @@ def item(key: str, severity: str, title: str, detail: str, count: int = 0, names
 		"count": count,
 		"names": (names or [])[:50],
 	}
-
