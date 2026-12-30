@@ -139,7 +139,8 @@ class TestSetupRules(ReplayTestCase):
 		oauth.callback(code="auth-code", state=state, realmId="9800000000000099")
 		connection.reload()
 		self.assertEqual(connection.realm_id, "9800000000000027")
-		self.assertIn("9800000000000099", connection.mirror_values()["last_error"])
+		# The refusal names the company of the setup, so the user knows which one to pick at Intuit.
+		self.assertIn("Sign in to QMS-TEST First Realm", connection.mirror_values()["last_error"])
 		# Phase 11: the callback opens the setup page in the QuickBooks sidebar.
 		self.assertIn("/desk/quickbooks/quickbooks-setup?connection=", frappe.local.response.get("location"))
 		self.assertTrue(frappe.local.response.get("location").endswith("&step=connect"))
