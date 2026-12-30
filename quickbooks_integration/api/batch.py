@@ -12,7 +12,7 @@ from frappe import _
 from frappe.utils import cint
 
 from quickbooks_integration.api.constants import MAX_QUERY_RESULTS
-from quickbooks_integration.api.errors import QuickBooksAPIError
+from quickbooks_integration.api.errors import QuickBooksAPIError, fault_response
 from quickbooks_integration.api.transport import Response
 
 MIN_SIZE, MAX_SIZE = 10, 30
@@ -60,17 +60,11 @@ def query_many(client, specs: dict) -> dict:
 	return records
 
 
-# The fault codes of one operation that hold for the whole request (phase 10 review round 1).
-AUTH_CODES = ("3100", "3200", "003100", "003200")
-THROTTLE_CODES = ("3001", "003001")
-
-
 def fault_error(fault: dict) -> QuickBooksAPIError:
 	"""The error of one failed read operation, classified by its fault code like a response."""
 	code = str(((fault.get("Error") or [{}])[0]).get("code") or "")
-	status = 401 if code in AUTH_CODES else 429 if code in THROTTLE_CODES else 400
-	error = QuickBooksAPIError(Response(status=status, text=json.dumps({"Fault": fault})), "POST batch")
-	if status == 400:
+	error = QuickBooksAPIError(fault_response(fault), "POST batch")
+	if error.response.status == 400:
 		reason = ((fault.get("Error") or [{}])[0]).get("Message") or code
 		error.info.message = (
 			_("QuickBooks refused a read for the migration ({0}), so try again later.").format(reason)
