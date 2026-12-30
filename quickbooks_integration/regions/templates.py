@@ -73,18 +73,28 @@ def template(ctx, doctype: str, title: str, rows: list[dict], others: list[str] 
 	user's own, or a changed QBO rate) is not changed: the code gets a new template, named with its
 	rate or its code ID (never "(QuickBooks)", OI-17)."""
 	from quickbooks_integration.engine.mapper import child_tables_differ, free_name
+	from quickbooks_integration.integrations import taxjar
 
+	# With TaxJar on, a QuickBooks sales template on a new document adds its rows next to the TaxJar
+	# row, and TaxJar taxes them as a charge: the tax counts twice (OI-20). Imported documents keep
+	# their rows, and a link to a disabled template stays valid.
+	off = doctype == "Sales Taxes and Charges Template" and taxjar.calculates(ctx.company)
 	for name in frappe.get_all(
 		doctype, filters={"company": ctx.company, "title": ("like", f"{title}%")}, pluck="name"
 	):
 		doc = frappe.get_doc(doctype, name)
 		if doc.title.startswith(title) and not child_tables_differ(doc, {"taxes": rows}):
+			# ERPNext refuses a disabled default template.
+			if off and not doc.disabled and not doc.is_default:
+				doc.db_set("disabled", 1)
 			return name
 	taken = lambda t: frappe.db.exists(doctype, {"company": ctx.company, "title": t})  # noqa: E731
 	title = next((t for t in [title, *(others or [])] if not taken(t)), None) or free_name(
 		doctype, "title", title, title, {"company": ctx.company}
 	)
-	doc = frappe.get_doc({"doctype": doctype, "title": title, "company": ctx.company, "taxes": rows})
+	doc = frappe.get_doc(
+		{"doctype": doctype, "title": title, "company": ctx.company, "taxes": rows, "disabled": int(off)}
+	)
 	mark_inbound(doc)
 	doc.insert()
 	return doc.name

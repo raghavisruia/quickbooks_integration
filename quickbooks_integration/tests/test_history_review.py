@@ -152,6 +152,27 @@ class TestHistoryReview(HistoryTestCase):
 		)
 		self.assertTrue(all(r.get("account") for r in frappe.parse_json(stored) if r["side"] == "Sales"))
 
+	def test_oi20_an_invoice_posts_its_tax_when_its_template_is_disabled(self):
+		"""OI-20: with TaxJar on, the QuickBooks sales templates are disabled, and ERPNext refuses a
+		document that names a disabled template. The invoice posts with its tax rows and no template."""
+		from quickbooks_integration.mappers.transactions.tax import record_codes, tax_lines
+
+		source = next(r for r in self.data["history"]["records"]["Invoice"] if tax_lines(r))
+		template = frappe.db.get_value(
+			"QuickBooks Tax Map",
+			{"connection": self.connection.name, "qbo_tax_code_id": record_codes(source)[0]},
+			"sales_template",
+		)
+		frappe.db.set_value("Sales Taxes and Charges Template", template, "disabled", 1)
+		record = {**source, "Id": "QMS-OI20", "DocNumber": "QMS-OI20", "SyncToken": "90"}
+		status = inbound.process(self.ctx, "Invoice", record)
+		self.assertEqual(status, "Synced", self.row("Invoice", "QMS-OI20").reason)
+		doc = frappe.get_doc("Sales Invoice", {"qbo_connection": self.connection.name, "qbo_id": "QMS-OI20"})
+		self.assertFalse(doc.taxes_and_charges)
+		self.assertEqual(
+			flt(doc.total_taxes_and_charges), sum(flt(line["Amount"]) for line in tax_lines(record))
+		)
+
 	def test_a_voided_record_is_excluded_and_counted(self):
 		"""Round 2 I4: the recorded voided invoice (QMS-H20) is Excluded with a reason, so no document
 		posts and R1 still counts it."""

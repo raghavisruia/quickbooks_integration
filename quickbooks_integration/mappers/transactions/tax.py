@@ -111,7 +111,12 @@ def tax_rows(ctx, record: dict, side: str = "Sales") -> tuple[str | None, list[d
 				"cost_center": default_cost_center(ctx),
 			}
 		)
-	return (templates.pop() if len(templates) == 1 else None), rows
+	template = templates.pop() if len(templates) == 1 else None
+	# ERPNext refuses a document that names a disabled template (OI-20 disables them with TaxJar on).
+	# The rows hold the QBO tax, so the document needs no template.
+	if template and frappe.db.get_value(TEMPLATES[side][1], template, "disabled"):
+		template = None
+	return template, rows
 
 
 def record_codes(record: dict) -> list[str]:
