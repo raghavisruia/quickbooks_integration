@@ -187,7 +187,7 @@ class QuickBooksSetupFirstSteps {
 	}
 
 	// The state of the sign-in: not connected with "Sign in with Intuit", reading, or connected with
-	// the facts of the company and "Switch".
+	// the facts of the company.
 	render_connected($state, doc, environment) {
 		$state.empty();
 		this.$connected = null;
@@ -196,6 +196,14 @@ class QuickBooksSetupFirstSteps {
 		const title = (text) => $('<div class="qbs-box-title"></div>').text(text).appendTo($text);
 		const meta = (text) => $('<div class="qbs-box-meta"></div>').text(text).appendTo($text);
 		const sign_in = (label, variant) => $state.append(frappe.ui.button({ label, icon_right: "external-link", variant, onclick: () => this.connect(doc) }));
+		// A setup that read its company stays with it (api/oauth.py, realm_refusal). Its sign-in names
+		// that company, and another company gets its own setup.
+		const company = doc.realm_id && doc.qbo_company_name;
+		const sign_in_again = () => {
+			sign_in(__("Sign In to {0}", [company]), "solid");
+			other_company();
+		};
+		const other_company = () => $state.append(frappe.ui.button({ label: __("Set Up Another Company"), variant: "subtle", onclick: () => this.start_new() }));
 		const env = environment === "Production" ? __("Production") : __("Sandbox");
 		// Only a new sign-in gives the realm, so this state has the sign-in button and no Try again.
 		if (this.signin_unfinished(doc)) {
@@ -208,17 +216,19 @@ class QuickBooksSetupFirstSteps {
 		// A connected company with an old error shows as connected (round 1 of phase 11).
 		if (doc.last_error && !(doc.status === "Connected" && doc.home_currency)) {
 			this.paint_signin_logos("error");
-			title(__("QuickBooks did not connect"));
+			title(company || __("QuickBooks did not connect"));
 			meta(doc.last_error);
 			if (doc.status === "Connected") $state.append(frappe.ui.button({ label: __("Try again"), variant: "outline", onclick: () => this.read_profile_again() }));
+			else if (company) sign_in_again();
 			else sign_in(__("Sign in with Intuit"), "solid");
 			return;
 		}
-		if (doc.status === "Reconnect Needed") {
+		// Without a company, the expired access has nothing to name: the sign-in is a first one.
+		if (doc.status === "Reconnect Needed" && company) {
 			this.paint_signin_logos("error");
-			title(doc.qbo_company_name || __("QuickBooks company"));
+			title(company);
 			meta(__("The access expired. Sign in again to give ERPNext access to QuickBooks."));
-			sign_in(__("Sign in with Intuit"), "solid");
+			sign_in_again();
 			return;
 		}
 		if (doc.status !== "Connected") {
@@ -232,7 +242,6 @@ class QuickBooksSetupFirstSteps {
 			this.paint_signin_logos("done");
 			title(__("Connected to {0}", [doc.qbo_company_name || ""]));
 			meta([env, doc.country_name || doc.country, doc.home_currency].filter(Boolean).join(" · "));
-			$state.append(frappe.ui.button({ label: __("Switch"), variant: "subtle", onclick: () => this.connect(doc) }));
 			return;
 		}
 		// The profile read runs in a short job after the return. Its event, or a poll, reads the

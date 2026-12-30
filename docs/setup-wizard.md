@@ -116,16 +116,17 @@ The box shows the QuickBooks and ERPNext marks, and the state of the sign-in bet
 4. Wait until the box shows **Connected to {company}**, with the environment, the country, and the currency.
 5. Click **Continue**.
 
-To sign in to another QuickBooks company, click **Switch**.
+A setup stays with the company that it read. To add another QuickBooks company, click **Add connection** on the **Connections** page.
 
 The box can also show these states:
 
 | State | What to do |
 | :- | :- |
 | **Not connected yet** | Click **Sign in with Intuit**. |
-| **The access expired** | QuickBooks refused the saved access. Click **Sign in with Intuit**. |
+| **The access expired** | QuickBooks refused the saved access. Click **Sign In to {company}**, and pick that company on the Intuit page. |
 | **The sign-in did not finish** | Intuit gave access, but the return to ERPNext failed. Click **Sign in with Intuit** again. |
-| **QuickBooks did not connect**, with the reason | Check the keys and the environment. Development keys work only with a sandbox. Then sign in again, or click **Try again**. |
+| **QuickBooks did not connect**, with the reason | Check the keys and the environment. Development keys work only with a sandbox. Then sign in again, or click **Try again**. When the setup already has a company, the box shows its name and **Sign In to {company}**. |
+| "You picked another QuickBooks company. Sign in to {company}, or set up the other company." | You picked a different company on the Intuit page. Click **Sign In to {company}** and pick that company. Or click **Set Up Another Company** to set up the company that you picked. |
 | **ERPNext could not read your QuickBooks company** | The background job did not answer in two minutes. Make sure that the background workers of the site run, then click **Try again**. |
 
 **Set up production:** a connected sandbox shows the alert "This is a sandbox company" at the top. Click **Set up production**, and enter the name of the new ERPNext company. Your sandbox stays as it is. ERPNext makes a new production connection, and opens its Intuit app screen.

@@ -195,8 +195,8 @@ def realm_refusal(connection, realm_id: str | None) -> str | None:
 	if connection.realm_id and realm_id != connection.realm_id and has_realm_setup(connection):
 		# The profile, readiness, company, and tax maps describe the old realm.
 		return _(
-			"This connection is set up for the QuickBooks company {0}, so make a new connection for the company {1}."
-		).format(connection.realm_id, realm_id)
+			"You picked another QuickBooks company. Sign in to {0}, or set up the other company."
+		).format(connection.qbo_company_name or connection.realm_id)
 	other = frappe.db.get_value(
 		"QuickBooks Connection",
 		{"environment": connection.environment, "realm_id": realm_id, "name": ("!=", connection.name)},
