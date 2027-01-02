@@ -83,7 +83,8 @@ class TestSyncPageRows(HistoryTestCase):
 		self.assertEqual(
 			header,
 			(
-				"Date",
+				"Activity Date",
+				"Transaction Date",
 				"Activity",
 				"Type",
 				"ERPNext ID",
@@ -98,11 +99,11 @@ class TestSyncPageRows(HistoryTestCase):
 		)
 		self.assertTrue(lines)
 		raw = {entity for entity, words in TYPE_LABELS.items() if entity != words}
-		self.assertFalse({line[2] for line in lines} & raw)
-		self.assertLessEqual({line[1] for line in lines}, {"Send to QuickBooks", "Copy to ERPNext", "", None})
-		self.assertLessEqual({line[7] for line in lines}, {"Draft", "Submitted", "Cancelled", "", None})
+		self.assertFalse({line[3] for line in lines} & raw)
+		self.assertLessEqual({line[2] for line in lines}, {"Send to QuickBooks", "Copy to ERPNext", "", None})
+		self.assertLessEqual({line[8] for line in lines}, {"Draft", "Submitted", "Cancelled", "", None})
 		self.assertLessEqual(
-			{line[8] for line in lines},
+			{line[9] for line in lines},
 			{
 				"Synced",
 				"Queued",
@@ -115,6 +116,31 @@ class TestSyncPageRows(HistoryTestCase):
 				"Not sent",
 			},
 		)
+
+	def test_the_transaction_date_comes_from_the_document_and_filters_the_rows(self):
+		"""A row takes the date of its document, and Filter By "Transaction Date" makes From Date and To
+		Date filter that date, not the time of the sync (the migrated history of a company syncs on one day)."""
+		row = frappe.get_all(
+			"QuickBooks Record Map",
+			filters={"connection": self.connection.name, "document_type": "Sales Invoice", "document_name": ("is", "set")},
+			fields=["document_name", "transaction_date"],
+			limit=1,
+		)[0]
+		posting = frappe.db.get_value("Sales Invoice", row.document_name, "posting_date")
+		self.assertEqual(str(row.transaction_date), str(posting))
+		day = str(posting)
+		expected = frappe.db.count("QuickBooks Record Map", {"connection": self.connection.name, "transaction_date": day})
+		by_transaction = page.get_monitor(
+			self.connection.name, date_based_on="transaction_date", from_date=day, to_date=day, page_length=100
+		)
+		self.assertEqual(by_transaction["total"], expected)
+		self.assertEqual({str(r.transaction_date) for r in by_transaction["rows"]}, {day})
+		self.assertIn(row.document_name, {r.document_name for r in by_transaction["rows"]})
+		# The same dates on the activity date find the rows synced that day, and the history synced today.
+		by_activity = page.get_monitor(self.connection.name, from_date=day, to_date=day)
+		self.assertNotIn(row.document_name, {r.document_name for r in by_activity["rows"]})
+		searched = page.get_monitor(self.connection.name, search=frappe.as_json({"transaction_date": day}), page_length=100)
+		self.assertEqual({str(r.transaction_date) for r in searched["rows"]}, {day})
 
 	def test_the_export_is_named_after_the_company_and_the_tab(self):
 		"""Two files in one folder say which is which."""

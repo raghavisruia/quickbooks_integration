@@ -85,6 +85,16 @@ class QuickBooksSync {
 		this.filters = {
 			// The first filter, as on TaxJar: the ERPNext company of a connection.
 			company: field({ fieldtype: "Link", fieldname: "company", label: __("Company"), options: "Company", get_query: () => ({ filters: { name: ["in", this.companies || []] } }) }),
+			// Which date the From Date and To Date filter: when the app synced the record, or the date of the transaction.
+			date_based_on: field({
+				fieldtype: "Select",
+				fieldname: "date_based_on",
+				label: __("Filter By"),
+				options: [
+					{ label: __("Activity Date"), value: "last_synced" },
+					{ label: __("Transaction Date"), value: "transaction_date" },
+				],
+			}),
 			from_date: field({ fieldtype: "Date", fieldname: "from_date", label: __("From Date") }),
 			to_date: field({ fieldtype: "Date", fieldname: "to_date", label: __("To Date") }),
 			record_type: field({ fieldtype: "Select", fieldname: "record_type", label: __("Type"), options: [{ label: __("All"), value: "" }] }),
@@ -174,6 +184,7 @@ class QuickBooksSync {
 		if (!this.dates_set) {
 			this.dates_set = true;
 			await this.quietly(async () => {
+				await this.filters.date_based_on.set_value(options.date_based_on || "last_synced");
 				await this.filters.from_date.set_value(options.from_date || frappe.datetime.add_days(frappe.datetime.get_today(), -30));
 				await this.filters.to_date.set_value(options.to_date || frappe.datetime.get_today());
 			});
@@ -213,8 +224,10 @@ class QuickBooksSync {
 	search_args() {
 		const search = { ...(this.search[this.tab] || {}) };
 		if (!Object.keys(search).length) return null;
-		const date = search.last_synced && frappe.datetime.user_to_obj(search.last_synced);
-		if (date && moment(date).isValid() && search.last_synced.length === (frappe.sys_defaults?.date_format || "mm-dd-yyyy").length) search.last_synced = moment(date).format("YYYY-MM-DD");
+		for (const key of ["last_synced", "transaction_date"]) {
+			const date = search[key] && frappe.datetime.user_to_obj(search[key]);
+			if (date && moment(date).isValid() && search[key].length === (frappe.sys_defaults?.date_format || "mm-dd-yyyy").length) search[key] = moment(date).format("YYYY-MM-DD");
+		}
 		return JSON.stringify(search);
 	}
 
@@ -385,7 +398,9 @@ class QuickBooksSync {
 		const dash = '<span class="text-muted">-</span>';
 		const esc = frappe.utils.escape_html;
 		return [
-			{ label: __("Date"), fieldname: "last_synced", width: 110, _html: (value) => (value ? esc(frappe.datetime.str_to_user(value.slice(0, 10))) : dash) },
+			// The two dates fit their headers: when the app synced the record, then the date of the transaction.
+			{ label: __("Activity Date"), fieldname: "last_synced", width: 115, _html: (value) => (value ? esc(frappe.datetime.str_to_user(value.slice(0, 10))) : dash) },
+			{ label: __("Transaction Date"), fieldname: "transaction_date", width: 138, _html: (value) => (value ? esc(frappe.datetime.str_to_user(String(value).slice(0, 10))) : dash) },
 			// The activity right after the date: when, then which way, then what. A narrow column of
 			// the two marks and the arrow, centred; the words are in the desk tooltip.
 			{ label: __("Activity"), fieldname: "origin", width: 80, fixed: true, align: "center", _html: (value, row) => this.activity_cell(row) },
@@ -412,7 +427,7 @@ class QuickBooksSync {
 				// Each column has a search box; the server searches each one (monitor.search_of).
 				// A search box on every column, as on TaxJar; the server searches each one, also Party and
 				// Transaction Status, which come from the documents (monitor.search_of).
-				searchable: ["last_synced", "origin", "type", "party", "amount", "doc_status", "status"],
+				searchable: ["last_synced", "transaction_date", "origin", "type", "party", "amount", "doc_status", "status"],
 				// No `fit`: the columns share the width of the page, as on the TaxJar page.
 				options: {
 					// The ticks show only where Retry can act on them.

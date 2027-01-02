@@ -19,6 +19,13 @@ class QuickBooksRecordMap(Document):
 			)
 		if self.document_type and not self.document_name:
 			self.document_type = None
+		self.set_transaction_date()
+
+	def set_transaction_date(self):
+		"""The date of the document, for the Transaction Date column and filter of the Activity page. A row
+		with no document keeps the QuickBooks date that the sync gave it."""
+		if date := document_date(self.document_type, self.document_name):
+			self.transaction_date = date
 
 	def on_change(self):
 		"""A new status repaints the QuickBooks row of the open form (Phase 12, P12-S05). db_set,
@@ -34,6 +41,19 @@ class QuickBooksRecordMap(Document):
 		from quickbooks_integration.api.document_sync import publish_update
 
 		publish_update(self)
+
+
+def document_date(doctype: str | None, name: str | None):
+	"""The posting date of a transaction, or the transaction date of an order. A master has none."""
+	if not (doctype and name):
+		return None
+	meta = frappe.get_meta(doctype)
+	field = next((f for f in DATE_FIELDS if meta.has_field(f)), None)
+	return frappe.db.get_value(doctype, name, field) if field else None
+
+
+# The date of a transaction, in the order that a DocType names it.
+DATE_FIELDS = ("posting_date", "transaction_date")
 
 
 def on_doctype_update():
@@ -52,6 +72,8 @@ def on_doctype_update():
 		"QuickBooks Record Map", ["connection", "status", "last_synced"], "monitor_status_synced"
 	)
 	frappe.db.add_index("QuickBooks Record Map", ["connection", "last_synced"], "monitor_synced")
+	# The Activity page filters and sorts by the transaction date too.
+	frappe.db.add_index("QuickBooks Record Map", ["connection", "transaction_date"], "monitor_transaction_date")
 	# The form row looks up the second document of a paired row (Phase 12).
 	frappe.db.add_index(
 		"QuickBooks Record Map", ["second_document_type", "second_document_name"], "second_document"

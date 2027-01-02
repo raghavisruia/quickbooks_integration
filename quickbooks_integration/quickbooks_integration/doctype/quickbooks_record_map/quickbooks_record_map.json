@@ -25,6 +25,7 @@
   "retry_count",
   "rm_col_2",
   "last_synced",
+  "transaction_date",
   "last_written_version",
   "pending_operation",
   "pending_fields",
@@ -142,6 +143,13 @@
    "label": "Last Synced"
   },
   {
+   "fieldname": "transaction_date",
+   "fieldtype": "Date",
+   "label": "Transaction Date",
+   "read_only": 1,
+   "description": "The posting or transaction date of the document, or the QuickBooks date when there is no document."
+  },
+  {
    "description": "The sync token and last updated time that this app wrote last.",
    "fieldname": "last_written_version",
    "fieldtype": "Data",
@@ -169,7 +177,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-21 06:30:00.000000",
+ "modified": "2027-01-02 15:07:19.171349",
  "modified_by": "Administrator",
  "module": "QuickBooks Integration",
  "name": "QuickBooks Record Map",
