@@ -112,6 +112,8 @@ def store(connection: str, entity: str, record: dict, status: str, doctype=None,
 		"status": status,
 		"reason": reason,
 		"last_synced": now_datetime(),
+		# A row with no document keeps the date of the QuickBooks record; the row's controller uses the document's.
+		"transaction_date": record.get("TxnDate"),
 		"payload_hash": material_hash(record) if len(record) > 1 else None,
 	}
 	row = find(connection, entity, record["Id"])

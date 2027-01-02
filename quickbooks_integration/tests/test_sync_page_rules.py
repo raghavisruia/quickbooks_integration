@@ -325,7 +325,7 @@ class TestSyncPageRules(IntegrationTestCase):
 	def test_each_column_has_a_search_box_that_the_server_searches(self):
 		"""A search box that does nothing does not show: each searchable column is searched on the
 		server, and the search filters the table and the export, not the cards."""
-		self.assertIn('searchable: ["last_synced", "origin", "type", "party", "amount", "doc_status", "status"]', page_js())
+		self.assertIn('searchable: ["last_synced", "transaction_date", "origin", "type", "party", "amount", "doc_status", "status"]', page_js())
 		# Party and Transaction Status come from the documents; the server searches them too.
 		from quickbooks_integration.engine import monitor
 

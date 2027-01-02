@@ -42,6 +42,7 @@ FIELDS = [
 	"retryable",
 	"retry_count",
 	"last_synced",
+	"transaction_date",
 	"pending_operation",
 	"modified",
 ]
@@ -58,9 +59,11 @@ def filters_of(
 	tab: str | None = None,
 	record_type: str | None = None,
 	direction: str | None = None,
+	date_based_on: str | None = None,
 ) -> dict:
 	"""The filters of the rows, on the server (P12-S08). `record_type` is a plain-word type of the page;
-	`direction` is "to_qb" or "from_qb"; `tab` is a key of TABS."""
+	`direction` is "to_qb" or "from_qb"; `tab` is a key of TABS. `date_based_on` says which date the
+	From Date and To Date filter: the activity date (the default) or the transaction date."""
 	from quickbooks_integration.engine.monitor_types import entities_of
 
 	filters = {"connection": connection}
@@ -76,13 +79,34 @@ def filters_of(
 		filters["origin"] = origin
 	elif direction in DIRECTIONS:
 		filters["origin"] = DIRECTIONS[direction]
-	if from_date and to_date:
+	if date_field(date_based_on) == "transaction_date":
+		if from_date and to_date:
+			filters["transaction_date"] = ("between", [from_date, to_date])
+		elif from_date:
+			filters["transaction_date"] = (">=", from_date)
+		elif to_date:
+			filters["transaction_date"] = ("<=", to_date)
+	elif from_date and to_date:
 		filters["last_synced"] = ("between", [from_date, f"{to_date} 23:59:59"])
 	elif from_date:
 		filters["last_synced"] = (">=", from_date)
 	elif to_date:
 		filters["last_synced"] = ("<=", f"{to_date} 23:59:59")
 	return filters
+
+
+# The dates of the Filter By select of the page: the activity date (when the app synced the record), or
+# the date of the transaction.
+DATE_FIELDS = ("last_synced", "transaction_date")
+
+
+def date_field(date_based_on: str | None) -> str:
+	return date_based_on if date_based_on in DATE_FIELDS else "last_synced"
+
+
+def order_of(date_based_on: str | None = None) -> str:
+	"""The rows come newest first by the date that the page filters by."""
+	return f"{date_field(date_based_on)} desc, modified desc"
 
 
 # The most document names that the Amount search sends to the row query.
@@ -121,6 +145,11 @@ def search_of(search) -> tuple[list, list | None]:
 			filters.append(["last_synced", "between", [text, f"{text} 23:59:59"]])
 		else:
 			filters.append(["last_synced", "like", f"%{text}%"])
+	if text := terms.get("transaction_date"):
+		if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+			filters.append(["transaction_date", "=", text])
+		else:
+			filters.append(["transaction_date", "like", f"%{text}%"])
 	if text := terms.get("type"):
 		words = text.lower()
 		from quickbooks_integration.engine.monitor_types import erpnext_type
@@ -319,7 +348,7 @@ def rows(
 		filters=conditions,
 		or_filters=or_filters,
 		fields=FIELDS,
-		order_by="last_synced desc, modified desc",
+		order_by=order_of(filters.get("date_based_on")),
 		start=start,
 		page_length=length,
 	)

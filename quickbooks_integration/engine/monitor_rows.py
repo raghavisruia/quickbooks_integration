@@ -150,7 +150,7 @@ def export(connection: str, search: str | None = None, **filters) -> list[list]:
 		filters=monitor.as_list(monitor.filters_of(connection, **filters)) + extra,
 		or_filters=or_filters,
 		fields=monitor.FIELDS,
-		order_by="last_synced desc, modified desc",
+		order_by=monitor.order_of(filters.get("date_based_on")),
 		limit=EXPORT_LIMIT + 1,
 	)
 	if len(data) > EXPORT_LIMIT:
@@ -162,7 +162,8 @@ def export(connection: str, search: str | None = None, **filters) -> list[list]:
 		)
 	monitor.describe(data, doc)
 	header = [
-		_("Date"),
+		_("Activity Date"),
+		_("Transaction Date"),
 		_("Activity"),
 		_("Type"),
 		_("ERPNext ID"),
@@ -180,6 +181,7 @@ def export(connection: str, search: str | None = None, **filters) -> list[list]:
 def export_line(row) -> list:
 	return [
 		row.last_synced,
+		row.transaction_date,
 		_(ACTIVITY_WORDS.get(row.origin, "")) if row.origin else "",
 		row.type,
 		row.document_label or "",

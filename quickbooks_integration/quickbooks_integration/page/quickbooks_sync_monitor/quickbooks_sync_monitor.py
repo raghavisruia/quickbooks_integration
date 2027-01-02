@@ -44,6 +44,7 @@ def get_monitor(
 	direction: str | None = None,
 	page_length: int = monitor.PAGE_LENGTH,
 	search: str | None = None,
+	date_based_on: str | None = None,
 ) -> dict:
 	"""The page of the QuickBooks Sync screen (W8): the alerts, the stat cards, the tab counts, and
 	one page of rows. The filters run on the server (P12-S08)."""
@@ -61,6 +62,7 @@ def get_monitor(
 		"to_date": to_date,
 		"record_type": record_type,
 		"direction": direction,
+		"date_based_on": date_based_on,
 	}
 	length = cint(page_length) if cint(page_length) in monitor.PAGE_LENGTHS else monitor.PAGE_LENGTHS[0]
 	summary = monitor.summary(connection, **filters)
@@ -105,6 +107,7 @@ def export_rows(
 	record_type: str | None = None,
 	direction: str | None = None,
 	search: str | None = None,
+	date_based_on: str | None = None,
 ) -> None:
 	connection = resolve(connection, company)
 	if not connection:
@@ -122,6 +125,7 @@ def export_rows(
 		record_type=record_type,
 		direction=direction,
 		search=search,
+		date_based_on=date_based_on,
 	)
 	# The file is named after the company and the tab, so two files in one folder say which is which.
 	company = frappe.db.get_value("QuickBooks Connection", connection, "company")
